@@ -1,0 +1,553 @@
+"use strict";
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const STORAGE_KEY = "web-scratch.editor.v1";
+  const input = $("code-input");
+  const defaults = { fontSize: 14, indentSize: 2, lineNumbers: true };
+  let state = { files: [], folders: [], activeId: null, settings: { ...defaults } };
+  let selectedFolder = "";
+  let folderMode = false;
+  let renamedFolder = null;
+  let creationParent = "";
+  let menuTrigger = null;
+  let menuFolder = "";
+  let workspaceVersion = 0;
+  const expanded = new Set();
+  const parentOf = (path) => path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+  const basename = (path) => path.split("/").pop();
+  const join = (parent, name) => parent ? `${parent}/${name}` : name;
+  function ensureFolders(path) {
+    if (!path) return;
+    ensureFolders(parentOf(path));
+    if (!state.folders.includes(path)) state.folders.push(path);
+    expanded.add(path);
+  }
+  const occupied = (path, excludedFile = null, excludedFolder = null) =>
+    state.files.some((file) => file.id !== excludedFile && file.name.toLowerCase() === path.toLowerCase()) ||
+    state.folders.some((folder) => folder !== excludedFolder && folder.toLowerCase() === path.toLowerCase());
+  let storageBlocked = false;
+  let renameId = null;
+  let deleted = null;
+  let leaveOnTab = false;
+  let saveTimer;
+  const histories = new Map();
+  const positions = new Map();
+  const active = () => state.files.find((file) => file.id === state.activeId);
+  const id = () => crypto.randomUUID();
+  let savingStarted = null;
+  let statusTimer;
+  const rotationMs = 700;
+  function showStatus(message) {
+    $("save-status").textContent = message;
+    $("save-status").classList.toggle("is-saving", message === "Saving…");
+    $("save-status").classList.toggle("is-saved", message === "Saved in this browser");
+  }
+  const status = (message) => {
+    clearTimeout(statusTimer);
+    if (message === "Saving…") {
+      if (savingStarted === null) savingStarted = performance.now();
+      showStatus(message);
+    } else if (message === "Saved in this browser" && savingStarted !== null) {
+      const elapsed = performance.now() - savingStarted;
+      const remaining = Math.max(1, Math.ceil(elapsed / rotationMs)) * rotationMs - elapsed;
+      statusTimer = setTimeout(() => {
+        savingStarted = null;
+        showStatus(message);
+      }, remaining);
+    } else {
+      savingStarted = null;
+      showStatus(message);
+    }
+  };
+  const validName = (name) => name.length > 0 && name.length <= 160 &&
+    !/[\\:*?"<>|\u0000-\u001f]/.test(name) && name.split("/").every((part) => part.trim() && part !== "." && part !== "..");
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.files) || saved.files.some((file) =>
+        !file || typeof file.id !== "string" || typeof file.name !== "string" || !validName(file.name) || typeof file.content !== "string") ||
+        new Set(saved.files.map((file) => file.id)).size !== saved.files.length ||
+        new Set(saved.files.map((file) => file.name.toLowerCase())).size !== saved.files.length) throw new Error("Invalid workspace");
+      state.files = saved.files;
+      if (saved.folders !== undefined && (!Array.isArray(saved.folders) || saved.folders.some((folder) => typeof folder !== "string" || !validName(folder)))) throw new Error("Invalid folders");
+      for (const folder of saved.folders ?? []) ensureFolders(folder);
+      for (const file of state.files) ensureFolders(parentOf(file.name));
+      state.activeId = saved.files.some((file) => file.id === saved.activeId) ? saved.activeId : saved.files[0]?.id ?? null;
+      const prefs = saved.settings ?? {};
+      state.settings = {
+        fontSize: [14, 16, 18, 20].includes(prefs.fontSize) ? prefs.fontSize : 14,
+        indentSize: [2, 4, 8].includes(prefs.indentSize) ? prefs.indentSize : 2,
+        lineNumbers: typeof prefs.lineNumbers === "boolean" ? prefs.lineNumbers : true,
+      };
+    }
+  } catch {
+    storageBlocked = true;
+    status("Storage unavailable or unreadable. Download files to keep your work.");
+  }
+
+  function save() {
+    clearTimeout(saveTimer);
+    if (storageBlocked) return false;
+    status("Saving…");
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      status("Saved in this browser");
+      return true;
+    } catch {
+      status("Could not save. Download your files to keep your work.");
+      return false;
+    }
+  }
+
+  function scheduleSave() {
+    if (!storageBlocked) status("Saving…");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 250);
+  }
+
+  function rememberPosition() {
+    if (active()) positions.set(state.activeId, { start: input.selectionStart, end: input.selectionEnd, top: input.scrollTop, left: input.scrollLeft });
+  }
+
+  function updateMetrics() {
+    const before = input.value.slice(0, input.selectionStart);
+    $("cursor-position").textContent = `Ln ${before.split("\n").length}, Col ${before.length - before.lastIndexOf("\n")}`;
+    const count = input.value.split("\n").length;
+    $("line-numbers").textContent = Array.from({ length: count }, (_, i) => i + 1).join("\n");
+    $("line-numbers").scrollTop = input.scrollTop;
+  }
+
+  function applySettings() {
+    $("code-surface").style.setProperty("--editor-font-size", `${state.settings.fontSize}px`);
+    input.style.tabSize = state.settings.indentSize;
+    $("line-numbers").hidden = !state.settings.lineNumbers;
+    $("font-size").value = state.settings.fontSize;
+    $("indent-size").value = state.settings.indentSize;
+    $("show-line-numbers").checked = state.settings.lineNumbers;
+  }
+
+  function render() {
+    const file = active();
+    renderFiles();
+    $("editor-empty").hidden = !!file;
+    $("code-surface").hidden = !file;
+    $("active-filename").textContent = file?.name ?? "Code";
+    $("active-filename").title = file?.name ?? "Code";
+    for (const action of ["rename-file", "download-file", "delete-file"]) $(action).disabled = !file;
+    input.value = file?.content ?? "";
+    input.setAttribute("aria-label", file ? `Code editor: ${file.name}` : "Code editor");
+    const position = positions.get(file?.id);
+    input.setSelectionRange(position?.start ?? 0, position?.end ?? 0);
+    input.scrollTop = position?.top ?? 0;
+    input.scrollLeft = position?.left ?? 0;
+    if (file && !histories.has(file.id)) histories.set(file.id, { entries: [{ content: file.content, start: 0, end: 0 }], index: 0 });
+    applySettings();
+    updateMetrics();
+  }
+
+  function folderIcon() {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24"); icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<path d="M3 7V5h6l2 3h10v11H3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>';
+    return icon;
+  }
+
+  function renameAction(name, action) {
+    const button = document.createElement("button");
+    button.className = "rename-action";
+    button.textContent = "✎";
+    button.title = "Rename";
+    button.setAttribute("aria-label", `Rename ${name}`);
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  function renderFiles() {
+    const list = $("file-list");
+    list.replaceChildren();
+    $("root-folder").setAttribute("aria-pressed", String(!selectedFolder));
+    $("files-empty").hidden = state.files.length > 0 || state.folders.length > 0;
+    function branch(parent, container) {
+      for (const folder of state.folders.filter((path) => parentOf(path) === parent).sort()) {
+        const li = document.createElement("li");
+        const row = document.createElement("div"); row.className = "folder-row";
+        const toggle = document.createElement("button"); toggle.className = "folder-toggle";
+        toggle.title = folder; toggle.dataset.folder = folder;
+        toggle.setAttribute("aria-label", `Folder ${folder}`);
+        toggle.setAttribute("aria-expanded", String(expanded.has(folder)));
+        toggle.setAttribute("aria-pressed", String(selectedFolder === folder));
+        const chevron = document.createElement("span"); chevron.className = "folder-chevron"; chevron.textContent = expanded.has(folder) ? "⌄" : "›"; chevron.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span"); label.className = "folder-name"; label.textContent = basename(folder);
+        toggle.append(chevron, folderIcon(), label);
+        toggle.addEventListener("click", () => {
+          selectedFolder = folder;
+          expanded.has(folder) ? expanded.delete(folder) : expanded.add(folder);
+          renderFiles();
+          [...list.querySelectorAll("[data-folder]")].find((button) => button.dataset.folder === folder)?.focus();
+        });
+        const more = document.createElement("button"); more.className = "folder-more"; more.textContent = "⋯";
+        more.setAttribute("aria-label", `Actions for folder ${folder}`); more.setAttribute("aria-haspopup", "menu");
+        more.addEventListener("click", () => showFolderMenu(folder, more));
+        row.addEventListener("contextmenu", (event) => { event.preventDefault(); event.stopPropagation(); showFolderMenu(folder, more, event.clientX, event.clientY); });
+        toggle.addEventListener("keydown", (event) => { if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) { event.preventDefault(); showFolderMenu(folder, more); } });
+        row.append(toggle, renameAction(`folder ${folder}`, () => openFilename(null, true, folder)), more); li.append(row);
+        if (expanded.has(folder)) {
+          const children = document.createElement("ul"); children.className = "folder-children";
+          children.setAttribute("aria-label", `Contents of ${folder}`);
+          children.dataset.parentFolder = folder;
+          branch(folder, children);
+          if (!children.children.length) { const empty = document.createElement("li"); empty.className = "folder-empty"; empty.textContent = "Empty folder"; children.append(empty); }
+          li.append(children);
+        }
+        container.append(li);
+      }
+      for (const item of state.files.filter((file) => parentOf(file.name) === parent).sort((a, b) => a.name.localeCompare(b.name))) {
+        const li = document.createElement("li"); const button = document.createElement("button");
+        button.className = "file-button"; button.textContent = basename(item.name); button.title = item.name;
+        button.setAttribute("aria-label", `Open file ${item.name}`);
+        if (item.id === state.activeId) button.setAttribute("aria-current", "true");
+        button.addEventListener("click", () => { rememberPosition(); state.activeId = item.id; selectedFolder = parent; render(); save(); input.focus(); });
+        const row = document.createElement("div"); row.className = "file-row";
+        row.append(button, renameAction(`file ${item.name}`, () => openFilename(item)));
+        li.append(row); container.append(li);
+      }
+    }
+    branch("", list);
+  }
+
+  function hideFolderMenu(restoreFocus = false) {
+    $("folder-menu").hidden = true;
+    if (restoreFocus) menuTrigger?.focus();
+  }
+  function showFolderMenu(folder, trigger, x, y) {
+    selectedFolder = folder; menuFolder = folder; menuTrigger = trigger;
+    document.querySelectorAll("[data-folder]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.folder === folder)));
+    $("root-folder").setAttribute("aria-pressed", String(!folder));
+    const menu = $("folder-menu");
+    $("menu-rename-folder").disabled = !folder;
+    const hasChildren = state.folders.some((path) => path.startsWith(folder + "/")) || state.files.some((file) => parentOf(file.name) === folder || file.name.startsWith(folder + "/"));
+    $("menu-delete-folder").disabled = !folder;
+    $("menu-delete-folder").title = hasChildren ? "Move or delete contents first" : "Delete this empty folder";
+    menu.hidden = false;
+    const rect = trigger.getBoundingClientRect();
+    menu.style.left = `${Math.max(8, Math.min(x ?? rect.left, innerWidth - menu.offsetWidth - 8))}px`;
+    menu.style.top = `${Math.max(8, Math.min(y ?? rect.bottom, innerHeight - menu.offsetHeight - 8))}px`;
+    $("menu-new-file").focus({ preventScroll: true });
+  }
+  $("root-folder").addEventListener("click", () => { selectedFolder = ""; renderFiles(); });
+  $("root-folder").addEventListener("contextmenu", (event) => {
+    event.preventDefault(); event.stopPropagation();
+    showFolderMenu("", $("root-folder"), event.clientX, event.clientY);
+  });
+  document.querySelector(".file-pane").addEventListener("contextmenu", (event) => {
+    if (event.target.closest(".file-button")) return;
+    const folder = event.target.closest("[data-parent-folder]")?.dataset.parentFolder ?? selectedFolder;
+    const trigger = [...$("file-list").querySelectorAll("[data-folder]")].find((button) => button.dataset.folder === folder) ?? $("root-folder");
+    event.preventDefault(); showFolderMenu(folder, trigger, event.clientX, event.clientY);
+  });
+  $("folder-menu").addEventListener("keydown", (event) => {
+    const items = [...$("folder-menu").querySelectorAll("button:not(:disabled)")];
+    const index = items.indexOf(document.activeElement);
+    if (event.key === "Escape" || event.key === "Tab") { hideFolderMenu(event.key === "Escape"); return; }
+    if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items[next].focus();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => { if (!$("folder-menu").contains(event.target)) hideFolderMenu(); });
+  window.addEventListener("resize", () => hideFolderMenu());
+  document.addEventListener("scroll", (event) => { if (!$("folder-menu").contains(event.target)) hideFolderMenu(); }, true);
+  $("new-folder").addEventListener("click", () => openFilename(null, true));
+  $("menu-new-file").addEventListener("click", () => { hideFolderMenu(); openFilename(); });
+  $("menu-new-folder").prepend(folderIcon());
+  $("menu-new-folder").addEventListener("click", () => { hideFolderMenu(); openFilename(null, true); });
+  $("menu-rename-folder").addEventListener("click", () => { hideFolderMenu(); openFilename(null, true, selectedFolder); });
+  $("menu-delete-folder").addEventListener("click", () => {
+    const path = menuFolder;
+    hideFolderMenu();
+    if (!path || state.folders.some((folder) => folder.startsWith(path + "/")) || state.files.some((file) => file.name.startsWith(path + "/"))) {
+      status("Only empty folders can be deleted. Move or delete their contents first."); return;
+    }
+    state.folders = state.folders.filter((folder) => folder !== path);
+    selectedFolder = parentOf(path); expanded.delete(path); renderFiles(); save(); $("root-folder").focus();
+  });
+
+  function recordEdit() {
+    const file = active();
+    if (!file) return;
+    file.content = input.value;
+    const history = histories.get(file.id);
+    if (history.entries[history.index].content !== input.value) {
+      history.entries.splice(history.index + 1);
+      history.entries.push({ content: input.value, start: input.selectionStart, end: input.selectionEnd });
+      if (history.entries.length > 100) history.entries.shift();
+      history.index = history.entries.length - 1;
+    }
+    rememberPosition();
+    updateMetrics();
+    scheduleSave();
+  }
+
+  function undo(redo = false) {
+    const history = histories.get(state.activeId);
+    if (!history) return;
+    const next = history.index + (redo ? 1 : -1);
+    if (next < 0 || next >= history.entries.length) return;
+    history.index = next;
+    const entry = history.entries[next];
+    input.value = entry.content;
+    input.setSelectionRange(entry.start, entry.end);
+    active().content = entry.content;
+    rememberPosition();
+    updateMetrics();
+    scheduleSave();
+  }
+
+  function openFilename(file = null, isFolder = false, folder = null) {
+    renameId = file?.id ?? null;
+    folderMode = isFolder; renamedFolder = folder;
+    creationParent = selectedFolder;
+    $("filename-title").textContent = isFolder ? (folder ? "Rename folder" : "New folder") : file ? "Rename or move file" : "New file";
+    $("filename-label").textContent = isFolder ? "Folder name" : "File name";
+    $("filename-input").placeholder = isFolder ? "New folder" : "index.html";
+    $("filename-input").value = basename(file?.name ?? folder ?? "");
+    $("parent-folder").replaceChildren();
+    for (const path of ["", ...state.folders.slice().sort()]) {
+      if (folder && (path === folder || path.startsWith(folder + "/"))) continue;
+      const option = document.createElement("option"); option.value = path; option.textContent = path || "Project root";
+      $("parent-folder").append(option);
+    }
+    $("parent-folder").value = file ? parentOf(file.name) : folder ? parentOf(folder) : selectedFolder;
+    $("parent-folder").disabled = isFolder && !folder;
+    $("parent-picker").hidden = isFolder && !folder;
+    $("creation-path").hidden = !(isFolder && !folder);
+    $("creation-path").textContent = `Path: /${creationParent}${creationParent ? "/" : ""}`;
+    $("filename-help").hidden = isFolder && !folder;
+    $("filename-input").setAttribute("aria-describedby", isFolder && !folder ? "creation-path filename-error" : "filename-help filename-error");
+    $("filename-error").textContent = "";
+    $("filename-dialog").showModal();
+    $("filename-input").focus();
+    $("filename-input").select();
+  }
+
+  $("new-file").addEventListener("click", () => openFilename());
+  $("create-first-file").addEventListener("click", () => openFilename());
+  $("rename-file").addEventListener("click", () => openFilename(active()));
+  $("filename-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const leaf = $("filename-input").value.trim();
+    const parent = folderMode && !renamedFolder ? creationParent : $("parent-folder").value;
+    const name = join(parent, leaf);
+    if (!validName(name) || leaf.includes("/")) { $("filename-error").textContent = "Enter a name without slashes or special characters."; return; }
+    if (occupied(name, renameId, renamedFolder)) {
+      $("filename-error").textContent = "A file or folder with this name already exists here."; return;
+    }
+    rememberPosition();
+    if (folderMode) {
+      if (renamedFolder) {
+        const replace = (path) => path === renamedFolder || path.startsWith(renamedFolder + "/") ? name + path.slice(renamedFolder.length) : path;
+        if ([...state.folders, ...state.files.map((file) => file.name)].some((path) => replace(path).length > 160)) {
+          $("filename-error").textContent = "This would make a contained file path too long."; return;
+        }
+        state.folders = state.folders.map(replace);
+        state.files.forEach((file) => { file.name = replace(file.name); });
+        const opened = [...expanded].map(replace); expanded.clear(); opened.forEach((path) => expanded.add(path));
+      } else ensureFolders(name);
+      selectedFolder = name;
+    } else if (renameId) state.files.find((file) => file.id === renameId).name = name;
+    else { const file = { id: id(), name, content: "" }; state.files.push(file); state.activeId = file.id; }
+    if (!folderMode) selectedFolder = parent;
+    ensureFolders(parent);
+    $("filename-dialog").close();
+    render();
+    save();
+    if (folderMode) $("new-folder").focus(); else input.focus();
+  });
+
+  $("delete-file").addEventListener("click", () => {
+    $("delete-description").textContent = `Remove ${active().name} from this workspace? You can undo the latest deletion until you reload.`;
+    $("delete-dialog").showModal();
+  });
+  $("confirm-delete").addEventListener("click", () => {
+    const index = state.files.findIndex((file) => file.id === state.activeId);
+    deleted = { file: state.files[index], index };
+    state.files.splice(index, 1);
+    state.activeId = state.files[Math.min(index, state.files.length - 1)]?.id ?? null;
+    $("delete-dialog").close();
+    $("undo-delete").hidden = false;
+    render(); save();
+    (active() ? input : $("create-first-file")).focus();
+  });
+  $("undo-delete").addEventListener("click", () => {
+    if (!deleted) return;
+    if (occupied(deleted.file.name)) {
+      status("Rename the conflicting file before restoring the deleted file."); return;
+    }
+    rememberPosition();
+    ensureFolders(parentOf(deleted.file.name));
+    state.files.splice(deleted.index, 0, deleted.file);
+    state.activeId = deleted.file.id;
+    deleted = null;
+    $("undo-delete").hidden = true;
+    render(); save(); input.focus();
+  });
+
+  $("clear-workspace").addEventListener("click", () => $("clear-dialog").showModal());
+  $("confirm-clear").addEventListener("click", () => {
+    if (storageBlocked) {
+      $("clear-dialog").close();
+      status("Reload to resolve the storage issue before clearing this workspace.");
+      return;
+    }
+    clearTimeout(saveTimer);
+    workspaceVersion++;
+    state.files = []; state.folders = []; state.activeId = null;
+    selectedFolder = ""; deleted = null;
+    expanded.clear(); histories.clear(); positions.clear();
+    $("undo-delete").hidden = true;
+    $("file-upload").value = "";
+    $("folder-upload").value = "";
+    hideFolderMenu(); $("clear-dialog").close();
+    render(); save(); $("create-first-file").focus();
+  });
+
+  $("download-file").addEventListener("click", () => {
+    const file = active();
+    if (!file) return;
+    const url = URL.createObjectURL(new Blob([file.content], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name.split("/").pop();
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  let importDestination = "";
+  let importVersion = 0;
+  $("import-files").addEventListener("click", () => {
+    importDestination = selectedFolder;
+    importVersion = workspaceVersion;
+    $("import-destination").textContent = `Into: /${importDestination}${importDestination ? "/" : ""}`;
+    const supported = "webkitdirectory" in $("folder-upload");
+    $("choose-folder").disabled = !supported;
+    $("folder-import-unavailable").hidden = supported;
+    $("import-dialog").showModal();
+  });
+  for (const [button, picker] of [["choose-files", "file-upload"], ["choose-folder", "folder-upload"]]) {
+    $(button).addEventListener("click", () => {
+      $("import-dialog").close();
+      $(picker).value = "";
+      $(picker).click();
+    });
+    $(picker).addEventListener("change", (event) => {
+      const sources = [...event.target.files];
+      event.target.value = "";
+      if (sources.length) importSources(sources, picker === "folder-upload", importDestination, importVersion);
+    });
+  }
+
+  async function importSources(sources, isFolder, destination, version) {
+    const skipped = [];
+    let imported = 0;
+    rememberPosition();
+    // Never create a directory over a file or a differently cased existing folder.
+    const conflicts = (name) => {
+      if (occupied(name)) return true;
+      for (let parent = parentOf(name); parent; parent = parentOf(parent)) {
+        if (state.files.some((file) => file.name.toLowerCase() === parent.toLowerCase()) ||
+            state.folders.some((folder) => folder.toLowerCase() === parent.toLowerCase() && folder !== parent)) return true;
+      }
+      return false;
+    };
+    for (const source of sources) {
+      if (version !== workspaceVersion) return;
+      const relative = isFolder ? source.webkitRelativePath : source.name;
+      const name = join(destination, relative);
+      if (!relative || source.size > 1024 * 1024 || !validName(name) || conflicts(name)) { skipped.push(relative || source.name); continue; }
+      try {
+        const content = new TextDecoder("utf-8", { fatal: true }).decode(await source.arrayBuffer());
+        if (version !== workspaceVersion) return;
+        if (content.includes("\0")) throw new Error("Binary file");
+        if (conflicts(name)) { skipped.push(relative); continue; }
+        ensureFolders(parentOf(name));
+        const file = { id: id(), name, content: content.replace(/\r\n?/g, "\n") };
+        state.files.push(file); state.activeId = file.id;
+        imported++;
+      } catch { skipped.push(relative); }
+    }
+    if (version !== workspaceVersion) return;
+    render();
+    const saved = imported ? save() : false;
+    if (skipped.length) status(`${imported} file(s) imported${imported && !saved ? " (not saved)" : ""}. Skipped duplicate, conflicting, invalid, non-UTF-8 or >1 MiB files: ${skipped.slice(0, 5).join(", ")}${skipped.length > 5 ? ` and ${skipped.length - 5} more` : ""}`);
+  }
+
+  $("editor-settings").addEventListener("click", () => $("settings-dialog").showModal());
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+  for (const name of ["font-size", "indent-size", "show-line-numbers"]) {
+    $(name).addEventListener("change", () => {
+      state.settings = { fontSize: Number($("font-size").value), indentSize: Number($("indent-size").value), lineNumbers: $("show-line-numbers").checked };
+      applySettings(); save();
+    });
+  }
+
+  input.addEventListener("input", (event) => { if (!event.isComposing) recordEdit(); });
+  input.addEventListener("compositionend", recordEdit);
+  input.addEventListener("scroll", () => { $("line-numbers").scrollTop = input.scrollTop; });
+  input.addEventListener("click", updateMetrics);
+  input.addEventListener("keyup", updateMetrics);
+  input.addEventListener("blur", () => { leaveOnTab = false; rememberPosition(); save(); });
+  input.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    const modifier = event.ctrlKey || event.metaKey;
+    if (modifier && ["z", "y"].includes(event.key.toLowerCase())) {
+      event.preventDefault(); undo(event.key.toLowerCase() === "y" || event.shiftKey); return;
+    }
+    if (event.key === "Escape") { leaveOnTab = true; return; }
+    if (event.key === "Tab" && leaveOnTab) { leaveOnTab = false; return; }
+    leaveOnTab = false;
+    if (event.key === "Tab" && !modifier) {
+      event.preventDefault();
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const spaces = " ".repeat(state.settings.indentSize);
+      if (start !== end || event.shiftKey) {
+        const lineStart = start === 0 ? 0 : input.value.lastIndexOf("\n", start - 1) + 1;
+        const block = input.value.slice(lineStart, end);
+        const lines = block.split("\n");
+        // A selection ending at the next line's start must not indent that line.
+        const tail = block.endsWith("\n") ? lines.pop() : null;
+        const changed = lines.map((line) => event.shiftKey ? line.replace(new RegExp(`^( {1,${state.settings.indentSize}}|\\t)`), "") : spaces + line);
+        let replacement = changed.join("\n") + (tail !== null ? "\n" : "");
+        const firstDelta = changed[0].length - lines[0].length;
+        input.setRangeText(replacement, lineStart, end, "preserve");
+        input.setSelectionRange(Math.max(lineStart, start + firstDelta), Math.max(lineStart, end + replacement.length - block.length));
+      } else input.setRangeText(spaces, start, end, "end");
+      recordEdit();
+    } else if (event.key === "Enter" && !modifier) {
+      event.preventDefault();
+      const start = input.selectionStart;
+      const line = input.value.slice(start === 0 ? 0 : input.value.lastIndexOf("\n", start - 1) + 1, start);
+      const indentation = line.match(/^[\t ]*/)[0] + (/[{[(]\s*$/.test(line) ? " ".repeat(state.settings.indentSize) : "");
+      input.setRangeText("\n" + indentation, start, input.selectionEnd, "end");
+      recordEdit();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!$("code-view").hidden && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") { event.preventDefault(); save(); }
+  });
+  window.addEventListener("pagehide", save);
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY && event.newValue !== JSON.stringify(state)) {
+      clearTimeout(saveTimer);
+      storageBlocked = true;
+      status("Workspace changed in another tab. Download unsaved work, then reload.");
+    }
+  });
+  render();
+})();
