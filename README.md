@@ -14,7 +14,18 @@ python -m http.server 5173 --bind 127.0.0.1 --directory app
 
 Then open `http://127.0.0.1:5173`. Stop the server with Ctrl+C. There are no dependencies or build steps. Only `app/` is served; the reference library stays outside the web root.
 
-Project is the default view with an empty canvas. Code contains a working file list and text editor. Click the tabs or use Left/Right, Home, and End while a tab is focused. Switching views retains their DOM and only exposes the selected panel. The navbar contains only a disabled global settings icon, and the footer is blank.
+Project is the default view with a visual HTML builder. Code contains a working file list and text editor. Click the tabs or use Left/Right, Home, and End while a tab is focused. Switching views retains their DOM and only exposes the selected panel. The navbar contains only a disabled global settings icon, and the footer is blank.
+
+## Visual website editor
+
+- Project and Code edit the same workspace HTML files. Choose an `.html`/`.htm` file in Project's selector, or open it in Code. If root `index.html` is absent, **Create index.html** adds it without overwriting existing files. With no HTML file, the canvas stays empty.
+- Code changes refresh Project; Project changes update that file's contents, history, and browser autosave. CSS in style tags/attributes and linked CSS files from the workspace is rendered. Generated HTML uses the Code indentation preference while preserving mixed inline text, preformatted text, CSS, and script content. Visual edits serialize the browser-parsed document, so malformed markup can be normalized.
+- Add div/p/a using the palette. Select any rendered element from the outline or canvas. Edit leaf text and link destinations in Properties. Elements with nested markup preserve their children; edit mixed content in Code.
+- Drag palette tags or existing elements onto the canvas or outline. Choose **Inside**, **Before**, or **After** for placement. Drop on Page root for top-level placement. Cyclic nesting is rejected. Dragging follows document flow, not absolute free positioning. Existing headings, images, spans, and other rendered elements can also be moved; only suitable containers accept children.
+- Drag the selected element's corner handle to resize, or enter width/height in pixels. Dimensions are saved as inline CSS with border-box sizing; inline text elements become inline-block when sized. CSS layout constraints can still affect rendering. Move up/down and shared Undo/Redo provide additional controls.
+- **Preview website** hides all element guides, tags, handles, outline, and properties. **Back to editing** restores them. Preview is isolated: scripts, event handlers, embedded frames, remote resource loading, form submission, and link navigation are disabled. External stylesheets/resources and CSS imports are not bundled; workspace stylesheet links are resolved relative to the HTML file.
+- Export stays exclusively in Code through **Download** for the active file. Linked CSS files must be downloaded separately. No separate Project export or independent page storage is used. The former `web-scratch.builder.v1` data is left untouched but is not read or automatically migrated.
+- Code's Clear workspace, deletion, and renaming are reflected in Project. The shared `web-scratch.editor.v1` remains the only active workspace source of truth. No backend or publishing is involved.
 
 ## Code editor
 
@@ -32,7 +43,7 @@ Project is the default view with an empty canvas. Code contains a working file l
 
 Use the same browser and local server address to return to the saved workspace. Browser data clearing, private browsing, storage quotas, or a different origin can affect persistence. Prefer the local HTTP server over opening a `file:` URL when persistence matters. Save failures are shown in the status area; unreadable saved data is left untouched. A conflicting save in another tab pauses saving in this tab; download unsaved work and reload before continuing.
 
-The editor is a lightweight text editor, not a compiler or full IDE: syntax highlighting, completion, code execution, project preview, and server storage are not implemented yet.
+The editor is a lightweight text editor, not a compiler or full IDE: syntax highlighting, completion, code execution, and server storage are not implemented yet. Project provides an isolated HTML/CSS preview.
 
 ## Project map
 
@@ -41,6 +52,7 @@ The editor is a lightweight text editor, not a compiler or full IDE: syntax high
 | [app/index.html](app/index.html) | Semantic page structure and the two workspace panels. |
 | [app/styles.css](app/styles.css) | Responsive shell and view layouts. |
 | [app/app.js](app/app.js) | Accessible tab selection and keyboard navigation. |
+| [app/builder.js](app/builder.js) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
 | [app/editor.js](app/editor.js) | File operations, editing, history, browser persistence, and editor preferences. |
 | [AGENTS.md](AGENTS.md) | Working instructions, durable project context, and the latest development checkpoint. |
 | [documentation/README.md](documentation/README.md) | Documentation sources, organization, usage, and coverage limits. |
@@ -52,7 +64,7 @@ The editor is a lightweight text editor, not a compiler or full IDE: syntax high
 | `documentation/sources/` | Original archives, pinned revisions, file inventories, and download history. |
 | `documentation/tools/` | Python scripts to download and verify the library. |
 
-The downloaded `documentation/` library is local-only and excluded from Git. A fresh clone does not include it.
+The downloaded `documentation/` library and generated `artifacts/` previews are local-only and excluded from Git. A fresh clone does not include it.
 
 ## Using the documentation
 
@@ -90,6 +102,19 @@ After each logical project change, add a dated entry below describing what chang
 Keep this README's setup and project map current as application code is added. Record actual decisions and results, not assumptions or planned work presented as completed work.
 
 ## Change log
+
+### 2026-12-05 — Shared HTML/CSS visual workspace
+
+- Checked the uncommitted state against this chat's prior edits after the user clarified the rollback request. No distinct changes from another agent were identified; retained the existing work and artifact exclusion.
+- Replaced separate builder storage with an editor workspace bridge. Added HTML file selection and optional index.html creation; visual edits share Code history/autosave, and Code edits refresh the canvas. Export remains in Code only.
+- Added sandboxed HTML/CSS rendering, relative workspace stylesheet resolution, drag-and-drop for palette tags and existing elements, before/inside/after placement, corner resizing with inline CSS, and a guide-free preview mode. Generated structural indentation follows editor preferences without rewriting mixed inline content.
+- Validation: JavaScript syntax and whitespace checks passed. Desktop browser checks covered both sync directions, styled code rendering, mixed markup retention, existing-element and palette dragging, resize values in Code, file selection, linked CSS, disabled scripts, preview toggling, undo/redo, reload persistence, and clear returning to the empty state. Temporary test files removed. Previews: artifacts/linked-builder.png and artifacts/linked-preview.png. Touch dragging, responsive layouts, CSS imports/remote assets, export delivery, and storage-failure simulation remain unverified or unsupported as described above. No commit or push.
+
+### 2026-12-05 — Visual HTML starting point
+
+- Replaced the empty Project canvas with an element palette, hierarchy outline, selectable canvas, and inspector for div/p/a. Added text/link editing, parent changes, sibling ordering, subtree removal, undo/redo, separate persistence, and standalone HTML export. No CSS design controls or Code synchronization yet.
+- Ignored /artifacts/ and removed existing previews from Git's index while keeping local files. These index removals and all feature changes remain uncommitted as requested.
+- Validation: builder/editor syntax and diff whitespace checks passed. Browser verified nesting, text/link editing, invalid link rejection, sibling reorder, parent changes, undo, subtree deletion/recovery, and persistence. Isolated model validation checked cycles, missing parents, duplicate IDs, permitted tags, and safe link protocols. Screenshot: artifacts/html-builder.png. Native export delivery, storage failures, and responsive/cross-browser behavior were not tested. Temporary page elements removed; preview server stopped.
 
 ### 2026-12-05 — Repository starting point
 

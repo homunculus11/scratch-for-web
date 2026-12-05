@@ -88,7 +88,10 @@
     status("Storage unavailable or unreadable. Download files to keep your work.");
   }
 
+  const notifyWorkspace = () => window.dispatchEvent(new Event("workspace-change"));
+
   function save() {
+    notifyWorkspace();
     clearTimeout(saveTimer);
     if (storageBlocked) return false;
     status("Saving…");
@@ -103,6 +106,7 @@
   }
 
   function scheduleSave() {
+    notifyWorkspace();
     if (!storageBlocked) status("Saving…");
     clearTimeout(saveTimer);
     saveTimer = setTimeout(save, 250);
@@ -146,6 +150,7 @@
     if (file && !histories.has(file.id)) histories.set(file.id, { entries: [{ content: file.content, start: 0, end: 0 }], index: 0 });
     applySettings();
     updateMetrics();
+    notifyWorkspace();
   }
 
   function folderIcon() {
@@ -547,7 +552,34 @@
       clearTimeout(saveTimer);
       storageBlocked = true;
       status("Workspace changed in another tab. Download unsaved work, then reload.");
+      notifyWorkspace();
     }
   });
+  window.codeWorkspace = {
+    snapshot: () => ({ files: state.files.map((file) => ({ ...file })), activeId: state.activeId, indentSize: state.settings.indentSize, blocked: storageBlocked }),
+    historyState(fileId) {
+      const history = histories.get(fileId);
+      return { undo: !!history && history.index > 0, redo: !!history && history.index < history.entries.length - 1 };
+    },
+    select(fileId) {
+      if (!state.files.some((file) => file.id === fileId)) return;
+      rememberPosition(); state.activeId = fileId; selectedFolder = parentOf(active().name); render(); save();
+    },
+    update(fileId, content, expected) {
+      const file = state.files.find((item) => item.id === fileId);
+      if (storageBlocked || !file || file.content !== expected) return false;
+      if (state.activeId !== fileId) this.select(fileId);
+      input.value = content; recordEdit(); render(); return true;
+    },
+    history(redo = false) { if (!storageBlocked) undo(redo); },
+    createIndex() {
+      const existing = state.files.find((file) => file.name.toLowerCase() === "index.html");
+      if (existing) { this.select(existing.id); return true; }
+      if (storageBlocked || occupied("index.html")) return false;
+      rememberPosition();
+      const file = { id: id(), name: "index.html", content: '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>My website</title>\n  </head>\n  <body>\n  </body>\n</html>\n' };
+      state.files.push(file); state.activeId = file.id; selectedFolder = ""; render(); save(); return true;
+    }
+  };
   render();
 })();

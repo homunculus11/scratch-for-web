@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
     <script src="editor.js" defer></script>
+    <script src="builder.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to workspace</a>
@@ -27,7 +28,32 @@
           <button id="code-tab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="code-view" tabindex="-1">Code</button>
         </div>
         <section id="project-view" class="view project-view" role="tabpanel" aria-labelledby="project-tab" tabindex="0">
-          <h1 class="pane-title">Project</h1><div class="project-canvas" aria-label="Project canvas"></div>
+          <div class="builder-toolbar">
+            <div><h1>Website canvas</h1><label for="project-file">HTML file</label> <select id="project-file" aria-label="HTML file"></select> <button id="project-create" class="text-button">Create index.html</button></div>
+            <div class="builder-actions"><button id="project-undo" class="text-button">Undo</button><button id="project-redo" class="text-button">Redo</button><button id="project-preview" class="primary-button" aria-pressed="false">Preview website</button></div>
+          </div>
+          <div id="project-empty" class="builder-empty"><h2>Start with an HTML file</h2><p>Create index.html above, or import an HTML file in Code.</p></div>
+          <div id="project-layout" class="builder-layout" hidden>
+            <aside class="builder-outline" aria-label="Page structure"><h2 class="pane-title">Elements</h2>
+              <div class="element-palette"><button data-add-tag="div" draggable="true">+ &lt;div&gt;</button><button data-add-tag="p" draggable="true">+ &lt;p&gt;</button><button data-add-tag="a" draggable="true">+ &lt;a&gt;</button></div>
+              <button id="project-root" class="text-button">Page root</button><ul id="project-tree" class="builder-tree" aria-label="Elements"></ul>
+              <label for="project-drop">Drop placement</label><select id="project-drop"><option value="inside">Inside element</option><option value="before">Before element</option><option value="after">After element</option></select>
+              <p class="small-note">Drag elements or palette tags onto the canvas or outline. Use the corner handle to resize.</p>
+            </aside>
+            <div class="builder-stage"><iframe id="project-frame" title="Website preview" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+            <aside class="builder-inspector" aria-label="Element properties"><h2 class="pane-title">Properties</h2><p id="project-hint" class="small-note">Select an element to edit or resize it.</p>
+              <form id="project-properties" hidden><h3 id="project-tag"></h3>
+                <label for="project-text">Text (leaf elements)</label><textarea id="project-text" rows="3"></textarea>
+                <div id="project-link"><label for="project-href">Link destination</label><input id="project-href" type="text"></div>
+                <label for="project-width">Width (px, blank = auto)</label><input id="project-width" type="number" min="1" max="10000">
+                <label for="project-height">Height (px, blank = auto)</label><input id="project-height" type="number" min="1" max="10000">
+                <p id="project-error" class="form-error" role="alert"></p><button class="primary-button">Apply changes</button>
+                <div class="builder-order"><button id="project-up" type="button" class="text-button">↑ Move up</button><button id="project-down" type="button" class="text-button">↓ Move down</button></div>
+                <button id="project-remove" type="button" class="text-button danger-text">Remove element</button>
+              </form>
+            </aside>
+          </div>
+          <p id="project-status" class="builder-status" role="status"></p>
         </section>
         <section id="code-view" class="view code-view" role="tabpanel" aria-labelledby="code-tab" tabindex="0" hidden>
           <aside class="file-pane" aria-label="Project files">

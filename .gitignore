@@ -1,2 +1,5 @@
 # Keep the downloaded reference library local.
 /documentation/
+
+# Local previews and verification output.
+/artifacts/
