@@ -6,34 +6,34 @@ The first completed step is a local HTML, CSS, JavaScript, and browser API docum
 
 ## Run the website
 
-Open [app/index.html](app/index.html) directly in a browser, or run this from the project root:
+Open [index.html](index.html) directly in a browser, or run this from the project root:
 
 ```powershell
-python -m http.server 5173 --bind 127.0.0.1 --directory app
+python tools/serve.py
 ```
 
-Then open `http://127.0.0.1:5173`. Stop the server with Ctrl+C. There are no dependencies or build steps. Only `app/` is served; the reference library stays outside the web root.
+Then open `http://127.0.0.1:5173`. Stop the server with Ctrl+C. There are no dependencies or build steps. The preview server serves only `index.html` and `assets/`; reference files, artifacts, and Git metadata are not served. The root index also works on GitHub Pages with relative asset URLs; hosting has not been enabled by this task.
 
 Project is the default view with a visual HTML builder. Code contains a working file list and text editor. Click the tabs or use Left/Right, Home, and End while a tab is focused. Switching views retains their DOM and only exposes the selected panel. The navbar contains only a disabled global settings icon, and the footer is blank.
 
 ## Visual website editor
 
-- Project and Code edit the same workspace HTML files. Choose an `.html`/`.htm` file in Project's selector, or open it in Code. If root `index.html` is absent, **Create index.html** adds it without overwriting existing files. With no HTML file, the canvas stays empty.
-- Code changes refresh Project; Project changes update that file's contents, history, and browser autosave. CSS in style tags/attributes and linked CSS files from the workspace is rendered. Generated HTML uses the Code indentation preference while preserving mixed inline text, preformatted text, CSS, and script content. Visual edits serialize the browser-parsed document, so malformed markup can be normalized.
-- Add div/p/a using the palette. Select any rendered element from the outline or canvas. Edit leaf text and link destinations in Properties. Elements with nested markup preserve their children; edit mixed content in Code.
-- Drag palette tags or existing elements onto the canvas or outline. Choose **Inside**, **Before**, or **After** for placement. Drop on Page root for top-level placement. Cyclic nesting is rejected. Dragging follows document flow, not absolute free positioning. Existing headings, images, spans, and other rendered elements can also be moved; only suitable containers accept children.
-- Drag the selected element's corner handle to resize, or enter width/height in pixels. Dimensions are saved as inline CSS with border-box sizing; inline text elements become inline-block when sized. CSS layout constraints can still affect rendering. Move up/down and shared Undo/Redo provide additional controls.
-- **Preview website** hides all element guides, tags, handles, outline, and properties. **Back to editing** restores them. Preview is isolated: scripts, event handlers, embedded frames, remote resource loading, form submission, and link navigation are disabled. External stylesheets/resources and CSS imports are not bundled; workspace stylesheet links are resolved relative to the HTML file.
-- Export stays exclusively in Code through **Download** for the active file. Linked CSS files must be downloaded separately. No separate Project export or independent page storage is used. The former `web-scratch.builder.v1` data is left untouched but is not read or automatically migrated.
-- Code's Clear workspace, deletion, and renaming are reflected in Project. The shared `web-scratch.editor.v1` remains the only active workspace source of truth. No backend or publishing is involved.
+- Project and Code share the same browser workspace. Select an HTML file, create a missing **index.html**, or use **+ New page**. Creating HTML through either tab adds a sibling `styles/` folder and `<page>-style.css`, linked from the HTML. Imports retain their original source; the first visual edit creates a page stylesheet if needed.
+- Add div/p/a with the palette. Drag onto a container to nest, onto other elements to place after them, or onto the blank page to place at the root. Select an element on the canvas; click blank space to deselect. Cyclic nesting is rejected. Dragging uses document flow, not absolute positioning.
+- Selected-element **Properties** appear below the canvas; scroll down to edit text, class names, global HTML attributes, link-specific attributes, layout, spacing, sizing, typography, backgrounds, and borders. Expand each group as needed. Advanced fields support additional attributes as JSON and browser-supported CSS declarations; not every CSS property has a dedicated widget. Event handlers remain editable in Code, and never run in preview.
+- New elements receive unique tag-based classes (`div1`, `p1`, `a1`). Visual edits migrate existing inline styles to class rules in the linked page stylesheet, preserving unrelated CSS. Properties operate on the first class's exact rule, not the complete computed cascade; shared classes intentionally share styling. Original user CSS may still affect results.
+- Resize with the corner handle or numeric dimensions. Sizes are clamped against the current parent's box. Generated styles constrain width and clip child overflow within parents, including in exported pages. Parent clipping can hide oversized content; arbitrary advanced CSS and unusual layouts are not a complete browser-independent constraint system.
+- Visual HTML/CSS changes share undo/redo and autosave. Undo refuses to overwrite a paired stylesheet that has subsequently been edited separately. Structural HTML uses the Code indentation preference; mixed inline content is preserved. Browser parsing can normalize malformed HTML.
+- **Preview website** hides the palette, outlines, badges, handles, and properties. The sandbox blocks scripts, event handlers, embedded frames, remote resources, forms, and navigation. Workspace stylesheet links are resolved relative to each page. External CSS imports and assets are not bundled.
+- Export lives in Code. **Export Project** downloads `website.zip` with all files and empty folders; the down-arrow beside each file exports that file alone. The old independent builder storage is left untouched and unused.
 
 ## Code editor
 
-- Create folders with the **folder-plus icon** beside **+**. Select a folder to create inside it, or select **Project root** to create top-level folders. New Folder shows the selected parent as plain path text and asks only for a simple name; cancel and select another folder to change the destination. The newly created folder becomes selected for further nesting.
-- Click folders to expand/collapse them. Right-click a folder, press Shift+F10 on it, or use its **⋯** button for New file, New folder, Rename folder, and Delete empty folder. Right-click unused space in the Files pane for actions on the currently selected folder; right-click Project root for root-level actions. Menus support Up/Down, Home/End, and Escape; the icon and ⋯ controls also work without a mouse.
+- Create folders with the **folder-plus icon** beside **+**. Select a folder to create inside it, or select the **Files** heading to create top-level folders. New Folder shows the selected parent as plain path text and asks only for a simple name; cancel and select another folder to change the destination. The newly created folder becomes selected for further nesting.
+- Click folders to expand/collapse them. Right-click a folder, press Shift+F10 on it, or use its **⋯** button for New file, New folder, Rename folder, and Delete empty folder. Right-click unused space in the Files pane for actions on the currently selected folder; right-click the Files heading for root-level actions. Menus support Up/Down, Home/End, and Escape; the icon and ⋯ controls also work without a mouse.
 - Folders, including empty folders, persist in browser storage. Existing files saved with directory paths are automatically grouped into folders while preserving their contents and IDs. Renaming/moving a folder updates the paths of its contents. Non-empty folders cannot be deleted through the folder menu; attempting it explains that contents must be moved or deleted first. Empty-folder removal has no undo.
-- Create files with **+**, **Create file**, or a folder menu. Switch files from the tree. Use **Rename** and its folder picker to rename or move a file. Download or delete the active file using its toolbar. File deletion asks for confirmation; **Undo delete** restores the latest deletion until reload, unless its name conflicts with another file or folder.
-- Use **Import** in the utility bar below the editor, then **Choose files** or **Choose folder**. Both import UTF-8 text files up to 1 MiB each into the selected destination. Folder imports preserve the chosen folder name and nested paths; empty folders are not supplied by the browser picker. Unsupported browsers retain file import. Duplicate names, invalid names, binary content, and larger files are skipped with a message. Imported line endings are normalized to LF. Downloads export the active file using the last part of its path.
+- Create files with **+**, **Create file**, or a folder menu. Switch files from the tree. Hover/focus a file row for pencil rename/move, down-arrow export, and delete icons. Folder rows also have rename and delete icons. Drag files/folders onto folders or the Files heading/blank pane for root placement; moves reject collisions and cycles. Relative HTML href/src references to known workspace files are updated; CSS url(), JavaScript references, and arbitrary textual references are not rewritten. File deletion asks for confirmation; **Undo delete** restores the latest deletion until reload, unless its name conflicts with another file or folder.
+- Use **Import** in the utility bar below the editor, then **Choose files** or **Choose folder**. Both import UTF-8 text files up to 1 MiB each into the selected destination. Folder imports preserve the chosen folder name and nested paths; empty folders are not supplied by the browser picker. Unsupported browsers retain file import. Duplicate names, invalid names, binary content, and larger files are skipped with a message. Imported line endings are normalized to LF. Single-file exports use the basename; project ZIP exports retain all paths.
 - Type in the monospace editor with line numbers, cursor position, automatic indentation on Enter, Tab indentation, and Shift+Tab outdent. Press Escape then Tab to move keyboard focus out of the editor. Ctrl/Cmd+Z undoes; Ctrl/Cmd+Shift+Z or Ctrl+Y redoes. Undo history is per file, bounded to 100 states, and lasts until reload.
 - The blue circular **sliders icon** opens editor settings for font size, indentation width, and line numbers. It is intentionally different from the navbar gear.
 - **Clear workspace**, beside Import, asks for confirmation before removing all browser-workspace files, folders, and editing history. Editor preferences are kept. This cannot be undone; download anything needed first. Clearing also cancels pending imports.
@@ -49,11 +49,13 @@ The editor is a lightweight text editor, not a compiler or full IDE: syntax high
 
 | Path | Purpose |
 | --- | --- |
-| [app/index.html](app/index.html) | Semantic page structure and the two workspace panels. |
-| [app/styles.css](app/styles.css) | Responsive shell and view layouts. |
-| [app/app.js](app/app.js) | Accessible tab selection and keyboard navigation. |
-| [app/builder.js](app/builder.js) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
-| [app/editor.js](app/editor.js) | File operations, editing, history, browser persistence, and editor preferences. |
+| [index.html](index.html) | Semantic page structure and the two workspace panels. |
+| [assets/css/styles.css](assets/css/styles.css) | Responsive shell and view layouts. |
+| [assets/js/app.js](assets/js/app.js) | Accessible tab selection and keyboard navigation. |
+| [assets/js/builder.js](assets/js/builder.js) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
+| [assets/js/editor.js](assets/js/editor.js) | File operations, editing, history, browser persistence, and editor preferences. |
+| [assets/js/export.js](assets/js/export.js) | Dependency-free ZIP generation and browser downloads. |
+| [tools/serve.py](tools/serve.py) | Local HTTP preview restricted to public assets. |
 | [AGENTS.md](AGENTS.md) | Working instructions, durable project context, and the latest development checkpoint. |
 | [documentation/README.md](documentation/README.md) | Documentation sources, organization, usage, and coverage limits. |
 | [documentation/index.html](documentation/index.html) | Searchable local document index. |
@@ -102,6 +104,20 @@ After each logical project change, add a dated entry below describing what chang
 Keep this README's setup and project map current as application code is added. Record actual decisions and results, not assumptions or planned work presented as completed work.
 
 ## Change log
+
+### 2026-12-06 — Completion review and property preservation
+
+- Reviewed all requested features against the existing uncommitted changes. Fixed properties losing percentage sizes and empty boolean attributes during unrelated edits; preserved existing event-handler source attributes without exposing or executing them in preview. Size fields now accept CSS units and validate before changing the model. Encoded generated stylesheet URLs for page names containing URL punctuation.
+- Final validation: `node --check` passed for all four assets/js scripts; `git diff --check` passed. Browser verified percentage width and itemscope retention across repeated edits, preview/property visibility, parent-limited corner resizing, and clear returning to the empty state (including tests from the preceding session). Entry asset-path checks and HTTP tests confirmed public assets return 200 while documentation, Git metadata, and traversal paths return 404. Previous ZIP CRC/content/Unicode/empty-directory checks passed; the in-app browser did not report a completed download, so delivery is still unverified.
+- Temporary browser test files cleared; preview server stopped. Screenshot: artifacts/final-properties.png. The user subsequently requested committing and pushing this completed feature batch without assistant attribution. The existing commit was already pushed successfully as part of merge 4e2d7870 before these changes; a later read-only remote recheck was unavailable due to network access.
+
+### 2026-12-05 — Root entry, properties, stylesheets, and explorer moves
+
+- Before project edits, merged the remote artifact deletion with the user's `5860ce7c` commit and pushed main successfully (`4e2d7870`). New application changes remain uncommitted.
+- Moved the entry point to root index.html and assets into assets/css and assets/js; added a restricted Python preview server. Removed the requested outline/drop selector/helper text and Project root label.
+- Added a selection-only properties section below the canvas, broad HTML/CSS controls and advanced fields, default/editable classes, paired stylesheets, New page, parent size limits/clipping, and paired CSS undo protection.
+- Replaced toolbar file actions with hover/focus icons, added whole-project ZIP export, and pointer-based file/folder dragging. Relative HTML links follow moves and renames.
+- Validation: Node syntax and git whitespace checks passed. Browser verified HTML/CSS creation, class/text edits, numeric width limiting, nested folder and file moves, root moves, relative stylesheet updates, CSS-only undo, and reload persistence. Python zipfile independently verified generated ZIP CRCs, Unicode paths, content, and empty directories. In-app download delivery, touch/cross-browser behavior, storage errors, and arbitrary CSS layouts remain unverified. Additional final checks are recorded in AGENTS.md.
 
 ### 2026-12-05 — Shared HTML/CSS visual workspace
 
@@ -152,7 +168,7 @@ Keep this README's setup and project map current as application code is added. R
 
 - Fixed the Files pane background menu resetting the destination to root. It now retains the selected folder; Project root has its own explicit right-click action.
 - New Folder captures the selected destination when opened and displays it as a fixed parent, preventing accidental placement elsewhere. File and folder move dialogs retain their editable parent picker.
-- Validation: `node --check app/editor.js` passed. Browser checks verified root creation, toolbar child creation, background-menu nested creation, explicit root context actions, and the enabled rename/move picker. Temporary test folders were removed and the preview server stopped. Saved `artifacts/selected-folder.png` showing the selected destination. Existing storage and editor limitations remain unchanged.
+- Validation: `node --check assets/js/editor.js` passed. Browser checks verified root creation, toolbar child creation, background-menu nested creation, explicit root context actions, and the enabled rename/move picker. Temporary test folders were removed and the preview server stopped. Saved `artifacts/selected-folder.png` showing the selected destination. Existing storage and editor limitations remain unchanged.
 
 ### 2026-12-04 — Interactive folder explorer
 
@@ -176,7 +192,7 @@ Keep this README's setup and project map current as application code is added. R
 - Added a navbar, main workspace, and blank footer. Added a settings gear placeholder in the otherwise empty navbar.
 - Implemented Project/Code tab switching: one Project canvas and a separate Code view with Files and editor areas. Kept all content areas empty for later development.
 - Chose dependency-free HTML/CSS/JavaScript under `app/` for this structural stage; added responsive layout, selected-tab semantics, focus styles, and keyboard navigation.
-- Validation: `node --check app/app.js` passed; local HTTP requests returned 200 for the page and assets. Browser checks confirmed pointer activation, keyboard activation/navigation, and one visible panel at a time. The Code view had no horizontal overflow at the observed 319px viewport. Settings and editing are intentionally placeholders; no backend or deployment was added.
+- Validation: `node --check assets/js/app.js` passed; local HTTP requests returned 200 for the page and assets. Browser checks confirmed pointer activation, keyboard activation/navigation, and one visible panel at a time. The Code view had no horizontal overflow at the observed 319px viewport. Settings and editing are intentionally placeholders; no backend or deployment was added.
 
 ### 2026-12-04 — Project context and working instructions
 

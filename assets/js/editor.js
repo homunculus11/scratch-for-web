@@ -9,6 +9,7 @@
   let selectedFolder = "";
   let folderMode = false;
   let renamedFolder = null;
+  let htmlPageOnly = false;
   let creationParent = "";
   let menuTrigger = null;
   let menuFolder = "";
@@ -140,7 +141,7 @@
     $("code-surface").hidden = !file;
     $("active-filename").textContent = file?.name ?? "Code";
     $("active-filename").title = file?.name ?? "Code";
-    for (const action of ["rename-file", "download-file", "delete-file"]) $(action).disabled = !file;
+    $("download-file").disabled = !state.files.length && !state.folders.length;
     input.value = file?.content ?? "";
     input.setAttribute("aria-label", file ? `Code editor: ${file.name}` : "Code editor");
     const position = positions.get(file?.id);
@@ -170,6 +171,73 @@
     return button;
   }
 
+  function rowAction(icon, label, action) {
+    const button = renameAction(label, action); button.textContent = icon; button.title = label; button.setAttribute("aria-label", label); return button;
+  }
+  // Keep relative HTML resource links valid when files or their ancestors move.
+  function relocateLinks(replace) {
+    for (const history of histories.values()) for (const entry of history.entries) if (entry.paired) entry.paired.name = replace(entry.paired.name);
+    for (const file of state.files.filter((item) => /\.html?$/i.test(item.name))) {
+      const oldName = file.name, newName = replace(oldName);
+      file.content = file.content.replace(/\b(href|src)=(['"])(.*?)\2/gi, (match, attr, quote, value) => {
+        if (!value || /^(?:[a-z][a-z\d+.-]*:|#|\/)/i.test(value)) return match;
+        try {
+          const url = new URL(value, "https://workspace.invalid/" + oldName), path = decodeURIComponent(url.pathname.slice(1));
+          if (!state.files.some((item) => item.name === path)) return match;
+          const target = replace(path).split("/"), base = parentOf(newName).split("/").filter(Boolean);
+          while (base.length && target.length && base[0] === target[0]) { base.shift(); target.shift(); }
+          const relative = [...base.map(() => ".."), ...target].map((part) => part === ".." ? part : encodeURIComponent(part)).join("/");
+          return attr + "=" + quote + relative + url.search + url.hash + quote;
+        } catch { return match; }
+      });
+      // A path rewrite is an edit, so retain it in the file's undo timeline.
+      const history = histories.get(file.id);
+      if (history && history.entries[history.index].content !== file.content) {
+        history.entries.splice(history.index + 1); history.entries.push({ content: file.content, start: 0, end: 0 });
+        if (history.entries.length > 100) history.entries.shift(); history.index = history.entries.length - 1;
+      }
+    }
+  }
+  function moveEntry(entry, parent) {
+    if (storageBlocked) return;
+    const file = entry.id && state.files.find((item) => item.id === entry.id);
+    const old = file?.name || entry.folder;
+    if (!old || (!file && (parent === old || parent.startsWith(old + "/")))) return;
+    const next = join(parent, basename(old)); if (next === old) return;
+    const replace = (path) => path === old || (!file && path.startsWith(old + "/")) ? next + path.slice(old.length) : path;
+    const paths = [...state.folders, ...state.files.map((item) => item.name)].map(replace);
+    if (paths.some((path) => !validName(path)) || new Set(paths.map((path) => path.toLowerCase())).size !== paths.length) {
+      status("Cannot move: the destination has a matching name or the path is too long."); return;
+    }
+    relocateLinks(replace);
+    if (file) file.name = next;
+    else { state.folders = state.folders.map(replace); state.files.forEach((item) => { item.name = replace(item.name); }); }
+    const opened = [...expanded].map(replace); expanded.clear(); opened.forEach((path) => expanded.add(path));
+    selectedFolder = parent; if (parent) expanded.add(parent); render(); save();
+  }
+  function draggableRow(row, entry, parent) {
+    row.dataset.dropFolder = parent;
+    row.classList.add("draggable-row");
+    const handle = row.querySelector("button"); handle.style.touchAction = "none";
+    handle.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || storageBlocked) return;
+      const x = event.clientX, y = event.clientY; let moving = false, destination = null;
+      handle.setPointerCapture(event.pointerId);
+      const clear = () => document.querySelectorAll(".drop-target").forEach((el) => el.classList.remove("drop-target"));
+      const move = (e) => {
+        if (!moving && Math.hypot(e.clientX - x, e.clientY - y) < 6) return;
+        moving = true; e.preventDefault(); clear();
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const zone = hit?.closest("[data-drop-folder]") || hit?.closest(".file-pane");
+        destination = zone ? zone.dataset.dropFolder ?? "" : null;
+        if (zone) zone.classList.add("drop-target");
+      };
+      const cleanup = () => { handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", finish); handle.removeEventListener("pointercancel", cancel); clear(); };
+      const finish = () => { cleanup(); if (moving) { handle.addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { once: true, capture: true }); if (destination !== null) moveEntry(entry, destination); } };
+      const cancel = () => cleanup();
+      handle.addEventListener("pointermove", move); handle.addEventListener("pointerup", finish); handle.addEventListener("pointercancel", cancel);
+    });
+  }
   function renderFiles() {
     const list = $("file-list");
     list.replaceChildren();
@@ -198,11 +266,14 @@
         more.addEventListener("click", () => showFolderMenu(folder, more));
         row.addEventListener("contextmenu", (event) => { event.preventDefault(); event.stopPropagation(); showFolderMenu(folder, more, event.clientX, event.clientY); });
         toggle.addEventListener("keydown", (event) => { if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) { event.preventDefault(); showFolderMenu(folder, more); } });
-        row.append(toggle, renameAction(`folder ${folder}`, () => openFilename(null, true, folder)), more); li.append(row);
+        row.append(toggle, renameAction(`folder ${folder}`, () => openFilename(null, true, folder)), rowAction("⌫", `Delete folder ${folder}`, () => {
+          menuFolder = folder; $("menu-delete-folder").click();
+        }), more);
+        draggableRow(row, { folder }, folder); li.append(row);
         if (expanded.has(folder)) {
           const children = document.createElement("ul"); children.className = "folder-children";
           children.setAttribute("aria-label", `Contents of ${folder}`);
-          children.dataset.parentFolder = folder;
+          children.dataset.parentFolder = folder; children.dataset.dropFolder = folder;
           branch(folder, children);
           if (!children.children.length) { const empty = document.createElement("li"); empty.className = "folder-empty"; empty.textContent = "Empty folder"; children.append(empty); }
           li.append(children);
@@ -216,7 +287,9 @@
         if (item.id === state.activeId) button.setAttribute("aria-current", "true");
         button.addEventListener("click", () => { rememberPosition(); state.activeId = item.id; selectedFolder = parent; render(); save(); input.focus(); });
         const row = document.createElement("div"); row.className = "file-row";
-        row.append(button, renameAction(`file ${item.name}`, () => openFilename(item)));
+        row.append(button, renameAction(`file ${item.name}`, () => openFilename(item)),
+          rowAction("↓", `Export file ${item.name}`, () => exportFile(item)), rowAction("⌫", `Delete file ${item.name}`, () => deleteFile(item)));
+        draggableRow(row, { id: item.id }, parent);
         li.append(row); container.append(li);
       }
     }
@@ -272,6 +345,7 @@
   $("menu-new-folder").addEventListener("click", () => { hideFolderMenu(); openFilename(null, true); });
   $("menu-rename-folder").addEventListener("click", () => { hideFolderMenu(); openFilename(null, true, selectedFolder); });
   $("menu-delete-folder").addEventListener("click", () => {
+    if (storageBlocked) return;
     const path = menuFolder;
     hideFolderMenu();
     if (!path || state.folders.some((folder) => folder.startsWith(path + "/")) || state.files.some((file) => file.name.startsWith(path + "/"))) {
@@ -302,8 +376,13 @@
     if (!history) return;
     const next = history.index + (redo ? 1 : -1);
     if (next < 0 || next >= history.entries.length) return;
+    const entry = history.entries[next], currentPair = history.entries[history.index].paired;
+    if (entry.paired && currentPair) {
+      const css = state.files.find((item) => item.name === currentPair.name);
+      if (css && css.content !== currentPair.content) { status("The stylesheet was edited separately. Undo those CSS edits before undoing this visual change."); return; }
+    }
     history.index = next;
-    const entry = history.entries[next];
+    if (entry.paired) { const css = state.files.find((item) => item.name === entry.paired.name); if (css) css.content = entry.paired.content; }
     input.value = entry.content;
     input.setSelectionRange(entry.start, entry.end);
     active().content = entry.content;
@@ -313,6 +392,8 @@
   }
 
   function openFilename(file = null, isFolder = false, folder = null) {
+    if (storageBlocked) return;
+    htmlPageOnly = false;
     renameId = file?.id ?? null;
     folderMode = isFolder; renamedFolder = folder;
     creationParent = selectedFolder;
@@ -341,10 +422,11 @@
 
   $("new-file").addEventListener("click", () => openFilename());
   $("create-first-file").addEventListener("click", () => openFilename());
-  $("rename-file").addEventListener("click", () => openFilename(active()));
+
   $("filename-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const leaf = $("filename-input").value.trim();
+    if (htmlPageOnly && !/\.html?$/i.test(leaf)) { $("filename-error").textContent = "Use an .html extension for a page."; return; }
     const parent = folderMode && !renamedFolder ? creationParent : $("parent-folder").value;
     const name = join(parent, leaf);
     if (!validName(name) || leaf.includes("/")) { $("filename-error").textContent = "Enter a name without slashes or special characters."; return; }
@@ -358,13 +440,16 @@
         if ([...state.folders, ...state.files.map((file) => file.name)].some((path) => replace(path).length > 160)) {
           $("filename-error").textContent = "This would make a contained file path too long."; return;
         }
+        relocateLinks(replace);
         state.folders = state.folders.map(replace);
         state.files.forEach((file) => { file.name = replace(file.name); });
         const opened = [...expanded].map(replace); expanded.clear(); opened.forEach((path) => expanded.add(path));
       } else ensureFolders(name);
       selectedFolder = name;
-    } else if (renameId) state.files.find((file) => file.id === renameId).name = name;
-    else { const file = { id: id(), name, content: "" }; state.files.push(file); state.activeId = file.id; }
+    } else if (renameId) { const file = state.files.find((file) => file.id === renameId); const old = file.name; relocateLinks((path) => path === old ? name : path); file.name = name; }
+    else { const file = { id: id(), name, content: "" };
+      if (/\.html?$/i.test(name) && !initializePage(file)) { $("filename-error").textContent = "The styles path conflicts with an existing file or folder."; return; }
+      state.files.push(file); state.activeId = file.id; }
     if (!folderMode) selectedFolder = parent;
     ensureFolders(parent);
     $("filename-dialog").close();
@@ -373,10 +458,12 @@
     if (folderMode) $("new-folder").focus(); else input.focus();
   });
 
-  $("delete-file").addEventListener("click", () => {
+  function deleteFile(file) {
+    if (storageBlocked) return;
+    rememberPosition(); state.activeId = file.id; render();
     $("delete-description").textContent = `Remove ${active().name} from this workspace? You can undo the latest deletion until you reload.`;
     $("delete-dialog").showModal();
-  });
+  }
   $("confirm-delete").addEventListener("click", () => {
     const index = state.files.findIndex((file) => file.id === state.activeId);
     deleted = { file: state.files[index], index };
@@ -420,19 +507,8 @@
     render(); save(); $("create-first-file").focus();
   });
 
-  $("download-file").addEventListener("click", () => {
-    const file = active();
-    if (!file) return;
-    const url = URL.createObjectURL(new Blob([file.content], { type: "text/plain;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = file.name.split("/").pop();
-    link.hidden = true;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
+  function exportFile(file) { projectExport.download(new Blob([file.content], { type: "text/plain;charset=utf-8" }), basename(file.name)); }
+  $("download-file").addEventListener("click", () => projectExport.download(projectExport.zip(state.files, state.folders), "website.zip"));
   let importDestination = "";
   let importVersion = 0;
   $("import-files").addEventListener("click", () => {
@@ -555,6 +631,19 @@
       notifyWorkspace();
     }
   });
+  function pageStyleName(name) { return join(join(parentOf(name), "styles"), basename(name).replace(/\.html?$/i, "") + "-style.css"); }
+  function initializePage(file) {
+    const cssName = pageStyleName(file.name), folder = parentOf(cssName);
+    if (state.files.some((item) => item.name.toLowerCase() === folder.toLowerCase()) || state.folders.some((path) => (path.toLowerCase() === folder.toLowerCase() && path !== folder) || path.toLowerCase() === cssName.toLowerCase())) return false;
+    if (!state.files.some((item) => item.name === cssName)) {
+      if (occupied(cssName)) return false;
+      state.files.push({ id: id(), name: cssName, content: "/* Page styles */\n" });
+    }
+    ensureFolders(folder);
+    const href = "styles/" + encodeURIComponent(basename(cssName));
+    file.content = '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>My website</title>\n    <link rel="stylesheet" href="' + href + '">\n  </head>\n  <body>\n  </body>\n</html>\n';
+    return true;
+  }
   window.codeWorkspace = {
     snapshot: () => ({ files: state.files.map((file) => ({ ...file })), activeId: state.activeId, indentSize: state.settings.indentSize, blocked: storageBlocked }),
     historyState(fileId) {
@@ -572,12 +661,36 @@
       input.value = content; recordEdit(); render(); return true;
     },
     history(redo = false) { if (!storageBlocked) undo(redo); },
+    pageStyleName,
+    newPage() { selectedFolder = ""; openFilename(); htmlPageOnly = true; $("filename-input").value = "page.html"; $("filename-title").textContent = "New HTML page"; },
+    updatePage(fileId, content, expected, cssName, cssContent, expectedCSS) {
+      const file = state.files.find((item) => item.id === fileId), css = state.files.find((item) => item.name === cssName);
+      if (storageBlocked || !file || file.content !== expected || (css?.content ?? "") !== expectedCSS || (!css && occupied(cssName))) return false;
+      const folder = parentOf(cssName);
+      if (state.files.some((item) => item.name.toLowerCase() === folder.toLowerCase())) return false;
+      if (state.activeId !== fileId) this.select(fileId);
+      const history = histories.get(fileId);
+      history.entries[history.index].paired = { name: cssName, content: css?.content ?? "" };
+      if (css) css.content = cssContent;
+      else { ensureFolders(folder); state.files.push({ id: id(), name: cssName, content: cssContent }); }
+      const sameHTML = file.content === content;
+      input.value = content; recordEdit();
+      if (sameHTML && cssContent !== expectedCSS) {
+        history.entries.splice(history.index + 1);
+        history.entries.push({ content, start: input.selectionStart, end: input.selectionEnd });
+        if (history.entries.length > 100) history.entries.shift();
+        history.index = history.entries.length - 1;
+      }
+      history.entries[history.index].paired = { name: cssName, content: cssContent };
+      render(); save(); return true;
+    },
     createIndex() {
       const existing = state.files.find((file) => file.name.toLowerCase() === "index.html");
       if (existing) { this.select(existing.id); return true; }
       if (storageBlocked || occupied("index.html")) return false;
       rememberPosition();
-      const file = { id: id(), name: "index.html", content: '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>My website</title>\n  </head>\n  <body>\n  </body>\n</html>\n' };
+      const file = { id: id(), name: "index.html", content: "" };
+      if (!initializePage(file)) return false;
       state.files.push(file); state.activeId = file.id; selectedFolder = ""; render(); save(); return true;
     }
   };

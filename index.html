@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <title>Project workspace</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
-    <script src="editor.js" defer></script>
-    <script src="builder.js" defer></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/export.js" defer></script>
+    <script src="assets/js/editor.js" defer></script>
+    <script src="assets/js/builder.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to workspace</a>
@@ -29,36 +30,34 @@
         </div>
         <section id="project-view" class="view project-view" role="tabpanel" aria-labelledby="project-tab" tabindex="0">
           <div class="builder-toolbar">
-            <div><h1>Website canvas</h1><label for="project-file">HTML file</label> <select id="project-file" aria-label="HTML file"></select> <button id="project-create" class="text-button">Create index.html</button></div>
+            <div><h1>Website canvas</h1><label for="project-file">HTML file</label> <select id="project-file" aria-label="HTML file"></select> <button id="project-create" class="text-button">Create index.html</button> <button id="project-new-page" class="text-button">+ New page</button></div>
             <div class="builder-actions"><button id="project-undo" class="text-button">Undo</button><button id="project-redo" class="text-button">Redo</button><button id="project-preview" class="primary-button" aria-pressed="false">Preview website</button></div>
           </div>
           <div id="project-empty" class="builder-empty"><h2>Start with an HTML file</h2><p>Create index.html above, or import an HTML file in Code.</p></div>
           <div id="project-layout" class="builder-layout" hidden>
             <aside class="builder-outline" aria-label="Page structure"><h2 class="pane-title">Elements</h2>
               <div class="element-palette"><button data-add-tag="div" draggable="true">+ &lt;div&gt;</button><button data-add-tag="p" draggable="true">+ &lt;p&gt;</button><button data-add-tag="a" draggable="true">+ &lt;a&gt;</button></div>
-              <button id="project-root" class="text-button">Page root</button><ul id="project-tree" class="builder-tree" aria-label="Elements"></ul>
-              <label for="project-drop">Drop placement</label><select id="project-drop"><option value="inside">Inside element</option><option value="before">Before element</option><option value="after">After element</option></select>
-              <p class="small-note">Drag elements or palette tags onto the canvas or outline. Use the corner handle to resize.</p>
             </aside>
             <div class="builder-stage"><iframe id="project-frame" title="Website preview" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
-            <aside class="builder-inspector" aria-label="Element properties"><h2 class="pane-title">Properties</h2><p id="project-hint" class="small-note">Select an element to edit or resize it.</p>
+          </div>
+            <section id="properties-section" hidden class="builder-inspector" aria-label="Element properties"><h2 class="pane-title">Properties</h2>
               <form id="project-properties" hidden><h3 id="project-tag"></h3>
                 <label for="project-text">Text (leaf elements)</label><textarea id="project-text" rows="3"></textarea>
                 <div id="project-link"><label for="project-href">Link destination</label><input id="project-href" type="text"></div>
-                <label for="project-width">Width (px, blank = auto)</label><input id="project-width" type="number" min="1" max="10000">
-                <label for="project-height">Height (px, blank = auto)</label><input id="project-height" type="number" min="1" max="10000">
+                <div id="property-fields" class="property-grid"></div>
+                <label for="project-width">Width (CSS value, blank = auto)</label><input id="project-width" type="text" placeholder="240px, 50%, auto">
+                <label for="project-height">Height (CSS value, blank = auto)</label><input id="project-height" type="text" placeholder="240px, 50%, auto">
                 <p id="project-error" class="form-error" role="alert"></p><button class="primary-button">Apply changes</button>
                 <div class="builder-order"><button id="project-up" type="button" class="text-button">↑ Move up</button><button id="project-down" type="button" class="text-button">↓ Move down</button></div>
                 <button id="project-remove" type="button" class="text-button danger-text">Remove element</button>
               </form>
-            </aside>
-          </div>
+            </section>
           <p id="project-status" class="builder-status" role="status"></p>
         </section>
         <section id="code-view" class="view code-view" role="tabpanel" aria-labelledby="code-tab" tabindex="0" hidden>
           <aside class="file-pane" aria-label="Project files">
-            <div class="files-heading"><h2 class="pane-title">Files</h2><div class="file-tools"><button id="new-file" class="icon-button" title="New file" aria-label="New file">+</button><button id="new-folder" class="icon-button" title="New folder" aria-label="New folder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/><path d="M9 13h6m-3-3v6"/></svg></button></div></div>
-            <button id="root-folder" class="root-folder" aria-pressed="true">Project root</button>
+            <div class="files-heading"><button id="root-folder" class="text-button pane-title" title="Select root folder / drop here" aria-label="Files root" aria-pressed="true">Files</button><div class="file-tools"><button id="new-file" class="icon-button" title="New file" aria-label="New file">+</button><button id="new-folder" class="icon-button" title="New folder" aria-label="New folder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/><path d="M9 13h6m-3-3v6"/></svg></button></div></div>
+
             <input id="file-upload" type="file" multiple hidden>
             <input id="folder-upload" type="file" webkitdirectory multiple hidden>
             <ul id="file-list" class="file-list" aria-label="Files"></ul>
@@ -68,9 +67,7 @@
             <div class="editor-toolbar">
               <h1 id="active-filename" class="pane-title">Code</h1>
               <div class="editor-actions">
-                <button id="rename-file" class="text-button" disabled>Rename</button>
-                <button id="download-file" class="text-button" disabled>Download</button>
-                <button id="delete-file" class="text-button danger-text" disabled>Delete</button>
+                <button id="download-file" class="text-button" disabled>Export Project</button>
                 <button id="editor-settings" class="icon-button editor-settings-button" aria-label="Editor settings" title="Editor settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
               </div>
             </div>

@@ -5,6 +5,7 @@
   const workspace = window.codeWorkspace;
   let fileId = null, source = "", model = null, elements = [], selected = -1;
   let preview = false, signature = "", dragged = null, queued = false, writing = false;
+  let cssName = "", cssSource = "", cssDraft = "";
   const frame = $("project-frame");
   const message = (text) => { $("project-status").textContent = text; };
   const excluded = new Set(["SCRIPT", "STYLE", "LINK", "META", "TITLE", "BASE", "NOSCRIPT", "TEMPLATE"]);
@@ -32,7 +33,7 @@
     $("project-file").value = fileId || "";
     $("project-file").disabled = !htmlFiles.length;
     $("project-create").hidden = state.files.some((file) => file.name.toLowerCase() === "index.html");
-    $("project-create").disabled = state.blocked;
+    $("project-create").disabled = state.blocked; $("project-new-page").disabled = state.blocked;
     $("project-empty").hidden = !!fileId;
     $("project-layout").hidden = !fileId;
     document.querySelectorAll("[data-add-tag], #project-undo, #project-redo").forEach((el) => { el.disabled = !fileId || state.blocked; });
@@ -44,45 +45,115 @@
     if (!force && signature === next) return;
     if (model && source !== file?.content) selected = -1;
     signature = next; source = file?.content || "";
-    if (!file) { model = null; frame.srcdoc = ""; message("Choose or create an HTML file to begin."); return; }
+    if (!file) { model = null; $("properties-section").hidden = true; frame.srcdoc = ""; message("Choose or create an HTML file to begin."); return; }
+    cssName = workspace.pageStyleName(file.name); cssSource = state.files.find((item) => item.name === cssName)?.content || ""; cssDraft = cssSource;
     model = new DOMParser().parseFromString(source, "text/html");
+    for (const link of model.querySelectorAll('link[rel="stylesheet"]')) {
+      try { const url = new URL(link.getAttribute("href"), "https://workspace.invalid/" + file.name); const path = decodeURIComponent(url.pathname.slice(1));
+        if (url.origin === "https://workspace.invalid" && /-style\.css$/i.test(path) && state.files.some((item) => item.name === path)) { cssName = path; cssSource = state.files.find((item) => item.name === path).content; cssDraft = cssSource; break; }
+      } catch { /* Retain malformed source links. */ }
+    }
     elements = [...model.body.querySelectorAll("*")].filter(editable);
     if (!elements[selected]) selected = -1;
-    renderTree(); inspector(); renderFrame(state.files, file.name);
-    message(state.blocked ? "Workspace changed elsewhere or storage is unreadable. Reload before editing." : "Editing " + file.name + " · changes sync with Code. Scripts are disabled in preview.");
-  }
-  function renderTree() {
-    const tree = $("project-tree"); tree.replaceChildren();
-    function branch(parent, target) {
-      for (const el of parent.children) {
-        if (!editable(el)) continue;
-        const index = elements.indexOf(el), li = document.createElement("li"), button = document.createElement("button");
-        button.className = "builder-tree-item"; button.textContent = "<" + el.localName + ">" + (el.id ? " #" + el.id : "");
-        button.setAttribute("aria-pressed", String(index === selected)); button.draggable = true;
-        button.addEventListener("click", () => select(index));
-        button.addEventListener("dragstart", (event) => startDrag(event, { index }));
-        button.addEventListener("dragover", (event) => event.preventDefault());
-        button.addEventListener("drop", (event) => { event.preventDefault(); event.stopPropagation(); drop(index); });
-        li.append(button); target.append(li);
-        if (el.children.length) { const nested = document.createElement("ul"); li.append(nested); branch(el, nested); }
-      }
-    }
-    branch(model.body, tree);
+    inspector(); renderFrame(state.files, file.name);
+    message(state.blocked ? "Workspace changed elsewhere or storage is unreadable. Reload before editing." : "Editing " + file.name);
   }
   function select(index) {
-    selected = index; renderTree(); inspector(); decorate();
+    selected = index; inspector(); decorate();
   }
   function inspector() {
     const el = elements[selected];
-    $("project-properties").hidden = !el; $("project-hint").hidden = !!el;
+    $("project-properties").hidden = !el; $("properties-section").hidden = !el || preview;
     $("project-error").textContent = "";
     if (!el) return;
+    renderPropertyFields(el);
     $("project-tag").textContent = "<" + el.localName + ">";
     $("project-text").value = el.textContent;
     $("project-text").disabled = el.children.length > 0 || voids.has(el.tagName);
     $("project-link").hidden = el.tagName !== "A";
     $("project-href").value = el.getAttribute("href") || "";
-    for (const size of ["width", "height"]) $("project-" + size).value = /^\d+(\.\d+)?px$/.test(el.style[size]) ? parseFloat(el.style[size]) : "";
+    for (const size of ["width", "height"]) $("project-" + size).value = styleFor(el)[size];
+  }
+  function ensureClass(el) {
+    if (el.classList.length) return el.classList[0];
+    let n = 1; while (model.querySelector("." + el.localName + n)) n++;
+    el.className = el.localName + n; return el.classList[0];
+  }
+  function styleFor(el) {
+    const style = document.createElement("span").style;
+    try {
+      const sheet = new CSSStyleSheet(); sheet.replaceSync(cssDraft);
+      for (const rule of sheet.cssRules) if (rule.selectorText && el.classList.length && rule.selectorText === "." + CSS.escape(el.classList[0])) style.cssText += rule.style.cssText;
+    } catch { /* Unsupported rules stay preserved in the CSS source. */ }
+    style.cssText += el.getAttribute("style") || "";
+    return style;
+  }
+  function writeStyle(el, style) {
+    const name = ensureClass(el), marker = encodeURIComponent(name), start = "/* Element " + marker + " */", end = "/* End " + marker + " */";
+    const from = cssDraft.indexOf(start), to = cssDraft.indexOf(end, from);
+    if (from >= 0 && to >= 0) cssDraft = cssDraft.slice(0, from) + cssDraft.slice(to + end.length);
+    const indent = " ".repeat(workspace.snapshot().indentSize);
+    const declarations = [...style].map((key) => indent + key + ": " + style.getPropertyValue(key) + (style.getPropertyPriority(key) ? " !important" : "") + ";").join("\n");
+    cssDraft = cssDraft.trimEnd() + "\n\n" + start + "\n." + CSS.escape(name) + " {\n" + declarations + "\n}\n" + end + "\n";
+  }
+  const attributeNames = "id title lang dir autofocus autocorrect nonce is exportparts writingsuggestions role aria-label aria-describedby tabindex hidden inert contenteditable draggable spellcheck translate accesskey autocapitalize inputmode enterkeyhint slot part popover itemid itemprop itemref itemscope itemtype".split(" ");
+  const linkNames = "target rel download hreflang type referrerpolicy ping".split(" ");
+  const styleGroups = {
+    "Layout & spacing": "display position top right bottom left z-index margin padding gap flex-direction flex-wrap justify-content align-items align-content align-self flex-grow flex-shrink flex-basis order grid-template-columns grid-template-rows grid-column grid-row",
+    "Dimensions": "min-height max-height min-width max-width aspect-ratio",
+    "Text": "color font-family font-size font-weight font-style line-height letter-spacing word-spacing text-align text-decoration text-transform text-indent white-space word-break",
+    "Appearance": "background-color background-image background-size background-position border border-radius box-shadow opacity cursor visibility"
+  };
+  function propertyInput(parent, label, value, type, key) {
+    const wrapper = document.createElement("label"); wrapper.textContent = label;
+    const boolean = type === "attribute" && ["autofocus", "inert", "itemscope"].includes(key);
+    const input = document.createElement(boolean ? "select" : "input");
+    if (boolean) for (const [value, text] of [["", "Not set"], ["true", "Enabled"]]) { const option = document.createElement("option"); option.value = value; option.textContent = text; input.append(option); }
+    input.value = value; input.dataset.propertyType = type; input.dataset.propertyKey = key;
+    wrapper.append(input); parent.append(wrapper);
+  }
+  function renderPropertyFields(el) {
+    const root = $("property-fields"); root.replaceChildren();
+    const group = (title) => { const details = document.createElement("details"); details.open = title === "HTML attributes"; const summary = document.createElement("summary"); summary.textContent = title; details.append(summary); const fields = document.createElement("div"); fields.className = "property-grid"; details.append(fields); root.append(details); return fields; };
+    const attrs = group("HTML attributes");
+    propertyInput(attrs, "Class names", el.className || el.localName + (elements.indexOf(el) + 1), "class", "class");
+    for (const name of [...attributeNames, ...(el.tagName === "A" ? linkNames : [])]) propertyInput(attrs, name, el.hasAttribute(name) && ["autofocus", "inert", "itemscope", "hidden", "download"].includes(name) ? (el.getAttribute(name) || "true") : el.getAttribute(name) ?? "", "attribute", name);
+    const style = styleFor(el);
+    for (const [title, names] of Object.entries(styleGroups)) { const fields = group(title); for (const name of names.split(" ")) propertyInput(fields, name, style.getPropertyValue(name), "style", name); }
+    const extra = group("Advanced attributes & CSS");
+    const attrLabel = document.createElement("label"); attrLabel.textContent = "Additional attributes (JSON; empty string adds a boolean attribute)";
+    const attrInput = document.createElement("textarea"); attrInput.id = "extra-attributes"; attrInput.rows = 4;
+    const known = new Set(["class", "style", "href", ...attributeNames, ...linkNames]);
+    attrInput.value = JSON.stringify(Object.fromEntries([...el.attributes].filter((a) => !known.has(a.name) && !/^on/i.test(a.name)).map((a) => [a.name, a.value])), null, 2); attrLabel.append(attrInput); extra.append(attrLabel);
+    const cssLabel = document.createElement("label"); cssLabel.textContent = "Additional CSS declarations";
+    const cssInput = document.createElement("textarea"); cssInput.id = "extra-css"; cssInput.rows = 4;
+    const knownCSS = new Set(["width", "height", ...Object.values(styleGroups).join(" ").split(" ")]);
+    cssInput.value = [...style].filter((key) => !knownCSS.has(key)).map((key) => key + ": " + style.getPropertyValue(key) + (style.getPropertyPriority(key) ? " !important" : "") + ";").join("\n"); cssLabel.append(cssInput); extra.append(cssLabel);
+  }
+  function applyPropertyFields(el) {
+    if (workspace.snapshot().blocked) return false;
+    let attrs;
+    try { attrs = JSON.parse($("extra-attributes").value); if (!attrs || Array.isArray(attrs) || typeof attrs !== "object") throw Error();
+      for (const [key, value] of Object.entries(attrs)) { if (!/^[a-zA-Z_][\w.:-]*$/.test(key) || /^on/i.test(key) || ["style", "class", "href"].includes(key) || typeof value !== "string") throw Error(); }
+    } catch { $("project-error").textContent = "Use an attribute JSON object with string values; event handlers are edited in Code."; return false; }
+    const oldStyle = styleFor(el), style = document.createElement("span").style;
+    style.cssText = $("extra-css").value;
+    for (const input of $("property-fields").querySelectorAll("input")) {
+      const key = input.dataset.propertyKey, value = input.value.trim();
+      if (input.dataset.propertyType === "style") { if (value && !CSS.supports(key, value.replace(/\s*!important\s*$/, ""))) { $("project-error").textContent = "Invalid CSS value for " + key; return false; } if (value) style.setProperty(key, value.replace(/\s*!important\s*$/, ""), /!important\s*$/.test(value) ? "important" : oldStyle.getPropertyPriority(key)); }
+    }
+    const classes = $("property-fields").querySelector('[data-property-type="class"]').value.trim();
+    if (!classes) { $("project-error").textContent = "Give the element at least one class name."; return false; }
+    const known = new Set(["class", "style", "href", ...attributeNames, ...linkNames]);
+    for (const attr of [...el.attributes]) if (!known.has(attr.name) && !/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+    el.className = classes;
+    for (const input of $("property-fields").querySelectorAll('[data-property-type="attribute"]')) { const key = input.dataset.propertyKey; if (input.value) el.setAttribute(key, ["autofocus", "inert", "itemscope", "hidden", "download"].includes(key) && input.value === "true" ? "" : input.value); else el.removeAttribute(key); }
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    for (const size of ["width", "height"]) {
+      const value = $("project-" + size).value.trim();
+      if (value) style.setProperty(size, /^\d+(\.\d+)?$/.test(value) ? value + "px" : value);
+    }
+    el.removeAttribute("style"); writeStyle(el, style); return true;
   }
   function serialize() {
     const indent = " ".repeat(workspace.snapshot().indentSize);
@@ -102,10 +173,22 @@
   }
   function commit() {
     if (!model) return;
+    for (const el of elements) {
+      ensureClass(el);
+      if (el.hasAttribute("style")) { writeStyle(el, styleFor(el)); el.removeAttribute("style"); }
+    }
+    const file = workspace.snapshot().files.find((item) => item.id === fileId);
+    const base = file.name.split("/").slice(0, -1), target = cssName.split("/");
+    while (base.length && target.length && base[0] === target[0]) { base.shift(); target.shift(); }
+    const href = [...base.map(() => ".."), ...target].map((part) => part === ".." ? part : encodeURIComponent(part)).join("/");
+    if (![...model.querySelectorAll('link[rel="stylesheet"]')].some((link) => link.getAttribute("href") === href)) {
+      const link = model.createElement("link"); link.rel = "stylesheet"; link.setAttribute("href", href); model.head.append(link);
+    }
+    if (!cssDraft.includes("/* Parent boundaries */")) cssDraft += "\n/* Parent boundaries */\nbody { overflow-x: clip; }\nbody * { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; overflow-wrap: anywhere; contain: paint; overflow: clip; }\n";
     const content = serialize(); writing = true;
-    const okay = workspace.update(fileId, content, source); writing = false;
+    const okay = workspace.updatePage(fileId, content, source, cssName, cssDraft, cssSource); writing = false;
     if (!okay) { message("The file changed or is unavailable. Refreshing before another edit."); refresh(true); return; }
-    source = content; signature = ""; refresh(true);
+    source = content; cssSource = cssDraft; signature = ""; refresh(true);
   }
   function mutate(action) {
     if (!model || workspace.snapshot().blocked) return;
@@ -113,7 +196,7 @@
   }
   function add(tag, parent) {
     const el = model.createElement(tag);
-    if (tag === "div") { el.style.minHeight = "80px"; el.style.padding = "16px"; }
+    if (tag === "div") { ensureClass(el); const style = styleFor(el); style.minHeight = "40px"; style.padding = "16px"; writeStyle(el, style); }
     else el.textContent = tag === "p" ? "Your paragraph" : "Your link";
     if (tag === "a") el.setAttribute("href", "#");
     (parent || model.body).append(el);
@@ -128,7 +211,7 @@
     if (!dragged || !model) return;
     const payload = dragged; dragged = null;
     let target = index < 0 ? model.body : elements[index];
-    const mode = index < 0 ? "inside" : $("project-drop").value;
+    const mode = containers.has(target?.tagName) ? "inside" : "after";
     if (!target || (mode === "inside" && !containers.has(target.tagName))) { message("Choose Before/After to place beside this element, or drop inside a container."); return; }
     const moving = payload.tag ? null : elements[payload.index];
     if (moving && (moving === target || moving.contains(target))) { message("An element cannot be placed inside itself."); return; }
@@ -175,7 +258,7 @@
     if (!target) return;
     const rect = target.getBoundingClientRect();
     const overlay = doc.createElement("div"); overlay.dataset.editorOverlay = "";
-    overlay.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box;left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px';
+    overlay.style.cssText = 'position:fixed;contain:none!important;overflow:visible!important;max-width:none!important;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box;left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px';
     const handle = doc.createElement("button"); handle.type = "button"; handle.textContent = "↘"; handle.setAttribute("aria-label", "Resize selected element");
     handle.style.cssText = 'position:absolute;right:-9px;bottom:-9px;width:20px;height:20px;border:1px solid #536b95;background:white;color:#304767;cursor:nwse-resize;pointer-events:auto;touch-action:none';
     const badge = doc.createElement("span"); badge.textContent = "<" + elements[selected].localName + ">";
@@ -185,10 +268,13 @@
       if (workspace.snapshot().blocked) return;
       event.preventDefault(); event.stopPropagation(); handle.setPointerCapture(event.pointerId);
       const startX = event.clientX, startY = event.clientY, element = elements[selected];
+      const parentRect = target.parentElement.getBoundingClientRect();
+      const maxWidth = Math.max(1, parentRect.right - rect.left);
+      const maxHeight = target.parentElement === doc.body ? 10000 : Math.max(1, parentRect.bottom - rect.top);
       let width = rect.width, height = rect.height;
       const move = (e) => {
-        width = Math.max(1, Math.min(10000, Math.round(rect.width + e.clientX - startX)));
-        height = Math.max(1, Math.min(10000, Math.round(rect.height + e.clientY - startY)));
+        width = Math.max(1, Math.min(maxWidth, Math.round(rect.width + e.clientX - startX)));
+        height = Math.max(1, Math.min(maxHeight, Math.round(rect.height + e.clientY - startY)));
         target.style.setProperty("width", width + "px", "important"); target.style.setProperty("height", height + "px", "important"); target.style.boxSizing = "border-box"; target.style.display = "block";
         overlay.style.width = width + "px"; overlay.style.height = height + "px";
       };
@@ -198,9 +284,17 @@
     });
   }
   function setSize(el, width, height) {
-    for (const [name, value] of [["width", width], ["height", height]]) { if (value) el.style.setProperty(name, value + "px", "important"); else el.style.removeProperty(name); }
-    if (width || height) el.style.boxSizing = "border-box";
-    if (["A", "SPAN", "B", "STRONG", "EM", "I", "LABEL"].includes(el.tagName)) el.style.display = "inline-block";
+    const style = styleFor(el);
+    const rendered = frame.contentDocument?.querySelector(`[data-workspace-element="${elements.indexOf(el)}"]`);
+    if (rendered) {
+      const rect = rendered.getBoundingClientRect(), parent = rendered.parentElement.getBoundingClientRect();
+      width = Math.min(width, Math.max(1, parent.right - rect.left));
+      if (rendered.parentElement !== frame.contentDocument.body) height = Math.min(height, Math.max(1, parent.bottom - rect.top));
+    }
+    for (const [name, value] of [["width", width], ["height", height]]) { if (value) style.setProperty(name, value + "px"); else style.removeProperty(name); }
+    style.boxSizing = "border-box";
+    if (["A", "SPAN", "B", "STRONG", "EM", "I", "LABEL"].includes(el.tagName)) style.display = "inline-block";
+    writeStyle(el, style);
   }
   frame.addEventListener("load", () => {
     const doc = frame.contentDocument; if (!doc) return;
@@ -227,17 +321,28 @@
     button.addEventListener("click", () => mutate(() => { const target = elements[selected]; add(button.dataset.addTag, target && containers.has(target.tagName) ? target : target?.parentElement || model.body); }));
     button.addEventListener("dragstart", (event) => startDrag(event, { tag: button.dataset.addTag }));
   });
-  $("project-root").addEventListener("click", () => select(-1));
-  $("project-root").addEventListener("dragover", (event) => event.preventDefault());
-  $("project-root").addEventListener("drop", (event) => { event.preventDefault(); drop(-1); });
   $("project-file").addEventListener("change", () => { fileId = $("project-file").value; selected = -1; workspace.select(fileId); refresh(true); });
+  $("project-new-page").addEventListener("click", () => workspace.newPage());
   $("project-create").addEventListener("click", () => { if (!workspace.createIndex()) message("Cannot create index.html: resolve a naming conflict or storage issue first."); });
   $("project-preview").addEventListener("click", () => { preview = !preview; $("project-preview").textContent = preview ? "Back to editing" : "Preview website"; $("project-preview").setAttribute("aria-pressed", String(preview)); $("project-layout").classList.toggle("preview-only", preview); refresh(true); });
   $("project-properties").addEventListener("submit", (event) => {
-    event.preventDefault(); const el = elements[selected]; if (!el) return;
+    event.preventDefault(); const el = elements[selected]; if (!el || workspace.snapshot().blocked) return;
+    for (const size of ["width", "height"]) {
+      const value = $("project-" + size).value.trim();
+      if (value && !CSS.supports(size, /^\d+(\.\d+)?$/.test(value) ? value + "px" : value)) { $("project-error").textContent = "Enter a valid " + size + ", such as 240px, 50%, or auto."; return; }
+    }
     const href = $("project-href").value.trim();
     if (el.tagName === "A" && !safeLink(href)) { $("project-error").textContent = "Use a web address, relative path, #anchor, mailto: or tel: link."; return; }
-    mutate(() => { if (!el.children.length && !voids.has(el.tagName)) el.textContent = $("project-text").value; if (el.tagName === "A") el.setAttribute("href", href || "#"); setSize(el, Number($("project-width").value), Number($("project-height").value)); });
+    if (!applyPropertyFields(el)) return;
+    mutate(() => { if (!el.children.length && !voids.has(el.tagName)) el.textContent = $("project-text").value; if (el.tagName === "A") el.setAttribute("href", href || "#"); const width = $("project-width").value.trim(), height = $("project-height").value.trim();
+      if (/^\d+(\.\d+)?(px)?$/.test(width) || /^\d+(\.\d+)?(px)?$/.test(height)) {
+        const style = styleFor(el); const previousWidth = style.width, previousHeight = style.height;
+        setSize(el, parseFloat(width) || 0, parseFloat(height) || 0);
+        const sized = styleFor(el);
+        if (!/^\d+(\.\d+)?(px)?$/.test(width)) sized.width = previousWidth;
+        if (!/^\d+(\.\d+)?(px)?$/.test(height)) sized.height = previousHeight;
+        writeStyle(el, sized);
+      } });
   });
   $("project-remove").addEventListener("click", () => mutate(() => { elements[selected]?.remove(); selected = -1; }));
   for (const [id, direction] of [["project-up", -1], ["project-down", 1]]) $(id).addEventListener("click", () => mutate(() => { const el = elements[selected]; if (!el) return; const sibling = direction < 0 ? el.previousElementSibling : el.nextElementSibling; if (sibling) direction < 0 ? sibling.before(el) : sibling.after(el); selected = -1; }));
