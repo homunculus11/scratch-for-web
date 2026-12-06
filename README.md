@@ -21,6 +21,7 @@ Project is the default view with a visual HTML builder. Code contains a working 
 - Project and Code share the same browser workspace. Select an HTML file, create a missing **index.html**, or use **+ New page**. Creating HTML through either tab adds a sibling `styles/` folder and `<page>-style.css`, linked from the HTML. Imports retain their original source; the first visual edit creates a page stylesheet if needed.
 - Add div/p/a with the palette. Drag onto a container to nest, onto other elements to place after them, or onto the blank page to place at the root. Select an element on the canvas; click blank space to deselect. Cyclic nesting is rejected. Dragging uses document flow, not absolute positioning.
 - Selected-element **Properties** appear below the canvas; scroll down to edit text, class names, global HTML attributes, link-specific attributes, layout, spacing, sizing, typography, backgrounds, and borders. Expand each group as needed. Advanced fields support additional attributes as JSON and browser-supported CSS declarations; not every CSS property has a dedicated widget. Event handlers remain editable in Code, and never run in preview.
+- Each property has a subtle gray information button: hover, focus, or tap it for an explanation; Escape dismisses the helper. Fixed-choice attributes and selected CSS keyword properties use dropdowns with a Not set option. Existing nonstandard values remain selectable; free-form values such as URLs, class names, and lengths stay editable.
 - New elements receive unique tag-based classes (`div1`, `p1`, `a1`). Visual edits migrate existing inline styles to class rules in the linked page stylesheet, preserving unrelated CSS. Properties operate on the first class's exact rule, not the complete computed cascade; shared classes intentionally share styling. Original user CSS may still affect results.
 - Resize with the corner handle or numeric dimensions. Sizes are clamped against the current parent's box. Generated styles constrain width and clip child overflow within parents, including in exported pages. Parent clipping can hide oversized content; arbitrary advanced CSS and unusual layouts are not a complete browser-independent constraint system.
 - Visual HTML/CSS changes share undo/redo and autosave. Undo refuses to overwrite a paired stylesheet that has subsequently been edited separately. Structural HTML uses the Code indentation preference; mixed inline content is preserved. Browser parsing can normalize malformed HTML.
@@ -54,6 +55,7 @@ The editor is a lightweight text editor, not a compiler or full IDE: syntax high
 | [assets/js/app.js](assets/js/app.js) | Accessible tab selection and keyboard navigation. |
 | [assets/js/builder.js](assets/js/builder.js) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
 | [assets/js/editor.js](assets/js/editor.js) | File operations, editing, history, browser persistence, and editor preferences. |
+| [assets/js/property-help.js](assets/js/property-help.js) | Property explanations, keyword options, and accessible information helpers. |
 | [assets/js/export.js](assets/js/export.js) | Dependency-free ZIP generation and browser downloads. |
 | [tools/serve.py](tools/serve.py) | Local HTTP preview restricted to public assets. |
 | [AGENTS.md](AGENTS.md) | Working instructions, durable project context, and the latest development checkpoint. |
@@ -104,6 +106,12 @@ After each logical project change, add a dated entry below describing what chang
 Keep this README's setup and project map current as application code is added. Record actual decisions and results, not assumptions or planned work presented as completed work.
 
 ## Change log
+
+### 2026-12-06 — Property explanations and dropdowns
+
+- Added an original, understated gray SVG info icon beside every property, including link and advanced fields, with hover/focus/tap explanations and Escape dismissal. Kept help metadata in property-help.js.
+- Added dropdowns for enumerated HTML attributes and suitable CSS keywords. Retained existing values outside the suggested list, and included CSS selects in the guarded save flow.
+- Validation: Node syntax checks and git diff --check passed. Local browser confirmed explanations on activation, Escape dismissal, help coverage for all 99 link-element fields, and HTML/CSS dropdown changes reaching Code. Temporary browser test content cleared. Hover behavior was inspected in source; automated hover was unavailable. Cross-browser and touch-device testing remain unverified.
 
 ### 2026-12-06 â€” Completion review and property preservation
 

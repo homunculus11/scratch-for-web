@@ -3,6 +3,10 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const workspace = window.codeWorkspace;
+  for (const key of ["text", "href", "width", "height"]) {
+    const control = $("project-" + key);
+    window.propertyHelp.attach(document.querySelector('label[for="' + control.id + '"]'), control, key);
+  }
   let fileId = null, source = "", model = null, elements = [], selected = -1;
   let preview = false, signature = "", dragged = null, queued = false, writing = false;
   let cssName = "", cssSource = "", cssDraft = "";
@@ -105,14 +109,27 @@
     "Appearance": "background-color background-image background-size background-position border border-radius box-shadow opacity cursor visibility"
   };
   function propertyInput(parent, label, value, type, key) {
-    const wrapper = document.createElement("label"); wrapper.textContent = label;
-    const boolean = type === "attribute" && ["autofocus", "inert", "itemscope"].includes(key);
-    const input = document.createElement(boolean ? "select" : "input");
-    if (boolean) for (const [value, text] of [["", "Not set"], ["true", "Enabled"]]) { const option = document.createElement("option"); option.value = value; option.textContent = text; input.append(option); }
+    const wrapper = document.createElement("div"); wrapper.className = "property-field";
+    const caption = document.createElement("label"); caption.textContent = label;
+    const options = window.propertyHelp.options(type, key);
+    const input = document.createElement(options ? "select" : "input");
+    if (options) {
+      for (const choice of ["", ...options]) {
+        const option = document.createElement("option"); option.value = choice;
+        option.textContent = choice === "" ? "Not set" : choice === "true" && ["autofocus", "inert", "itemscope", "hidden"].includes(key) ? "Enabled" : choice;
+        input.append(option);
+      }
+      if (value && !options.includes(value)) {
+        const option = document.createElement("option"); option.value = value; option.textContent = value + " (current)"; input.append(option);
+      }
+    }
     input.value = value; input.dataset.propertyType = type; input.dataset.propertyKey = key;
-    wrapper.append(input); parent.append(wrapper);
+    wrapper.append(caption, input); parent.append(wrapper);
+    window.propertyHelp.attach(caption, input, key);
   }
+
   function renderPropertyFields(el) {
+    window.propertyHelp.close();
     const root = $("property-fields"); root.replaceChildren();
     const group = (title) => { const details = document.createElement("details"); details.open = title === "HTML attributes"; const summary = document.createElement("summary"); summary.textContent = title; details.append(summary); const fields = document.createElement("div"); fields.className = "property-grid"; details.append(fields); root.append(details); return fields; };
     const attrs = group("HTML attributes");
@@ -124,11 +141,11 @@
     const attrLabel = document.createElement("label"); attrLabel.textContent = "Additional attributes (JSON; empty string adds a boolean attribute)";
     const attrInput = document.createElement("textarea"); attrInput.id = "extra-attributes"; attrInput.rows = 4;
     const known = new Set(["class", "style", "href", ...attributeNames, ...linkNames]);
-    attrInput.value = JSON.stringify(Object.fromEntries([...el.attributes].filter((a) => !known.has(a.name) && !/^on/i.test(a.name)).map((a) => [a.name, a.value])), null, 2); attrLabel.append(attrInput); extra.append(attrLabel);
+    attrInput.value = JSON.stringify(Object.fromEntries([...el.attributes].filter((a) => !known.has(a.name) && !/^on/i.test(a.name)).map((a) => [a.name, a.value])), null, 2); const attrField = document.createElement("div"); attrField.className = "property-field"; attrField.append(attrLabel, attrInput); extra.append(attrField); window.propertyHelp.attach(attrLabel, attrInput, "extra-attributes");
     const cssLabel = document.createElement("label"); cssLabel.textContent = "Additional CSS declarations";
     const cssInput = document.createElement("textarea"); cssInput.id = "extra-css"; cssInput.rows = 4;
     const knownCSS = new Set(["width", "height", ...Object.values(styleGroups).join(" ").split(" ")]);
-    cssInput.value = [...style].filter((key) => !knownCSS.has(key)).map((key) => key + ": " + style.getPropertyValue(key) + (style.getPropertyPriority(key) ? " !important" : "") + ";").join("\n"); cssLabel.append(cssInput); extra.append(cssLabel);
+    cssInput.value = [...style].filter((key) => !knownCSS.has(key)).map((key) => key + ": " + style.getPropertyValue(key) + (style.getPropertyPriority(key) ? " !important" : "") + ";").join("\n"); const cssField = document.createElement("div"); cssField.className = "property-field"; cssField.append(cssLabel, cssInput); extra.append(cssField); window.propertyHelp.attach(cssLabel, cssInput, "extra-css");
   }
   function applyPropertyFields(el) {
     if (workspace.snapshot().blocked) return false;
@@ -138,7 +155,7 @@
     } catch { $("project-error").textContent = "Use an attribute JSON object with string values; event handlers are edited in Code."; return false; }
     const oldStyle = styleFor(el), style = document.createElement("span").style;
     style.cssText = $("extra-css").value;
-    for (const input of $("property-fields").querySelectorAll("input")) {
+    for (const input of $("property-fields").querySelectorAll("input, select")) {
       const key = input.dataset.propertyKey, value = input.value.trim();
       if (input.dataset.propertyType === "style") { if (value && !CSS.supports(key, value.replace(/\s*!important\s*$/, ""))) { $("project-error").textContent = "Invalid CSS value for " + key; return false; } if (value) style.setProperty(key, value.replace(/\s*!important\s*$/, ""), /!important\s*$/.test(value) ? "important" : oldStyle.getPropertyPriority(key)); }
     }
