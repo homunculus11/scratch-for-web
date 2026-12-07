@@ -4,10 +4,16 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Complete HTML reference: every element, global attribute, content category, input type, and obsolete feature, with sources from the local documentation library."
+        />
         <title>Documentation | Project workspace</title>
         <link rel="stylesheet" href="../src/styles/shell.css" />
+        <link rel="stylesheet" href="../src/styles/documentation.css" />
     </head>
-    <body class="navbar-only">
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
         <header class="site-header">
             <nav class="navbar" aria-label="Main navigation">
                 <div class="navbar-links">
@@ -41,5 +47,2905 @@
                 </button>
             </nav>
         </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-eyebrow">Reference</p>
+                <p class="docs-crate-name">HTML</p>
+                <p class="docs-crate-edition">Living Standard · 111 elements</p>
+                <div class="docs-search">
+                    <label class="visually-hidden" for="docs-filter"
+                        >Filter documentation entries</label
+                    >
+                    <input
+                        id="docs-filter"
+                        type="search"
+                        placeholder="Filter entries"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-describedby="docs-filter-status"
+                    />
+                    <kbd aria-hidden="true">/</kbd>
+                </div>
+                <p id="docs-filter-status" class="docs-filter-status" role="status"></p>
+                <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Overview</p>
+                    <ul>
+                        <li><a href="#overview">Reading this reference</a></li>
+                        <li><a href="#syntax">Document syntax</a></li>
+                        <li><a href="#nesting">Nesting rules</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Elements</p>
+                    <ul>
+                        <li><a href="#elements-root">Root and metadata</a></li>
+                        <li><a href="#elements-sectioning">Sectioning</a></li>
+                        <li><a href="#elements-grouping">Grouping</a></li>
+                        <li><a href="#elements-text">Text-level</a></li>
+                        <li><a href="#elements-embedded">Embedded</a></li>
+                        <li><a href="#elements-scripting">Scripting</a></li>
+                        <li><a href="#elements-edits">Edits</a></li>
+                        <li><a href="#elements-tables">Tables</a></li>
+                        <li><a href="#elements-forms">Forms</a></li>
+                        <li><a href="#elements-interactive">Interactive</a></li>
+                        <li><a href="#elements-foreign">Math and SVG</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Reference</p>
+                    <ul>
+                        <li><a href="#global-attributes">Global attributes</a></li>
+                        <li><a href="#content-categories">Content categories</a></li>
+                        <li><a href="#input-types">Input types</a></li>
+                        <li><a href="#obsolete">Obsolete elements</a></li>
+                        <li><a href="#specifications">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <p class="docs-breadcrumb">Documentation</p>
+                <h1 class="docs-title">HTML</h1>
+                <p class="docs-lead">
+                    HyperText Markup Language describes the structure and meaning of web documents.
+                    The browser parses a tree of elements, each with attributes, and then renders it
+                    with CSS and script. This page indexes every current element, the global
+                    attributes, the content categories, input types, and the obsolete leftovers you
+                    may still meet in old markup.
+                </p>
+                <p class="docs-meta">
+                    Source of truth: the WHATWG HTML Living Standard. Element pages are
+                    cross-referenced to MDN. The complete text of both lives in the local
+                    <code>documentation/</code> library (see
+                    <a href="#specifications">Specifications</a>).
+                </p>
+                <div class="docs-chips" aria-label="Element categories">
+                    <a href="#elements-root">Metadata</a>
+                    <a href="#elements-sectioning">Sectioning</a>
+                    <a href="#elements-grouping">Grouping</a>
+                    <a href="#elements-text">Text</a>
+                    <a href="#elements-embedded">Embedded</a>
+                    <a href="#elements-tables">Tables</a>
+                    <a href="#elements-forms">Forms</a>
+                    <a href="#elements-interactive">Interactive</a>
+                </div>
+
+                <section id="overview">
+                    <h2>Reading this reference</h2>
+                    <p>
+                        Every row in the tables below is one element or attribute, with a one-line
+                        description of its job and the attributes that change its behaviour. Badges
+                        mark the special cases:
+                    </p>
+                    <ul>
+                        <li>
+                            <span class="badge badge-void">void</span> — no end tag and no children.
+                        </li>
+                        <li>
+                            <span class="badge badge-new">new</span> — recent additions to the
+                            Living Standard; check browser support before relying on them.
+                        </li>
+                        <li>
+                            <span class="badge badge-deprecated">deprecated</span> — still parsed,
+                            but discouraged and expected to disappear.
+                        </li>
+                        <li>
+                            <span class="badge badge-obsolete">obsolete</span> — no longer
+                            conforming; listed only so you can recognise them.
+                        </li>
+                    </ul>
+
+                    <h3 id="syntax">Document syntax</h3>
+                    <p>
+                        A document starts with a doctype, then a single root
+                        <code>html</code> element holding a <code>head</code> of metadata and a
+                        <code>body</code> of rendered content.
+                    </p>
+                    <pre class="doc-code"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+        &lt;title&gt;Page title&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Page heading&lt;/h1&gt;
+        &lt;p&gt;Body text.&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <ul>
+                        <li>
+                            Tag and attribute names are ASCII case-insensitive; lowercase is the
+                            convention. Attribute values keep their case.
+                        </li>
+                        <li>
+                            Attributes are <code>name="value"</code> pairs. Unquoted values are
+                            allowed for simple text, but quoting everything is safer.
+                        </li>
+                        <li>
+                            Boolean attributes are true when present (<code>disabled</code>,
+                            <code>checked</code>, <code>required</code>); they carry no value.
+                        </li>
+                        <li>
+                            Character references: <code>&amp;amp;</code> for an ampersand,
+                            <code>&amp;lt;</code> for a less-than sign, <code>&amp;copy;</code> for
+                            a named character, and <code>&amp;#169;</code> or
+                            <code>&amp;#xA9;</code> for numeric ones.
+                        </li>
+                        <li>
+                            Comments use <code>&lt;!-- … --&gt;</code>. The text must not start with
+                            <code>&gt;</code> or contain <code>--</code>.
+                        </li>
+                        <li>
+                            <code>script</code> and <code>style</code> are raw-text elements: their
+                            content is not parsed as tags. <code>title</code> and
+                            <code>textarea</code> decode character references but not tags.
+                        </li>
+                        <li>
+                            End tags for <code>li</code>, <code>p</code>, <code>dt</code>,
+                            <code>dd</code>, <code>tr</code>, <code>td</code>, <code>th</code>,
+                            <code>option</code>, the table groups, and
+                            <code>html</code>/<code>head</code>/<code>body</code> may be omitted,
+                            but writing them keeps the document unambiguous.
+                        </li>
+                        <li>
+                            The parser tolerates sloppy markup by repairing it; valid markup is
+                            still the contract. Validate rather than guess.
+                        </li>
+                    </ul>
+
+                    <h3 id="nesting">Nesting rules</h3>
+                    <p>
+                        Each element accepts a content model, and the model decides what may sit
+                        inside it. The common mistakes:
+                    </p>
+                    <ul>
+                        <li>
+                            A <code>p</code> may hold phrasing content only; block elements start a
+                            new paragraph implicitly.
+                        </li>
+                        <li>
+                            An <code>a</code> must not contain another <code>a</code>, a
+                            <code>button</code>, or any other interactive content.
+                        </li>
+                        <li>
+                            A <code>ul</code>, <code>ol</code>, or <code>menu</code> may contain
+                            only <code>li</code> children.
+                        </li>
+                        <li>
+                            A <code>dl</code> groups <code>dt</code> with one or more
+                            <code>dd</code>; a <code>table</code> holds <code>caption</code>, column
+                            groups, and row groups only.
+                        </li>
+                        <li>
+                            Whitespace between inline elements renders as a single space; inside
+                            forms and tables it is ignored where the model says so.
+                        </li>
+                        <li>
+                            <code>div</code> and <code>span</code> carry no meaning. Reach for a
+                            semantic element first, and use these only when nothing fits.
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="elements">
+                    <h2>Elements</h2>
+                    <p>
+                        All 111 current elements, grouped by their role in a document. The attribute
+                        list under an entry names the ones that matter in practice; the global
+                        attributes apply everywhere.
+                    </p>
+
+                    <section class="doc-block" id="elements-root">
+                        <h3>Root and metadata</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/html"
+                                            >&lt;html&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Root of every document; <code>lang</code> names the page
+                                        language.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head"
+                                            >&lt;head&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Container for metadata that never renders in the page.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/title"
+                                            >&lt;title&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge">raw text</span>
+                                    </td>
+                                    <td> Document title for the tab, history, and bookmarks. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/base"
+                                            >&lt;base&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Document base URL and default link target.
+                                        <p class="doc-attrs">
+                                            <code>href</code> · <code>target</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link"
+                                            >&lt;link&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Links stylesheets, icons, feeds, and preload hints.
+                                        <p class="doc-attrs">
+                                            <code>href</code> · <code>rel</code> ·
+                                            <code>media</code> · <code>type</code> ·
+                                            <code>as</code> · <code>sizes</code> ·
+                                            <code>crossorigin</code> ·
+                                            <code>integrity</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta"
+                                            >&lt;meta&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Named metadata: charset, viewport, description, refresh.
+                                        <p class="doc-attrs">
+                                            <code>name</code> · <code>content</code> ·
+                                            <code>charset</code> · <code>http-equiv</code> ·
+                                            <code>media</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/style"
+                                            >&lt;style&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge">raw text</span>
+                                    </td>
+                                    <td>
+                                        Embedded CSS for the document.
+                                        <p class="doc-attrs">
+                                            <code>media</code> · <code>nonce</code> ·
+                                            <code>blocking</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body"
+                                            >&lt;body&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Rendered content of the document, plus load-time event
+                                        handlers.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-sectioning">
+                        <h3>Sectioning</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/address"
+                                            >&lt;address&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Contact information for its nearest article or the page.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article"
+                                            >&lt;article&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Self-contained composition that could stand alone when
+                                        syndicated.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/aside"
+                                            >&lt;aside&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Tangential content: sidebars, pull quotes, related links.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer"
+                                            >&lt;footer&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Footer for its nearest sectioning content or the page.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header"
+                                            >&lt;header&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Introductory content for its nearest sectioning content.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup"
+                                            >&lt;hgroup&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Heading plus subheadings, treated by the outline as one
+                                        unit.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main"
+                                            >&lt;main&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        The dominant content of the document; at most once per page.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav"
+                                            >&lt;nav&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>A major block of navigation links.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search"
+                                            >&lt;search&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-new">new</span>
+                                    </td>
+                                    <td> A group of form controls for searching or filtering. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section"
+                                            >&lt;section&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>A thematic grouping that normally has a heading.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+                                            >&lt;h1&gt;–&lt;h6&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Section headings by rank; prefer one
+                                        <code>h1</code> and no skipped levels.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-grouping">
+                        <h3>Grouping</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote"
+                                            >&lt;blockquote&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Block quotation, optionally credited with
+                                        <code>cite</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div"
+                                            >&lt;div&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Generic block container with no semantics of its own. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl"
+                                            >&lt;dl&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Description list of term and description groups.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dt"
+                                            >&lt;dt&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Term or name inside a description list.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dd"
+                                            >&lt;dd&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Description or value belonging to a preceding term.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure"
+                                            >&lt;figure&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Self-contained illustration, diagram, or code sample. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption"
+                                            >&lt;figcaption&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Caption for the figure it is placed inside. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr"
+                                            >&lt;hr&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>Thematic break between paragraphs of a section.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li"
+                                            >&lt;li&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        List item inside <code>ol</code>, <code>ul</code>, or
+                                        <code>menu</code>.
+                                        <p class="doc-attrs"><code>value</code></p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/menu"
+                                            >&lt;menu&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Unordered list of commands or actions.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol"
+                                            >&lt;ol&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Ordered list with numbered or lettered items.
+                                        <p class="doc-attrs">
+                                            <code>start</code> · <code>reversed</code> ·
+                                            <code>type</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p"
+                                            >&lt;p&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Paragraph of phrasing content.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre"
+                                            >&lt;pre&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Preformatted text that preserves whitespace.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul"
+                                            >&lt;ul&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Unordered list of items whose order carries no meaning.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-text">
+                        <h3>Text-level semantics</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+                                            >&lt;a&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Anchor: a hyperlink to a URL, fragment, address, or
+                                        download.
+                                        <p class="doc-attrs">
+                                            <code>href</code> · <code>target</code> ·
+                                            <code>rel</code> · <code>download</code> ·
+                                            <code>hreflang</code> · <code>type</code> ·
+                                            <code>referrerpolicy</code> ·
+                                            <code>ping</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/abbr"
+                                            >&lt;abbr&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Abbreviation or acronym; <code>title</code> holds the
+                                        expansion.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/b"
+                                            >&lt;b&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Attention-drawing text without added importance. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdi"
+                                            >&lt;bdi&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Text isolated from the directionality of its surroundings.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdo"
+                                            >&lt;bdo&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Overrides text direction with an explicit
+                                        <code>dir</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/br"
+                                            >&lt;br&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>Forced line break inside phrasing content.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/cite"
+                                            >&lt;cite&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Title of a creative work, not the author.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/code"
+                                            >&lt;code&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Fragment of computer code.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/data"
+                                            >&lt;data&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Machine-readable <code>value</code> paired with
+                                        human-readable text.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dfn"
+                                            >&lt;dfn&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>The defining instance of a term.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/em"
+                                            >&lt;em&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Emphasised stress, which can change a sentence's meaning.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/i"
+                                            >&lt;i&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Alternate voice or mood: idiom, technical term, foreign
+                                        phrase.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd"
+                                            >&lt;kbd&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Keyboard input or text to reproduce.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark"
+                                            >&lt;mark&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Highlighted text marked for reference or relevance. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/q"
+                                            >&lt;q&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Short inline quotation; <code>cite</code> holds the source
+                                        URL.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ruby"
+                                            >&lt;ruby&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Ruby annotation container for East Asian typography. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/rt"
+                                            >&lt;rt&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Ruby text: pronunciation shown above base characters. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/rp"
+                                            >&lt;rp&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Fallback parentheses for browsers without ruby support.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/s"
+                                            >&lt;s&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Text that is no longer accurate or relevant.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/samp"
+                                            >&lt;samp&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Sample output from a program or system.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small"
+                                            >&lt;small&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Side comments and legal or copyright text.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span"
+                                            >&lt;span&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Generic inline container with no semantics.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/strong"
+                                            >&lt;strong&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Strong importance, seriousness, or urgency.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sub"
+                                            >&lt;sub&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Subscript text, as in formulas.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sup"
+                                            >&lt;sup&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Superscript text, as in footnotes or exponents.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time"
+                                            >&lt;time&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Date, time, or duration with a machine-readable
+                                        <code>datetime</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/u"
+                                            >&lt;u&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Non-textual annotation, such as a misspelling or proper name
+                                        mark.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/var"
+                                            >&lt;var&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Variable in a mathematical or programming expression. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/wbr"
+                                            >&lt;wbr&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>Optional line-break opportunity in long words.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-embedded">
+                        <h3>Embedded content</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area"
+                                            >&lt;area&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Clickable region inside an image map.
+                                        <p class="doc-attrs">
+                                            <code>alt</code> · <code>coords</code> ·
+                                            <code>shape</code> · <code>href</code> ·
+                                            <code>target</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio"
+                                            >&lt;audio&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Sound or music playback.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>controls</code> ·
+                                            <code>autoplay</code> · <code>loop</code> ·
+                                            <code>muted</code> · <code>preload</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas"
+                                            >&lt;canvas&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Bitmap drawing surface scripted by JavaScript.
+                                        <p class="doc-attrs">
+                                            <code>width</code> · <code>height</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/embed"
+                                            >&lt;embed&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>External plugin or interactive content.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fencedframe"
+                                            >&lt;fencedframe&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-new">new</span>
+                                    </td>
+                                    <td>
+                                        Privacy-preserving embedded document from an ad or API
+                                        context.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"
+                                            >&lt;iframe&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Nested browsing context for another document.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>srcdoc</code> ·
+                                            <code>sandbox</code> · <code>allow</code> ·
+                                            <code>allowfullscreen</code> · <code>loading</code> ·
+                                            <code>referrerpolicy</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+                                            >&lt;img&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Image or responsive image set.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>srcset</code> ·
+                                            <code>sizes</code> · <code>alt</code> ·
+                                            <code>width</code> · <code>height</code> ·
+                                            <code>loading</code> · <code>decoding</code> ·
+                                            <code>fetchpriority</code> · <code>crossorigin</code> ·
+                                            <code>referrerpolicy</code> ·
+                                            <code>usemap</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map"
+                                            >&lt;map&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Named image map holding <code>area</code> regions.
+                                        <p class="doc-attrs"><code>name</code></p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/object"
+                                            >&lt;object&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        External resource such as a PDF, SVG, or plugin.
+                                        <p class="doc-attrs">
+                                            <code>data</code> · <code>type</code> ·
+                                            <code>width</code> · <code>height</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/param"
+                                            >&lt;param&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-deprecated">deprecated</span>
+                                    </td>
+                                    <td>
+                                        Parameter for an <code>object</code> element; no longer
+                                        useful in practice.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+                                            >&lt;picture&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Offers alternative <code>source</code> images to an
+                                        <code>img</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source"
+                                            >&lt;source&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Media or image source for
+                                        <code>picture</code>, <code>audio</code>, or
+                                        <code>video</code>.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>srcset</code> ·
+                                            <code>sizes</code> · <code>type</code> ·
+                                            <code>media</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+                                            >&lt;track&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Timed text track: captions, subtitles, descriptions.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>kind</code> ·
+                                            <code>srclang</code> · <code>label</code> ·
+                                            <code>default</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+                                            >&lt;video&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Video playback with optional controls and captions.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>poster</code> ·
+                                            <code>controls</code> · <code>autoplay</code> ·
+                                            <code>loop</code> · <code>muted</code> ·
+                                            <code>playsinline</code> ·
+                                            <code>preload</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-scripting">
+                        <h3>Scripting</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+                                            >&lt;script&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge">raw text</span>
+                                    </td>
+                                    <td>
+                                        Embedded or external script, or a data block such as JSON.
+                                        <p class="doc-attrs">
+                                            <code>src</code> · <code>type</code> ·
+                                            <code>async</code> · <code>defer</code> ·
+                                            <code>nomodule</code> · <code>integrity</code> ·
+                                            <code>crossorigin</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noscript"
+                                            >&lt;noscript&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Fallback content shown when scripting is disabled.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template"
+                                            >&lt;template&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Inert markup that script can clone later.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot"
+                                            >&lt;slot&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Placeholder inside a shadow tree, filled by light DOM
+                                        children.
+                                        <p class="doc-attrs"><code>name</code></p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-edits">
+                        <h3>Edits</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del"
+                                            >&lt;del&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Removed content; <code>cite</code> and
+                                        <code>datetime</code> record when and from where.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins"
+                                            >&lt;ins&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Inserted content, with the same
+                                        <code>cite</code> and <code>datetime</code> attributes.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-tables">
+                        <h3>Tables</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption"
+                                            >&lt;caption&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Title or description of the table, read before its cells.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/colgroup"
+                                            >&lt;colgroup&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Groups columns for shared styling and span.
+                                        <p class="doc-attrs"><code>span</code></p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/col"
+                                            >&lt;col&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Column properties inside a column group.
+                                        <p class="doc-attrs"><code>span</code></p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+                                            >&lt;table&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Tabular data in rows and cells.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/thead"
+                                            >&lt;thead&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Header row group, repeated on each printed page.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tbody"
+                                            >&lt;tbody&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Body row group of a table.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot"
+                                            >&lt;tfoot&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Footer row group for totals or notes.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tr"
+                                            >&lt;tr&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Row of table cells.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th"
+                                            >&lt;th&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Header cell; <code>scope</code> names the row, column, or
+                                        group it labels.
+                                        <p class="doc-attrs">
+                                            <code>scope</code> · <code>colspan</code> ·
+                                            <code>rowspan</code> · <code>headers</code> ·
+                                            <code>abbr</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td"
+                                            >&lt;td&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Data cell.
+                                        <p class="doc-attrs">
+                                            <code>colspan</code> · <code>rowspan</code> ·
+                                            <code>headers</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-forms">
+                        <h3>Forms</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+                                            >&lt;form&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Section of interactive controls that submits data.
+                                        <p class="doc-attrs">
+                                            <code>action</code> · <code>method</code> ·
+                                            <code>enctype</code> · <code>target</code> ·
+                                            <code>novalidate</code> ·
+                                            <code>autocomplete</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+                                            >&lt;label&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Caption for a control; clicking it focuses or toggles that
+                                        control.
+                                        <p class="doc-attrs"><code>for</code></p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+                                            >&lt;input&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-void">void</span>
+                                    </td>
+                                    <td>
+                                        Single-line control; <code>type</code> selects its
+                                        behaviour. See <a href="#input-types">input types</a>.
+                                        <p class="doc-attrs">
+                                            <code>type</code> · <code>name</code> ·
+                                            <code>value</code> · <code>required</code> ·
+                                            <code>placeholder</code> · <code>min</code> ·
+                                            <code>max</code> · <code>step</code> ·
+                                            <code>pattern</code> · <code>readonly</code> ·
+                                            <code>disabled</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+                                            >&lt;button&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Clickable button for submit, reset, or a scripted action.
+                                        <p class="doc-attrs">
+                                            <code>type</code> · <code>name</code> ·
+                                            <code>value</code> · <code>disabled</code> ·
+                                            <code>formaction</code> · <code>formmethod</code> ·
+                                            <code>popovertarget</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+                                            >&lt;select&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Menu of options; <code>multiple</code> and
+                                        <code>size</code> choose the widget.
+                                        <p class="doc-attrs">
+                                            <code>name</code> · <code>multiple</code> ·
+                                            <code>size</code> · <code>required</code> ·
+                                            <code>disabled</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/option"
+                                            >&lt;option&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        One choice inside a select or datalist.
+                                        <p class="doc-attrs">
+                                            <code>value</code> · <code>selected</code> ·
+                                            <code>disabled</code> ·
+                                            <code>label</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/optgroup"
+                                            >&lt;optgroup&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Groups related options under a label.
+                                        <p class="doc-attrs">
+                                            <code>label</code> · <code>disabled</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist"
+                                            >&lt;datalist&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Suggested values for an input, referenced by
+                                        <code>list</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea"
+                                            >&lt;textarea&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Multi-line plain-text control.
+                                        <p class="doc-attrs">
+                                            <code>name</code> · <code>rows</code> ·
+                                            <code>cols</code> · <code>maxlength</code> ·
+                                            <code>wrap</code> · <code>required</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output"
+                                            >&lt;output&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Result of a calculation or scripted action.
+                                        <p class="doc-attrs">
+                                            <code>for</code> · <code>name</code> ·
+                                            <code>form</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress"
+                                            >&lt;progress&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Progress of a task, determinate with
+                                        <code>value</code> and indeterminate without it.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter"
+                                            >&lt;meter&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Scalar measurement within a known range.
+                                        <p class="doc-attrs">
+                                            <code>value</code> · <code>min</code> ·
+                                            <code>max</code> · <code>low</code> ·
+                                            <code>high</code> · <code>optimum</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset"
+                                            >&lt;fieldset&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Group of related controls with an optional legend.
+                                        <p class="doc-attrs">
+                                            <code>disabled</code> · <code>name</code> ·
+                                            <code>form</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/legend"
+                                            >&lt;legend&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Caption for the fieldset it belongs to.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-interactive">
+                        <h3>Interactive elements</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
+                                            >&lt;details&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Disclosure widget that expands on demand.
+                                        <p class="doc-attrs">
+                                            <code>open</code> · <code>name</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary"
+                                            >&lt;summary&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Always-visible label for a details element.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+                                            >&lt;dialog&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Modal or non-modal dialog box, opened through
+                                        <code>showModal()</code>.
+                                        <p class="doc-attrs">
+                                            <code>open</code> · <code>closedby</code>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="doc-block" id="elements-foreign">
+                        <h3>Math and SVG</h3>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/math"
+                                            >&lt;math&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> MathML markup for mathematical notation inside HTML. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/svg"
+                                            >&lt;svg&gt;</a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Scalable Vector Graphics markup embedded in the document.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <p id="docs-no-results" class="docs-no-results" hidden>
+                        No entries match that filter. Try an element name, an attribute, or a word
+                        from a description.
+                    </p>
+                </section>
+
+                <section id="global-attributes">
+                    <h2>Global attributes</h2>
+                    <p>
+                        Global attributes are valid on every HTML element, including those that
+                        accept no other attributes. They are listed here without repeating them in
+                        each element entry.
+                    </p>
+                    <section class="doc-block">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Attribute</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/accesskey"
+                                            ><code>accesskey</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Keyboard shortcut hint that activates or focuses the
+                                        element.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize"
+                                            ><code>autocapitalize</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Whether and how text input is capitalised automatically:
+                                        <code>none</code>, <code>sentences</code>,
+                                        <code>words</code>, <code>characters</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus"
+                                            ><code>autofocus</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Focuses the element on load, or when a dialog opens. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/class"
+                                            ><code>class</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Space-separated tokens used by CSS and script. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable"
+                                            ><code>contenteditable</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Makes the element's content user-editable.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir"
+                                            ><code>dir</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Text direction: <code>ltr</code>, <code>rtl</code>, or
+                                        <code>auto</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/draggable"
+                                            ><code>draggable</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Whether the element can be dragged with the pointer. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint"
+                                            ><code>enterkeyhint</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Action label for the Enter key on virtual keyboards. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/exportparts"
+                                            ><code>exportparts</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Exposes named shadow parts to the outer tree. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden"
+                                            ><code>hidden</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Removes the element from rendering and the accessibility
+                                        tree.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id"
+                                            ><code>id</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Unique identifier, also the target of
+                                        <code>#fragment</code> links.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert"
+                                            ><code>inert</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Ignores the subtree for focus, input, and find-in-page.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode"
+                                            ><code>inputmode</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Virtual keyboard type for editable content:
+                                        <code>numeric</code>, <code>email</code>, <code>url</code>,
+                                        and so on.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/is"
+                                            ><code>is</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Names a customised built-in element definition.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/itemscope"
+                                            ><code>itemscope</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Declares a microdata item; paired with
+                                        <code>itemtype</code>, <code>itemid</code>,
+                                        <code>itemprop</code>, and <code>itemref</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang"
+                                            ><code>lang</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Language of the element's content and its inheritable
+                                        attributes.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce"
+                                            ><code>nonce</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Cryptographic nonce that allows a script or style under a
+                                        strict CSP.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/part"
+                                            ><code>part</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Names a shadow-tree part for external styling. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover"
+                                            ><code>popover</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Declares the element as a popover:
+                                        <code>auto</code> or <code>manual</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/slot"
+                                            ><code>slot</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Assigns the element to a named slot in its parent shadow
+                                        tree.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/spellcheck"
+                                            ><code>spellcheck</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Enables or disables spelling and grammar checking. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style"
+                                            ><code>style</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Inline CSS declarations for the element.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex"
+                                            ><code>tabindex</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Position in the sequential focus order; negative values
+                                        still allow scripted focus.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title"
+                                            ><code>title</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Advisory tooltip and fallback description; not a substitute
+                                        for a label.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/translate"
+                                            ><code>translate</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Whether translation tools may translate the content. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/writingsuggestions"
+                                            ><code>writingsuggestions</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind">
+                                        <span class="badge badge-new">new</span>
+                                    </td>
+                                    <td> Whether writing suggestions appear for the element. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>data-*</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Custom data attributes with no browser meaning, read through
+                                        <code>element.dataset</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>role</code>, <code>aria-*</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        ARIA semantics and states for assistive technology; prefer
+                                        native elements first.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>on*</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Event handler attributes such as
+                                        <code>onclick</code> and <code>onsubmit</code>; keep
+                                        behaviour in scripts.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </section>
+
+                <section id="content-categories">
+                    <h2>Content categories</h2>
+                    <p>
+                        Categories describe what an element may contain and where it may appear.
+                        They are the vocabulary behind the nesting rules, and they appear throughout
+                        the standard's element definitions.
+                    </p>
+                    <section class="doc-block">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Metadata</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Content for the document itself, valid in
+                                        <code>head</code>: <code>base</code>, <code>link</code>,
+                                        <code>meta</code>, <code>noscript</code>,
+                                        <code>script</code>, <code>style</code>,
+                                        <code>template</code>, <code>title</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Flow</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Most elements that belong in the document body, including
+                                        text nodes.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Sectioning</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Elements that create a new outline section:
+                                        <code>article</code>, <code>aside</code>, <code>nav</code>,
+                                        <code>section</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Heading</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        <code>h1</code>–<code>h6</code> and <code>hgroup</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Phrasing</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Text and the inline elements that mark it up inside
+                                        paragraphs and labels.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Embedded</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Content imported from another resource:
+                                        <code>audio</code>, <code>canvas</code>,
+                                        <code>iframe</code>, <code>img</code>, <code>object</code>,
+                                        <code>picture</code>, <code>svg</code>, <code>video</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Interactive</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Content the user can operate: links, controls,
+                                        <code>details</code>, <code>dialog</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Palpable</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Content that is not empty or hidden; required inside
+                                        <code>a</code> in some contexts.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Form-associated</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Elements tied to a form:
+                                        <code>button</code>, <code>fieldset</code>,
+                                        <code>input</code>, <code>object</code>,
+                                        <code>output</code>, <code>select</code>,
+                                        <code>textarea</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Script-supporting</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        <code>script</code> and <code>template</code>, allowed
+                                        almost anywhere without contributing to the layout.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Labelable</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Elements a <code>label</code> may name: form controls plus
+                                        <code>output</code> and <code>progress</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Listed</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Elements exposed through
+                                        <code>form.elements</code>, such as controls and
+                                        <code>fieldset</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Submittable</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Controls whose name and value are sent with the form:
+                                        <code>button</code>, <code>input</code>,
+                                        <code>select</code>, <code>textarea</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Resettable</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Controls cleared by a form reset:
+                                        <code>input</code>, <code>output</code>,
+                                        <code>select</code>, <code>textarea</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>Autocapitalize-inheriting</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Elements that pass
+                                        <code>autocapitalize</code> down to their descendants.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </section>
+
+                <section id="input-types">
+                    <h2>Input types</h2>
+                    <p>
+                        The <code>type</code> attribute of <code>input</code> chooses the control,
+                        its validation, and its virtual keyboard. An unknown type falls back to
+                        <code>text</code>.
+                    </p>
+                    <section class="doc-block">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/text"
+                                            ><code>text</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Single-line free text; the default type.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search"
+                                            ><code>search</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Search field, sometimes with a clear button.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/tel"
+                                            ><code>tel</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Telephone number; no implicit validation, use
+                                        <code>pattern</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/url"
+                                            ><code>url</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Absolute URL with grammar validation.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email"
+                                            ><code>email</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Email address; <code>multiple</code> allows a
+                                        comma-separated list.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/password"
+                                            ><code>password</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Obscured text field for secrets.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date"
+                                            ><code>date</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Year, month, and day picker.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/month"
+                                            ><code>month</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Year and month picker.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/week"
+                                            ><code>week</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Week-of-year picker.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time"
+                                            ><code>time</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Clock time, with optional seconds.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/datetime-local"
+                                            ><code>datetime-local</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Local date and time without a time zone.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number"
+                                            ><code>number</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Numeric field obeying
+                                        <code>min</code>/<code>max</code>/<code>step</code>.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+                                            ><code>range</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Slider for a bounded number.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color"
+                                            ><code>color</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Colour picker with a <code>#rrggbb</code> value.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox"
+                                            ><code>checkbox</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Toggle; <code>indeterminate</code> is a script-only state.
+                                    </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio"
+                                            ><code>radio</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>One choice within a named group.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file"
+                                            ><code>file</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> File chooser; <code>accept</code> filters types. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/submit"
+                                            ><code>submit</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Button that submits the form.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/image"
+                                            ><code>image</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td> Image submit button; sends the click coordinates. </td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/reset"
+                                            ><code>reset</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Button that restores the form's defaults.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/button"
+                                            ><code>button</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>Button with no default behaviour.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name">
+                                        <a
+                                            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/hidden"
+                                            ><code>hidden</code></a
+                                        >
+                                    </td>
+                                    <td class="doc-kind"></td>
+                                    <td>
+                                        Value submitted without being shown; not a security measure.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </section>
+
+                <section id="obsolete">
+                    <h2>Obsolete elements</h2>
+                    <p>
+                        These elements and attributes still parse, because browsers keep supporting
+                        old documents, but they are not conforming and new markup must not use them.
+                        Replace them with CSS and semantic elements.
+                    </p>
+                    <section class="doc-block">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Replacement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;acronym&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>abbr</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;applet&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>object</code> or <code>embed</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;basefont&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>CSS font properties.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;bgsound&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>audio</code> with <code>autoplay</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;big&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>font-size</code> in CSS.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;blink&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>CSS animation, if it must exist at all.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;center&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>center</code> alignment or auto margins.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;dir&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>ul</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;font&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>CSS font properties.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;frame&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>iframe</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;frameset&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>iframe</code> and CSS layout.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;image&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>img</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;isindex&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>input</code> plus a <code>form</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;keygen&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>Web Crypto API.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;listing&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>pre</code> and <code>code</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;marquee&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>CSS animation.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;menuitem&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>menu</code> with <code>li</code> items.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;multicol&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>CSS multi-column layout.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;nextid&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>Nothing; identifiers come from the server or script.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;nobr&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>white-space: nowrap</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;noembed&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>object</code> fallback content.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;noframes&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>iframe</code> fallback content.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;plaintext&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>Escaped text, or the <code>text/plain</code> MIME type.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;rb&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>Plain base text inside <code>ruby</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;rtc&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>ruby</code> with <code>rt</code>.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;spacer&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td>CSS spacing.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;strike&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td
+                                        ><code>s</code>, <code>del</code>, or a line-through
+                                        style.</td
+                                    >
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;tt&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>code</code> or the monospace font stack.</td>
+                                </tr>
+                                <tr class="doc-item">
+                                    <td class="doc-name"><code>&lt;xmp&gt;</code></td>
+                                    <td class="doc-kind"></td>
+                                    <td><code>pre</code> and <code>code</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                    <p class="doc-note">
+                        Obsolete attributes follow the same rule: presentational ones
+                        (<code>align</code>, <code>bgcolor</code>, <code>border</code>,
+                        <code>cellpadding</code>, <code>cellspacing</code>, <code>width</code> on
+                        tables) belong to CSS; others (<code>language</code> on scripts,
+                        <code>longdesc</code> on images) have been superseded.
+                    </p>
+                </section>
+
+                <section id="specifications">
+                    <h2>Specifications and sources</h2>
+                    <p>
+                        HTML is defined by a single continuously updated standard, not by numbered
+                        editions. The browser compatibility of a feature is a separate question
+                        answered by MDN's data.
+                    </p>
+                    <div class="docs-callout">
+                        <p>
+                            <strong>Normative:</strong>
+                            <a href="https://html.spec.whatwg.org/">WHATWG HTML Living Standard</a>
+                            — the definition of elements, attributes, parsing, and rendering.
+                        </p>
+                        <p>
+                            <strong>Developer reference:</strong>
+                            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN HTML</a
+                            >, with per-feature compatibility tables from
+                            <a href="https://github.com/mdn/browser-compat-data"
+                                >browser-compat-data</a
+                            >.
+                        </p>
+                    </div>
+                    <h3>In the local library</h3>
+                    <p>
+                        The complete snapshot lives in the repository's ignored
+                        <code>documentation/</code> folder. It is not built into this site, but it
+                        is the full text behind this index:
+                    </p>
+                    <ul>
+                        <li>
+                            <code>documentation/html/standards/html.html</code> and
+                            <code>.txt</code> — the whole Living Standard.
+                        </li>
+                        <li>
+                            <code>documentation/html/mdn/reference/elements/</code> — one Markdown
+                            source per element.
+                        </li>
+                        <li>
+                            <code>documentation/html/mdn/reference/global_attributes/</code>
+                            — global attribute pages.
+                        </li>
+                        <li>
+                            <code>documentation/shared/browser-compat-data/</code> — compatibility
+                            JSON.
+                        </li>
+                        <li>
+                            <code>documentation/mdn-page-index.json</code> — title or URL to local
+                            path.
+                        </li>
+                    </ul>
+                    <p class="doc-note">
+                        Descriptions on this page are original summaries written for this project.
+                        MDN text and compatibility data in the library remain under CC BY-SA 2.5;
+                        the WHATWG standard is published under CC BY 4.0. Consult their notices
+                        before redistributing excerpts.
+                    </p>
+                </section>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            HTML reference · built from the local documentation library
+        </footer>
+        <script>
+            (function () {
+                var input = document.getElementById("docs-filter");
+                var status = document.getElementById("docs-filter-status");
+                var blocks = Array.prototype.slice.call(
+                    document.querySelectorAll(".doc-block"),
+                );
+                var empty = document.getElementById("docs-no-results");
+
+                function apply() {
+                    var query = input.value.trim().toLowerCase();
+                    var shown = 0;
+                    var total = 0;
+
+                    blocks.forEach(function (block) {
+                        var visible = 0;
+                        var rows = block.querySelectorAll(".doc-item");
+                        rows.forEach(function (row) {
+                            total += 1;
+                            var match =
+                                !query ||
+                                row.textContent.toLowerCase().indexOf(query) > -1;
+                            row.hidden = !match;
+                            if (match) {
+                                visible += 1;
+                            }
+                        });
+                        block.hidden = visible === 0;
+                        shown += visible;
+                    });
+
+                    empty.hidden = shown > 0;
+                    status.textContent = query
+                        ? shown + " of " + total + " entries"
+                        : "";
+                }
+
+                input.addEventListener("input", apply);
+                document.addEventListener("keydown", function (event) {
+                    var tag = document.activeElement
+                        ? document.activeElement.tagName
+                        : "";
+                    var typing =
+                        tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+                    if (event.key === "/" && !typing) {
+                        event.preventDefault();
+                        input.focus();
+                        input.select();
+                    } else if (event.key === "Escape" && document.activeElement === input) {
+                        input.value = "";
+                        apply();
+                        input.blur();
+                    }
+                });
+            })();
+        </script>
     </body>
 </html>
