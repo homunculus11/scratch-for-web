@@ -248,3 +248,16 @@ button {
         grid-template-columns: 104px minmax(0, 1fr);
     }
 }
+
+/* Empty site pages contain only their navigation header. */
+body.navbar-only {
+    display: block;
+}
+.navbar-only .site-header {
+    height: 64px;
+}
+@media (max-width: 600px) {
+    .navbar-only .site-header {
+        height: 56px;
+    }
+}

@@ -951,9 +951,48 @@ import { $ } from "../../shared/dom";
             style.display = "inline-block";
         writeStyle(el, style);
     }
+    // Use the same guarded HTML/CSS history for buttons and shortcuts.
+    function changeHistory(redo: boolean) {
+        if (!fileId || workspace.snapshot().blocked) return;
+        workspace.select(fileId);
+        workspace.history(redo);
+        refresh(true);
+    }
+
+    function historyShortcut(event: KeyboardEvent) {
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.altKey ||
+            !(event.ctrlKey || event.metaKey) ||
+            $("project-view").hidden ||
+            preview ||
+            !fileId ||
+            workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        )
+            return;
+
+        const key = event.key.toLowerCase();
+        if (key !== "z" && key !== "y") return;
+        // Targets in the preview belong to another window. Inspect the
+        // node type instead of using the parent window's instanceof.
+        const target = event.target as Element | null;
+        if (
+            target?.nodeType === 1 &&
+            target.closest("input, textarea, select, [contenteditable]")
+        )
+            return;
+
+        event.preventDefault();
+        changeHistory(key === "y" || event.shiftKey);
+    }
+
+    document.addEventListener("keydown", historyShortcut);
     frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         if (!doc) return;
+        doc.addEventListener("keydown", historyShortcut);
         doc.addEventListener(
             "submit",
             (event) => event.preventDefault(),
@@ -1120,13 +1159,7 @@ import { $ } from "../../shared/dom";
         ["project-undo", false],
         ["project-redo", true],
     ] as const)
-        $(id).addEventListener("click", () => {
-            if (fileId) {
-                workspace.select(fileId);
-                workspace.history(redo);
-                refresh(true);
-            }
-        });
+        $(id).addEventListener("click", () => changeHistory(redo));
     window.addEventListener("workspace-change", schedule);
     new MutationObserver(() => {
         if (!$("project-view").hidden) refresh(true);
