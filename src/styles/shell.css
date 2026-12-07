@@ -64,11 +64,49 @@ button {
 .navbar {
     height: 100%;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
+    gap: 16px;
     padding-inline: 24px;
 }
+
+/* Site navigation is separate from the Project/Code workspace tabs. */
+.navbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    min-width: 0;
+}
+.navbar-links a {
+    padding-block: 8px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+.navbar-links a:hover {
+    color: #252a34;
+}
+.navbar-links a[aria-current="page"] {
+    border-bottom-color: #606775;
+    color: #252a34;
+}
+.site-page {
+    width: 100%;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+}
+.site-page h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
 .settings-button {
+    flex-shrink: 0;
     width: 40px;
     height: 40px;
     display: grid;
@@ -78,6 +116,19 @@ button {
     color: var(--muted);
     background: white;
     cursor: not-allowed;
+}
+
+@media (max-width: 420px) {
+    .navbar {
+        gap: 8px;
+    }
+    .navbar-links {
+        gap: 0 12px;
+    }
+    .navbar-links a {
+        padding-block: 4px;
+        font-size: 0.75rem;
+    }
 }
 
 .main-window {

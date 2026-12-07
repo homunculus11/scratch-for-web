@@ -38,15 +38,17 @@ relative asset URLs support repository subpaths. Publishing the source
 root directly is no longer sufficient. No deployment is configured here.
 
 The dev server excludes local references, agent files, Git metadata,
-and tooling/configuration paths. Dependency scanning starts only at
-index.html; the reference mirror is not scanned or watched. Production
+and tooling/configuration paths. Dependency scanning uses only the three declared HTML entries; the reference mirror is not scanned or watched. Production
 output contains only the application entry and bundled public assets.
 
 Project is the default view with a visual HTML builder. Code contains a
 working file list and text editor. Click the tabs or use Left/Right,
 Home, and End while a tab is focused. Switching views retains their DOM
-and only exposes the selected panel. The navbar contains only a disabled
-global settings icon, and the footer is blank.
+and only exposes the selected panel. The navbar links to Main Page (the workspace), Learn, and Documentation,
+with a disabled global settings icon on the right. Learn and Documentation
+live in pages/ with headings and placeholder comments. Standard links
+support browser Back/Forward. Saved files and preferences persist on
+return; temporary UI and undo history can reset when the workspace reloads. The footer is blank.
 
 ## Visual website editor
 
@@ -183,6 +185,8 @@ not implemented yet. Project provides an isolated HTML/CSS preview.
 
 | Path | Purpose |
 | --- | --- |
+| [pages/learn.html](pages/learn.html) | Learn page shell with a placeholder comment. |
+| [pages/documentation.html](pages/documentation.html) | Documentation page shell with a placeholder comment. |
 | [index.html](index.html) | Semantic page structure and the two workspace panels. |
 | [src/app/main.ts](src/app/main.ts) | Application module entry point. |
 | [src/shared/types.ts](src/shared/types.ts) | Shared workspace, history, and control types. |
@@ -338,6 +342,37 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-07 — Separate HTML pages
+
+- Kept index.html at the root and added pages/learn.html and
+  pages/documentation.html. Both have the shared navbar, a heading,
+  and an HTML placeholder comment for future content.
+- Replaced hash section switching with relative page links and removed
+  app/navigation.ts. Added explicit Vite HTML build entries, pages/ to
+  formatting, and built HTML page access to the Python preview server.
+- Validation: strict typecheck/build and git whitespace checks passed.
+  Built links/assets resolve and both source placeholders are present.
+  Python preview syntax checked. Isolated Chrome verified production
+  navigation, direct page reload, active links, saved workspace return,
+  and no page errors.
+- Separate document visits may reset transient UI and undo history;
+  browser-saved files/preferences remain available. Page content and
+  deployment are still pending. Changes remain uncommitted.
+
+### 2026-12-07 — Navbar sections
+
+- Added Main Page, Learn, and Documentation links with a neutral active
+  underline. Main Page retains the workspace; the other sections have
+  headings only. Hash navigation supports Back/Forward and preserves
+  the selected workspace tab without recreating editor content.
+- Added app/navigation.ts, responsive navbar styles, and updated guides.
+  Documentation does not expose the ignored local reference library.
+- Validation: pnpm build with strict typecheck passed. Isolated Chrome
+  checks passed for section switching, browser Back, retained Code tab,
+  one active link, no browser errors, and navbar fit/no horizontal
+  overflow at 280, 390, and 1280px. Git whitespace check passed.
+- Learn/Documentation content is still to be added. No commit or push.
 
 ### 2026-12-07 â€” Source organized by feature
 

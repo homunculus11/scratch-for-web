@@ -1,7 +1,8 @@
 # Application source
 
 - app/main.ts is the module entry loaded by root index.html. It imports
-  app/tabs.ts for navigation and features/builder/builder.ts.
+  app/tabs.ts for workspace tabs and features/builder/builder.ts.
+  The navbar uses regular links to HTML documents in root pages/.
 - features/builder/ owns the visual HTML/CSS editor and property help.
   It imports codeWorkspace from features/code-editor/editor.ts.
 - features/code-editor/ owns files, folders, editing, history, browser

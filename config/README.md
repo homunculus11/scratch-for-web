@@ -16,7 +16,8 @@ TypeScript and Vite configuration also live here:
   no emitted files. Browser types apply to the application modules.
 - vite.config.ts keeps relative production URLs for GitHub Pages,
   localhost port 5173, and exclusions for private/reference files.
-  Dependency scanning is restricted to root index.html.
+  Build inputs and dependency scanning use index.html, pages/learn.html,
+  and pages/documentation.html. Add new HTML pages to this explicit list.
 - pnpm dev, pnpm build, pnpm preview, and pnpm typecheck pass these
   configuration paths explicitly. pnpm format uses the local Prettier
   dependency with the relocated formatter configuration.

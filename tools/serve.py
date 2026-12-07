@@ -17,6 +17,10 @@ class PublicFiles(SimpleHTTPRequestHandler):
         allowed = (
             target == ROOT
             or target == ROOT / "index.html"
+            or (
+                target.parent == ROOT / "pages"
+                and target.suffix == ".html"
+            )
             or any(
                 (ROOT / folder) in target.parents
                 for folder in ("assets",)
