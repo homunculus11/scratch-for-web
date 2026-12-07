@@ -3,8 +3,14 @@
 
 # Agent-local scratch files, previews, checks, and disposable work notes.
 # codex-01 owns .agents/codex-01/ by convention, not an access control.
+# freebuff-01 owns .agents/freebuff-01/ by convention, not an access control.
 # Includes local agent instructions; tracked project guidance is in README.
 /.agents/
+
+# Freebuff Desktop project marker, chat metadata, and chat
+# attachments copied into the workspace. Local-only, never versioned.
+/.freebuff/
+/cloud_attachments/
 
 # Installed development dependencies and compiled website output.
 /node_modules/

@@ -247,11 +247,14 @@ Git. A fresh clone does not include it.
 
 Read `.agents/AGENTS.md` before project edits when that local file is
 present. codex-01 instances also read
-`.agents/codex-01/AGENTS-codex-01.md`. Both files are ignored by Git;
-this README is the tracked project reference and remains available in
-fresh clones.
-The ignored .agents/codex-01/ area is reserved for this agent's scratch
-work by convention; this does not provide OS-enforced exclusive access.
+`.agents/codex-01/AGENTS-codex-01.md`; freebuff-01 instances read
+`.agents/freebuff-01/AGENTS-freebuff-01.md`. These files are ignored by
+Git; this README is the tracked project reference and remains available
+in fresh clones.
+The ignored .agents/codex-01/ and .agents/freebuff-01/ areas are
+reserved for their agents' scratch work by convention; this does not
+provide OS-enforced exclusive access. freebuff-01 may change only the
+Documentation page until the user says otherwise.
 Agent instructions are local-only; keep shared decisions in this README.
 
 ## Formatting
@@ -373,6 +376,17 @@ work presented as completed work.
 - Switched Pages from branch source to GitHub Actions and deployed.
   The live site passed the same isolated Chrome workspace and navbar
   checks, without JavaScript errors. User browser data was untouched.
+
+### 2026-12-07 — freebuff-01 work area
+
+- Added the ignored `.agents/freebuff-01/` area with its
+  `AGENTS-freebuff-01.md` continuity notes and documented both reserved
+  agent areas in `.gitignore`, along with the local `.freebuff/`
+  project marker and the `cloud_attachments/` chat-attachment folder
+  (absent here so far). freebuff-01's scope is the Documentation page
+  only until the user says otherwise; no application file changed.
+- Validation: the tracked edits passed `git diff --check`. No build or
+  browser check was run because no application code was edited.
 
 ### 2026-12-07 � Empty secondary pages and Project shortcuts
 
