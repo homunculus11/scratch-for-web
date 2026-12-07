@@ -1,11 +1,9 @@
-"use strict";
-
 // ZIP stored entries: no third-party runtime and no lossy text/path
 // conversion.
-window.projectExport = (() => {
-    const bytes = (text) => new TextEncoder().encode(text);
+export const projectExport = (() => {
+    const bytes = (text: string) => new TextEncoder().encode(text);
     // Compute the checksum stored in each ZIP entry header.
-    function crc32(data) {
+    function crc32(data: Uint8Array) {
         let crc = 0xffffffff;
         for (const byte of data) {
             crc ^= byte;
@@ -17,7 +15,10 @@ window.projectExport = (() => {
 
     // Build an uncompressed UTF-8 ZIP, including explicit empty
     // folders.
-    function zip(files, folders) {
+    function zip(
+        files: { name: string; content: string }[],
+        folders: string[],
+    ) {
         const parts = [],
             directory = [];
         let offset = 0,
@@ -70,7 +71,7 @@ window.projectExport = (() => {
 
     // Trigger a browser download and release the temporary object URL
     // afterward.
-    function download(blob, name) {
+    function download(blob: Blob, name: string) {
         const url = URL.createObjectURL(blob),
             link = document.createElement("a");
         link.href = url;

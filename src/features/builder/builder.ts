@@ -1,31 +1,41 @@
-"use strict";
+import { codeWorkspace } from "../code-editor/editor";
+import { propertyHelp } from "./property-help";
+import type {
+    WorkspaceFile,
+    PropertyControl,
+    PropertyType,
+} from "../../shared/types";
+import { $ } from "../../shared/dom";
 
 (() => {
-    const $ = (id) => document.getElementById(id);
-    const workspace = window.codeWorkspace;
+    const workspace = codeWorkspace;
     for (const key of ["text", "href", "width", "height"]) {
         const control = $("project-" + key);
-        window.propertyHelp.attach(
-            document.querySelector('label[for="' + control.id + '"]'),
+        propertyHelp.attach(
+            document.querySelector<HTMLLabelElement>(
+                'label[for="' + control.id + '"]',
+            )!,
             control,
             key,
         );
     }
-    let fileId = null,
+    type DragPayload =
+        { tag: string; index?: never } | { index: number; tag?: never };
+    let fileId: string | null = null,
         source = "",
-        model = null,
-        elements = [],
+        model: Document | null = null,
+        elements: HTMLElement[] = [],
         selected = -1;
     let preview = false,
         signature = "",
-        dragged = null,
+        dragged: DragPayload | null = null,
         queued = false,
         writing = false;
     let cssName = "",
         cssSource = "",
         cssDraft = "";
     const frame = $("project-frame");
-    const message = (text) => {
+    const message = (text: string) => {
         $("project-status").textContent = text;
     };
     const excluded = new Set([
@@ -71,8 +81,8 @@
         "FIGURE",
         "BLOCKQUOTE",
     ]);
-    const editable = (el) => el && !excluded.has(el.tagName);
-    const safeLink = (href) => {
+    const editable = (el: Element | null) => el && !excluded.has(el.tagName);
+    const safeLink = (href: string) => {
         try {
             return (
                 !/[\u0000-\u0020]/.test(href) &&
@@ -128,7 +138,9 @@
         $("project-empty").hidden = !!fileId;
         $("project-layout").hidden = !fileId;
         document
-            .querySelectorAll("[data-add-tag], #project-undo, #project-redo")
+            .querySelectorAll<HTMLButtonElement>(
+                "[data-add-tag], #project-undo, #project-redo",
+            )
             .forEach((el) => {
                 el.disabled = !fileId || state.blocked;
             });
@@ -160,7 +172,7 @@
         for (const link of model.querySelectorAll('link[rel="stylesheet"]')) {
             try {
                 const url = new URL(
-                    link.getAttribute("href"),
+                    link.getAttribute("href") || "",
                     "https://workspace.invalid/" + file.name,
                 );
                 const path = decodeURIComponent(url.pathname.slice(1));
@@ -172,7 +184,7 @@
                     cssName = path;
                     cssSource = state.files.find(
                         (item) => item.name === path,
-                    ).content;
+                    )!.content;
                     cssDraft = cssSource;
                     break;
                 }
@@ -180,7 +192,9 @@
                 /* Retain malformed source links. */
             }
         }
-        elements = [...model.body.querySelectorAll("*")].filter(editable);
+        elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(
+            editable,
+        );
         if (!elements[selected]) selected = -1;
         inspector();
         renderFrame(state.files, file.name);
@@ -191,7 +205,7 @@
         );
     }
     // Update selection without writing editing markers into the source.
-    function select(index) {
+    function select(index: number) {
         selected = index;
         inspector();
         decorate();
@@ -211,27 +225,27 @@
             el.children.length > 0 || voids.has(el.tagName);
         $("project-link").hidden = el.tagName !== "A";
         $("project-href").value = el.getAttribute("href") || "";
-        for (const size of ["width", "height"])
-            $("project-" + size).value = styleFor(el)[size];
+        for (const size of ["width", "height"] as const)
+            $(`project-${size}`).value = styleFor(el)[size];
     }
     // Assign a unique tag-based class when the element has none.
-    function ensureClass(el) {
+    function ensureClass(el: HTMLElement) {
         if (el.classList.length) return el.classList[0];
         let n = 1;
-        while (model.querySelector("." + el.localName + n)) n++;
+        while (model!.querySelector("." + el.localName + n)) n++;
         el.className = el.localName + n;
         return el.classList[0];
     }
     // Read the first class rule and inline overrides, not the computed
     // cascade.
-    function styleFor(el) {
+    function styleFor(el: HTMLElement) {
         const style = document.createElement("span").style;
         try {
             const sheet = new CSSStyleSheet();
             sheet.replaceSync(cssDraft);
             for (const rule of sheet.cssRules)
                 if (
-                    rule.selectorText &&
+                    rule instanceof CSSStyleRule &&
                     el.classList.length &&
                     rule.selectorText === "." + CSS.escape(el.classList[0])
                 )
@@ -243,7 +257,7 @@
         return style;
     }
     // Replace only this class's marked block in the linked stylesheet.
-    function writeStyle(el, style) {
+    function writeStyle(el: HTMLElement, style: CSSStyleDeclaration) {
         const name = ensureClass(el),
             marker = encodeURIComponent(name),
             start = "/* Element " + marker + " */",
@@ -293,12 +307,18 @@
     };
     // Create a labeled field, retaining existing values outside known
     // keyword lists.
-    function propertyInput(parent, label, value, type, key) {
+    function propertyInput(
+        parent: HTMLElement,
+        label: string,
+        value: string,
+        type: PropertyType,
+        key: string,
+    ) {
         const wrapper = document.createElement("div");
         wrapper.className = "property-field";
         const caption = document.createElement("label");
         caption.textContent = label;
-        const options = window.propertyHelp.options(type, key);
+        const options = propertyHelp.options(type, key);
         const input = document.createElement(options ? "select" : "input");
         if (options) {
             for (const choice of ["", ...options]) {
@@ -327,20 +347,20 @@
         }
         input.value = value;
         input.dataset.propertyType = type;
-        input.dataset.propertyKey = key;
+        input.dataset.propertyKey! = key;
         wrapper.append(caption, input);
         parent.append(wrapper);
-        window.propertyHelp.attach(caption, input, key);
+        propertyHelp.attach(caption, input, key);
     }
 
     // Rebuild grouped attribute and CSS controls for the selected
     // element.
 
-    function renderPropertyFields(el) {
-        window.propertyHelp.close();
+    function renderPropertyFields(el: HTMLElement) {
+        propertyHelp.close();
         const root = $("property-fields");
         root.replaceChildren();
-        const group = (title) => {
+        const group = (title: string) => {
             const details = document.createElement("details");
             details.open = title === "HTML attributes";
             const summary = document.createElement("summary");
@@ -419,7 +439,7 @@
         attrField.className = "property-field";
         attrField.append(attrLabel, attrInput);
         extra.append(attrField);
-        window.propertyHelp.attach(attrLabel, attrInput, "extra-attributes");
+        propertyHelp.attach(attrLabel, attrInput, "extra-attributes");
         const cssLabel = document.createElement("label");
         cssLabel.textContent = "Additional CSS declarations";
         const cssInput = document.createElement("textarea");
@@ -445,13 +465,13 @@
         cssField.className = "property-field";
         cssField.append(cssLabel, cssInput);
         extra.append(cssField);
-        window.propertyHelp.attach(cssLabel, cssInput, "extra-css");
+        propertyHelp.attach(cssLabel, cssInput, "extra-css");
     }
     // Validate form values before applying attributes and linked class
     // styles.
-    function applyPropertyFields(el) {
+    function applyPropertyFields(el: HTMLElement) {
         if (workspace.snapshot().blocked) return false;
-        let attrs;
+        let attrs: Record<string, string>;
         try {
             attrs = JSON.parse($("extra-attributes").value);
             if (!attrs || Array.isArray(attrs) || typeof attrs !== "object")
@@ -473,10 +493,10 @@
         const oldStyle = styleFor(el),
             style = document.createElement("span").style;
         style.cssText = $("extra-css").value;
-        for (const input of $("property-fields").querySelectorAll(
-            "input, select",
-        )) {
-            const key = input.dataset.propertyKey,
+        for (const input of $(
+            "property-fields",
+        ).querySelectorAll<PropertyControl>("input, select")) {
+            const key = input.dataset.propertyKey!,
                 value = input.value.trim();
             if (input.dataset.propertyType === "style") {
                 if (
@@ -498,7 +518,7 @@
             }
         }
         const classes = $("property-fields")
-            .querySelector('[data-property-type="class"]')
+            .querySelector<HTMLInputElement>('[data-property-type="class"]')!
             .value.trim();
         if (!classes) {
             $("project-error").textContent =
@@ -516,10 +536,12 @@
             if (!known.has(attr.name) && !/^on/i.test(attr.name))
                 el.removeAttribute(attr.name);
         el.className = classes;
-        for (const input of $("property-fields").querySelectorAll(
+        for (const input of $(
+            "property-fields",
+        ).querySelectorAll<PropertyControl>(
             '[data-property-type="attribute"]',
         )) {
-            const key = input.dataset.propertyKey;
+            const key = input.dataset.propertyKey!;
             if (input.value)
                 el.setAttribute(
                     key,
@@ -537,8 +559,8 @@
         }
         for (const [key, value] of Object.entries(attrs))
             el.setAttribute(key, value);
-        for (const size of ["width", "height"]) {
-            const value = $("project-" + size).value.trim();
+        for (const size of ["width", "height"] as const) {
+            const value = $(`project-${size}`).value.trim();
             if (value)
                 style.setProperty(
                     size,
@@ -577,11 +599,11 @@
             "TR",
             "FORM",
         ]);
-        function format(el, depth) {
+        function format(el: Element, depth: number): string {
             if (
                 !blocks.has(el.tagName) ||
                 [...el.childNodes].some(
-                    (n) => n.nodeType === 3 && n.textContent.trim(),
+                    (n) => n.nodeType === 3 && n.textContent?.trim(),
                 )
             )
                 return el.outerHTML;
@@ -594,15 +616,15 @@
                 )
             )
                 return el.outerHTML;
-            const shell = el.cloneNode(false).outerHTML;
+            const shell = (el.cloneNode(false) as Element).outerHTML;
             const open = shell.slice(0, shell.indexOf(">") + 1);
             const parts = [...el.childNodes]
-                .filter((n) => n.nodeType !== 3 || n.textContent.trim())
+                .filter((n) => n.nodeType !== 3 || n.textContent?.trim())
                 .map(
                     (n) =>
                         indent.repeat(depth + 1) +
                         (n.nodeType === 1
-                            ? format(n, depth + 1)
+                            ? format(n as Element, depth + 1)
                             : "<!--" + n.textContent + "-->"),
                 );
             return (
@@ -615,14 +637,14 @@
                 ">"
             );
         }
-        const doctype = model.doctype
-            ? new XMLSerializer().serializeToString(model.doctype) + "\n"
+        const doctype = model!.doctype
+            ? new XMLSerializer().serializeToString(model!.doctype!) + "\n"
             : "<!DOCTYPE html>\n";
-        return doctype + format(model.documentElement, 0) + "\n";
+        return doctype + format(model!.documentElement, 0) + "\n";
     }
     // Save HTML and CSS together using expected-source conflict guards.
     function commit() {
-        if (!model) return;
+        if (!model || !fileId) return;
         for (const el of elements) {
             ensureClass(el);
             if (el.hasAttribute("style")) {
@@ -633,6 +655,7 @@
         const file = workspace
             .snapshot()
             .files.find((item) => item.id === fileId);
+        if (!file) return;
         const base = file.name.split("/").slice(0, -1),
             target = cssName.split("/");
         while (base.length && target.length && base[0] === target[0]) {
@@ -679,14 +702,14 @@
         refresh(true);
     }
     // Run a visual edit through the shared commit and refresh path.
-    function mutate(action) {
+    function mutate(action: () => void) {
         if (!model || workspace.snapshot().blocked) return;
         action();
         commit();
     }
     // Insert a supported palette element into the chosen container.
-    function add(tag, parent) {
-        const el = model.createElement(tag);
+    function add(tag: string, parent: HTMLElement | null) {
+        const el = model!.createElement(tag);
         if (tag === "div") {
             ensureClass(el);
             const style = styleFor(el);
@@ -695,13 +718,16 @@
             writeStyle(el, style);
         } else el.textContent = tag === "p" ? "Your paragraph" : "Your link";
         if (tag === "a") el.setAttribute("href", "#");
-        (parent || model.body).append(el);
-        elements = [...model.body.querySelectorAll("*")].filter(editable);
+        (parent || model!.body).append(el);
+        elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(
+            editable,
+        );
         selected = elements.indexOf(el);
         return el;
     }
     // Capture the palette tag or existing element for a canvas drop.
-    function startDrag(event, value) {
+    function startDrag(event: DragEvent, value: DragPayload) {
+        if (!event.dataTransfer) return;
         dragged = value;
         event.stopPropagation();
         event.dataTransfer.effectAllowed = "move";
@@ -709,7 +735,7 @@
     }
     // Reject cyclic/invalid nesting before applying a document-flow
     // move.
-    function drop(index) {
+    function drop(index: number) {
         if (!dragged || !model) return;
         const payload = dragged;
         dragged = null;
@@ -724,28 +750,30 @@
             );
             return;
         }
-        const moving = payload.tag ? null : elements[payload.index];
+        const moving =
+            payload.index === undefined ? null : elements[payload.index];
         if (moving && (moving === target || moving.contains(target))) {
             message("An element cannot be placed inside itself.");
             return;
         }
         mutate(() => {
-            const el = moving || add(payload.tag, model.body);
-            if (mode === "before") target.before(el);
-            else if (mode === "after") target.after(el);
+            const el = moving || add(payload.tag!, model!.body);
+            if (mode === "after") target.after(el);
             else target.append(el);
-            elements = [...model.body.querySelectorAll("*")].filter(editable);
+            elements = [
+                ...model!.body.querySelectorAll<HTMLElement>("*"),
+            ].filter(editable);
             selected = elements.indexOf(el);
         });
     }
     // Build a sanitized render copy; original scripts and handlers stay
     // in Code.
-    function renderFrame(files, name) {
-        const clone = model.cloneNode(true);
+    function renderFrame(files: WorkspaceFile[], name: string) {
+        const clone = model!.cloneNode(true) as Document;
         // Editing markers exist only in the isolated render copy, never
         // in Code.
-        const sourceAll = [...model.body.querySelectorAll("*")];
-        const cloneAll = [...clone.body.querySelectorAll("*")];
+        const sourceAll = [...model!.body.querySelectorAll<HTMLElement>("*")];
+        const cloneAll = [...clone.body.querySelectorAll<HTMLElement>("*")];
         sourceAll.forEach((el, i) => {
             const index = elements.indexOf(el);
             if (index >= 0)
@@ -759,14 +787,14 @@
                 "script, iframe, object, embed, base, meta[http-equiv]",
             )
             .forEach((el) => el.remove());
-        clone.querySelectorAll("*").forEach((el) => {
+        clone.querySelectorAll<HTMLElement>("*").forEach((el) => {
             for (const attr of [...el.attributes])
                 if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
         });
         clone.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
             try {
                 const resolved = new URL(
-                    link.getAttribute("href"),
+                    link.getAttribute("href") || "",
                     "https://workspace.invalid/" + name,
                 );
                 const file =
@@ -807,7 +835,7 @@
             el.remove(),
         );
         if (preview || selected < 0) return;
-        const target = doc.querySelector(
+        const target = doc.querySelector<HTMLElement>(
             '[data-workspace-element="' + selected + '"]',
         );
         if (!target) return;
@@ -844,7 +872,7 @@
             const startX = event.clientX,
                 startY = event.clientY,
                 element = elements[selected];
-            const parentRect = target.parentElement.getBoundingClientRect();
+            const parentRect = target.parentElement!.getBoundingClientRect();
             const maxWidth = Math.max(1, parentRect.right - rect.left);
             const maxHeight =
                 target.parentElement === doc.body
@@ -852,7 +880,7 @@
                     : Math.max(1, parentRect.bottom - rect.top);
             let width = rect.width,
                 height = rect.height;
-            const move = (e) => {
+            const move = (e: PointerEvent) => {
                 width = Math.max(
                     1,
                     Math.min(
@@ -892,16 +920,16 @@
     }
     // Clamp pixel dimensions to the rendered parent and write linked
     // CSS.
-    function setSize(el, width, height) {
+    function setSize(el: HTMLElement, width: number, height: number) {
         const style = styleFor(el);
         const rendered = frame.contentDocument?.querySelector(
             `[data-workspace-element="${elements.indexOf(el)}"]`,
         );
         if (rendered) {
             const rect = rendered.getBoundingClientRect(),
-                parent = rendered.parentElement.getBoundingClientRect();
+                parent = rendered.parentElement!.getBoundingClientRect();
             width = Math.min(width, Math.max(1, parent.right - rect.left));
-            if (rendered.parentElement !== frame.contentDocument.body)
+            if (rendered.parentElement !== frame.contentDocument!.body)
                 height = Math.min(
                     height,
                     Math.max(1, parent.bottom - rect.top),
@@ -910,7 +938,7 @@
         for (const [name, value] of [
             ["width", width],
             ["height", height],
-        ]) {
+        ] as const) {
             if (value) style.setProperty(name, value + "px");
             else style.removeProperty(name);
         }
@@ -934,11 +962,17 @@
         doc.addEventListener(
             "click",
             (event) => {
-                if (event.target.closest("[data-editor-overlay]")) return;
-                if (event.target.closest("a")) event.preventDefault();
+                if (
+                    (event.target as Element).closest<HTMLElement>(
+                        "[data-editor-overlay]",
+                    )
+                )
+                    return;
+                if ((event.target as Element).closest<HTMLElement>("a"))
+                    event.preventDefault();
                 if (preview) return;
                 event.preventDefault();
-                const target = event.target.closest(
+                const target = (event.target as Element).closest<HTMLElement>(
                     "[data-workspace-element]",
                 );
                 select(target ? Number(target.dataset.workspaceElement) : -1);
@@ -946,7 +980,9 @@
             true,
         );
         if (!preview) {
-            doc.querySelectorAll("[data-workspace-element]").forEach((el) => {
+            doc.querySelectorAll<HTMLElement>(
+                "[data-workspace-element]",
+            ).forEach((el) => {
                 el.draggable = true;
                 el.addEventListener("dragstart", (event) =>
                     startDrag(event, {
@@ -959,7 +995,7 @@
             );
             doc.addEventListener("drop", (event) => {
                 event.preventDefault();
-                const target = event.target.closest(
+                const target = (event.target as Element).closest<HTMLElement>(
                     "[data-workspace-element]",
                 );
                 drop(target ? Number(target.dataset.workspaceElement) : -1);
@@ -969,22 +1005,24 @@
         decorate();
     });
     window.addEventListener("resize", decorate);
-    document.querySelectorAll("[data-add-tag]").forEach((button) => {
-        button.addEventListener("click", () =>
-            mutate(() => {
-                const target = elements[selected];
-                add(
-                    button.dataset.addTag,
-                    target && containers.has(target.tagName)
-                        ? target
-                        : target?.parentElement || model.body,
-                );
-            }),
-        );
-        button.addEventListener("dragstart", (event) =>
-            startDrag(event, { tag: button.dataset.addTag }),
-        );
-    });
+    document
+        .querySelectorAll<HTMLButtonElement>("[data-add-tag]")
+        .forEach((button) => {
+            button.addEventListener("click", () =>
+                mutate(() => {
+                    const target = elements[selected];
+                    add(
+                        button.dataset.addTag!,
+                        target && containers.has(target.tagName)
+                            ? target
+                            : target?.parentElement || model!.body,
+                    );
+                }),
+            );
+            button.addEventListener("dragstart", (event) =>
+                startDrag(event, { tag: button.dataset.addTag! }),
+            );
+        });
     $("project-file").addEventListener("change", () => {
         fileId = $("project-file").value;
         selected = -1;
@@ -1011,8 +1049,8 @@
         event.preventDefault();
         const el = elements[selected];
         if (!el || workspace.snapshot().blocked) return;
-        for (const size of ["width", "height"]) {
-            const value = $("project-" + size).value.trim();
+        for (const size of ["width", "height"] as const) {
+            const value = $(`project-${size}`).value.trim();
             if (
                 value &&
                 !CSS.supports(
@@ -1064,7 +1102,7 @@
     for (const [id, direction] of [
         ["project-up", -1],
         ["project-down", 1],
-    ])
+    ] as const)
         $(id).addEventListener("click", () =>
             mutate(() => {
                 const el = elements[selected];
@@ -1081,7 +1119,7 @@
     for (const [id, redo] of [
         ["project-undo", false],
         ["project-redo", true],
-    ])
+    ] as const)
         $(id).addEventListener("click", () => {
             if (fileId) {
                 workspace.select(fileId);

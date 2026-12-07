@@ -1,12 +1,14 @@
 # Development tools
 
-`serve.py` runs a small local HTTP server for the website preview:
+Use pnpm dev for TypeScript development and pnpm build for production.
+serve.py is an optional Python preview server for the built output:
 
 ```powershell
+pnpm build
 python tools/serve.py
 ```
 
-Open `http://127.0.0.1:5173`. Stop the server with Ctrl+C. It serves
-only root `index.html` and files below `css/` and `js/`; documentation,
-agent-local files, Git metadata, and directory listings are not exposed.
-The site has no build or dependency-install step.
+Open http://127.0.0.1:5173 and stop with Ctrl+C. It serves only
+built dist/index.html and dist/assets/ files, with directory listings
+blocked. It does not transpile TypeScript. Run pnpm build again after
+source changes. pnpm preview is the equivalent Vite preview command.

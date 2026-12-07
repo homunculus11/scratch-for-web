@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "dist"
 
 
 class PublicFiles(SimpleHTTPRequestHandler):
@@ -19,7 +19,7 @@ class PublicFiles(SimpleHTTPRequestHandler):
             or target == ROOT / "index.html"
             or any(
                 (ROOT / folder) in target.parents
-                for folder in ("css", "js")
+                for folder in ("assets",)
             )
         )
         if not allowed or (target.is_dir() and target != ROOT):
@@ -29,6 +29,8 @@ class PublicFiles(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if not (ROOT / "index.html").is_file():
+        raise SystemExit("Run pnpm build before previewing dist/.")
     print("Website preview: http://127.0.0.1:5173 (Ctrl+C to stop)")
     try:
         ThreadingHTTPServer(("127.0.0.1", 5173), PublicFiles).serve_forever()

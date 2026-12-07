@@ -1,16 +1,14 @@
-"use strict";
-
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 
 // Keep panel visibility, tab selection, and keyboard focus order in
 // sync.
 
-function selectView(selectedTab) {
+function selectView(selectedTab: HTMLButtonElement) {
     for (const tab of tabs) {
         const selected = tab === selectedTab;
         tab.setAttribute("aria-selected", String(selected));
         tab.tabIndex = selected ? 0 : -1;
-        document.getElementById(tab.getAttribute("aria-controls")).hidden =
+        document.getElementById(tab.getAttribute("aria-controls")!)!.hidden =
             !selected;
     }
 }

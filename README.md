@@ -1,7 +1,9 @@
 # Web project
 
-This project has an initial website shell built with plain HTML, CSS,
-and JavaScript. It contains a navbar, a main workspace with Project and
+This project has an initial website shell built with HTML, CSS, and
+strict TypeScript modules. Vite serves development source and builds a
+static website. React is a possible future step; no UI framework has
+been introduced. It contains a navbar, a main workspace with Project and
 Code views, and a footer. Product features and target browsers have not
 been chosen yet.
 
@@ -10,18 +12,35 @@ API documentation library for use during development.
 
 ## Run the website
 
-Open [index.html](index.html) directly in a browser, or run this from
-the project root:
+Install Node.js 22.12 or newer and pnpm 11, then run from the root:
 
 ```powershell
-python tools/serve.py
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Then open `http://127.0.0.1:5173`. Stop the server with Ctrl+C. There
-are no dependencies or build steps. The preview server serves only
-`index.html`, `css/`, and `js/`; reference files, artifacts, and Git
-metadata are not served. The root index also works on GitHub Pages with
-relative asset URLs; hosting has not been enabled by this task.
+Open `http://127.0.0.1:5173`. Stop the server with Ctrl+C. Keep this
+origin to retain access to your existing browser workspace. TypeScript
+source requires the dev server; opening source index.html directly no
+longer runs the application.
+
+```powershell
+pnpm typecheck
+pnpm build
+pnpm preview
+```
+
+`build` runs strict type checking before bundling into ignored `dist/`.
+`preview` serves that build on the same address (stop dev first).
+Alternatively, `python tools/serve.py` serves the built `dist/` files.
+Publish the contents of `dist/` to GitHub Pages, including its index.html;
+relative asset URLs support repository subpaths. Publishing the source
+root directly is no longer sufficient. No deployment is configured here.
+
+The dev server excludes local references, agent files, Git metadata,
+and tooling/configuration paths. Dependency scanning starts only at
+index.html; the reference mirror is not scanned or watched. Production
+output contains only the application entry and bundled public assets.
 
 Project is the default view with a visual HTML builder. Code contains a
 working file list and text editor. Click the tabs or use Left/Right,
@@ -165,19 +184,27 @@ not implemented yet. Project provides an isolated HTML/CSS preview.
 | Path | Purpose |
 | --- | --- |
 | [index.html](index.html) | Semantic page structure and the two workspace panels. |
+| [src/app/main.ts](src/app/main.ts) | Application module entry point. |
+| [src/shared/types.ts](src/shared/types.ts) | Shared workspace, history, and control types. |
+| [src/shared/dom.ts](src/shared/dom.ts) | Typed shell element lookup. |
+| [package.json](package.json) | Development dependencies and commands. |
+| [config/tsconfig.json](config/tsconfig.json) | Strict TypeScript checks; no compiler output. |
+| [config/vite.config.ts](config/vite.config.ts) | Development/build configuration and exclusions. |
+| `pnpm-lock.yaml` | Reproducible dependency versions. |
+| `dist/` | Ignored build output to publish. |
 | `README.md` | Tracked project map, usage guidance, and change history. |
-| [css/shell.css](css/shell.css) | Theme, page shell, navigation, and base responsive layout. |
-| [css/editor.css](css/editor.css) | Code editor, explorer, shared buttons/dialogs, and save feedback. |
-| [css/builder.css](css/builder.css) | Project canvas and properties panel. |
-| [css/property-help.css](css/property-help.css) | Property labels, info icons, and tooltips. |
-| [js/app.js](js/app.js) | Accessible tab selection and keyboard navigation. |
-| [js/builder.js](js/builder.js) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
-| [js/editor.js](js/editor.js) | File operations, editing, history, browser persistence, and editor preferences. |
-| [js/property-help.js](js/property-help.js) | Property explanations, keyword options, and accessible information helpers. |
-| [js/export.js](js/export.js) | Dependency-free ZIP generation and browser downloads. |
-| [tools/serve.py](tools/serve.py) | Local HTTP preview restricted to public assets. |
-| [css/README.md](css/README.md) | Stylesheet ownership and cascade order. |
-| [js/README.md](js/README.md) | Script ownership and loading order. |
+| [src/styles/shell.css](src/styles/shell.css) | Theme, page shell, navigation, and base responsive layout. |
+| [src/styles/editor.css](src/styles/editor.css) | Code editor, explorer, shared buttons/dialogs, and save feedback. |
+| [src/styles/builder.css](src/styles/builder.css) | Project canvas and properties panel. |
+| [src/styles/property-help.css](src/styles/property-help.css) | Property labels, info icons, and tooltips. |
+| [src/app/tabs.ts](src/app/tabs.ts) | Accessible tab selection and keyboard navigation. |
+| [src/features/builder/builder.ts](src/features/builder/builder.ts) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
+| [src/features/code-editor/editor.ts](src/features/code-editor/editor.ts) | File operations, editing, history, browser persistence, and editor preferences. |
+| [src/features/builder/property-help.ts](src/features/builder/property-help.ts) | Property explanations, keyword options, and accessible information helpers. |
+| [src/features/code-editor/export.ts](src/features/code-editor/export.ts) | Dependency-free ZIP generation and browser downloads. |
+| [tools/serve.py](tools/serve.py) | Optional restricted preview of the compiled dist/ website. |
+| [src/styles/README.md](src/styles/README.md) | Stylesheet ownership and cascade order. |
+| [src/README.md](src/README.md) | Typed modules and dependency ownership. |
 | [config/README.md](config/README.md) | Formatter/editor configuration and invocation. |
 | [tools/README.md](tools/README.md) | Local preview server usage and limits. |
 | [documentation/README.md](documentation/README.md) | Documentation sources, organization, usage, and coverage limits. |
@@ -202,7 +229,7 @@ this README is the tracked project reference and remains available in
 fresh clones.
 The ignored .agents/codex-01/ area is reserved for this agent's scratch
 work by convention; this does not provide OS-enforced exclusive access.
-Versioned agents/ and ignored .agents/ serve different purposes.
+Agent instructions are local-only; keep shared decisions in this README.
 
 ## Formatting
 
@@ -217,39 +244,41 @@ the project root must pass `--config config/.prettierrc.json` plus both
 `--ignore-path .gitignore` and `--ignore-path config/.prettierignore`.
 EditorConfig discovers settings
 only in the file's directory or an ancestor, so config/.editorconfig
-does not automatically affect sibling project files. No runtime
-dependency was added. Leave the ignored upstream reference library unchanged.
+does not automatically affect sibling project files. Prettier is a local
+development dependency. `pnpm format` passes the explicit configuration
+and ignore paths. Leave the upstream reference library unchanged.
 ## Configuration files
 
 The editor and formatter files are grouped in [config/](config/).
 Because EditorConfig searches upward from each edited file, its file in
-config/ is not automatically applied to root `index.html`, `css/`, or
-`js/`. Prettier accepts the relocated files through explicit paths:
+config/ is not automatically applied to root `index.html` or files under `src/`. Prettier accepts the relocated files through explicit paths:
 
 ```powershell
-npx prettier --config config/.prettierrc.json `
-    --ignore-path .gitignore --ignore-path config/.prettierignore `
-    --write index.html css js
+pnpm format
 ```
 
 ## Source organization
 
-- Root css/ and js/ contain application source. Styles load in
-  shell/editor/builder/property-help order; preserve this order because
-  later rules intentionally override earlier layout rules.
-- Deferred scripts load in app/export/editor/property-help/builder
-  order. The editor owns persistence and exposes the workspace API; the
-  builder consumes it. Coordinate shared-file and API changes when
-  multiple agents work together.
-- Source uses four-space indentation, expanded CSS declarations, and
-  readable JavaScript statements with comments around non-obvious
-  behavior. HTML uses a 100-column Prettier layout with four-space
-  nesting; attributes wrap naturally. No formatter runtime dependency or
-  build step was added. Never format the mirrored reference library.
-- Store screenshots and verification outputs in
-  .agents/codex-01/artifacts/. All of .agents/ is ignored and excluded
-  from the preview server. Generated user page styles still use
-  styles/<page>-style.css inside the browser workspace.
+- src/app/ owns startup and tabs; src/features/ groups builder and Code
+  editor modules. src/shared/ holds common types and DOM helpers.
+  src/styles/ contains CSS. Styles load in
+  shell/editor/builder/property-help order; preserve their cascade.
+- index.html loads src/app/main.ts as one module. It imports tabs.ts and
+  builder.ts; the builder imports the editor and property helpers.
+  editor.ts imports the ZIP exporter. These dependencies replace the
+  old window globals and ordered script tags.
+- editor.ts exports codeWorkspace and owns persistence. The builder
+  uses guarded updates through that API. src/shared/types.ts holds shared data
+  types; src/shared/dom.ts maps fixed shell IDs to their DOM control types.
+  Preserve the web-scratch.editor.v1 storage shape and preview sandbox.
+- Use strict TypeScript without unchecked JavaScript or suppression
+  directives. Keep imports at the top, four-space indentation, and
+  comments for non-obvious behavior. Keep UI and workspace ownership
+  separate as preparation for a potential React migration.
+- Store local screenshots and scratch output in
+  .agents/codex-01/artifacts/. Generated user page styles still use
+  styles/<page>-style.css inside the browser workspace; user-created
+  JavaScript files remain ordinary text and are not executed.
 
 ## Using the documentation
 
@@ -309,6 +338,47 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-07 — Source organized by feature
+
+- Moved application source under src/: app/ for startup and tabs,
+  features/builder/ and features/code-editor/ for their modules,
+  shared/ for types and DOM helpers, and styles/ for CSS. Renamed
+  app.ts to tabs.ts to describe its responsibility.
+- Updated module imports, root index.html asset paths, TypeScript
+  inclusion, formatter command, source guides, and local agent notes.
+  Root package/lock files and existing .agents/ locations are retained.
+- Validation: pnpm build (including strict typecheck) and git diff
+  --check passed. Generated JS and CSS hashes match the prior build.
+  Current README links and source imports resolve to existing files.
+  No browser interaction checks were rerun for these path-only edits.
+  Changes remain uncommitted.
+
+### 2026-12-07 — Strict TypeScript modules and build tooling
+
+- Migrated all five application scripts from js/ to ts/, with shared
+  workspace/history types and typed DOM controls. Replaced window
+  globals and script ordering with explicit module imports. Preserved
+  the v1 browser storage shape and existing editor/builder behavior.
+- Added locked pnpm development dependencies, strict TypeScript checks,
+  Vite dev/build/preview, and local Prettier. Configuration stays in
+  config/. Root index.html remains the source entry; publish dist/.
+  The Python preview now serves built files. Direct source file opening
+  no longer runs the app. React remains a future decision.
+- Limited dependency scanning to index.html and excluded private
+  references/agent files from development serving and watching.
+  Unknown paths return 404; production output includes only app assets.
+- Validation: pnpm install --frozen-lockfile, pnpm build (including
+  strict typecheck), formatter checks, and git diff --check passed.
+  Isolated Chrome checks passed against dev and production preview:
+  two-way HTML/CSS sync, properties, preview, undo/redo, persistence,
+  page/folder creation, legacy storage, and ZIP download. Additional
+  dev checks passed for parent size limits, pointer resizing, explorer
+  moves with link rewrites, and text import. ZIP CRCs and contents and
+  blocked private paths were checked. Python preview syntax checked.
+- No cross-browser/touch matrix or deployment was performed. User
+  browser data was untouched; checks used disposable browser contexts.
+  Changes are uncommitted.
 
 ### 2026-12-07 - Folder guides and local agent notes
 

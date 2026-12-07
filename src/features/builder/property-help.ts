@@ -1,9 +1,7 @@
-"use strict";
-
 // Project-owned explanations and finite-value controls; source
 // references are in README.
-window.propertyHelp = (() => {
-    const descriptions = {
+export const propertyHelp = (() => {
+    const descriptions: Record<string, string> = {
         class: "Space-separated names used by CSS to style this element. The first class is edited here; elements sharing it share its styles. Example: card featured.",
         id: "A unique identifier within this page. Links can jump to it with #your-id, and CSS can select it with #your-id.",
         title: "Extra advisory text that browsers commonly show when the visitor hovers over the element. It does not replace an accessible label.",
@@ -169,7 +167,7 @@ window.propertyHelp = (() => {
         descriptions["max-" + axis] =
             `Maximum ${axis}, such as 600px or 100%. none removes the maximum; editor parent-boundary rules may take precedence.`;
     }
-    const attributes = {
+    const attributes: Record<string, string[]> = {
         autofocus: ["true"],
         inert: ["true"],
         itemscope: ["true"],
@@ -220,7 +218,7 @@ window.propertyHelp = (() => {
             "unsafe-url",
         ],
     };
-    const styles = {
+    const styles: Record<string, string[]> = {
         position: ["static", "relative", "absolute", "fixed", "sticky"],
         "flex-direction": ["row", "row-reverse", "column", "column-reverse"],
         "flex-wrap": ["nowrap", "wrap", "wrap-reverse"],
@@ -257,8 +255,8 @@ window.propertyHelp = (() => {
         ],
     };
     let sequence = 0,
-        active = null,
-        hideTimer;
+        active: HTMLElement | null = null,
+        hideTimer: ReturnType<typeof setTimeout> | undefined;
     // Dismiss the current helper and cancel any pending hover
     // dismissal.
     function close() {
@@ -268,7 +266,11 @@ window.propertyHelp = (() => {
     }
     // Connect a labeled info button and viewport-positioned tooltip to
     // a field.
-    function attach(label, control, key) {
+    function attach(
+        label: HTMLLabelElement,
+        control: HTMLElement,
+        key: string,
+    ) {
         const header = document.createElement("div");
         header.className = "property-label";
         label.before(header);
@@ -335,7 +337,11 @@ window.propertyHelp = (() => {
         if (event.key === "Escape") close();
     });
     document.addEventListener("pointerdown", (event) => {
-        if (!event.target.closest(".property-help")) close();
+        if (!(
+            event.target instanceof Element &&
+            event.target.closest(".property-help")
+        ))
+            close();
     });
     document.addEventListener("scroll", close, true);
     window.addEventListener("resize", close);
@@ -343,7 +349,7 @@ window.propertyHelp = (() => {
         attach,
         close,
         descriptions,
-        options(type, key) {
+        options(type: string, key: string) {
             if (type === "attribute") return attributes[key];
             if (type === "style" && styles[key])
                 return [

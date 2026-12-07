@@ -1,11 +1,18 @@
-"use strict";
+import { projectExport } from "./export";
+import type {
+    WorkspaceState,
+    WorkspaceFile,
+    FileHistory,
+    EditorPosition,
+    ExplorerEntry,
+} from "../../shared/types";
+import { $ } from "../../shared/dom";
 
-(() => {
-    const $ = (id) => document.getElementById(id);
+export const codeWorkspace = (() => {
     const STORAGE_KEY = "web-scratch.editor.v1";
     const input = $("code-input");
     const defaults = { fontSize: 14, indentSize: 2, lineNumbers: true };
-    let state = {
+    let state: WorkspaceState = {
         files: [],
         folders: [],
         activeId: null,
@@ -13,26 +20,31 @@
     };
     let selectedFolder = "";
     let folderMode = false;
-    let renamedFolder = null;
+    let renamedFolder: string | null = null;
     let htmlPageOnly = false;
     let creationParent = "";
-    let menuTrigger = null;
+    let menuTrigger: HTMLElement | null = null;
     let menuFolder = "";
     let workspaceVersion = 0;
-    const expanded = new Set();
-    const parentOf = (path) =>
+    const expanded = new Set<string>();
+    const parentOf = (path: string) =>
         path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
-    const basename = (path) => path.split("/").pop();
-    const join = (parent, name) => (parent ? `${parent}/${name}` : name);
+    const basename = (path: string) => path.split("/").pop()!;
+    const join = (parent: string, name: string) =>
+        parent ? `${parent}/${name}` : name;
     // Retain ancestor folders, including empty folders, in the
     // workspace model.
-    function ensureFolders(path) {
+    function ensureFolders(path: string) {
         if (!path) return;
         ensureFolders(parentOf(path));
         if (!state.folders.includes(path)) state.folders.push(path);
         expanded.add(path);
     }
-    const occupied = (path, excludedFile = null, excludedFolder = null) =>
+    const occupied = (
+        path: string,
+        excludedFile: string | null = null,
+        excludedFolder: string | null = null,
+    ) =>
         state.files.some(
             (file) =>
                 file.id !== excludedFile &&
@@ -44,20 +56,20 @@
                 folder.toLowerCase() === path.toLowerCase(),
         );
     let storageBlocked = false;
-    let renameId = null;
-    let deleted = null;
+    let renameId: string | null = null;
+    let deleted: { file: WorkspaceFile; index: number } | null = null;
     let leaveOnTab = false;
-    let saveTimer;
-    const histories = new Map();
-    const positions = new Map();
+    let saveTimer: ReturnType<typeof setTimeout> | undefined;
+    const histories = new Map<string | null, FileHistory>();
+    const positions = new Map<string | null | undefined, EditorPosition>();
     const active = () =>
         state.files.find((file) => file.id === state.activeId);
     const id = () => crypto.randomUUID();
-    let savingStarted = null;
-    let statusTimer;
+    let savingStarted: number | null = null;
+    let statusTimer: ReturnType<typeof setTimeout> | undefined;
     const rotationMs = 700;
     // Keep the status text and save-feedback classes consistent.
-    function showStatus(message) {
+    function showStatus(message: string) {
         $("save-status").textContent = message;
         $("save-status").classList.toggle("is-saving", message === "Saving…");
         $("save-status").classList.toggle(
@@ -65,7 +77,7 @@
             message === "Saved in this browser",
         );
     }
-    const status = (message) => {
+    const status = (message: string) => {
         clearTimeout(statusTimer);
         if (message === "Saving…") {
             if (savingStarted === null) savingStarted = performance.now();
@@ -87,7 +99,7 @@
             showStatus(message);
         }
     };
-    const validName = (name) =>
+    const validName = (name: string) =>
         name.length > 0 &&
         name.length <= 160 &&
         !/[\\:*?"<>|\u0000-\u001f]/.test(name) &&
@@ -98,7 +110,7 @@
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-            const saved = JSON.parse(raw);
+            const saved = JSON.parse(raw) as WorkspaceState;
             if (
                 !saved ||
                 !Array.isArray(saved.files) ||
@@ -219,10 +231,10 @@
             "--editor-font-size",
             `${state.settings.fontSize}px`,
         );
-        input.style.tabSize = state.settings.indentSize;
+        input.style.tabSize = String(state.settings.indentSize);
         $("line-numbers").hidden = !state.settings.lineNumbers;
-        $("font-size").value = state.settings.fontSize;
-        $("indent-size").value = state.settings.indentSize;
+        $("font-size").value = String(state.settings.fontSize);
+        $("indent-size").value = String(state.settings.indentSize);
         $("show-line-numbers").checked = state.settings.lineNumbers;
     }
 
@@ -274,7 +286,7 @@
     // Create a hover/focus rename control with an accessible file or
     // folder label.
 
-    function renameAction(name, action) {
+    function renameAction(name: string, action: (event: MouseEvent) => void) {
         const button = document.createElement("button");
         button.className = "rename-action";
         button.textContent = "✎";
@@ -286,7 +298,11 @@
 
     // Create an accessible compact action for an explorer row.
 
-    function rowAction(icon, label, action) {
+    function rowAction(
+        icon: string,
+        label: string,
+        action: (event: MouseEvent) => void,
+    ) {
         const button = renameAction(label, action);
         button.textContent = icon;
         button.title = label;
@@ -295,7 +311,7 @@
     }
     // Keep relative HTML resource links valid when files or their
     // ancestors move.
-    function relocateLinks(replace) {
+    function relocateLinks(replace: (path: string) => string) {
         for (const history of histories.values())
             for (const entry of history.entries)
                 if (entry.paired)
@@ -371,10 +387,11 @@
     }
     // Validate a destination and move descendants without changing file
     // identities.
-    function moveEntry(entry, parent) {
+    function moveEntry(entry: ExplorerEntry, parent: string) {
         if (storageBlocked) return;
-        const file =
-            entry.id && state.files.find((item) => item.id === entry.id);
+        const file = entry.id
+            ? state.files.find((item) => item.id === entry.id)
+            : undefined;
         const old = file?.name || entry.folder;
         if (
             !old ||
@@ -383,7 +400,7 @@
             return;
         const next = join(parent, basename(old));
         if (next === old) return;
-        const replace = (path) =>
+        const replace = (path: string) =>
             path === old || (!file && path.startsWith(old + "/"))
                 ? next + path.slice(old.length)
                 : path;
@@ -392,8 +409,8 @@
             ...state.files.map((item) => item.name),
         ].map(replace);
         if (
-            paths.some((path) => !validName(path)) ||
-            new Set(paths.map((path) => path.toLowerCase())).size !==
+            paths.some((path: string) => !validName(path)) ||
+            new Set(paths.map((path: string) => path.toLowerCase())).size !==
                 paths.length
         ) {
             status(
@@ -411,7 +428,7 @@
         }
         const opened = [...expanded].map(replace);
         expanded.clear();
-        opened.forEach((path) => expanded.add(path));
+        opened.forEach((path: string) => expanded.add(path));
         selectedFolder = parent;
         if (parent) expanded.add(parent);
         render();
@@ -419,23 +436,27 @@
     }
     // Support pointer-based explorer moves with explicit root and
     // folder targets.
-    function draggableRow(row, entry, parent) {
+    function draggableRow(
+        row: HTMLElement,
+        entry: ExplorerEntry,
+        parent: string,
+    ) {
         row.dataset.dropFolder = parent;
         row.classList.add("draggable-row");
-        const handle = row.querySelector("button");
+        const handle = row.querySelector("button")!;
         handle.style.touchAction = "none";
         handle.addEventListener("pointerdown", (event) => {
             if (event.button !== 0 || storageBlocked) return;
             const x = event.clientX,
                 y = event.clientY;
             let moving = false,
-                destination = null;
+                destination: string | null = null;
             handle.setPointerCapture(event.pointerId);
             const clear = () =>
                 document
                     .querySelectorAll(".drop-target")
                     .forEach((el) => el.classList.remove("drop-target"));
-            const move = (e) => {
+            const move = (e: PointerEvent) => {
                 if (!moving && Math.hypot(e.clientX - x, e.clientY - y) < 6)
                     return;
                 moving = true;
@@ -443,8 +464,8 @@
                 clear();
                 const hit = document.elementFromPoint(e.clientX, e.clientY);
                 const zone =
-                    hit?.closest("[data-drop-folder]") ||
-                    hit?.closest(".file-pane");
+                    hit?.closest<HTMLElement>("[data-drop-folder]") ||
+                    hit?.closest<HTMLElement>(".file-pane");
                 destination = zone ? (zone.dataset.dropFolder ?? "") : null;
                 if (zone) zone.classList.add("drop-target");
             };
@@ -482,9 +503,9 @@
         $("root-folder").setAttribute("aria-pressed", String(!selectedFolder));
         $("files-empty").hidden =
             state.files.length > 0 || state.folders.length > 0;
-        function branch(parent, container) {
+        function branch(parent: string, container: HTMLElement) {
             for (const folder of state.folders
-                .filter((path) => parentOf(path) === parent)
+                .filter((path: string) => parentOf(path) === parent)
                 .sort()) {
                 const li = document.createElement("li");
                 const row = document.createElement("div");
@@ -516,7 +537,11 @@
                         ? expanded.delete(folder)
                         : expanded.add(folder);
                     renderFiles();
-                    [...list.querySelectorAll("[data-folder]")]
+                    [
+                        ...list.querySelectorAll<HTMLButtonElement>(
+                            "[data-folder]",
+                        ),
+                    ]
                         .find((button) => button.dataset.folder === folder)
                         ?.focus();
                 });
@@ -628,12 +653,17 @@
     }
     // Capture the action target and keep the context menu inside the
     // viewport.
-    function showFolderMenu(folder, trigger, x, y) {
+    function showFolderMenu(
+        folder: string,
+        trigger: HTMLElement,
+        x?: number,
+        y?: number,
+    ) {
         selectedFolder = folder;
         menuFolder = folder;
         menuTrigger = trigger;
         document
-            .querySelectorAll("[data-folder]")
+            .querySelectorAll<HTMLButtonElement>("[data-folder]")
             .forEach((button) =>
                 button.setAttribute(
                     "aria-pressed",
@@ -644,7 +674,9 @@
         const menu = $("folder-menu");
         $("menu-rename-folder").disabled = !folder;
         const hasChildren =
-            state.folders.some((path) => path.startsWith(folder + "/")) ||
+            state.folders.some((path: string) =>
+                path.startsWith(folder + "/"),
+            ) ||
             state.files.some(
                 (file) =>
                     parentOf(file.name) === folder ||
@@ -670,24 +702,33 @@
         showFolderMenu("", $("root-folder"), event.clientX, event.clientY);
     });
     document
-        .querySelector(".file-pane")
+        .querySelector<HTMLElement>(".file-pane")!
         .addEventListener("contextmenu", (event) => {
-            if (event.target.closest(".file-button")) return;
+            if ((event.target as Element).closest<HTMLElement>(".file-button"))
+                return;
             const folder =
-                event.target.closest("[data-parent-folder]")?.dataset
-                    .parentFolder ?? selectedFolder;
+                (event.target as Element).closest<HTMLElement>(
+                    "[data-parent-folder]",
+                )?.dataset.parentFolder ?? selectedFolder;
             const trigger =
-                [...$("file-list").querySelectorAll("[data-folder]")].find(
-                    (button) => button.dataset.folder === folder,
-                ) ?? $("root-folder");
+                [
+                    ...$("file-list").querySelectorAll<HTMLButtonElement>(
+                        "[data-folder]",
+                    ),
+                ].find((button) => button.dataset.folder === folder) ??
+                $("root-folder");
             event.preventDefault();
             showFolderMenu(folder, trigger, event.clientX, event.clientY);
         });
     $("folder-menu").addEventListener("keydown", (event) => {
         const items = [
-            ...$("folder-menu").querySelectorAll("button:not(:disabled)"),
+            ...$("folder-menu").querySelectorAll<HTMLButtonElement>(
+                "button:not(:disabled)",
+            ),
         ];
-        const index = items.indexOf(document.activeElement);
+        const index = items.findIndex(
+            (item) => item === document.activeElement,
+        );
         if (event.key === "Escape" || event.key === "Tab") {
             hideFolderMenu(event.key === "Escape");
             return;
@@ -707,13 +748,15 @@
         }
     });
     document.addEventListener("pointerdown", (event) => {
-        if (!$("folder-menu").contains(event.target)) hideFolderMenu();
+        if (!$("folder-menu").contains(event.target as Node | null))
+            hideFolderMenu();
     });
     window.addEventListener("resize", () => hideFolderMenu());
     document.addEventListener(
         "scroll",
         (event) => {
-            if (!$("folder-menu").contains(event.target)) hideFolderMenu();
+            if (!$("folder-menu").contains(event.target as Node | null))
+                hideFolderMenu();
         },
         true,
     );
@@ -759,7 +802,7 @@
         const file = active();
         if (!file) return;
         file.content = input.value;
-        const history = histories.get(file.id);
+        const history = histories.get(file.id)!;
         if (history.entries[history.index].content !== input.value) {
             history.entries.splice(history.index + 1);
             history.entries.push({
@@ -799,13 +842,13 @@
         history.index = next;
         if (entry.paired) {
             const css = state.files.find(
-                (item) => item.name === entry.paired.name,
+                (item) => item.name === entry.paired!.name,
             );
             if (css) css.content = entry.paired.content;
         }
         input.value = entry.content;
         input.setSelectionRange(entry.start, entry.end);
-        active().content = entry.content;
+        active()!.content = entry.content;
         rememberPosition();
         updateMetrics();
         scheduleSave();
@@ -814,7 +857,11 @@
     // Prepare the shared create/rename/move dialog with a captured
     // destination.
 
-    function openFilename(file = null, isFolder = false, folder = null) {
+    function openFilename(
+        file: WorkspaceFile | null = null,
+        isFolder = false,
+        folder: string | null = null,
+    ) {
         if (storageBlocked) return;
         htmlPageOnly = false;
         renameId = file?.id ?? null;
@@ -896,16 +943,16 @@
         rememberPosition();
         if (folderMode) {
             if (renamedFolder) {
-                const replace = (path) =>
+                const replace = (path: string) =>
                     path === renamedFolder ||
                     path.startsWith(renamedFolder + "/")
-                        ? name + path.slice(renamedFolder.length)
+                        ? name + path.slice(renamedFolder!.length)
                         : path;
                 if (
                     [
                         ...state.folders,
                         ...state.files.map((file) => file.name),
-                    ].some((path) => replace(path).length > 160)
+                    ].some((path: string) => replace(path).length > 160)
                 ) {
                     $("filename-error").textContent =
                         "This would make a contained file path too long.";
@@ -918,13 +965,14 @@
                 });
                 const opened = [...expanded].map(replace);
                 expanded.clear();
-                opened.forEach((path) => expanded.add(path));
+                opened.forEach((path: string) => expanded.add(path));
             } else ensureFolders(name);
             selectedFolder = name;
         } else if (renameId) {
             const file = state.files.find((file) => file.id === renameId);
+            if (!file) return;
             const old = file.name;
-            relocateLinks((path) => (path === old ? name : path));
+            relocateLinks((path: string) => (path === old ? name : path));
             file.name = name;
         } else {
             const file = { id: id(), name, content: "" };
@@ -948,13 +996,13 @@
     // Confirm deletion of the captured file, rather than a later
     // selection.
 
-    function deleteFile(file) {
+    function deleteFile(file: WorkspaceFile) {
         if (storageBlocked) return;
         rememberPosition();
         state.activeId = file.id;
         render();
         $("delete-description").textContent =
-            `Remove ${active().name} from this workspace? You can undo the latest deletion until you reload.`;
+            `Remove ${active()!.name} from this workspace? You can undo the latest deletion until you reload.`;
         $("delete-dialog").showModal();
     }
     $("confirm-delete").addEventListener("click", () => {
@@ -1023,7 +1071,7 @@
 
     // Download one file using its basename.
 
-    function exportFile(file) {
+    function exportFile(file: WorkspaceFile) {
         projectExport.download(
             new Blob([file.content], { type: "text/plain;charset=utf-8" }),
             basename(file.name),
@@ -1050,15 +1098,15 @@
     for (const [button, picker] of [
         ["choose-files", "file-upload"],
         ["choose-folder", "folder-upload"],
-    ]) {
+    ] as const) {
         $(button).addEventListener("click", () => {
             $("import-dialog").close();
             $(picker).value = "";
             $(picker).click();
         });
         $(picker).addEventListener("change", (event) => {
-            const sources = [...event.target.files];
-            event.target.value = "";
+            const sources = [...($(picker).files ?? [])];
+            $(picker).value = "";
             if (sources.length)
                 importSources(
                     sources,
@@ -1072,13 +1120,18 @@
     // Validate text imports and ignore results invalidated by clearing
     // the workspace.
 
-    async function importSources(sources, isFolder, destination, version) {
+    async function importSources(
+        sources: File[],
+        isFolder: boolean,
+        destination: string,
+        version: number,
+    ) {
         const skipped = [];
         let imported = 0;
         rememberPosition();
         // Never create a directory over a file or a differently cased
         // existing folder.
-        const conflicts = (name) => {
+        const conflicts = (name: string) => {
             if (occupied(name)) return true;
             for (
                 let parent = parentOf(name);
@@ -1154,7 +1207,7 @@
         .querySelectorAll("[data-close-dialog]")
         .forEach((button) =>
             button.addEventListener("click", () =>
-                button.closest("dialog").close(),
+                button.closest("dialog")!.close(),
             ),
         );
     for (const name of ["font-size", "indent-size", "show-line-numbers"]) {
@@ -1246,7 +1299,7 @@
                 start,
             );
             const indentation =
-                line.match(/^[\t ]*/)[0] +
+                line.match(/^[\t ]*/)![0] +
                 (/[{[(]\s*$/.test(line)
                     ? " ".repeat(state.settings.indentSize)
                     : "");
@@ -1284,7 +1337,7 @@
         }
     });
     // Derive the sibling styles/<page>-style.css path for an HTML page.
-    function pageStyleName(name) {
+    function pageStyleName(name: string) {
         return join(
             join(parentOf(name), "styles"),
             basename(name).replace(/\.html?$/i, "") + "-style.css",
@@ -1292,7 +1345,7 @@
     }
     // Create a linked page stylesheet without overwriting existing
     // workspace entries.
-    function initializePage(file) {
+    function initializePage(file: WorkspaceFile) {
         const cssName = pageStyleName(file.name),
             folder = parentOf(cssName);
         if (
@@ -1300,7 +1353,7 @@
                 (item) => item.name.toLowerCase() === folder.toLowerCase(),
             ) ||
             state.folders.some(
-                (path) =>
+                (path: string) =>
                     (path.toLowerCase() === folder.toLowerCase() &&
                         path !== folder) ||
                     path.toLowerCase() === cssName.toLowerCase(),
@@ -1323,29 +1376,29 @@
             '">\n  </head>\n  <body>\n  </body>\n</html>\n';
         return true;
     }
-    window.codeWorkspace = {
+    const api = {
         snapshot: () => ({
             files: state.files.map((file) => ({ ...file })),
             activeId: state.activeId,
             indentSize: state.settings.indentSize,
             blocked: storageBlocked,
         }),
-        historyState(fileId) {
+        historyState(fileId: string | null) {
             const history = histories.get(fileId);
             return {
                 undo: !!history && history.index > 0,
                 redo: !!history && history.index < history.entries.length - 1,
             };
         },
-        select(fileId) {
+        select(fileId: string) {
             if (!state.files.some((file) => file.id === fileId)) return;
             rememberPosition();
             state.activeId = fileId;
-            selectedFolder = parentOf(active().name);
+            selectedFolder = parentOf(active()!.name);
             render();
             save();
         },
-        update(fileId, content, expected) {
+        update(fileId: string, content: string, expected: string) {
             const file = state.files.find((item) => item.id === fileId);
             if (storageBlocked || !file || file.content !== expected)
                 return false;
@@ -1367,12 +1420,12 @@
             $("filename-title").textContent = "New HTML page";
         },
         updatePage(
-            fileId,
-            content,
-            expected,
-            cssName,
-            cssContent,
-            expectedCSS,
+            fileId: string,
+            content: string,
+            expected: string,
+            cssName: string,
+            cssContent: string,
+            expectedCSS: string,
         ) {
             const file = state.files.find((item) => item.id === fileId),
                 css = state.files.find((item) => item.name === cssName);
@@ -1392,7 +1445,7 @@
             )
                 return false;
             if (state.activeId !== fileId) this.select(fileId);
-            const history = histories.get(fileId);
+            const history = histories.get(fileId)!;
             history.entries[history.index].paired = {
                 name: cssName,
                 content: css?.content ?? "",
@@ -1448,4 +1501,5 @@
         },
     };
     render();
+    return api;
 })();

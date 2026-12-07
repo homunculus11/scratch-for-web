@@ -1,0 +1,23 @@
+{
+    "name": "scratch-for-web",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite --config config/vite.config.ts",
+        "typecheck": "tsc --project config/tsconfig.json",
+        "build": "pnpm typecheck && vite build --config config/vite.config.ts",
+        "preview": "vite preview --config config/vite.config.ts",
+        "format": "prettier --config config/.prettierrc.json --ignore-path .gitignore --ignore-path config/.prettierignore --write index.html src config tools README.md package.json"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "prettier": "^3.10.2",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1"
+    },
+    "packageManager": "pnpm@11.25.0",
+    "engines": {
+        "node": ">=22.12.0"
+    }
+}

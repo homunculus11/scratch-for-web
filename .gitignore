@@ -3,5 +3,10 @@
 
 # Agent-local scratch files, previews, checks, and disposable work notes.
 # codex-01 owns .agents/codex-01/ by convention, not an access control.
-# Shared instructions in agents/ (without the dot) remain versioned.
+# Includes local agent instructions; tracked project guidance is in README.
 /.agents/
+
+# Installed development dependencies and compiled website output.
+/node_modules/
+/.pnpm-store/
+/dist/
