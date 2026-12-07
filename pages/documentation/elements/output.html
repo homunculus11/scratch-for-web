@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -126,13 +136,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>for</code></td>
-                            <td>Space-separated ids of the contributing controls.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-name">
                             <td class="doc-attr-name"><code>name</code></td>
-                            <td>Field name used in the submission.</td>
+                            <td>The element's name.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -145,12 +151,48 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Phrasing content.</li>
                     <li
-                        ><strong>Notes:</strong> The element is a polite live region in most
-                        browsers, so script should update it in place rather than replacing it.</li
+                        >The element is a polite live region in most browsers, so script should
+                        update it in place rather than replacing it.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, listed, labelable, resettable
+                                form-associated element, palpable content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>status</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLOutputElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

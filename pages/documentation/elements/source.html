@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -128,21 +138,42 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of the resource.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-type">
                             <td class="doc-attr-name"><code>type</code></td>
-                            <td>MIME type, used to skip unsupported formats.</td>
+                            <td
+                                >Specifies the MIME media type of the image or other media type,
+                                optionally including a codecs parameter.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td>Specifies the URL of the media resource.</td>
+                        </tr>
+                        <tr id="attr-srcset">
                             <td class="doc-attr-name"><code>srcset</code></td>
-                            <td>Candidate images, for picture.</td>
+                            <td
+                                >Specifies a comma-separated list of one or more image URLs and
+                                their descriptors.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-sizes">
+                            <td class="doc-attr-name"><code>sizes</code></td>
+                            <td
+                                >Specifies a list of source sizes that describe the final rendered
+                                width of the image.</td
+                            >
+                        </tr>
+                        <tr id="attr-media">
                             <td class="doc-attr-name"><code>media</code></td>
-                            <td>Media query that gates this source.</td>
+                            <td>Specifies the media query for the resource's intended media.</td>
+                        </tr>
+                        <tr id="attr-height">
+                            <td class="doc-attr-name"><code>height</code></td>
+                            <td>Specifies the intrinsic height of the image in pixels.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"><code>width</code></td>
+                            <td>Specifies the intrinsic width of the image in pixels.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -155,13 +186,49 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> The browser takes the first source it can use, so
-                        order from most to least preferred. In <code>picture</code> it must precede
-                        the <code>img</code>.</li
+                        >The browser takes the first source it can use, so order from most to least
+                        preferred. In <code>picture</code> it must precede the <code>img</code>.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >A media element—audio or video—and it must be placed before any
+                                flow content or track element. A picture element, and it must be
+                                placed before the img element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLSourceElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

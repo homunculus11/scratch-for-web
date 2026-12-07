@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -123,29 +133,115 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>href</code></td>
-                            <td>URL of the linked resource.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>rel</code></td>
-                            <td>Relationship type, such as stylesheet or icon.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>media</code></td>
-                            <td>Media query that gates when the resource applies.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td>MIME type of the linked resource.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-as">
                             <td class="doc-attr-name"><code>as</code></td>
-                            <td>Destination type for preload.</td>
+                            <td
+                                >This attribute is required when rel=&quot;preload&quot; has been
+                                set on the element, optional when rel=&quot;modulepreload&quot; has
+                                been set, and otherwise should not be used.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>crossorigin</code></td>
-                            <td>CORS mode for the fetch.</td>
+                        <tr id="attr-blocking">
+                            <td class="doc-attr-name"><code>blocking</code></td>
+                            <td
+                                >This attribute explicitly indicates that certain operations should
+                                be blocked until specific conditions are met.</td
+                            >
+                        </tr>
+                        <tr id="attr-disabled">
+                            <td class="doc-attr-name"><code>disabled</code></td>
+                            <td
+                                >For rel=&quot;stylesheet&quot; only, the disabled Boolean attribute
+                                indicates whether the described stylesheet should be loaded and
+                                applied to the document.</td
+                            >
+                        </tr>
+                        <tr id="attr-href">
+                            <td class="doc-attr-name"><code>href</code></td>
+                            <td>This attribute specifies the URL of the linked resource.</td>
+                        </tr>
+                        <tr id="attr-hreflang">
+                            <td class="doc-attr-name"><code>hreflang</code></td>
+                            <td>This attribute indicates the language of the linked resource.</td>
+                        </tr>
+                        <tr id="attr-imagesizes">
+                            <td class="doc-attr-name"><code>imagesizes</code></td>
+                            <td
+                                >For rel=&quot;preload&quot; and as=&quot;image&quot; only, the
+                                imagesizes attribute has similar syntax and semantics as the sizes
+                                attribute that indicates to preload the appropriate resource used by
+                                an img element with corresponding…</td
+                            >
+                        </tr>
+                        <tr id="attr-imagesrcset">
+                            <td class="doc-attr-name"><code>imagesrcset</code></td>
+                            <td
+                                >For rel=&quot;preload&quot; and as=&quot;image&quot; only, the
+                                imagesrcset attribute has similar syntax and semantics as the srcset
+                                attribute that indicates to preload the appropriate resource used by
+                                an img element with corresponding…</td
+                            >
+                        </tr>
+                        <tr id="attr-media">
+                            <td class="doc-attr-name"><code>media</code></td>
+                            <td
+                                >This attribute specifies the media that the linked resource applies
+                                to.</td
+                            >
+                        </tr>
+                        <tr id="attr-referrerpolicy">
+                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                            <td
+                                >A string indicating which referrer to use when fetching the
+                                resource.</td
+                            >
+                        </tr>
+                        <tr id="attr-sizes">
+                            <td class="doc-attr-name"><code>sizes</code></td>
+                            <td
+                                >This attribute defines the sizes of the icons for visual media
+                                contained in the resource.</td
+                            >
+                        </tr>
+                        <tr id="attr-title">
+                            <td class="doc-attr-name"><code>title</code></td>
+                            <td>The title attribute has special semantics on the element.</td>
+                        </tr>
+                        <tr id="attr-type">
+                            <td class="doc-attr-name"><code>type</code></td>
+                            <td
+                                >This attribute is used to define the type of the content linked
+                                to.</td
+                            >
+                        </tr>
+                        <tr id="attr-target">
+                            <td class="doc-attr-name"><code>target</code></td>
+                            <td
+                                >Defines the frame or window name that has the defined linking
+                                relationship or that will show the rendering of any linked
+                                resource.</td
+                            >
+                        </tr>
+                        <tr id="attr-charset">
+                            <td class="doc-attr-name"
+                                ><code>charset</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >This attribute defines the character encoding of the linked
+                                resource.</td
+                            >
+                        </tr>
+                        <tr id="attr-rev">
+                            <td class="doc-attr-name"
+                                ><code>rev</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >The value of this attribute shows the relationship of the current
+                                document to the linked document, as defined by the href
+                                attribute.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -159,13 +255,25 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> A <code>rel</code> value that browsers do not
-                        recognise is ignored, so the element degrades quietly.
-                        <code>stylesheet</code> links block rendering.</li
+                        >A <code>rel</code> value that browsers do not recognise is ignored, so the
+                        element degrades quietly. <code>stylesheet</code> links block rendering.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>link with href attribute</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

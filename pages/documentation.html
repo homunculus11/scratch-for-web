@@ -52,6 +52,21 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form
+                    class="docs-search"
+                    action="documentation/search.html"
+                    method="get"
+                    role="search"
+                >
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -140,97 +155,274 @@
                     you may still meet in old markup.
                 </p>
                 <p class="docs-meta">
-                    116 elements in 11 categories · written for this project from the WHATWG HTML
-                    Living Standard
+                    116 elements in 11 categories · adapted from MDN Web Docs and the WHATWG HTML
+                    Living Standard · CC BY-SA 4.0
                 </p>
 
                 <h2>Element categories</h2>
                 <ul class="docs-cards">
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-root">
-                            <strong>Root and metadata</strong>
-                            <span>The document skeleton and the metadata that never renders.</span>
-                            <small>8 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-root"
+                                >Root and metadata</a
+                            ></h3
+                        >
+                        <p>The document skeleton and the metadata that never renders.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/html.html">&lt;html&gt;</a></li
+                            ><li><a href="documentation/elements/head.html">&lt;head&gt;</a></li
+                            ><li><a href="documentation/elements/title.html">&lt;title&gt;</a></li
+                            ><li><a href="documentation/elements/base.html">&lt;base&gt;</a></li
+                            ><li><a href="documentation/elements/link.html">&lt;link&gt;</a></li
+                            ><li><a href="documentation/elements/meta.html">&lt;meta&gt;</a></li
+                            ><li><a href="documentation/elements/style.html">&lt;style&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/body.html">&lt;body&gt;</a></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">8 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-sectioning">
-                            <strong>Sectioning</strong>
-                            <span
-                                >Elements that carve the document into parts and give it an
-                                outline.</span
-                            >
-                            <small>16 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-sectioning"
+                                >Sectioning</a
+                            ></h3
+                        >
+                        <p>Elements that carve the document into parts and give it an outline.</p>
+                        <ul class="docs-card-elements"
+                            ><li
+                                ><a href="documentation/elements/address.html"
+                                    >&lt;address&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/article.html"
+                                    >&lt;article&gt;</a
+                                ></li
+                            ><li><a href="documentation/elements/aside.html">&lt;aside&gt;</a></li
+                            ><li><a href="documentation/elements/footer.html">&lt;footer&gt;</a></li
+                            ><li><a href="documentation/elements/header.html">&lt;header&gt;</a></li
+                            ><li><a href="documentation/elements/hgroup.html">&lt;hgroup&gt;</a></li
+                            ><li><a href="documentation/elements/main.html">&lt;main&gt;</a></li
+                            ><li><a href="documentation/elements/nav.html">&lt;nav&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/index.html#elements-sectioning"
+                                    >+8 more</a
+                                ></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">16 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-grouping">
-                            <strong>Grouping</strong>
-                            <span>Blocks that collect prose, lists, and figures.</span>
-                            <small>14 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-grouping"
+                                >Grouping</a
+                            ></h3
+                        >
+                        <p>Blocks that collect prose, lists, and figures.</p>
+                        <ul class="docs-card-elements"
+                            ><li
+                                ><a href="documentation/elements/blockquote.html"
+                                    >&lt;blockquote&gt;</a
+                                ></li
+                            ><li><a href="documentation/elements/div.html">&lt;div&gt;</a></li
+                            ><li><a href="documentation/elements/dl.html">&lt;dl&gt;</a></li
+                            ><li><a href="documentation/elements/dt.html">&lt;dt&gt;</a></li
+                            ><li><a href="documentation/elements/dd.html">&lt;dd&gt;</a></li
+                            ><li><a href="documentation/elements/figure.html">&lt;figure&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/figcaption.html"
+                                    >&lt;figcaption&gt;</a
+                                ></li
+                            ><li><a href="documentation/elements/hr.html">&lt;hr&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/index.html#elements-grouping"
+                                    >+6 more</a
+                                ></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">14 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-text">
-                            <strong>Text-level semantics</strong>
-                            <span>Inline elements that describe the meaning of a run of text.</span>
-                            <small>29 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-text"
+                                >Text-level semantics</a
+                            ></h3
+                        >
+                        <p>Inline elements that describe the meaning of a run of text.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/a.html">&lt;a&gt;</a></li
+                            ><li><a href="documentation/elements/abbr.html">&lt;abbr&gt;</a></li
+                            ><li><a href="documentation/elements/b.html">&lt;b&gt;</a></li
+                            ><li><a href="documentation/elements/bdi.html">&lt;bdi&gt;</a></li
+                            ><li><a href="documentation/elements/bdo.html">&lt;bdo&gt;</a></li
+                            ><li><a href="documentation/elements/br.html">&lt;br&gt;</a></li
+                            ><li><a href="documentation/elements/cite.html">&lt;cite&gt;</a></li
+                            ><li><a href="documentation/elements/code.html">&lt;code&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/index.html#elements-text"
+                                    >+21 more</a
+                                ></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">29 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-embedded">
-                            <strong>Embedded content</strong>
-                            <span>Images, media, frames, and other external resources.</span>
-                            <small>14 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-embedded"
+                                >Embedded content</a
+                            ></h3
+                        >
+                        <p>Images, media, frames, and other external resources.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/area.html">&lt;area&gt;</a></li
+                            ><li><a href="documentation/elements/audio.html">&lt;audio&gt;</a></li
+                            ><li><a href="documentation/elements/canvas.html">&lt;canvas&gt;</a></li
+                            ><li><a href="documentation/elements/embed.html">&lt;embed&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/fencedframe.html"
+                                    >&lt;fencedframe&gt;</a
+                                ></li
+                            ><li><a href="documentation/elements/iframe.html">&lt;iframe&gt;</a></li
+                            ><li><a href="documentation/elements/img.html">&lt;img&gt;</a></li
+                            ><li><a href="documentation/elements/map.html">&lt;map&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/index.html#elements-embedded"
+                                    >+6 more</a
+                                ></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">14 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-scripting">
-                            <strong>Scripting</strong>
-                            <span>Script, fallbacks, templates, and shadow-tree slots.</span>
-                            <small>4 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-scripting"
+                                >Scripting</a
+                            ></h3
+                        >
+                        <p>Script, fallbacks, templates, and shadow-tree slots.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/script.html">&lt;script&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/noscript.html"
+                                    >&lt;noscript&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/template.html"
+                                    >&lt;template&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/slot.html">&lt;slot&gt;</a></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">4 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-edits">
-                            <strong>Edits</strong>
-                            <span
-                                >Insertions and deletions that carry their own change
-                                metadata.</span
-                            >
-                            <small>2 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-edits"
+                                >Edits</a
+                            ></h3
+                        >
+                        <p>Insertions and deletions that carry their own change metadata.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/del.html">&lt;del&gt;</a></li
+                            ><li><a href="documentation/elements/ins.html">&lt;ins&gt;</a></li></ul
+                        >
+                        <p class="docs-card-count">2 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-tables">
-                            <strong>Tables</strong>
-                            <span
-                                >Tabular data and the rows, cells, and column groups it is built
-                                from.</span
-                            >
-                            <small>10 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-tables"
+                                >Tables</a
+                            ></h3
+                        >
+                        <p>Tabular data and the rows, cells, and column groups it is built from.</p>
+                        <ul class="docs-card-elements"
+                            ><li
+                                ><a href="documentation/elements/caption.html"
+                                    >&lt;caption&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/colgroup.html"
+                                    >&lt;colgroup&gt;</a
+                                ></li
+                            ><li><a href="documentation/elements/col.html">&lt;col&gt;</a></li
+                            ><li><a href="documentation/elements/table.html">&lt;table&gt;</a></li
+                            ><li><a href="documentation/elements/thead.html">&lt;thead&gt;</a></li
+                            ><li><a href="documentation/elements/tbody.html">&lt;tbody&gt;</a></li
+                            ><li><a href="documentation/elements/tfoot.html">&lt;tfoot&gt;</a></li
+                            ><li><a href="documentation/elements/tr.html">&lt;tr&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/index.html#elements-tables"
+                                    >+2 more</a
+                                ></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">10 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-forms">
-                            <strong>Forms</strong>
-                            <span>Controls that collect input and submit it.</span>
-                            <small>14 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-forms"
+                                >Forms</a
+                            ></h3
+                        >
+                        <p>Controls that collect input and submit it.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/form.html">&lt;form&gt;</a></li
+                            ><li><a href="documentation/elements/label.html">&lt;label&gt;</a></li
+                            ><li><a href="documentation/elements/input.html">&lt;input&gt;</a></li
+                            ><li><a href="documentation/elements/button.html">&lt;button&gt;</a></li
+                            ><li><a href="documentation/elements/select.html">&lt;select&gt;</a></li
+                            ><li><a href="documentation/elements/option.html">&lt;option&gt;</a></li
+                            ><li
+                                ><a href="documentation/elements/optgroup.html"
+                                    >&lt;optgroup&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/datalist.html"
+                                    >&lt;datalist&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/index.html#elements-forms"
+                                    >+6 more</a
+                                ></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">14 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-interactive">
-                            <strong>Interactive elements</strong>
-                            <span>Widgets whose behaviour the browser implements.</span>
-                            <small>3 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-interactive"
+                                >Interactive elements</a
+                            ></h3
+                        >
+                        <p>Widgets whose behaviour the browser implements.</p>
+                        <ul class="docs-card-elements"
+                            ><li
+                                ><a href="documentation/elements/details.html"
+                                    >&lt;details&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/summary.html"
+                                    >&lt;summary&gt;</a
+                                ></li
+                            ><li
+                                ><a href="documentation/elements/dialog.html">&lt;dialog&gt;</a></li
+                            ></ul
+                        >
+                        <p class="docs-card-count">3 elements</p>
                     </li>
                     <li class="docs-card">
-                        <a href="documentation/elements/index.html#elements-foreign">
-                            <strong>Math and SVG</strong>
-                            <span>Roots for embedded MathML and SVG markup.</span>
-                            <small>2 elements</small>
-                        </a>
+                        <h3
+                            ><a href="documentation/elements/index.html#elements-foreign"
+                                >Math and SVG</a
+                            ></h3
+                        >
+                        <p>Roots for embedded MathML and SVG markup.</p>
+                        <ul class="docs-card-elements"
+                            ><li><a href="documentation/elements/math.html">&lt;math&gt;</a></li
+                            ><li><a href="documentation/elements/svg.html">&lt;svg&gt;</a></li></ul
+                        >
+                        <p class="docs-card-count">2 elements</p>
                     </li>
                 </ul>
 
@@ -243,7 +435,7 @@
                     >
                     <li
                         ><a href="documentation/global-attributes.html">Global attributes</a> — the
-                        29 attributes valid everywhere</li
+                        40 attributes valid everywhere</li
                     >
                     <li
                         ><a href="documentation/content-categories.html">Content categories</a> —
@@ -252,6 +444,10 @@
                     <li
                         ><a href="documentation/input-types.html">Input types</a> — the 22
                         behaviours of <code>&lt;input&gt;</code></li
+                    >
+                    <li
+                        ><a href="documentation/search.html">Search the reference</a> — elements,
+                        attributes, and input types</li
                     >
                     <li
                         ><a href="documentation/obsolete.html">Obsolete elements</a> — removed from

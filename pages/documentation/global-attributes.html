@@ -52,6 +52,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -100,7 +110,7 @@
                     no other attributes. Each element page lists only its own attributes.</p
                 >
                 <p class="docs-meta"
-                    >29 attributes · plus <code>data-*</code> and <code>aria-*</code></p
+                    >40 attributes · plus <code>data-*</code> and <code>aria-*</code></p
                 >
                 <table class="doc-table">
                     <thead>
@@ -110,150 +120,315 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="global-accesskey">
                             <td class="doc-attr-name"><code>accesskey</code></td>
-                            <td>Keyboard shortcut hint that activates or focuses the element.</td>
+                            <td
+                                >The accesskey global attribute provides a hint for generating a
+                                keyboard shortcut for the current element.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-autocapitalize">
                             <td class="doc-attr-name"><code>autocapitalize</code></td>
                             <td
-                                >Whether and how text input is capitalised automatically: none,
-                                sentences, words, characters.</td
+                                >The autocapitalize global attribute is an enumerated attribute that
+                                controls whether inputted text is automatically capitalized and, if
+                                so, in what manner.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-autofocus">
                             <td class="doc-attr-name"><code>autofocus</code></td>
-                            <td>Focuses the element on load, or when a dialog opens.</td>
+                            <td
+                                >The autofocus global attribute is a Boolean attribute indicating
+                                whether the element should be focused on page load or, if it is
+                                nested inside a dialog or popover element, when the or popover is
+                                shown.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-class">
                             <td class="doc-attr-name"><code>class</code></td>
-                            <td>Space-separated tokens used by CSS and script.</td>
+                            <td
+                                >The class global attribute is a list of the classes of the element,
+                                separated by ASCII whitespace.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-contenteditable">
                             <td class="doc-attr-name"><code>contenteditable</code></td>
-                            <td>Makes the element's content user-editable.</td>
+                            <td
+                                >The contenteditable global attribute is an enumerated attribute
+                                indicating if the element should be editable by the user.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-dir">
                             <td class="doc-attr-name"><code>dir</code></td>
-                            <td>Text direction: ltr, rtl, or auto.</td>
+                            <td
+                                >The dir global attribute is an enumerated attribute that sets the
+                                element's base text direction and directionally isolates its
+                                contents from surrounding text.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-draggable">
                             <td class="doc-attr-name"><code>draggable</code></td>
-                            <td>Whether the element can be dragged with the pointer.</td>
+                            <td
+                                >The draggable global attribute is an enumerated attribute that
+                                indicates whether the element can be dragged, either with native
+                                browser behavior or the HTML Drag and Drop API.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-enterkeyhint">
                             <td class="doc-attr-name"><code>enterkeyhint</code></td>
-                            <td>Action label for the Enter key on virtual keyboards.</td>
+                            <td
+                                >The enterkeyhint global attribute is an enumerated attribute
+                                defining what action label (or icon) to present for the enter key on
+                                virtual keyboards.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-exportparts">
                             <td class="doc-attr-name"><code>exportparts</code></td>
-                            <td>Exposes named shadow parts to the outer tree.</td>
+                            <td
+                                >The exportparts global attribute allows you to select and style
+                                elements existing in nested shadow tree, by exporting their part
+                                names.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-hidden">
                             <td class="doc-attr-name"><code>hidden</code></td>
-                            <td>Removes the element from rendering and the accessibility tree.</td>
+                            <td
+                                >The hidden global attribute is an enumerated attribute indicating
+                                that the browser should not render the contents of the element.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-id">
                             <td class="doc-attr-name"><code>id</code></td>
-                            <td>Unique identifier, also the target of #fragment links.</td>
+                            <td
+                                >The id global attribute defines an identifier (ID) that must be
+                                unique within the entire document.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-inert">
                             <td class="doc-attr-name"><code>inert</code></td>
-                            <td>Ignores the subtree for focus, input, and find-in-page.</td>
+                            <td
+                                >The inert global attribute is a Boolean attribute indicating that
+                                the element and all of its flat tree descendants become inert.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-inputmode">
                             <td class="doc-attr-name"><code>inputmode</code></td>
                             <td
-                                >Virtual keyboard type for editable content: numeric, email, url,
-                                and so on.</td
+                                >The inputmode global attribute is an enumerated attribute that
+                                hints at the type of data that might be entered by the user while
+                                editing the element or its contents.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-is">
                             <td class="doc-attr-name"><code>is</code></td>
-                            <td>Names a customised built-in element definition.</td>
+                            <td
+                                >&gt; [!NOTE] &gt; Safari does not plan to support customized
+                                built-in elements and browser vendors are exploring alternative
+                                solutions to customizing built-ins.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-itemscope">
                             <td class="doc-attr-name"><code>itemscope</code></td>
                             <td
-                                >Declares a microdata item; paired with itemtype, itemid, itemprop,
-                                and itemref.</td
+                                >A related attribute, itemtype, is used to specify the valid URL of
+                                a vocabulary (such as schema.org) that describes the item and its
+                                properties context.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-lang">
                             <td class="doc-attr-name"><code>lang</code></td>
                             <td
-                                >Language of the element's content and its inheritable
-                                attributes.</td
+                                >The lang global attribute helps define the language of an element:
+                                the language that non-editable elements are written in, or the
+                                language that the editable elements should be written in by the
+                                user.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-nonce">
                             <td class="doc-attr-name"><code>nonce</code></td>
                             <td
-                                >Cryptographic nonce that allows a script or style under a strict
-                                CSP.</td
+                                >The nonce global attribute is a content attribute defining a
+                                cryptographic Nonce (&quot;number used once&quot;) which can be used
+                                by Content Security Policy to determine whether or not a given fetch
+                                will be allowed to proceed…</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-part">
                             <td class="doc-attr-name"><code>part</code></td>
-                            <td>Names a shadow-tree part for external styling.</td>
+                            <td
+                                >The part global attribute contains a space-separated list of the
+                                part names of the element.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-popover">
                             <td class="doc-attr-name"><code>popover</code></td>
-                            <td>Declares the element as a popover: auto or manual.</td>
+                            <td
+                                >The popover global attribute is used to designate an element as a
+                                popover element.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-slot">
                             <td class="doc-attr-name"><code>slot</code></td>
-                            <td>Assigns the element to a named slot in its parent shadow tree.</td>
+                            <td
+                                >The slot global attribute assigns a slot in a shadow DOM shadow
+                                tree to an element: An element with a slot attribute is assigned to
+                                the slot created by the slot element whose name attribute's value
+                                matches that slot…</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-spellcheck">
                             <td class="doc-attr-name"><code>spellcheck</code></td>
-                            <td>Enables or disables spelling and grammar checking.</td>
+                            <td
+                                >The spellcheck global attribute is an enumerated attribute that
+                                defines whether the element may be checked for spelling errors.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-style">
                             <td class="doc-attr-name"><code>style</code></td>
-                            <td>Inline CSS declarations for the element.</td>
+                            <td
+                                >The style global attribute contains CSS styling declarations to be
+                                applied to the element.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-tabindex">
                             <td class="doc-attr-name"><code>tabindex</code></td>
                             <td
-                                >Position in the sequential focus order; negative values still allow
-                                scripted focus.</td
+                                >The tabindex global attribute allows developers to make HTML
+                                elements focusable, allow or prevent them from being sequentially
+                                focusable (usually with the Tab key, hence the name) and determine
+                                their relative ordering…</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-title">
                             <td class="doc-attr-name"><code>title</code></td>
                             <td
-                                >Advisory tooltip and fallback description; not a substitute for a
-                                label.</td
+                                >The title global attribute contains text representing advisory
+                                information related to the element it belongs to.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-translate">
                             <td class="doc-attr-name"><code>translate</code></td>
-                            <td>Whether translation tools may translate the content.</td>
+                            <td
+                                >The translate global attribute is an enumerated attribute that is
+                                used to specify whether an element's translatable attribute values
+                                and its Text node children should be translated when the page is
+                                localized, or…</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-writingsuggestions">
                             <td class="doc-attr-name"><code>writingsuggestions</code></td>
-                            <td>Whether writing suggestions appear for the element.</td>
+                            <td
+                                >The writingsuggestions global attribute is an enumerated attribute
+                                indicating if browser-provided writing suggestions should be enabled
+                                under the scope of the element or not.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="global-data">
                             <td class="doc-attr-name"><code>data-*</code></td>
                             <td
-                                >Custom data attributes with no browser meaning, read through
-                                element.dataset.</td
+                                >The data- global attributes form a class of attributes called
+                                custom data attributes, that allow proprietary information to be
+                                exchanged between the HTML and its DOM representation by
+                                scripts.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-role-aria">
                             <td class="doc-attr-name"><code>role , aria-*</code></td>
                             <td
                                 >ARIA semantics and states for assistive technology; prefer native
                                 elements first.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="global-on">
                             <td class="doc-attr-name"><code>on*</code></td>
                             <td
                                 >Event handler attributes such as onclick and onsubmit; keep
                                 behaviour in scripts.</td
+                            >
+                        </tr>
+                        <tr id="global-anchor">
+                            <td class="doc-attr-name"><code>anchor</code></td>
+                            <td
+                                >The anchor global attribute is used to associate a positioned
+                                element with an anchor element.</td
+                            >
+                        </tr>
+                        <tr id="global-autocorrect">
+                            <td class="doc-attr-name"><code>autocorrect</code></td>
+                            <td
+                                >The autocorrect global attribute is an enumerated attribute that
+                                controls whether autocorrection of editable text is enabled for
+                                spelling and/or punctuation errors.</td
+                            >
+                        </tr>
+                        <tr id="global-containertiming">
+                            <td class="doc-attr-name"><code>containertiming</code></td>
+                            <td
+                                >The containertiming global attribute marks an element as a
+                                container root, for which PerformanceContainerTiming entries can be
+                                observed by PerformanceObserver objects using the
+                                &quot;container&quot; type.</td
+                            >
+                        </tr>
+                        <tr id="global-containertimingignore">
+                            <td class="doc-attr-name"><code>containertimingignore</code></td>
+                            <td
+                                >The containertimingignore global attribute is a boolean attribute
+                                that excludes an element and its descendants from contributing to
+                                the timing of any ancestor element marked with containertiming.</td
+                            >
+                        </tr>
+                        <tr id="global-headingoffset">
+                            <td class="doc-attr-name"><code>headingoffset</code></td>
+                            <td
+                                >The headingoffset global attribute increases the computed heading
+                                level of the heading elements inside the element it is set on,
+                                without changing the elements used to write them.</td
+                            >
+                        </tr>
+                        <tr id="global-headingreset">
+                            <td class="doc-attr-name"><code>headingreset</code></td>
+                            <td
+                                >The headingreset global attribute stops the headingoffset values of
+                                ancestor elements from applying to the heading elements inside the
+                                element it is set on.</td
+                            >
+                        </tr>
+                        <tr id="global-itemid">
+                            <td class="doc-attr-name"><code>itemid</code></td>
+                            <td
+                                >The itemid global attribute provides microdata in the form of a
+                                unique, global identifier of an item.</td
+                            >
+                        </tr>
+                        <tr id="global-itemprop">
+                            <td class="doc-attr-name"><code>itemprop</code></td>
+                            <td
+                                >The itemprop global attribute is used to add properties to an
+                                item.</td
+                            >
+                        </tr>
+                        <tr id="global-itemref">
+                            <td class="doc-attr-name"><code>itemref</code></td>
+                            <td
+                                >Properties that are not descendants of an element with the
+                                itemscope attribute can be associated with an item using the global
+                                attribute itemref.</td
+                            >
+                        </tr>
+                        <tr id="global-itemtype">
+                            <td class="doc-attr-name"><code>itemtype</code></td>
+                            <td
+                                >The global attribute itemtype specifies the URL of the vocabulary
+                                that will be used to define itemprop 's (item properties) in the
+                                data structure.</td
+                            >
+                        </tr>
+                        <tr id="global-virtualkeyboardpolicy">
+                            <td class="doc-attr-name"><code>virtualkeyboardpolicy</code></td>
+                            <td
+                                >The virtualkeyboardpolicy global attribute is an enumerated
+                                attribute.</td
                             >
                         </tr>
                     </tbody>

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -149,15 +159,53 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Phrasing content, with rt and rp
-                        annotations.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Without ruby support the
-                        <code>rp</code> parentheses keep the reading readable; modern browsers
-                        ignore them.</li
+                        >Without ruby support the <code>rp</code> parentheses keep the reading
+                        readable; modern browsers ignore them.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, phrasing content, palpable content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >One or more groups, each consisting of two parts: The base text,
+                                which is either: Phrasing content, but with no &lt;ruby&gt; elements
+                                and with no &lt;ruby&gt; element descendants, or A single
+                                &lt;ruby&gt; element that itself has no &lt;ruby&gt; element
+                                descendants. The annotations for the base text, which is either: One
+                                or more rt elements, or An rp element followed by one or more rt
+                                elements, each of which is itself followed by an rp element (that
+                                is, rp, rt, rp, rt,..., rp ).</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

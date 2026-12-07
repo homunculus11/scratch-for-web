@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -112,10 +122,26 @@
                 <pre class="doc-code"><code>&lt;caption&gt;…&lt;/caption&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes.html">global attributes</a> still apply.</p
-                >
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Specifies on which side of the table the caption should be
+                                displayed.</td
+                            >
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;table&gt;
@@ -127,12 +153,48 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Flow content, but no table descendants.</li>
                     <li
-                        ><strong>Notes:</strong> It must be the first child of <code>table</code>. A
-                        caption is the shortest path to a table that makes sense out of context.</li
+                        >It must be the first child of <code>table</code>. A caption is the shortest
+                        path to a table that makes sense out of context.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The end tag can be omitted if the element is not immediately
+                                followed by ASCII whitespace or a comment.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>caption</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>A table element, as its first descendant.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTableCaptionElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

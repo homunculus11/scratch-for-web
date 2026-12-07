@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -136,15 +146,48 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Zero or more source elements followed by
-                        exactly one img.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> The <code>img</code> is mandatory: it supplies the
-                        fallback, the alternative text, and the layout box. Art direction belongs
-                        here; density switching alone fits in <code>srcset</code>.</li
+                        >The <code>img</code> is mandatory: it supplies the fallback, the
+                        alternative text, and the layout box. Art direction belongs here; density
+                        switching alone fits in <code>srcset</code>.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, phrasing content, embedded content</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Zero or more source elements, followed by one img element,
+                                optionally intermixed with script-supporting elements.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that allows embedded content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLPictureElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

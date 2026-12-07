@@ -51,6 +51,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -122,9 +132,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-value">
                             <td class="doc-attr-name"><code>value</code></td>
-                            <td>Ordinal number for this item in an ordered list.</td>
+                            <td
+                                >This integer attribute indicates the current ordinal value of the
+                                list item as defined by the ol element.</td
+                            >
+                        </tr>
+                        <tr id="attr-type">
+                            <td class="doc-attr-name"><code>type</code></td>
+                            <td
+                                >This character attribute indicates the numbering type: a: lowercase
+                                letters A: uppercase letters i: lowercase Roman numerals I:
+                                uppercase Roman numerals 1: numbers This type overrides the one used
+                                by its parent ol…</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -137,16 +159,55 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Flow content.</li>
                     <li
-                        ><strong>Tag omission:</strong> The end tag may be omitted when the next
-                        element is an li or the list ends.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> In an ordered list, <code>value</code> renumbers
-                        this item and every item after it.</li
+                        >In an ordered list, <code>value</code> renumbers this item and every item
+                        after it.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The end tag can be omitted if the list item is immediately followed
+                                by another &lt;li&gt; element, or if there is no more content in its
+                                parent element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>listitem when child of an ol, ul or menu</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >An ul, ol, or menu element. Though not a conforming usage, the
+                                obsolete dir can also be a parent.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td
+                                >menuitem, menuitemcheckbox, menuitemradio, option, none,
+                                presentation, radio, separator, tab, treeitem</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLLIElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -129,17 +139,35 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-compact">
+                            <td class="doc-attr-name"
+                                ><code>compact</code
+                                ><span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >This Boolean attribute hints that the list should be rendered in a
+                                compact style.</td
+                            >
+                        </tr>
+                        <tr id="attr-reversed">
                             <td class="doc-attr-name"><code>reversed</code></td>
-                            <td>Number the items in descending order.</td>
+                            <td
+                                >This Boolean attribute specifies that the list's items are in
+                                reverse order.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-start">
                             <td class="doc-attr-name"><code>start</code></td>
-                            <td>Number of the first item.</td>
+                            <td>An integer to start counting from for the list items.</td>
                         </tr>
-                        <tr>
+                        <tr id="attr-type">
                             <td class="doc-attr-name"><code>type</code></td>
-                            <td>Marker style: 1, a, A, i, or I.</td>
+                            <td
+                                >Sets the numbering type: a for lowercase letters A for uppercase
+                                letters i for lowercase Roman numerals I for uppercase Roman
+                                numerals 1 for numbers (default) The specified type is used for the
+                                entire list unless a…</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -153,15 +181,50 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Zero or more li elements and
-                        script-supporting elements.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Renumbering with <code>start</code> hides the real
-                        count from nobody, but keep the visible numbering consistent with the
-                        content.</li
+                        >Renumbering with <code>start</code> hides the real count from nobody, but
+                        keep the visible numbering consistent with the content.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, and if the &amp; x3C;ol&gt; element's children
+                                include at least one li element, palpable content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Zero or more, script and template elements.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>list</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td
+                                >directory, group, listbox, menu, menubar, none, presentation,
+                                radiogroup, tablist, toolbar, tree</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLOListElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

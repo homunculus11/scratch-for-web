@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -119,21 +129,102 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>scope</code></td>
-                            <td>Which cells this header labels: row, col, rowgroup, colgroup.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>colspan</code></td>
-                            <td>Number of columns the cell spans.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>rowspan</code></td>
-                            <td>Number of rows the cell spans.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-abbr">
                             <td class="doc-attr-name"><code>abbr</code></td>
-                            <td>Short form for the header, read instead of the full text.</td>
+                            <td
+                                >A short, abbreviated description of the header cell's content
+                                provided as an alternative label to use for the header cell when
+                                referencing the cell in other contexts.</td
+                            >
+                        </tr>
+                        <tr id="attr-colspan">
+                            <td class="doc-attr-name"><code>colspan</code></td>
+                            <td
+                                >A non-negative integer value indicating how many columns the header
+                                cell spans or extends.</td
+                            >
+                        </tr>
+                        <tr id="attr-headers">
+                            <td class="doc-attr-name"><code>headers</code></td>
+                            <td
+                                >A list of space-separated strings corresponding to the id
+                                attributes of the elements that provide the headers for this header
+                                cell.</td
+                            >
+                        </tr>
+                        <tr id="attr-rowspan">
+                            <td class="doc-attr-name"><code>rowspan</code></td>
+                            <td
+                                >A non-negative integer value indicating how many rows the header
+                                cell spans or extends.</td
+                            >
+                        </tr>
+                        <tr id="attr-scope">
+                            <td class="doc-attr-name"><code>scope</code></td>
+                            <td
+                                >Defines the cells that the header (defined in the ) element relates
+                                to.</td
+                            >
+                        </tr>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the horizontal alignment of the header cell.</td>
+                        </tr>
+                        <tr id="attr-axis">
+                            <td class="doc-attr-name"
+                                ><code>axis</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Contains a list of space-separated strings, each corresponding to
+                                the id attribute of a group of cells that the header cell applies
+                                to.</td
+                            >
+                        </tr>
+                        <tr id="attr-bgcolor">
+                            <td class="doc-attr-name"
+                                ><code>bgcolor</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines the background color of the header cell.</td>
+                        </tr>
+                        <tr id="attr-char">
+                            <td class="doc-attr-name"
+                                ><code>char</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-charoff">
+                            <td class="doc-attr-name"
+                                ><code>charoff</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-height">
+                            <td class="doc-attr-name"
+                                ><code>height</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines a recommended header cell height.</td>
+                        </tr>
+                        <tr id="attr-valign">
+                            <td class="doc-attr-name"
+                                ><code>valign</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the vertical alignment of the header cell.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"
+                                ><code>width</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines a recommended header cell width.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -147,18 +238,51 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Flow content, but no header, footer, or
-                        sectioning content.</li
-                    >
-                    <li
-                        ><strong>Tag omission:</strong> The end tag may be omitted when followed by
-                        td or th.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Use <code>scope</code> rather than guessing: it is
-                        what lets assistive technology announce the right header with each cell.</li
+                        >Use <code>scope</code> rather than guessing: it is what lets assistive
+                        technology announce the right header with each cell.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Flow content, but with no header, footer, sectioning content, or
+                                heading content descendants.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag is mandatory. The end tag may be omitted, if it is
+                                immediately followed by a &lt;th&gt; or td element or if there are
+                                no more data in its parent element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>columnheader or rowheader</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>A tr element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTableCellElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

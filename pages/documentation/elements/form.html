@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -125,25 +135,56 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-accept">
+                            <td class="doc-attr-name"
+                                ><code>accept</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Comma-separated content types the server accepts.</td>
+                        </tr>
+                        <tr id="attr-accept-charset">
+                            <td class="doc-attr-name"><code>accept-charset</code></td>
+                            <td>The character encoding accepted by the server.</td>
+                        </tr>
+                        <tr id="attr-autocapitalize">
+                            <td class="doc-attr-name"><code>autocapitalize</code></td>
+                            <td
+                                >Controls whether inputted text is automatically capitalized and, if
+                                so, in what manner.</td
+                            >
+                        </tr>
+                        <tr id="attr-name">
+                            <td class="doc-attr-name"><code>name</code></td>
+                            <td>The name of the form.</td>
+                        </tr>
+                        <tr id="attr-action">
                             <td class="doc-attr-name"><code>action</code></td>
-                            <td>URL that processes the submission.</td>
+                            <td>The URL that processes the form submission.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>method</code></td>
-                            <td>HTTP method: get or post.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-enctype">
                             <td class="doc-attr-name"><code>enctype</code></td>
-                            <td>Encoding for post submissions, such as multipart/form-data.</td>
+                            <td
+                                >If the value of the method attribute is post, enctype is the MIME
+                                type of the form submission.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-method">
+                            <td class="doc-attr-name"><code>method</code></td>
+                            <td>The HTTP method to submit the form with.</td>
+                        </tr>
+                        <tr id="attr-novalidate">
                             <td class="doc-attr-name"><code>novalidate</code></td>
-                            <td>Skip constraint validation on submit.</td>
+                            <td
+                                >This Boolean attribute indicates that the form shouldn't be
+                                validated when submitted.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>autocomplete</code></td>
-                            <td>Whether the browser may autofill the form.</td>
+                        <tr id="attr-target">
+                            <td class="doc-attr-name"><code>target</code></td>
+                            <td
+                                >Indicates where to display the response after submitting the
+                                form.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -159,13 +200,45 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Flow content, but no form descendants.</li>
                     <li
-                        ><strong>Notes:</strong> Sending a form navigates the page. Script usually
-                        intercepts the submit event instead, but keep <code>action</code> meaningful
-                        as a fallback.</li
+                        >Sending a form navigates the page. Script usually intercepts the submit
+                        event instead, but keep <code>action</code> meaningful as a fallback.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, palpable content</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Flow content, but not containing &amp; x3C;form&gt; elements</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>form</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts flow content</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>search, none or presentation</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLFormElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

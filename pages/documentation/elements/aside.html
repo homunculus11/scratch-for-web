@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -138,15 +148,51 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Flow content, with no heading
-                        restriction.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> If the material is central to the page, it belongs
-                        in <code>main</code>, not here. An aside inside an article describes that
-                        article.</li
+                        >If the material is central to the page, it belongs in <code>main</code>,
+                        not here. An aside inside an article describes that article.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, sectioning content, palpable content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td
+                                >complementary, or generic when it has no accessible name and is
+                                nested in sectioning content</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >Any element that accepts flow content. Note that an &amp;
+                                x3C;aside&gt; element must not be a descendant of an address
+                                element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>feed, none, note, presentation, region, search</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -114,10 +124,86 @@
                 <pre class="doc-code"><code>&lt;body&gt;…&lt;/body&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes.html">global attributes</a> still apply.</p
-                >
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="attr-alink">
+                            <td class="doc-attr-name"
+                                ><code>alink</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Color of text for hyperlinks when selected.</td>
+                        </tr>
+                        <tr id="attr-background">
+                            <td class="doc-attr-name"
+                                ><code>background</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>URI of an image to use as a background.</td>
+                        </tr>
+                        <tr id="attr-bgcolor">
+                            <td class="doc-attr-name"
+                                ><code>bgcolor</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Background color for the document.</td>
+                        </tr>
+                        <tr id="attr-bottommargin">
+                            <td class="doc-attr-name"
+                                ><code>bottommargin</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Ignored.</td>
+                        </tr>
+                        <tr id="attr-leftmargin">
+                            <td class="doc-attr-name"
+                                ><code>leftmargin</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>The margin of the left and right of the body.</td>
+                        </tr>
+                        <tr id="attr-link">
+                            <td class="doc-attr-name"
+                                ><code>link</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Color of text for unvisited hypertext links.</td>
+                        </tr>
+                        <tr id="attr-rightmargin">
+                            <td class="doc-attr-name"
+                                ><code>rightmargin</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Ignored.</td>
+                        </tr>
+                        <tr id="attr-text">
+                            <td class="doc-attr-name"
+                                ><code>text</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Foreground color of text.</td>
+                        </tr>
+                        <tr id="attr-topmargin">
+                            <td class="doc-attr-name"
+                                ><code>topmargin</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>The margin of the top and bottom of the body.</td>
+                        </tr>
+                        <tr id="attr-vlink">
+                            <td class="doc-attr-name"
+                                ><code>vlink</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Color of text for visited hypertext links.</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;body&gt;
@@ -127,17 +213,55 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Flow content.</li>
                     <li
-                        ><strong>Tag omission:</strong> Both tags may be omitted when the head ends
-                        or the document ends.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Event handler attributes such as
-                        <code>onload</code> are allowed here; modern code registers listeners in
-                        script instead.</li
+                        >Event handler attributes such as <code>onload</code> are allowed here;
+                        modern code registers listeners in script instead.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag may be omitted if the element is empty, or if the
+                                first thing inside it is not ASCII whitespace or a comment, except
+                                if the first thing inside it is a meta, noscript, link, script,
+                                style, or template element. The end tag may be omitted if the &amp;
+                                x3C;body&gt; element is not immediately followed by a comment.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>generic</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>It must be the second element of an html element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td
+                                >HTMLBodyElement The &amp; x3C;body&gt; element exposes the
+                                HTMLBodyElement interface. You can access the &amp; x3C;body&gt;
+                                element through the document.body property.</td
+                            >
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

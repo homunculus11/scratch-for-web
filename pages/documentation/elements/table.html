@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -112,10 +122,91 @@
                 <pre class="doc-code"><code>&lt;table&gt;…&lt;/table&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes.html">global attributes</a> still apply.</p
-                >
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Specifies the horizontal alignment of the table within its parent
+                                element.</td
+                            >
+                        </tr>
+                        <tr id="attr-bgcolor">
+                            <td class="doc-attr-name"
+                                ><code>bgcolor</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines the background color of the table.</td>
+                        </tr>
+                        <tr id="attr-border">
+                            <td class="doc-attr-name"
+                                ><code>border</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Defines, as a non-negative integer value (in pixels), the size of
+                                the frame surrounding the table.</td
+                            >
+                        </tr>
+                        <tr id="attr-cellpadding">
+                            <td class="doc-attr-name"
+                                ><code>cellpadding</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines the space between the content of a cell and its border.</td>
+                        </tr>
+                        <tr id="attr-cellspacing">
+                            <td class="doc-attr-name"
+                                ><code>cellspacing</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines the size of the space between two cells.</td>
+                        </tr>
+                        <tr id="attr-frame">
+                            <td class="doc-attr-name"
+                                ><code>frame</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Defines which side of the frame surrounding the table must be
+                                displayed.</td
+                            >
+                        </tr>
+                        <tr id="attr-rules">
+                            <td class="doc-attr-name"
+                                ><code>rules</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines where rules (borders) are displayed in the table.</td>
+                        </tr>
+                        <tr id="attr-summary">
+                            <td class="doc-attr-name"
+                                ><code>summary</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Defines an alternative text that summarizes the content of the
+                                table.</td
+                            >
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"
+                                ><code>width</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the width of the table.</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;table&gt;
@@ -131,15 +222,49 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> An optional caption, then column groups,
-                        then row groups in order.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Tables are for data, never for layout. Use
-                        <code>scope</code> on header cells so screen readers can pair headers with
-                        data.</li
+                        >Tables are for data, never for layout. Use <code>scope</code> on header
+                        cells so screen readers can pair headers with data.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >In this order: an optional caption element, zero or more colgroup
+                                elements, an optional thead element, either one of the following:
+                                zero or more tbody elements one or more tr elements an optional
+                                tfoot element</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>table</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts flow content</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTableElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

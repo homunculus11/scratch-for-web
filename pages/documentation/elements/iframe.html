@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -131,29 +141,146 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of the embedded document.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>srcdoc</code></td>
-                            <td>Inline HTML to render instead of src.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>title</code></td>
-                            <td>Accessible name for the frame.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>sandbox</code></td>
-                            <td>Restrictions applied to the embedded document.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-allow">
                             <td class="doc-attr-name"><code>allow</code></td>
-                            <td>Features the frame may use.</td>
+                            <td>Specifies a Permissions Policy for the.</td>
                         </tr>
-                        <tr>
+                        <tr id="attr-allowfullscreen">
+                            <td class="doc-attr-name"><code>allowfullscreen</code></td>
+                            <td
+                                >Set to true if the can activate fullscreen mode by calling the
+                                Element.requestFullscreen method.</td
+                            >
+                        </tr>
+                        <tr id="attr-allowpaymentrequest">
+                            <td class="doc-attr-name"
+                                ><code>allowpaymentrequest</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >Set to true if a cross-origin should be allowed to invoke the
+                                Payment Request API.</td
+                            >
+                        </tr>
+                        <tr id="attr-browsingtopics">
+                            <td class="doc-attr-name"
+                                ><code>browsingtopics</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >A boolean attribute that, if present, specifies that the selected
+                                topics for the current user should be sent with the request for the
+                                's source.</td
+                            >
+                        </tr>
+                        <tr id="attr-credentialless">
+                            <td class="doc-attr-name"><code>credentialless</code></td>
+                            <td
+                                >Set to true to make the credentialless, meaning that its content
+                                will be loaded in a new, ephemeral context.</td
+                            >
+                        </tr>
+                        <tr id="attr-csp">
+                            <td class="doc-attr-name"><code>csp</code></td>
+                            <td>A Content Security Policy enforced for the embedded resource.</td>
+                        </tr>
+                        <tr id="attr-height">
+                            <td class="doc-attr-name"><code>height</code></td>
+                            <td>The height of the frame in CSS pixels.</td>
+                        </tr>
+                        <tr id="attr-loading">
                             <td class="doc-attr-name"><code>loading</code></td>
-                            <td>Lazy-load the frame: eager or lazy.</td>
+                            <td
+                                >Indicates when the browser should load the iframe: eager: Load the
+                                iframe immediately on page load (this is the default value).</td
+                            >
+                        </tr>
+                        <tr id="attr-name">
+                            <td class="doc-attr-name"><code>name</code></td>
+                            <td>A targetable name for the embedded browsing context.</td>
+                        </tr>
+                        <tr id="attr-referrerpolicy">
+                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                            <td
+                                >Indicates which referrer to send when fetching the frame's
+                                resource: no-referrer: The Referer header will not be sent.</td
+                            >
+                        </tr>
+                        <tr id="attr-sandbox">
+                            <td class="doc-attr-name"><code>sandbox</code></td>
+                            <td
+                                >Controls the restrictions applied to the content embedded in
+                                the.</td
+                            >
+                        </tr>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td>The URL of the page to embed.</td>
+                        </tr>
+                        <tr id="attr-srcdoc">
+                            <td class="doc-attr-name"><code>srcdoc</code></td>
+                            <td>Inline HTML to embed, overriding the src attribute.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"><code>width</code></td>
+                            <td>The width of the frame in CSS pixels.</td>
+                        </tr>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >The alignment of this element with respect to the surrounding
+                                context.</td
+                            >
+                        </tr>
+                        <tr id="attr-frameborder">
+                            <td class="doc-attr-name"
+                                ><code>frameborder</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>The value 1 (the default) draws a border around this frame.</td>
+                        </tr>
+                        <tr id="attr-longdesc">
+                            <td class="doc-attr-name"
+                                ><code>longdesc</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>A URL of a long description of the frame's content.</td>
+                        </tr>
+                        <tr id="attr-marginheight">
+                            <td class="doc-attr-name"
+                                ><code>marginheight</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >The amount of space in pixels between the frame's content and its
+                                top and bottom borders.</td
+                            >
+                        </tr>
+                        <tr id="attr-marginwidth">
+                            <td class="doc-attr-name"
+                                ><code>marginwidth</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >The amount of space in pixels between the frame's content and its
+                                left and right borders.</td
+                            >
+                        </tr>
+                        <tr id="attr-scrolling">
+                            <td class="doc-attr-name"
+                                ><code>scrolling</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Indicates when the browser should provide a scrollbar for the
+                                frame: auto: Only when the frame's content is larger than its
+                                dimensions.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -169,15 +296,47 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Fallback content for browsers without
-                        frames.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Always give a <code>title</code>: it names the
-                        frame in the tab order. Treat embedded pages as untrusted and use
-                        <code>sandbox</code>.</li
+                        >Always give a <code>title</code>: it names the frame in the tab order.
+                        Treat embedded pages as untrusted and use <code>sandbox</code>.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, embedded content, interactive
+                                content, palpable content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tags are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts embedded content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>application, document, img, none, presentation</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLIFrameElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

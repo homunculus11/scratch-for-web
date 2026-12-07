@@ -370,6 +370,28 @@ work presented as completed work.
 
 ## Change log
 
+### 2026-12-07 — Full attribute coverage, richer category index, search
+
+- Mined the local `documentation/` mirror for each element's complete
+  attribute list and its technical summary (content categories, permitted
+  content, tag omission, ARIA role, permitted parents, DOM interface).
+  Element pages now document 359 attributes with per-attribute anchors
+  instead of a handful of key ones, and every page carries the technical
+  summary table.
+- Element type and global attribute descriptions were replaced with
+  adapted MDN text from the mirror, so the global attribute table grew to
+  40 entries and the input type table and obsolete table gained detail.
+- The overview's category cards now list their member elements as links
+  (eight shown, then a “+N more” link) with the element count.
+- Added `pages/documentation/search.html`: a client-side search over 552
+  entries (elements, attributes, global attributes, input types, content
+  categories), with anchored result links, and a search box in the sidebar
+  of every documentation page.
+- Checks: Prettier, `tsc -p config/tsconfig.json`, and the production build
+  passed; 0 broken of 6612 local links; search verified in the browser for
+  `srcset` (4 results, anchored links) and the technical summary and
+  attributes confirmed on the `<a>` page.
+
 ### 2026-12-07 — Multi-page HTML reference
 
 - Split the single Documentation page into a section: an overview, an

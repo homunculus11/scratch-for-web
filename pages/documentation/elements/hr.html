@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -119,10 +129,57 @@
                 <pre class="doc-code"><code>&lt;hr /&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes.html">global attributes</a> still apply.</p
-                >
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Sets the alignment of the rule on the page.</td>
+                        </tr>
+                        <tr id="attr-color">
+                            <td class="doc-attr-name"
+                                ><code>color</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Sets the color of the rule through color name or hexadecimal
+                                value.</td
+                            >
+                        </tr>
+                        <tr id="attr-noshade">
+                            <td class="doc-attr-name"
+                                ><code>noshade</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Sets the rule to have no shading.</td>
+                        </tr>
+                        <tr id="attr-size">
+                            <td class="doc-attr-name"
+                                ><code>size</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Sets the height, in pixels, of the rule.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"
+                                ><code>width</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Sets the length of the rule on the page through a pixel or
+                                percentage value.</td
+                            >
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;p&gt;The first scene ends here.&lt;/p&gt;
@@ -131,12 +188,45 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> It means a shift in topic, not a decorative line.
-                        For a visual rule, use a border in CSS.</li
+                        >It means a shift in topic, not a decorative line. For a visual rule, use a
+                        border in CSS.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>separator</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts flow content &lt;select&gt; element</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>presentation or none</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLHRElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

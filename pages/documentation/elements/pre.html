@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -120,10 +130,33 @@
                 <pre class="doc-code"><code>&lt;pre&gt;…&lt;/pre&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes.html">global attributes</a> still apply.</p
-                >
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"
+                                ><code>width</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Contains the preferred count of characters that a line should
+                                have.</td
+                            >
+                        </tr>
+                        <tr id="attr-wrap">
+                            <td class="doc-attr-name"
+                                ><code>wrap</code
+                                ><span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Is a hint indicating how the overflow must happen.</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;pre&gt;
@@ -133,13 +166,45 @@ line three&lt;/pre&gt;</code></pre>
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Phrasing content.</li>
                     <li
-                        ><strong>Notes:</strong> The newline directly after the start tag is
-                        dropped, which lets the markup start on its own line. Do not put block
-                        elements inside.</li
+                        >The newline directly after the start tag is dropped, which lets the markup
+                        start on its own line. Do not put block elements inside.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, palpable content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>generic</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLPreElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

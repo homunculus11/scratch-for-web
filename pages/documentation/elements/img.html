@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -129,37 +139,138 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of the image.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-alt">
                             <td class="doc-attr-name"><code>alt</code></td>
-                            <td>Text alternative; empty for decorative images.</td>
+                            <td>Defines text that can replace the image in the page.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>srcset</code></td>
-                            <td>Candidate images with width or density descriptors.</td>
+                        <tr id="attr-attributionsrc">
+                            <td class="doc-attr-name"
+                                ><code>attributionsrc</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >Specifies that you want the browser to send an
+                                Attribution-Reporting-Eligible header along with the image
+                                request.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>sizes</code></td>
-                            <td>Rendered width for each viewport condition.</td>
+                        <tr id="attr-controls">
+                            <td class="doc-attr-name"><code>controls</code></td>
+                            <td
+                                >A boolean attribute that enables user-agent-defined control widgets
+                                on the image (e.g., a button for viewing in fullscreen).</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>width</code></td>
-                            <td>Intrinsic width, reserving layout space.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>height</code></td>
-                            <td>Intrinsic height, reserving layout space.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>loading</code></td>
-                            <td>Lazy-load the image: eager or lazy.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-decoding">
                             <td class="doc-attr-name"><code>decoding</code></td>
-                            <td>Hint: sync, async, or auto.</td>
+                            <td
+                                >This attribute provides a hint to the browser as to whether it
+                                should perform image decoding along with rendering the other DOM
+                                content in a single presentation step that looks more
+                                &quot;correct&quot; (sync ), or render and…</td
+                            >
+                        </tr>
+                        <tr id="attr-height">
+                            <td class="doc-attr-name"><code>height</code></td>
+                            <td>The intrinsic height of the image, in pixels.</td>
+                        </tr>
+                        <tr id="attr-ismap">
+                            <td class="doc-attr-name"><code>ismap</code></td>
+                            <td
+                                >This Boolean attribute indicates that the image is part of a
+                                server-side map.</td
+                            >
+                        </tr>
+                        <tr id="attr-loading">
+                            <td class="doc-attr-name"><code>loading</code></td>
+                            <td
+                                >Indicates how the browser should load the image: eager: Loads the
+                                image immediately, regardless of whether or not the image is
+                                currently within the visual viewport (this is the default
+                                value).</td
+                            >
+                        </tr>
+                        <tr id="attr-referrerpolicy">
+                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                            <td
+                                >A string indicating which referrer to use when fetching the
+                                resource: no-referrer: The Referer header will not be sent.</td
+                            >
+                        </tr>
+                        <tr id="attr-sizes">
+                            <td class="doc-attr-name"><code>sizes</code></td>
+                            <td
+                                >One or more values separated by commas, which can be source sizes
+                                or the auto keyword.</td
+                            >
+                        </tr>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td>The image URL.</td>
+                        </tr>
+                        <tr id="attr-srcset">
+                            <td class="doc-attr-name"><code>srcset</code></td>
+                            <td
+                                >One or more strings separated by commas, indicating possible image
+                                sources for the user agent to use.</td
+                            >
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"><code>width</code></td>
+                            <td>The intrinsic width of the image in pixels.</td>
+                        </tr>
+                        <tr id="attr-usemap">
+                            <td class="doc-attr-name"><code>usemap</code></td>
+                            <td
+                                >The partial URL (starting with ) of an image map associated with
+                                the element.</td
+                            >
+                        </tr>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Aligns the image with its surrounding context.</td>
+                        </tr>
+                        <tr id="attr-border">
+                            <td class="doc-attr-name"
+                                ><code>border</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>The width of a border around the image.</td>
+                        </tr>
+                        <tr id="attr-hspace">
+                            <td class="doc-attr-name"
+                                ><code>hspace</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >The number of pixels of white space on the left and right of the
+                                image.</td
+                            >
+                        </tr>
+                        <tr id="attr-longdesc">
+                            <td class="doc-attr-name"
+                                ><code>longdesc</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>A link to a more detailed description of the image.</td>
+                        </tr>
+                        <tr id="attr-name">
+                            <td class="doc-attr-name"
+                                ><code>name</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>A name for the element.</td>
+                        </tr>
+                        <tr id="attr-vspace">
+                            <td class="doc-attr-name"
+                                ><code>vspace</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>The number of pixels of white space above and below the image.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -176,13 +287,58 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> <code>alt</code> is required: describe the image's
-                        purpose, or use an empty value when it is decorative. Always set
-                        <code>width</code> and <code>height</code> to avoid layout shift.</li
+                        ><code>alt</code> is required: describe the image's purpose, or use an empty
+                        value when it is decorative. Always set <code>width</code> and
+                        <code>height</code> to avoid layout shift.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, embedded content, palpable content.
+                                If the element has a usemap attribute, it also is a part of the
+                                interactive content category.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td
+                                >with non-empty alt attribute or no alt attribute: img with empty
+                                alt attribute: presentation</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts embedded content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td
+                                >with non-empty alt attribute: button checkbox link menuitem
+                                menuitemcheckbox menuitemradio option progressbar scrollbar
+                                separator slider switch tab treeitem with empty alt attribute, none
+                                or presentation with no alt attribute, no role permitted</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLImageElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

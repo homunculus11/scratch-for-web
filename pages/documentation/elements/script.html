@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -120,29 +130,86 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of an external script.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td>Script type, or a data block type such as application/json.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>defer</code></td>
-                            <td>Run after parsing, in document order.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-async">
                             <td class="doc-attr-name"><code>async</code></td>
-                            <td>Run as soon as it downloads.</td>
+                            <td
+                                >For classic scripts, if the async attribute is present, then the
+                                classic script will be fetched in parallel to parsing and evaluated
+                                as soon as it is available.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-attributionsrc">
+                            <td class="doc-attr-name"
+                                ><code>attributionsrc</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >Specifies that you want the browser to send an
+                                Attribution-Reporting-Eligible header along with the script resource
+                                request.</td
+                            >
+                        </tr>
+                        <tr id="attr-blocking">
+                            <td class="doc-attr-name"><code>blocking</code></td>
+                            <td
+                                >This attribute explicitly indicates that certain operations should
+                                be blocked until the script has executed.</td
+                            >
+                        </tr>
+                        <tr id="attr-defer">
+                            <td class="doc-attr-name"><code>defer</code></td>
+                            <td
+                                >This Boolean attribute is set to indicate to a browser that the
+                                script is meant to be executed after the document has been parsed,
+                                but before firing Document/DOMContentLoaded event event.</td
+                            >
+                        </tr>
+                        <tr id="attr-nomodule">
                             <td class="doc-attr-name"><code>nomodule</code></td>
-                            <td>Skip when modules are supported.</td>
+                            <td
+                                >This Boolean attribute is set to indicate that the script should
+                                not be executed in browsers that support ES modules — in effect,
+                                this can be used to serve fallback scripts to older browsers that do
+                                not support modular…</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>crossorigin</code></td>
-                            <td>CORS mode for the request.</td>
+                        <tr id="attr-nonce">
+                            <td class="doc-attr-name"><code>nonce</code></td>
+                            <td
+                                >A cryptographic Nonce (number used once) to allow scripts in a
+                                script-src Content-Security-Policy.</td
+                            >
+                        </tr>
+                        <tr id="attr-referrerpolicy">
+                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                            <td
+                                >Indicates which referrer to send when fetching the script, or
+                                resources fetched by the script: no-referrer: The Referer header
+                                will not be sent.</td
+                            >
+                        </tr>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td
+                                >This attribute specifies the URI of an external script; this can be
+                                used as an alternative to embedding a script directly within a
+                                document.</td
+                            >
+                        </tr>
+                        <tr id="attr-charset">
+                            <td class="doc-attr-name"><code>charset</code></td>
+                            <td
+                                >If present, its value must be an ASCII case-insensitive match for
+                                utf-8.</td
+                            >
+                        </tr>
+                        <tr id="attr-language">
+                            <td class="doc-attr-name"><code>language</code></td>
+                            <td
+                                >Like the type attribute, this attribute identifies the scripting
+                                language in use.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -158,16 +225,48 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Raw text: script, or the data block's
-                        text.</li
-                    >
-                    <li><strong>Tag omission:</strong> Both tags are required.</li>
-                    <li
-                        ><strong>Notes:</strong> A <code>type</code> the browser does not recognise
-                        makes the element a data block that is never executed. Inline scripts are
-                        blocked by a strict Content-Security-Policy.</li
+                        >A <code>type</code> the browser does not recognise makes the element a data
+                        block that is never executed. Inline scripts are blocked by a strict
+                        Content-Security-Policy.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Metadata content, Flow content, Phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Dynamic script such as text/javascript.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >Any element that accepts metadata content, or any element that
+                                accepts phrasing content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLScriptElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

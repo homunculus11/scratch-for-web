@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -131,13 +141,37 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>name</code></td>
-                            <td>Parameter name.</td>
+                        <tr id="attr-name">
+                            <td class="doc-attr-name"
+                                ><code>name</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Name of the parameter.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>value</code></td>
-                            <td>Parameter value.</td>
+                        <tr id="attr-value">
+                            <td class="doc-attr-name"
+                                ><code>value</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Specifies the value of the parameter.</td>
+                        </tr>
+                        <tr id="attr-type">
+                            <td class="doc-attr-name"
+                                ><code>type</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Only used if the valuetype is set to ref.</td>
+                        </tr>
+                        <tr id="attr-valuetype">
+                            <td class="doc-attr-name"
+                                ><code>valuetype</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Specifies the type of the value attribute.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -149,12 +183,45 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> Deprecated. Plugin content is gone from browsers,
-                        so the element no longer does anything useful.</li
+                        >Deprecated. Plugin content is gone from browsers, so the element no longer
+                        does anything useful.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>An object before any flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLParamElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

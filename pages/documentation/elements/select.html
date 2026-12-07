@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -126,25 +136,16 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-autofocus">
+                            <td class="doc-attr-name"><code>autofocus</code></td>
+                            <td
+                                >This Boolean attribute lets you specify that a form control should
+                                have input focus when the page loads.</td
+                            >
+                        </tr>
+                        <tr id="attr-name">
                             <td class="doc-attr-name"><code>name</code></td>
-                            <td>Field name used in the submission.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>multiple</code></td>
-                            <td>Allow more than one selected option.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>size</code></td>
-                            <td>Number of rows visible in a list box.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>required</code></td>
-                            <td>A selection is required.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>disabled</code></td>
-                            <td>Unavailable and not submitted.</td>
+                            <td>This attribute is used to specify the name of the control.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -159,15 +160,58 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Zero or more option and optgroup
-                        elements.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> A native select is hard to style but works
-                        everywhere, including mobile and assistive technology. Reach for a custom
-                        widget only when the native control truly cannot do the job.</li
+                        >A native select is hard to style but works everywhere, including mobile and
+                        assistive technology. Reach for a custom widget only when the native control
+                        truly cannot do the job.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, interactive content, listed,
+                                labelable, resettable, and submittable form-associated element</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >option, optgroup, or hr elements, optionally preceded by a button
+                                element with a nested selectedcontent element if a dropdown box.
+                                div, script, template, and noscript elements.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td
+                                >combobox with no multiple attribute and no size attribute greater
+                                than 1, otherwise listbox.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td
+                                >menu with no multiple attribute and no size attribute greater than
+                                1, otherwise combobox is permitted but not recommended.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLSelectElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

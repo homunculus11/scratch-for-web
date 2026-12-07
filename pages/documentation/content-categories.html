@@ -52,6 +52,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -109,99 +119,99 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="category-metadata">
                             <td class="doc-attr-name"><code>Metadata</code></td>
                             <td
                                 >Content for the document itself, valid in head: base, link, meta,
                                 noscript, script, style, template, title.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-flow">
                             <td class="doc-attr-name"><code>Flow</code></td>
                             <td
                                 >Most elements that belong in the document body, including text
                                 nodes.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-sectioning">
                             <td class="doc-attr-name"><code>Sectioning</code></td>
                             <td
                                 >Elements that create a new outline section: article, aside, nav,
                                 section.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-heading">
                             <td class="doc-attr-name"><code>Heading</code></td>
                             <td>h1 – h6 and hgroup.</td>
                         </tr>
-                        <tr>
+                        <tr id="category-phrasing">
                             <td class="doc-attr-name"><code>Phrasing</code></td>
                             <td
                                 >Text and the inline elements that mark it up inside paragraphs and
                                 labels.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-embedded">
                             <td class="doc-attr-name"><code>Embedded</code></td>
                             <td
                                 >Content imported from another resource: audio, canvas, iframe, img,
                                 object, picture, svg, video.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-interactive">
                             <td class="doc-attr-name"><code>Interactive</code></td>
                             <td>Content the user can operate: links, controls, details, dialog.</td>
                         </tr>
-                        <tr>
+                        <tr id="category-palpable">
                             <td class="doc-attr-name"><code>Palpable</code></td>
                             <td
                                 >Content that is not empty or hidden; required inside a in some
                                 contexts.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-form-associated">
                             <td class="doc-attr-name"><code>Form-associated</code></td>
                             <td
                                 >Elements tied to a form: button, fieldset, input, object, output,
                                 select, textarea.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-script-supporting">
                             <td class="doc-attr-name"><code>Script-supporting</code></td>
                             <td
                                 >script and template, allowed almost anywhere without contributing
                                 to the layout.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-labelable">
                             <td class="doc-attr-name"><code>Labelable</code></td>
                             <td
                                 >Elements a label may name: form controls plus output and
                                 progress.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-listed">
                             <td class="doc-attr-name"><code>Listed</code></td>
                             <td
                                 >Elements exposed through form.elements, such as controls and
                                 fieldset.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-submittable">
                             <td class="doc-attr-name"><code>Submittable</code></td>
                             <td
                                 >Controls whose name and value are sent with the form: button,
                                 input, select, textarea.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-resettable">
                             <td class="doc-attr-name"><code>Resettable</code></td>
                             <td
                                 >Controls cleared by a form reset: input, output, select,
                                 textarea.</td
                             >
                         </tr>
-                        <tr>
+                        <tr id="category-autocapitalize-inheriting">
                             <td class="doc-attr-name"><code>Autocapitalize-inheriting</code></td>
                             <td>Elements that pass autocapitalize down to their descendants.</td>
                         </tr>

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -123,21 +133,16 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-charset">
                             <td class="doc-attr-name"><code>charset</code></td>
-                            <td>Character encoding; utf-8 is the only sensible choice.</td>
+                            <td>This attribute declares the document's character encoding.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>name</code></td>
-                            <td>Name of the metadata, such as description.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>content</code></td>
-                            <td>Value belonging to name or http-equiv.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>http-equiv</code></td>
-                            <td>Pragma name, mostly for legacy headers.</td>
+                        <tr id="attr-media">
+                            <td class="doc-attr-name"><code>media</code></td>
+                            <td
+                                >The media attribute defines which media the theme color defined in
+                                the content attribute should be applied to.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -149,13 +154,25 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> The encoding declaration must appear within the
-                        first 1024 bytes. <code>http-equiv="refresh"</code> should give way to real
-                        redirects.</li
+                        >The encoding declaration must appear within the first 1024 bytes.
+                        <code>http-equiv="refresh"</code> should give way to real redirects.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

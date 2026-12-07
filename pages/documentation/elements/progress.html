@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -126,13 +136,12 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-value">
                             <td class="doc-attr-name"><code>value</code></td>
-                            <td>Current progress.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>max</code></td>
-                            <td>Value that means complete; default 1.</td>
+                            <td
+                                >This attribute specifies how much of the task that has been
+                                completed.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -146,14 +155,50 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Phrasing content, shown when progress
-                        cannot be rendered.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Use it for task completion. For a measurement such
-                        as disk usage, <code>meter</code> is the correct element.</li
+                        >Use it for task completion. For a measurement such as disk usage,
+                        <code>meter</code> is the correct element.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, labelable content, palpable
+                                content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Phrasing content, but there must be no &amp; x3C;progress&gt;
+                                element among its descendants.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>progressbar</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLProgressElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

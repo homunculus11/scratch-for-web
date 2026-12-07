@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -130,29 +140,75 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of the audio resource.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>controls</code></td>
-                            <td>Show the browser's playback controls.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-autoplay">
                             <td class="doc-attr-name"><code>autoplay</code></td>
-                            <td>Start playing as soon as possible.</td>
+                            <td
+                                >A Boolean attribute: if specified, the audio will automatically
+                                begin playback as soon as it can do so, without waiting for the
+                                entire audio file to finish downloading.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-controls">
+                            <td class="doc-attr-name"><code>controls</code></td>
+                            <td
+                                >If this attribute is present, the browser will offer controls to
+                                allow the user to control audio playback, including volume, seeking,
+                                and pause/resume playback.</td
+                            >
+                        </tr>
+                        <tr id="attr-controlslist">
+                            <td class="doc-attr-name"><code>controlslist</code></td>
+                            <td
+                                >The controlslist attribute, when specified, helps the browser
+                                select what controls to show for the audio element whenever the
+                                browser shows its own set of controls (that is, when the controls
+                                attribute is specified).</td
+                            >
+                        </tr>
+                        <tr id="attr-disableremoteplayback">
+                            <td class="doc-attr-name"><code>disableremoteplayback</code></td>
+                            <td
+                                >A Boolean attribute used to disable the capability of remote
+                                playback in devices that are attached using wired (HDMI, DVI, etc.)
+                                and wireless technologies (Miracast, Chromecast, DLNA, AirPlay,
+                                etc.).</td
+                            >
+                        </tr>
+                        <tr id="attr-loading">
+                            <td class="doc-attr-name"><code>loading</code></td>
+                            <td
+                                >Indicates how the browser should load the audio: eager: Loads the
+                                audio immediately, regardless of whether or not the audio is
+                                currently within the visible viewport (this is the default
+                                value).</td
+                            >
+                        </tr>
+                        <tr id="attr-loop">
                             <td class="doc-attr-name"><code>loop</code></td>
-                            <td>Restart when the media ends.</td>
+                            <td
+                                >A Boolean attribute: if specified, the audio player will
+                                automatically seek back to the start upon reaching the end of the
+                                audio.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-muted">
                             <td class="doc-attr-name"><code>muted</code></td>
-                            <td>Start with the volume at zero.</td>
+                            <td
+                                >A Boolean attribute that indicates the default audio mute setting
+                                contained in the audio.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-preload">
                             <td class="doc-attr-name"><code>preload</code></td>
-                            <td>Hint for how much to fetch: none, metadata, auto.</td>
+                            <td
+                                >This enumerated attribute is intended to provide a hint to the
+                                browser about what the author thinks will lead to the best user
+                                experience.</td
+                            >
+                        </tr>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td>The URL of the audio to embed.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -165,14 +221,53 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Zero or more source elements, then fallback
-                        text or track elements.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Autoplay is blocked for audible media, so pair it
-                        with <code>muted</code>. Captions belong in a <code>track</code> child.</li
+                        >Autoplay is blocked for audible media, so pair it with <code>muted</code>.
+                        Captions belong in a <code>track</code> child.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, embedded content. If it has a
+                                controls attribute: interactive content and palpable content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >If the element has a src attribute: zero or more track elements
+                                followed by transparent content that contains no &lt;audio&gt; or
+                                video media elements. Else: zero or more source elements followed by
+                                zero or more track elements followed by transparent content that
+                                contains no &lt;audio&gt; or video media elements.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts embedded content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>application</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLAudioElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

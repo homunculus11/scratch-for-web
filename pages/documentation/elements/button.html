@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -126,25 +136,103 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td>Behaviour: submit, reset, or button.</td>
+                        <tr id="attr-autofocus">
+                            <td class="doc-attr-name"><code>autofocus</code></td>
+                            <td
+                                >This Boolean attribute specifies that the button should have input
+                                focus when the page loads.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-command">
+                            <td class="doc-attr-name"><code>command</code></td>
+                            <td
+                                >Specifies the action to be performed on an element being controlled
+                                by a control specified via the commandfor attribute.</td
+                            >
+                        </tr>
+                        <tr id="attr-commandfor">
+                            <td class="doc-attr-name"><code>commandfor</code></td>
+                            <td
+                                >Turns a element into a command button, controlling a given
+                                interactive element by issuing the command specified in the button's
+                                command attribute.</td
+                            >
+                        </tr>
+                        <tr id="attr-formaction">
+                            <td class="doc-attr-name"><code>formaction</code></td>
+                            <td>The URL that processes the information submitted by the button.</td>
+                        </tr>
+                        <tr id="attr-formenctype">
+                            <td class="doc-attr-name"><code>formenctype</code></td>
+                            <td
+                                >If the button is a submit button (it's inside/associated with a and
+                                doesn't have type=&quot;button&quot; ), specifies how to encode the
+                                form data that is submitted.</td
+                            >
+                        </tr>
+                        <tr id="attr-formmethod">
+                            <td class="doc-attr-name"><code>formmethod</code></td>
+                            <td
+                                >If the button is a submit button (it's inside/associated with a and
+                                doesn't have type=&quot;button&quot; ), this attribute specifies the
+                                HTTP method used to submit the form.</td
+                            >
+                        </tr>
+                        <tr id="attr-formnovalidate">
+                            <td class="doc-attr-name"><code>formnovalidate</code></td>
+                            <td
+                                >If the button is a submit button, this Boolean attribute specifies
+                                that the form is not to be validated when it is submitted.</td
+                            >
+                        </tr>
+                        <tr id="attr-formtarget">
+                            <td class="doc-attr-name"><code>formtarget</code></td>
+                            <td
+                                >If the button is a submit button, this attribute is an
+                                author-defined name or standardized, underscore-prefixed keyword
+                                indicating where to display the response from submitting the
+                                form.</td
+                            >
+                        </tr>
+                        <tr id="attr-interestfor">
+                            <td class="doc-attr-name"
+                                ><code>interestfor</code
+                                ><span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Defines the element as an interest invoker.</td>
+                        </tr>
+                        <tr id="attr-name">
                             <td class="doc-attr-name"><code>name</code></td>
-                            <td>Field name sent with the form.</td>
+                            <td
+                                >The name of the button, submitted as a pair with the button's value
+                                as part of the form data, when that button is used to submit the
+                                form.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-popovertarget">
+                            <td class="doc-attr-name"><code>popovertarget</code></td>
+                            <td
+                                >Turns a element into a popover control button; takes the ID of the
+                                popover element to control as its value.</td
+                            >
+                        </tr>
+                        <tr id="attr-popovertargetaction">
+                            <td class="doc-attr-name"><code>popovertargetaction</code></td>
+                            <td
+                                >Specifies the action to be performed on a popover element being
+                                controlled by a control.</td
+                            >
+                        </tr>
+                        <tr id="attr-type">
+                            <td class="doc-attr-name"><code>type</code></td>
+                            <td>The default behavior of the button.</td>
+                        </tr>
+                        <tr id="attr-value">
                             <td class="doc-attr-name"><code>value</code></td>
-                            <td>Value sent with the form.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>disabled</code></td>
-                            <td>Unavailable and not focusable.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>form</code></td>
-                            <td>Id of the form the button belongs to.</td>
+                            <td
+                                >Defines the value associated with the button's name when it's
+                                submitted with the form data.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -157,15 +245,56 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Phrasing content, but no interactive
-                        content.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> The default type is <code>submit</code> inside a
-                        form, which is a common source of accidental submissions. Use
-                        <code>type="button"</code> for scripted actions.</li
+                        >The default type is <code>submit</code> inside a form, which is a common
+                        source of accidental submissions. Use <code>type="button"</code> for
+                        scripted actions.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, Interactive content, listed,
+                                labelable, and submittable form-associated element, palpable
+                                content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Phrasing content but there must be no Interactive content. If the
+                                &lt;button&gt; is the first child of a customizable select element,
+                                then it may also contain zero or one selectedcontent element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>button</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td
+                                >checkbox, combobox, link, menuitem, menuitemcheckbox,
+                                menuitemradio, option, radio, switch, tab</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLButtonElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -123,15 +133,58 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Depends on position: metadata content in
-                        the head, transparent content in the body.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> In the head, only <code>link</code>,
-                        <code>style</code>, and <code>meta</code> are allowed. Most crawlers and
-                        readers run script, so treat it as an edge case.</li
+                        >In the head, only <code>link</code>, <code>style</code>, and
+                        <code>meta</code> are allowed. Most crawlers and readers run script, so
+                        treat it as an edge case.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Metadata content, flow content, phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >When scripting is disabled and when it is a descendant of the head
+                                element: in any order, zero or more link elements, zero or more
+                                style elements, and zero or more meta elements. When scripting is
+                                disabled and when it isn't a descendant of the head element: any
+                                transparent content, but no &amp; x3C;noscript&gt; element must be
+                                among its descendants. Otherwise: flow content or phrasing
+                                content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >Any element that accepts phrasing content, if there are no ancestor
+                                &amp; x3C;noscript&gt; element, or in a head element (but only for
+                                an HTML document), here again if there are no ancestor &amp;
+                                x3C;noscript&gt; element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

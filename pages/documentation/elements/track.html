@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -129,28 +139,32 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>kind</code></td>
+                        <tr id="attr-default">
+                            <td class="doc-attr-name"><code>default</code></td>
                             <td
-                                >Track type: subtitles, captions, descriptions, chapters,
-                                metadata.</td
+                                >This attribute indicates that the track should be enabled unless
+                                the user's preferences indicate that another track is more
+                                appropriate.</td
                             >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of the WebVTT file.</td>
+                        <tr id="attr-kind">
+                            <td class="doc-attr-name"><code>kind</code></td>
+                            <td>How the text track is meant to be used.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>srclang</code></td>
-                            <td>Language of the track.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-label">
                             <td class="doc-attr-name"><code>label</code></td>
-                            <td>Name shown in the track menu.</td>
+                            <td
+                                >A user-readable title of the text track which is used by the
+                                browser when listing available text tracks.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>default</code></td>
-                            <td>Enable the track by default.</td>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td>Address of the track (.vtt file).</td>
+                        </tr>
+                        <tr id="attr-srclang">
+                            <td class="doc-attr-name"><code>srclang</code></td>
+                            <td>Language of the track text data.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -163,13 +177,45 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> Captions carry dialogue and sound effects for deaf
-                        viewers; subtitles assume the sound is audible. Always provide one or the
-                        other.</li
+                        >Captions carry dialogue and sound effects for deaf viewers; subtitles
+                        assume the sound is audible. Always provide one or the other.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>A media element, audio or video.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTrackElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -122,9 +132,54 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-span">
                             <td class="doc-attr-name"><code>span</code></td>
-                            <td>Number of columns the group covers.</td>
+                            <td>Specifies the number of consecutive columns the element spans.</td>
+                        </tr>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the horizontal alignment of each column group cell.</td>
+                        </tr>
+                        <tr id="attr-bgcolor">
+                            <td class="doc-attr-name"
+                                ><code>bgcolor</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines the background color of each column group cell.</td>
+                        </tr>
+                        <tr id="attr-char">
+                            <td class="doc-attr-name"
+                                ><code>char</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-charoff">
+                            <td class="doc-attr-name"
+                                ><code>charoff</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-valign">
+                            <td class="doc-attr-name"
+                                ><code>valign</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the vertical alignment of each column group cell.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"
+                                ><code>width</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Specifies a default width for each column in the current column
+                                group.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -140,10 +195,55 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Zero or more col elements, or nothing when
-                        span supplies the count.</li
+                        >See the technical summary below for the content model, ARIA role, and DOM
+                        interface.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >If the span attribute is present: none. If the attribute is not
+                                present: zero or more col element</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag may be omitted, if it has a col element as its first
+                                child and if it is not preceded by a &lt;colgroup&gt; whose end tag
+                                has been omitted. The end tag may be omitted, if it is not followed
+                                by a space or a comment.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >A table element. The &lt;colgroup&gt; must appear after any caption
+                                element, but before any thead, tbody, tfoot, and tr elements.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTableColElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

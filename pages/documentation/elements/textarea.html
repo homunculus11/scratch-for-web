@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -125,29 +135,30 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>name</code></td>
-                            <td>Field name used in the submission.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>rows</code></td>
-                            <td>Visible height in lines.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-cols">
                             <td class="doc-attr-name"><code>cols</code></td>
-                            <td>Visible width in characters.</td>
+                            <td
+                                >The visible width of the text control, in average character
+                                widths.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>maxlength</code></td>
-                            <td>Maximum number of characters.</td>
+                        <tr id="attr-name">
+                            <td class="doc-attr-name"><code>name</code></td>
+                            <td>The name of the control.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>placeholder</code></td>
-                            <td>Example text, not a label.</td>
+                        <tr id="attr-rows">
+                            <td class="doc-attr-name"><code>rows</code></td>
+                            <td>The number of visible text lines for the control.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>required</code></td>
-                            <td>The field must be filled in.</td>
+                        <tr id="attr-wrap">
+                            <td class="doc-attr-name"
+                                ><code>wrap</code
+                                ><span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >Indicates how the control should wrap the value for form
+                                submission.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -160,16 +171,47 @@ Draft text.&lt;/textarea&gt;</code></pre>
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Text, with character references but no
-                        markup.</li
-                    >
-                    <li><strong>Tag omission:</strong> Both tags are required.</li>
-                    <li
-                        ><strong>Notes:</strong> The newline directly after the start tag is
-                        dropped. Size it with CSS, and keep <code>rows</code> as a sane
-                        fallback.</li
+                        >The newline directly after the start tag is dropped. Size it with CSS, and
+                        keep <code>rows</code> as a sane fallback.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, Interactive content, listed,
+                                labelable, resettable, and submittable form-associated element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Text</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>textbox</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTextAreaElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -125,9 +135,15 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>profile</code></td>
-                            <td>Obsolete. Do not use.</td>
+                        <tr id="attr-profile">
+                            <td class="doc-attr-name"
+                                ><code>profile</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >The URIs of one or more metadata profiles, separated by
+                                whitespace.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -142,19 +158,56 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Metadata content, starting with one title
-                        (unless the document is a fragment loaded into another page).</li
-                    >
-                    <li
-                        ><strong>Tag omission:</strong> Omission is allowed only when nothing
-                        precedes the body content.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> Nothing in the head renders, except the title in
-                        the tab and the elements that change document behaviour, such as
-                        <code>base</code> and <code>meta</code>.</li
+                        >Nothing in the head renders, except the title in the tab and the elements
+                        that change document behaviour, such as <code>base</code> and
+                        <code>meta</code>.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >If the document is an iframe srcdoc document, or if title
+                                information is available from a higher level protocol (like the
+                                subject line in HTML email), zero or more elements of metadata
+                                content. Otherwise, one or more elements of metadata content where
+                                exactly one is a title element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag may be omitted if the first thing inside the &amp;
+                                x3C;head&gt; element is an element. The end tag may be omitted if
+                                the first thing following the &amp; x3C;head&gt; element is not a
+                                space character or a comment.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>An html element, as its first child.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLHeadElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

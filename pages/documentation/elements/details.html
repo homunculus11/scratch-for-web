@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -120,13 +130,19 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-open">
                             <td class="doc-attr-name"><code>open</code></td>
-                            <td>Start expanded.</td>
+                            <td
+                                >This Boolean attribute indicates whether the details — that is, the
+                                contents of the element — are currently visible.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-name">
                             <td class="doc-attr-name"><code>name</code></td>
-                            <td>Groups details elements so only one in the group stays open.</td>
+                            <td
+                                >This attribute enables multiple elements to be connected, with only
+                                one open at a time.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -140,15 +156,47 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Flow content, starting with one
-                        summary.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> The browser supplies keyboard support and the
-                        expanded state. Content inside a closed details is not rendered and not
-                        searchable.</li
+                        >The browser supplies keyboard support and the expanded state. Content
+                        inside a closed details is not rendered and not searchable.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, sectioning root, interactive content, palpable
+                                content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>One summary element followed by flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>group</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLDetailsElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

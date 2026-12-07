@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -111,13 +121,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-cite">
                             <td class="doc-attr-name"><code>cite</code></td>
-                            <td>URL explaining the change.</td>
+                            <td
+                                >This attribute defines the URI of a resource that explains the
+                                change, such as a link to meeting minutes or a ticket in a
+                                troubleshooting system.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-datetime">
                             <td class="doc-attr-name"><code>datetime</code></td>
-                            <td>When the change was made.</td>
+                            <td
+                                >This attribute indicates the time and date of the change and must
+                                be a valid date with an optional time string.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -129,12 +146,45 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Transparent content.</li>
                     <li
-                        ><strong>Notes:</strong> Its underline is easy to confuse with a link;
-                        restyle it when the page has both.</li
+                        >Its underline is easy to confuse with a link; restyle it when the page has
+                        both.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Phrasing content, flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Transparent.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>insertion</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLModElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

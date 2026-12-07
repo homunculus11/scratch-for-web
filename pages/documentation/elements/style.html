@@ -51,6 +51,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -119,13 +129,42 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>media</code></td>
-                            <td>Media query that gates when the rules apply.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-blocking">
                             <td class="doc-attr-name"><code>blocking</code></td>
-                            <td>Rendering steps the stylesheet blocks, such as render.</td>
+                            <td
+                                >This attribute explicitly indicates that certain operations should
+                                be blocked on the fetching of critical subresources and the
+                                application of the stylesheet to the document.</td
+                            >
+                        </tr>
+                        <tr id="attr-media">
+                            <td class="doc-attr-name"><code>media</code></td>
+                            <td
+                                >This attribute defines which media the style should be applied
+                                to.</td
+                            >
+                        </tr>
+                        <tr id="attr-nonce">
+                            <td class="doc-attr-name"><code>nonce</code></td>
+                            <td
+                                >A cryptographic Nonce (number used once) used to allow inline
+                                styles in a style-src Content-Security-Policy.</td
+                            >
+                        </tr>
+                        <tr id="attr-title">
+                            <td class="doc-attr-name"><code>title</code></td>
+                            <td>This attribute specifies alternative style sheet sets.</td>
+                        </tr>
+                        <tr id="attr-type">
+                            <td class="doc-attr-name"
+                                ><code>type</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >This attribute should not be provided: if it is, the only permitted
+                                values are the empty string or a case-insensitive match for
+                                text/css.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -139,14 +178,25 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Raw text: CSS, not markup.</li>
-                    <li><strong>Tag omission:</strong> Both tags are required.</li>
                     <li
-                        ><strong>Notes:</strong> External stylesheets cache and keep markup clean;
-                        inline styles are best for critical first paint or for a single-page
-                        demo.</li
+                        >External stylesheets cache and keep markup clean; inline styles are best
+                        for critical first paint or for a single-page demo.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

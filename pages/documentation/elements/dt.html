@@ -51,6 +51,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -128,14 +138,59 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Flow content, but no sectioning content or
-                        heading descendants.</li
-                    >
-                    <li
-                        ><strong>Tag omission:</strong> The end tag may be omitted when the next
-                        element is a dt or dd.</li
+                        >See the technical summary below for the content model, ARIA role, and DOM
+                        interface.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Flow content, but with no header, footer, sectioning content or
+                                heading content descendants.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag is required. The end tag may be omitted if this
+                                element is immediately followed by another &amp; x3C;dt&gt; element
+                                or a dd element, or if there is no more content in the parent
+                                element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >A dl or (in WHATWG HTML, W3C HTML 5.2 and later) a div that is a
+                                child of a dl. This element can be used before a dd or another
+                                &lt;dt&gt; element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>listitem</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td
+                                >HTMLElement Up to Gecko 1.9.2 (Firefox 4) inclusive, Firefox
+                                implements the HTMLSpanElement interface for this element.</td
+                            >
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

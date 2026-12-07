@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -144,29 +154,77 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>href</code></td>
-                            <td>Destination URL, fragment, or address.</td>
+                        <tr id="attr-attributionsrc">
+                            <td class="doc-attr-name"
+                                ><code>attributionsrc</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td
+                                >Specifies that you want the browser to send an
+                                Attribution-Reporting-Eligible header.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>target</code></td>
-                            <td>Browsing context to open, such as _blank.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>rel</code></td>
-                            <td>Relationship to the destination, such as noopener.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-download">
                             <td class="doc-attr-name"><code>download</code></td>
-                            <td>Download the resource, optionally under this name.</td>
+                            <td>Causes the browser to treat the linked URL as a download.</td>
                         </tr>
-                        <tr>
+                        <tr id="attr-href">
+                            <td class="doc-attr-name"><code>href</code></td>
+                            <td>The URL that the hyperlink points to.</td>
+                        </tr>
+                        <tr id="attr-hreflang">
                             <td class="doc-attr-name"><code>hreflang</code></td>
-                            <td>Language of the linked document.</td>
+                            <td>Hints at the human language of the linked URL.</td>
                         </tr>
-                        <tr>
+                        <tr id="attr-interestfor">
+                            <td class="doc-attr-name"
+                                ><code>interestfor</code
+                                ><span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Defines the element as an interest invoker.</td>
+                        </tr>
+                        <tr id="attr-ping">
+                            <td class="doc-attr-name"><code>ping</code></td>
+                            <td>A space-separated list of URLs.</td>
+                        </tr>
+                        <tr id="attr-referrerpolicy">
+                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                            <td
+                                >How much of the referrer to send when fetching the linked
+                                resource.</td
+                            >
+                        </tr>
+                        <tr id="attr-target">
+                            <td class="doc-attr-name"><code>target</code></td>
+                            <td
+                                >Where to display the linked URL, as the name for a browsing context
+                                (a tab, window, or iframe).</td
+                            >
+                        </tr>
+                        <tr id="attr-type">
                             <td class="doc-attr-name"><code>type</code></td>
-                            <td>MIME type hint for the linked resource.</td>
+                            <td>Hints at the linked URL's format with a MIME type.</td>
+                        </tr>
+                        <tr id="attr-charset">
+                            <td class="doc-attr-name"><code>charset</code></td>
+                            <td>Hinted at the character encoding of the linked URL.</td>
+                        </tr>
+                        <tr id="attr-coords">
+                            <td class="doc-attr-name"><code>coords</code></td>
+                            <td>Used with the shape attribute.</td>
+                        </tr>
+                        <tr id="attr-name">
+                            <td class="doc-attr-name"><code>name</code></td>
+                            <td>Was required to define a possible target location in a page.</td>
+                        </tr>
+                        <tr id="attr-rev">
+                            <td class="doc-attr-name"><code>rev</code></td>
+                            <td>Specified a reverse link; the opposite of the rel attribute.</td>
+                        </tr>
+                        <tr id="attr-shape">
+                            <td class="doc-attr-name"><code>shape</code></td>
+                            <td>The shape of the hyperlink's region in an image map.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -180,15 +238,59 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Transparent, but no interactive content and
-                        no other a element.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> An <code>a</code> without <code>href</code> is a
-                        placeholder, not a link, and receives no keyboard focus. With
-                        <code>target="_blank"</code>, add <code>rel="noopener"</code>.</li
+                        >An <code>a</code> without <code>href</code> is a placeholder, not a link,
+                        and receives no keyboard focus. With <code>target="_blank"</code>, add
+                        <code>rel="noopener"</code>.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, interactive content, palpable
+                                content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Transparent, except that no descendant may be interactive content
+                                or an &lt;a&gt; element, and no descendant may have a specified
+                                tabindex attribute.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>link when href attribute is present, otherwise generic</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >Any element that accepts flow content, but not other &lt;a&gt;
+                                elements.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td
+                                >When href attribute is present: button checkbox menuitem
+                                menuitemcheckbox menuitemradio option radio switch tab treeitem When
+                                href attribute is not present: any</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLAnchorElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

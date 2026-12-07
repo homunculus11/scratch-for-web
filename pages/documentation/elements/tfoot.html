@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -109,10 +119,52 @@
                 <pre class="doc-code"><code>&lt;tfoot&gt;…&lt;/tfoot&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes.html">global attributes</a> still apply.</p
-                >
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the horizontal alignment of each foot cell.</td>
+                        </tr>
+                        <tr id="attr-bgcolor">
+                            <td class="doc-attr-name"
+                                ><code>bgcolor</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Defines the background color of each foot cell.</td>
+                        </tr>
+                        <tr id="attr-char">
+                            <td class="doc-attr-name"
+                                ><code>char</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-charoff">
+                            <td class="doc-attr-name"
+                                ><code>charoff</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-valign">
+                            <td class="doc-attr-name"
+                                ><code>valign</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the vertical alignment of each foot cell.</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;table&gt;
@@ -123,16 +175,54 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> One or more tr elements.</li>
                     <li
-                        ><strong>Tag omission:</strong> The end tag may be omitted when the table
-                        ends.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> In the DOM it follows the last tbody, even when it
-                        is written earlier in the source.</li
+                        >In the DOM it follows the last tbody, even when it is written earlier in
+                        the source.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>None.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Zero or more tr elements.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag is mandatory. The end tag may be omitted if there is
+                                no more content in the parent table element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>rowgroup</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >A table element. The &lt;tfoot&gt; must appear after any caption,
+                                colgroup, thead, tbody, and tr elements. Note that this is the
+                                requirement in HTML. Originally, in HTML4, the opposite was true:
+                                the &lt;tfoot&gt; element could not be placed after any tbody and tr
+                                elements.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTableSectionElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

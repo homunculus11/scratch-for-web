@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -129,21 +139,63 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-alt">
                             <td class="doc-attr-name"><code>alt</code></td>
-                            <td>Alternative text for the region.</td>
+                            <td
+                                >A text string alternative to display on browsers that do not
+                                display images.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-coords">
                             <td class="doc-attr-name"><code>coords</code></td>
-                            <td>Coordinates of the region shape.</td>
+                            <td
+                                >The coords attribute details the coordinates of the shape attribute
+                                in size, shape, and placement of an.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>shape</code></td>
-                            <td>Region shape: rect, circle, poly, or default.</td>
+                        <tr id="attr-download">
+                            <td class="doc-attr-name"><code>download</code></td>
+                            <td
+                                >This attribute, if present, indicates that the linked resource is
+                                intended to be downloaded rather than displayed in the browser.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-href">
                             <td class="doc-attr-name"><code>href</code></td>
-                            <td>Destination of the link.</td>
+                            <td>The hyperlink target for the area.</td>
+                        </tr>
+                        <tr id="attr-interestfor">
+                            <td class="doc-attr-name"
+                                ><code>interestfor</code
+                                ><span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Defines the element as an interest invoker.</td>
+                        </tr>
+                        <tr id="attr-ping">
+                            <td class="doc-attr-name"><code>ping</code></td>
+                            <td
+                                >Contains a space-separated list of URLs to which, when the
+                                hyperlink is followed, POST requests with the body PING will be sent
+                                by the browser (in the background).</td
+                            >
+                        </tr>
+                        <tr id="attr-referrerpolicy">
+                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                            <td
+                                >A string indicating which referrer to use when fetching the
+                                resource: no-referrer: The Referer header will not be sent.</td
+                            >
+                        </tr>
+                        <tr id="attr-shape">
+                            <td class="doc-attr-name"><code>shape</code></td>
+                            <td>The shape of the associated hot spot.</td>
+                        </tr>
+                        <tr id="attr-target">
+                            <td class="doc-attr-name"><code>target</code></td>
+                            <td
+                                >A keyword or author-defined name of the browsing context to display
+                                the linked resource.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -156,12 +208,49 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> Image maps are hard to use with a keyboard and on
-                        small screens. Prefer separate links placed over the image with CSS.</li
+                        >Image maps are hard to use with a keyboard and on small screens. Prefer
+                        separate links placed over the image with CSS.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>link when href attribute is present, otherwise generic</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >Any element that accepts phrasing content. The &amp; x3C;area&gt;
+                                element must have an ancestor map, but it need not be a direct
+                                parent.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLAreaElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

@@ -51,6 +51,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -116,17 +126,107 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-colspan">
                             <td class="doc-attr-name"><code>colspan</code></td>
-                            <td>Number of columns the cell spans.</td>
+                            <td
+                                >Contains a non-negative integer value that indicates how many
+                                columns the data cell spans or extends.</td
+                            >
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>rowspan</code></td>
-                            <td>Number of rows the cell spans.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-headers">
                             <td class="doc-attr-name"><code>headers</code></td>
-                            <td>Space-separated ids of the header cells that describe it.</td>
+                            <td
+                                >Contains a list of space-separated strings, each corresponding to
+                                the id attribute of the th elements that provide headings for this
+                                table cell.</td
+                            >
+                        </tr>
+                        <tr id="attr-rowspan">
+                            <td class="doc-attr-name"><code>rowspan</code></td>
+                            <td
+                                >Contains a non-negative integer value that indicates for how many
+                                rows the data cell spans or extends.</td
+                            >
+                        </tr>
+                        <tr id="attr-abbr">
+                            <td class="doc-attr-name"
+                                ><code>abbr</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Contains a short abbreviated description of the data cell's
+                                content.</td
+                            >
+                        </tr>
+                        <tr id="attr-align">
+                            <td class="doc-attr-name"
+                                ><code>align</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the horizontal alignment of the data cell.</td>
+                        </tr>
+                        <tr id="attr-axis">
+                            <td class="doc-attr-name"
+                                ><code>axis</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Contains a list of space-separated strings, each corresponding to
+                                the id attribute of a group of cells that the data cell applies
+                                to.</td
+                            >
+                        </tr>
+                        <tr id="attr-bgcolor">
+                            <td class="doc-attr-name"
+                                ><code>bgcolor</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines the background color of the data cell.</td>
+                        </tr>
+                        <tr id="attr-char">
+                            <td class="doc-attr-name"
+                                ><code>char</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-charoff">
+                            <td class="doc-attr-name"
+                                ><code>charoff</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Does nothing.</td>
+                        </tr>
+                        <tr id="attr-height">
+                            <td class="doc-attr-name"
+                                ><code>height</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines a recommended data cell height.</td>
+                        </tr>
+                        <tr id="attr-scope">
+                            <td class="doc-attr-name"
+                                ><code>scope</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td
+                                >Defines the cells that the header (defined in the th) element
+                                relates to.</td
+                            >
+                        </tr>
+                        <tr id="attr-valign">
+                            <td class="doc-attr-name"
+                                ><code>valign</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Specifies the vertical alignment of the data cell.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"
+                                ><code>width</code
+                                ><span class="badge badge-deprecated">deprecated</span></td
+                            >
+                            <td>Defines a recommended data cell width.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -139,12 +239,52 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Flow content.</li>
                     <li
-                        ><strong>Tag omission:</strong> The end tag may be omitted when followed by
-                        td or th, or the row ends.</li
+                        >See the technical summary below for the content model, ARIA role, and DOM
+                        interface.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Sectioning root.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>Flow content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td
+                                >The start tag is mandatory. The end tag may be omitted, if it is
+                                immediately followed by a th or &lt;td&gt; element or if there are
+                                no more data in its parent element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td
+                                >cell if a descendant of a table element, or gridcell if a
+                                descendant of an element with grid role</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>A tr element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLTableCellElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

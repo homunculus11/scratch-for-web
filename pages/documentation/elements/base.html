@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -123,13 +133,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-href">
                             <td class="doc-attr-name"><code>href</code></td>
-                            <td>Base URL used to resolve relative URLs.</td>
+                            <td
+                                >The base URL to be used throughout the document for relative
+                                URLs.</td
+                            >
                         </tr>
-                        <tr>
+                        <tr id="attr-target">
                             <td class="doc-attr-name"><code>target</code></td>
-                            <td>Default browsing context for links and forms.</td>
+                            <td
+                                >A keyword or author-defined name of the default browsing context to
+                                show the results of navigation from a, area, or form elements
+                                without explicit target attributes.</td
+                            >
                         </tr>
                     </tbody>
                 </table>
@@ -140,13 +157,46 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> Only the first <code>base</code> with
-                        <code>href</code> or <code>target</code> counts. It affects every relative
-                        URL after it is parsed, including stylesheets.</li
+                        >Only the first <code>base</code> with <code>href</code> or
+                        <code>target</code> counts. It affects every relative URL after it is
+                        parsed, including stylesheets.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Metadata content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>A head that doesn't contain another &lt;base&gt; element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>No role permitted</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLBaseElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

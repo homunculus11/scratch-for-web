@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -136,14 +146,60 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Flow content, but no sectioning content and
-                        no heading descendants.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> It is not a general postal-address element: use it
-                        only for the contact details that belong to the surrounding article.</li
+                        >It is not a general postal-address element: use it only for the contact
+                        details that belong to the surrounding article.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td>Flow content, palpable content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Flow content, but with no nested &amp; x3C;address&gt; element, no
+                                heading content (hgroup, Heading Elements, Heading Elements, Heading
+                                Elements, Heading Elements, Heading Elements, Heading Elements), no
+                                sectioning content (article, aside, section, nav), and no header or
+                                footer element.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>group</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td
+                                >Any element that accepts flow content, but always excluding &amp;
+                                x3C;address&gt; elements (according to the logical principle of
+                                symmetry, if &amp; x3C;address&gt; tag, as a parent, cannot have
+                                nested &amp; x3C;address&gt; element, then the same &amp;
+                                x3C;address&gt; content cannot have &amp; x3C;address&gt; tag as its
+                                parent).</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td
+                                >HTMLElement Prior to Gecko 2.0 (Firefox 4), Gecko implemented this
+                                element using the HTMLSpanElement interface</td
+                            >
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

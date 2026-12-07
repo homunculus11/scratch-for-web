@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -126,29 +136,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="attr-value">
                             <td class="doc-attr-name"><code>value</code></td>
-                            <td>Current measurement.</td>
+                            <td>The current numeric value.</td>
                         </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>min</code></td>
-                            <td>Lower bound of the range.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>max</code></td>
-                            <td>Upper bound of the range.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-low">
                             <td class="doc-attr-name"><code>low</code></td>
-                            <td>Upper bound of the low zone.</td>
+                            <td>The upper numeric bound of the low end of the measured range.</td>
                         </tr>
-                        <tr>
+                        <tr id="attr-high">
                             <td class="doc-attr-name"><code>high</code></td>
-                            <td>Lower bound of the high zone.</td>
+                            <td>The lower numeric bound of the high end of the measured range.</td>
                         </tr>
-                        <tr>
+                        <tr id="attr-optimum">
                             <td class="doc-attr-name"><code>optimum</code></td>
-                            <td>The value considered best.</td>
+                            <td>This attribute indicates the optimal numeric value.</td>
                         </tr>
                     </tbody>
                 </table>

@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -131,13 +141,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>width</code></td>
-                            <td>Bitmap width in CSS pixels; default 300.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-height">
                             <td class="doc-attr-name"><code>height</code></td>
-                            <td>Bitmap height in CSS pixels; default 150.</td>
+                            <td>The height of the coordinate space in CSS pixels.</td>
+                        </tr>
+                        <tr id="attr-moz-opaque">
+                            <td class="doc-attr-name"
+                                ><code>moz-opaque</code
+                                ><span class="badge badge-deprecated">deprecated</span>
+                                <span class="badge badge-void">non-standard</span></td
+                            >
+                            <td>Lets the canvas know whether translucency will be a factor.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"><code>width</code></td>
+                            <td>The width of the coordinate space in CSS pixels.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -152,15 +170,51 @@
                 <h2>Usage</h2>
                 <ul>
                     <li
-                        ><strong>Content model:</strong> Fallback content for browsers or contexts
-                        without canvas.</li
-                    >
-                    <li
-                        ><strong>Notes:</strong> The bitmap is not accessible: give the canvas a
-                        role and label, and provide the data in text. Resizing with CSS scales the
-                        bitmap and blurs it.</li
+                        >The bitmap is not accessible: give the canvas a role and label, and provide
+                        the data in text. Resizing with CSS scales the bitmap and blurs it.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, embedded content, palpable
+                                content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td
+                                >Transparent but with no interactive content descendants except for
+                                a elements, button elements, input elements whose type attribute is
+                                checkbox, radio, or button.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>None, both the starting and ending tag are mandatory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts phrasing content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>Any</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLCanvasElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">

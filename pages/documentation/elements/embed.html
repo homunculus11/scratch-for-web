@@ -54,6 +54,16 @@
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
                 <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
                 <nav class="docs-toc" aria-label="Sections">
                     <p class="docs-toc-title">Elements</p>
                     <ul>
@@ -129,21 +139,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>URL of the embedded resource.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td>MIME type of the resource.</td>
-                        </tr>
-                        <tr>
-                            <td class="doc-attr-name"><code>width</code></td>
-                            <td>Display width.</td>
-                        </tr>
-                        <tr>
+                        <tr id="attr-height">
                             <td class="doc-attr-name"><code>height</code></td>
-                            <td>Display height.</td>
+                            <td>The displayed height of the resource, in CSS pixels.</td>
+                        </tr>
+                        <tr id="attr-src">
+                            <td class="doc-attr-name"><code>src</code></td>
+                            <td>The URL of the resource being embedded.</td>
+                        </tr>
+                        <tr id="attr-type">
+                            <td class="doc-attr-name"><code>type</code></td>
+                            <td>The MIME type of the embedded resource.</td>
+                        </tr>
+                        <tr id="attr-width">
+                            <td class="doc-attr-name"><code>width</code></td>
+                            <td>The displayed width of the resource, in CSS pixels.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -155,13 +165,48 @@
 
                 <h2>Usage</h2>
                 <ul>
-                    <li><strong>Content model:</strong> Void element: no content.</li>
                     <li
-                        ><strong>Notes:</strong> Use <code>iframe</code> for documents and
-                        <code>object</code> when you need fallback content;
-                        <code>embed</code> offers neither.</li
+                        >Use <code>iframe</code> for documents and <code>object</code> when you need
+                        fallback content; <code>embed</code> offers neither.</li
                     >
                 </ul>
+
+                <h2>Technical summary</h2>
+                <table class="doc-table doc-summary">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Content categories</th>
+                            <td
+                                >Flow content, phrasing content, embedded content, interactive
+                                content, palpable content.</td
+                            >
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted content</th>
+                            <td>None; it is a void element.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tag omission</th>
+                            <td>Must have a start tag and must not have an end tag.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Implicit ARIA role</th>
+                            <td>No corresponding role</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted parents</th>
+                            <td>Any element that accepts embedded content.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Permitted ARIA roles</th>
+                            <td>application, document, img, none, presentation</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DOM interface</th>
+                            <td>HTMLEmbedElement</td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
