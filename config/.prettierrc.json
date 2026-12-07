@@ -1,0 +1,16 @@
+{
+    "tabWidth": 4,
+    "useTabs": false,
+    "printWidth": 79,
+    "embeddedLanguageFormatting": "off",
+    "htmlWhitespaceSensitivity": "strict",
+    "overrides": [
+        {
+            "files": "*.html",
+            "options": {
+                "printWidth": 100,
+                "htmlWhitespaceSensitivity": "strict"
+            }
+        }
+    ]
+}

@@ -1,5 +1,7 @@
-# Keep the downloaded reference library local.
+# Downloaded upstream documentation; retained locally, not versioned.
 /documentation/
 
-# Local previews and verification output.
-/artifacts/
+# Agent-local scratch files, previews, checks, and disposable work notes.
+# codex-01 owns .agents/codex-01/ by convention, not an access control.
+# Shared instructions in agents/ (without the dot) remain versioned.
+/.agents/

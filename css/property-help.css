@@ -1,0 +1,74 @@
+/* Property labels and accessible information tooltips. */
+
+/* Quiet, keyboard-accessible explanations beside property labels. */
+.property-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 6px;
+}
+.property-label label {
+    margin: 0;
+}
+#project-properties > .property-label {
+    max-width: 640px;
+}
+.property-field {
+    min-width: 0;
+}
+.property-field input,
+.property-field select,
+.property-field textarea {
+    width: 100%;
+}
+.property-help {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+.property-help-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #858b93;
+    cursor: help;
+}
+.property-help-button:hover,
+.property-help-button:focus-visible {
+    color: #525a64;
+    background: #eef0f2;
+}
+.property-help-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.property-tooltip {
+    position: fixed;
+    z-index: 100;
+    width: 290px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+    padding: 11px 13px;
+    border: 1px solid #d9dde2;
+    border-radius: 8px;
+    background: #fff;
+    color: #39424e;
+    box-shadow: 0 4px 18px #18202c18;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.55;
+    text-align: left;
+    white-space: normal;
+}

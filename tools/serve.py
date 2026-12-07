@@ -1,4 +1,5 @@
-"""Preview only the public website; keep local reference files out of HTTP."""
+"""Serve public website files without exposing local references."""
+
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -13,7 +14,14 @@ class PublicFiles(SimpleHTTPRequestHandler):
     def send_head(self):
         path = unquote(urlsplit(self.path).path)
         target = (ROOT / path.lstrip("/")).resolve()
-        allowed = target == ROOT or target == ROOT / "index.html" or (ROOT / "assets") in target.parents
+        allowed = (
+            target == ROOT
+            or target == ROOT / "index.html"
+            or any(
+                (ROOT / folder) in target.parents
+                for folder in ("css", "js")
+            )
+        )
         if not allowed or (target.is_dir() and target != ROOT):
             self.send_error(404)
             return None

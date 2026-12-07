@@ -1,0 +1,383 @@
+/* Visual canvas, selection controls, and property panel layout. */
+
+/* Project builder: guides belong to the editor, not exported HTML. */
+.project-view {
+    padding: 0;
+    gap: 0;
+}
+.builder-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+.builder-toolbar h1 {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.builder-actions {
+    display: flex;
+    gap: 4px;
+}
+.builder-layout {
+    display: grid;
+    grid-template-columns: 190px minmax(200px, 1fr) 240px;
+    flex: 1;
+    min-height: 0;
+}
+.builder-outline,
+.builder-inspector {
+    padding: 20px 14px;
+    overflow: auto;
+    min-width: 0;
+    background: #fafbfc;
+}
+.builder-outline {
+    border-right: 1px solid var(--line);
+}
+.builder-inspector {
+    border-left: 1px solid var(--line);
+}
+.element-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+.element-palette button {
+    border: 1px solid #d8dde5;
+    border-radius: 6px;
+    background: white;
+    padding: 8px;
+    font:
+        12px ui-monospace,
+        monospace;
+    cursor: pointer;
+}
+.element-palette button:hover {
+    background: #eef1f5;
+}
+.builder-tree,
+.builder-tree ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+.builder-tree ul {
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+}
+.builder-tree-item {
+    padding: 8px 4px;
+    width: 100%;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #555f6e;
+    text-align: left;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.builder-tree-item[aria-pressed="true"],
+#builder-root[aria-pressed="true"] {
+    color: #252a34;
+    font-weight: 600;
+}
+.builder-tree-item:hover {
+    background: #eef1f5;
+}
+.builder-stage {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 20px;
+    background: #f1f3f6;
+    display: flex;
+    flex-direction: column;
+}
+.builder-stage-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+.builder-stage .project-canvas {
+    padding: 20px;
+    background: white;
+    border: 1px solid #dce1e8;
+    min-height: 320px;
+    flex: 1;
+}
+.builder-empty {
+    text-align: center;
+    padding: 55px 10px;
+    color: var(--muted);
+}
+.builder-empty h2 {
+    font-size: 1.1rem;
+    color: #303640;
+}
+.builder-empty p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.builder-empty button {
+    margin-top: 12px;
+}
+.builder-element {
+    position: relative;
+    padding: 28px 12px 12px;
+    margin: 8px 0;
+    border: 1px dashed #cbd1da;
+    border-radius: 5px;
+    min-height: 62px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.builder-element.selected {
+    border: 1px solid #66768c;
+    box-shadow: 0 0 0 1px #66768c;
+}
+.builder-element-handle {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    background: #f1f3f6;
+    color: #566275;
+    border: 0;
+    border-radius: 3px;
+    font:
+        11px ui-monospace,
+        monospace;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+.builder-element p {
+    margin: 6px 0;
+    white-space: pre-wrap;
+}
+.builder-element a {
+    color: #315cc6;
+    white-space: pre-wrap;
+}
+.builder-container-hint {
+    color: #7b8492;
+    font-size: 0.75rem;
+}
+.builder-status {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 12px 0 0;
+}
+/* Property form controls. */
+.builder-inspector h3 {
+    font:
+        600 0.95rem ui-monospace,
+        monospace;
+    margin: 20px 0;
+}
+.builder-inspector label {
+    display: block;
+    font-size: 0.8rem;
+    margin: 16px 0 6px;
+}
+.builder-inspector input,
+.builder-inspector textarea,
+.builder-inspector select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cbd1da;
+    border-radius: 5px;
+    background: white;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 9px;
+}
+.builder-inspector textarea {
+    resize: vertical;
+}
+.builder-order {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 12px;
+}
+.builder-inspector .small-note {
+    font-size: 0.75rem;
+}
+@media (max-width: 950px) {
+    .builder-layout {
+        grid-template-columns: 155px minmax(150px, 1fr);
+        overflow: auto;
+    }
+    .builder-inspector {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        overflow: visible;
+    }
+    .builder-outline,
+    .builder-stage {
+        overflow: visible;
+    }
+}
+@media (max-width: 600px) {
+    .builder-layout {
+        display: block;
+    }
+    .builder-outline {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .builder-toolbar {
+        padding: 14px;
+    }
+    .builder-stage {
+        padding: 12px;
+    }
+    .builder-stage .project-canvas {
+        padding: 12px;
+    }
+}
+
+/* Sandboxed preview frame and preview-only mode. */
+#project-frame {
+    width: 100%;
+    flex: 1;
+    min-height: 400px;
+    border: 1px solid #dce1e8;
+    background: white;
+    border-radius: 4px;
+}
+#project-status {
+    padding: 8px 16px;
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+#project-file,
+#project-drop {
+    max-width: 100%;
+    padding: 7px;
+    border: 1px solid #cbd1da;
+    border-radius: 5px;
+    background: white;
+    color: #303640;
+}
+.builder-toolbar label,
+.builder-outline label {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+.builder-layout.preview-only {
+    grid-template-columns: minmax(0, 1fr);
+}
+.preview-only .builder-outline,
+.preview-only .builder-inspector {
+    display: none;
+}
+.preview-only .builder-stage {
+    padding: 0;
+}
+.preview-only #project-frame {
+    border: 0;
+    border-radius: 0;
+}
+.builder-tree-item[draggable="true"] {
+    cursor: grab;
+}
+@media (max-width: 600px) {
+    #project-file {
+        width: 100%;
+        margin-block: 8px;
+    }
+}
+
+/* Canvas first, selected-element controls below it. */
+.project-view {
+    overflow-y: auto;
+    display: block;
+}
+.project-view[hidden] {
+    display: none;
+}
+.builder-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 65vh;
+}
+.builder-outline {
+    padding: 12px 22px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+}
+.builder-outline h2 {
+    display: none;
+}
+.element-palette {
+    margin: 0;
+}
+.builder-stage {
+    flex: 1;
+    min-height: 60vh;
+    overflow: hidden;
+}
+#project-frame {
+    min-height: 60vh;
+    flex: 1;
+}
+.builder-inspector {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 24px;
+    overflow: visible;
+}
+.builder-inspector[hidden] {
+    display: none;
+}
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+}
+#property-fields {
+    display: block;
+}
+#property-fields details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 16px 0;
+    padding: 16px;
+}
+#property-fields summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+#project-properties > textarea,
+#project-properties > input,
+#project-link {
+    max-width: 640px;
+}
+.drop-target {
+    outline: 2px dashed #6c7d90;
+    outline-offset: -2px;
+    background: #f0f2f5;
+}
+.file-row[draggable],
+.folder-row[draggable] {
+    cursor: grab;
+}
+#project-properties > .primary-button {
+    margin-top: 18px;
+}
+
+.draggable-row > button:first-child {
+    cursor: grab;
+}
