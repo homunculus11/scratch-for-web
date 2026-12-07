@@ -261,11 +261,11 @@ Agent instructions are local-only; keep shared decisions in this README.
 
 Follow PEP 8 for Python. Other source files use four-space indentation
 and a 79-column code target where their syntax permits; wrap prose and
-comments at 72 columns where practical. HTML keeps its regular Prettier
-layout with four-space nesting: do not put every attribute on its own
-line or wrap text solely to meet PEP 8 widths. Preserve meaningful
-whitespace and literal contents. Indivisible URLs, literals, and Markdown
-tables may exceed width targets. Editor and formatter settings live in config/. Prettier commands from
+comments at 72 columns where practical. HTML keeps four-space nesting;
+each closing tag, including its `>`, stays on the same line. Opening
+tags may wrap attributes naturally. Preserve meaningful whitespace and
+literal contents. Indivisible URLs, literals, and Markdown tables may
+exceed width targets. Editor and formatter settings live in config/. Prettier commands from
 the project root must pass `--config config/.prettierrc.json` plus both
 `--ignore-path .gitignore` and `--ignore-path config/.prettierignore`.
 EditorConfig discovers settings
@@ -364,6 +364,14 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-07 - Keep HTML closing tags on one line
+
+- Joined every split closing tag in root index.html so `</tag>` is kept
+  together. Updated the formatting rule here and in the local agent
+  instructions.
+- Checked the document for remaining line breaks inside closing tags
+  and reviewed the diff. No application behavior changed.
 
 ### 2026-12-07 — Build and deploy GitHub Pages
 
