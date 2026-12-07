@@ -435,6 +435,16 @@ body.docs-page {
     font-size: 0.8125rem;
 }
 
+.docs-footer-note {
+    max-width: 100ch;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.docs-footer-note a {
+    color: #1f47a3;
+}
+
 /* Sidebar crate title links back to the reference overview. */
 .docs-crate-name a {
     color: inherit;

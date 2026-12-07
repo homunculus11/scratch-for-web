@@ -387,6 +387,10 @@ work presented as completed work.
   enumerates every documentation page as a build entry, and its dev
   server deny/watch lists target the root `documentation/` mirror only
   instead of any folder with that name.
+- Every documentation page now ends with the attribution footer: content
+  adapted from MDN Web Docs by Mozilla Contributors under CC BY-SA 4.0,
+  and the documentation content published under Creative Commons
+  Attribution-ShareAlike 4.0 International (both linked).
 - Checks: Prettier (configured profile) on every page and the stylesheet,
   `tsc -p config/tsconfig.json`, and the production build passed; a link
   check over 123 pages found 0 broken of 6528 local links; the dev server
