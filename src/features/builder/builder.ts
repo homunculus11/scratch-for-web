@@ -988,11 +988,62 @@ import { $ } from "../../shared/dom";
         changeHistory(key === "y" || event.shiftKey);
     }
 
+    // Remove the entire selected subtree through the shared undo history.
+    function removeSelection() {
+        if (!elements[selected]) return;
+        mutate(() => {
+            elements[selected].remove();
+            selected = -1;
+        });
+    }
+
+    function deleteShortcut(event: KeyboardEvent) {
+        if (
+            (event.key !== "Delete" && event.key !== "Backspace") ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.repeat ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.altKey ||
+            $("project-view").hidden ||
+            preview ||
+            !fileId ||
+            !elements[selected] ||
+            workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        )
+            return;
+
+        const target = event.target as Element | null;
+        if (target?.nodeType === 1) {
+            if (target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (
+                target.ownerDocument === document &&
+                target !== document.body &&
+                !target.closest("#project-view")
+            )
+                return;
+        }
+        event.preventDefault();
+        removeSelection();
+    }
+
     document.addEventListener("keydown", historyShortcut);
+    document.addEventListener("keydown", deleteShortcut);
     frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         if (!doc) return;
         doc.addEventListener("keydown", historyShortcut);
+        doc.addEventListener("keydown", deleteShortcut);
+        doc.addEventListener("focusin", (event) => {
+            if (preview) return;
+            const target = (event.target as Element).closest<HTMLElement>(
+                "[data-workspace-element]",
+            );
+            if (target) select(Number(target.dataset.workspaceElement));
+        });
         doc.addEventListener(
             "submit",
             (event) => event.preventDefault(),
@@ -1132,12 +1183,7 @@ import { $ } from "../../shared/dom";
             }
         });
     });
-    $("project-remove").addEventListener("click", () =>
-        mutate(() => {
-            elements[selected]?.remove();
-            selected = -1;
-        }),
-    );
+    $("project-remove").addEventListener("click", removeSelection);
     for (const [id, direction] of [
         ["project-up", -1],
         ["project-down", 1],

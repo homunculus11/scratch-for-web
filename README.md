@@ -105,6 +105,10 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   visual actions, including while the canvas has focus. Text fields keep
   native editing shortcuts; dialogs and clean preview do not trigger
   visual history.
+- Delete or Backspace removes the selected Project element and all its
+  children. Clicking an element or focusing it in the canvas selects it.
+  Undo restores the deleted subtree. Text fields retain normal editing;
+  clean preview, dialogs, and the Code tab do not trigger this shortcut.
 - Visual HTML/CSS changes share undo/redo and autosave. Undo refuses to
   overwrite a paired stylesheet that has subsequently been edited
   separately. Structural HTML uses the Code indentation preference;
@@ -364,6 +368,40 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-07 — Full HTML reference on the Documentation page
+
+- Replaced the empty Documentation shell with a complete HTML reference:
+  all 111 current elements in eleven categories, the global attributes,
+  the content categories, 22 input types, and the obsolete elements,
+  each with a one-line description and its key attributes. Added syntax
+  and nesting guidance plus the paths of the local documentation
+  library and the normative specification.
+- Layout follows rustdoc's standard-library index: a sticky contents
+  rail with a filter box and a `/` shortcut, category chips, and item
+  tables with kind badges (void, new, deprecated, obsolete). It reuses
+  the Main Page tokens (line, muted, accent, mono stack, small radii)
+  and leaves the shared navbar markup untouched.
+- Added `src/styles/documentation.css` and a page-local filter script.
+  Rows stay in the DOM when filtered, and hiding uses the existing
+  `[hidden]` rule, so the markup is still complete without scripting.
+- Checks: `tsc -p config/tsconfig.json` and the Vite production build
+  passed, both files were formatted with the configured Prettier, and
+  the served page returned 200 with 206 index rows. Node and pnpm are
+  absent from the tool shell, so `bun` ran the project binaries.
+  Layout was not visually reviewed at other widths and the filter was
+  not exercised beyond loading the page.
+
+### 2026-12-07 - Delete selected Project elements with the keyboard
+
+- Added Delete/Backspace support in Project and its canvas, sharing the
+  Remove element action and guarded undo history. Focused canvas elements
+  become selected. Repeated key events and modified shortcuts are ignored.
+- Repaired an existing malformed navbar opening tag and stray link text
+  in index.html discovered during the build.
+- Isolated Chrome checks passed for nested deletion, undo restoration,
+  focused-link deletion, and text-field/Code/preview exclusions. Production
+  build and strict type checking passed. No cross-browser checks performed.
 
 ### 2026-12-07 - Keep HTML closing tags on one line
 
