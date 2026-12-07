@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Where the HTML standard lives, both online and in this repository's local library."
+        />
+        <title>Specifications and sources — HTML reference</title>
+        <link rel="stylesheet" href="../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../index.html">Main Page</a>
+                    <a href="../../pages/learn.html">Learn</a>
+                    <a href="../../pages/documentation.html" aria-current="page">Documentation</a>
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-eyebrow">Reference</p>
+                <p class="docs-crate-name"><a href="../documentation.html">HTML</a></p>
+                <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Elements</p>
+                    <ul>
+                        <li><a href="elements/index.html">All elements</a></li>
+                        <li><a href="elements/index.html#elements-root">Root and metadata</a></li>
+                        <li><a href="elements/index.html#elements-sectioning">Sectioning</a></li>
+                        <li><a href="elements/index.html#elements-grouping">Grouping</a></li>
+                        <li
+                            ><a href="elements/index.html#elements-text"
+                                >Text-level semantics</a
+                            ></li
+                        >
+                        <li
+                            ><a href="elements/index.html#elements-embedded"
+                                >Embedded content</a
+                            ></li
+                        >
+                        <li><a href="elements/index.html#elements-scripting">Scripting</a></li>
+                        <li><a href="elements/index.html#elements-edits">Edits</a></li>
+                        <li><a href="elements/index.html#elements-tables">Tables</a></li>
+                        <li><a href="elements/index.html#elements-forms">Forms</a></li>
+                        <li
+                            ><a href="elements/index.html#elements-interactive"
+                                >Interactive elements</a
+                            ></li
+                        >
+                        <li><a href="elements/index.html#elements-foreign">Math and SVG</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Reference</p>
+                    <ul>
+                        <li><a href="global-attributes.html">Global attributes</a></li>
+                        <li><a href="content-categories.html">Content categories</a></li>
+                        <li><a href="input-types.html">Input types</a></li>
+                        <li><a href="obsolete.html">Obsolete elements</a></li>
+                        <li><a href="specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <p class="docs-breadcrumb"
+                    ><a href="../documentation.html">Documentation</a> / Specifications</p
+                >
+                <h1 class="docs-title">Specifications and sources</h1>
+                <p class="docs-lead">
+                    HTML is defined by a single continuously updated standard, not by numbered
+                    editions. Browser compatibility is a separate question, answered by per-feature
+                    data.
+                </p>
+                <div class="docs-callout">
+                    <p>
+                        <strong>Normative:</strong>
+                        <a href="https://html.spec.whatwg.org/">WHATWG HTML Living Standard</a>
+                        — elements, attributes, parsing, and rendering.
+                    </p>
+                    <p>
+                        <strong>Compatibility:</strong>
+                        <a href="https://github.com/mdn/browser-compat-data">browser-compat-data</a>
+                        — per-feature support tables maintained by MDN.
+                    </p>
+                </div>
+
+                <h2>In the local library</h2>
+                <p>
+                    The repository keeps a full snapshot of the sources in an ignored
+                    <code>documentation/</code> folder. It is not published with this site, but it
+                    is the text these pages were written from:
+                </p>
+                <ul>
+                    <li
+                        ><code>documentation/html/standards/html.html</code> and <code>.txt</code> —
+                        the whole Living Standard.</li
+                    >
+                    <li
+                        ><code>documentation/html/mdn/reference/elements/</code> — one Markdown
+                        source per element.</li
+                    >
+                    <li
+                        ><code>documentation/html/mdn/reference/global_attributes/</code> — the
+                        global attribute pages.</li
+                    >
+                    <li
+                        ><code>documentation/shared/browser-compat-data/</code> — compatibility
+                        JSON.</li
+                    >
+                    <li
+                        ><code>documentation/mdn-page-index.json</code> — title or URL to local
+                        path.</li
+                    >
+                </ul>
+
+                <h2>About these pages</h2>
+                <p>
+                    The descriptions, examples, and notes on this site are original summaries
+                    written for this project; they are not copied from MDN. MDN content and
+                    compatibility data in the library remain under CC BY-SA 2.5, and the WHATWG
+                    standard is published under CC BY 4.0. Consult their notices before
+                    redistributing excerpts.
+                </p>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            HTML reference · written for this project from the WHATWG Living Standard
+        </footer>
+    </body>
+</html>

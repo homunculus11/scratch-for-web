@@ -209,7 +209,8 @@ not implemented yet. Project provides an isolated HTML/CSS preview.
 | --- | --- |
 | [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) | Build and publish dist/ to GitHub Pages. |
 | [pages/learn.html](pages/learn.html) | Navbar-only Learn page. |
-| [pages/documentation.html](pages/documentation.html) | Navbar-only Documentation page. |
+| [pages/documentation.html](pages/documentation.html) | Documentation overview and entry point. |
+| [pages/documentation/](pages/documentation/) | Element pages plus the reference tables (attributes, categories, input types, obsolete). |
 | [index.html](index.html) | Semantic page structure and the two workspace panels. |
 | [src/app/main.ts](src/app/main.ts) | Application module entry point. |
 | [src/shared/types.ts](src/shared/types.ts) | Shared workspace, history, and control types. |
@@ -369,6 +370,28 @@ work presented as completed work.
 
 ## Change log
 
+### 2026-12-07 — Multi-page HTML reference
+
+- Split the single Documentation page into a section: an overview, an
+  element index, 116 element pages (h1–h6 have their own pages), and
+  reference pages for the 29 global attributes, 15 content categories,
+  22 input types, the obsolete elements, and the specifications. Every
+  entry links to a local page; no description links out to MDN.
+- Each element page has a signature, an attribute table, an example, its
+  content model and tag omission, notes where they matter, related
+  elements, and previous/next pagination. The shared sidebar lists the
+  element categories and the open category's pages.
+- Pages are generated from content modules kept in the ignored
+  `.agents/freebuff-01/` work area; the committed HTML is the source of
+  truth and can be edited directly. `config/vite.config.ts` now
+  enumerates every documentation page as a build entry, and its dev
+  server deny/watch lists target the root `documentation/` mirror only
+  instead of any folder with that name.
+- Checks: Prettier (configured profile) on every page and the stylesheet,
+  `tsc -p config/tsconfig.json`, and the production build passed; a link
+  check over 123 pages found 0 broken of 6528 local links; the dev server
+  returned 200 for the overview, an element page, and a reference page.
+
 ### 2026-12-07 — Full HTML reference on the Documentation page
 
 - Replaced the empty Documentation shell with a complete HTML reference:
@@ -385,6 +408,10 @@ work presented as completed work.
 - Added `src/styles/documentation.css` and a page-local filter script.
   Rows stay in the DOM when filtered, and hiding uses the existing
   `[hidden]` rule, so the markup is still complete without scripting.
+- Widened the article so the prose and item tables fill a normal desktop
+  window instead of leaving large side margins: the shell grows from
+  1180px to 1500px, the contents rail to 280px, prose to 100ch (90ch
+  for the lead), and table/code text one step larger with roomier rows.
 - Checks: `tsc -p config/tsconfig.json` and the Vite production build
   passed, both files were formatted with the configured Prettier, and
   the served page returned 200 with 206 index rows. Node and pnpm are

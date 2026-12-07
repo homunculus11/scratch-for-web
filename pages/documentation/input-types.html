@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="The values of the type attribute on input, and the control each one creates."
+        />
+        <title>Input types — HTML reference</title>
+        <link rel="stylesheet" href="../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../index.html">Main Page</a>
+                    <a href="../../pages/learn.html">Learn</a>
+                    <a href="../../pages/documentation.html" aria-current="page">Documentation</a>
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-eyebrow">Reference</p>
+                <p class="docs-crate-name"><a href="../documentation.html">HTML</a></p>
+                <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Elements</p>
+                    <ul>
+                        <li><a href="elements/index.html">All elements</a></li>
+                        <li><a href="elements/index.html#elements-root">Root and metadata</a></li>
+                        <li><a href="elements/index.html#elements-sectioning">Sectioning</a></li>
+                        <li><a href="elements/index.html#elements-grouping">Grouping</a></li>
+                        <li
+                            ><a href="elements/index.html#elements-text"
+                                >Text-level semantics</a
+                            ></li
+                        >
+                        <li
+                            ><a href="elements/index.html#elements-embedded"
+                                >Embedded content</a
+                            ></li
+                        >
+                        <li><a href="elements/index.html#elements-scripting">Scripting</a></li>
+                        <li><a href="elements/index.html#elements-edits">Edits</a></li>
+                        <li><a href="elements/index.html#elements-tables">Tables</a></li>
+                        <li><a href="elements/index.html#elements-forms">Forms</a></li>
+                        <li
+                            ><a href="elements/index.html#elements-interactive"
+                                >Interactive elements</a
+                            ></li
+                        >
+                        <li><a href="elements/index.html#elements-foreign">Math and SVG</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Reference</p>
+                    <ul>
+                        <li><a href="global-attributes.html">Global attributes</a></li>
+                        <li><a href="content-categories.html">Content categories</a></li>
+                        <li><a href="input-types.html">Input types</a></li>
+                        <li><a href="obsolete.html">Obsolete elements</a></li>
+                        <li><a href="specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <p class="docs-breadcrumb"
+                    ><a href="../documentation.html">Documentation</a> / Input types</p
+                >
+                <h1 class="docs-title">Input types</h1>
+                <p class="docs-lead"
+                    >The <code>type</code> attribute on <code>&lt;input&gt;</code> selects the
+                    control, the keyboard, and the validation applied to the value. An unknown type
+                    falls back to <code>text</code>.</p
+                >
+                <p class="docs-meta">22 types</p>
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Type</th>
+                            <th scope="col">Control and behaviour</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="doc-attr-name"><code>text</code></td>
+                            <td>Single-line free text; the default type.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>search</code></td>
+                            <td>Search field, sometimes with a clear button.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>tel</code></td>
+                            <td>Telephone number; no implicit validation, use pattern.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>url</code></td>
+                            <td>Absolute URL with grammar validation.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>email</code></td>
+                            <td>Email address; multiple allows a comma-separated list.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>password</code></td>
+                            <td>Obscured text field for secrets.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>date</code></td>
+                            <td>Year, month, and day picker.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>month</code></td>
+                            <td>Year and month picker.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>week</code></td>
+                            <td>Week-of-year picker.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>time</code></td>
+                            <td>Clock time, with optional seconds.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>datetime-local</code></td>
+                            <td>Local date and time without a time zone.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>number</code></td>
+                            <td>Numeric field obeying min / max / step.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>range</code></td>
+                            <td>Slider for a bounded number.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>color</code></td>
+                            <td>Colour picker with a #rrggbb value.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>checkbox</code></td>
+                            <td>Toggle; indeterminate is a script-only state.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>radio</code></td>
+                            <td>One choice within a named group.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>file</code></td>
+                            <td>File chooser; accept filters types.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>submit</code></td>
+                            <td>Button that submits the form.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>image</code></td>
+                            <td>Image submit button; sends the click coordinates.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>reset</code></td>
+                            <td>Button that restores the form's defaults.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>button</code></td>
+                            <td>Button with no default behaviour.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-attr-name"><code>hidden</code></td>
+                            <td>Value submitted without being shown; not a security measure.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            HTML reference · written for this project from the WHATWG Living Standard
+        </footer>
+    </body>
+</html>

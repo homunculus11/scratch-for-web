@@ -24,12 +24,12 @@ body.docs-page {
 /* Sidebar + article, centered like a documentation book. */
 .docs-shell {
     display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
-    gap: 32px;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 44px;
     align-items: start;
-    max-width: 1180px;
+    max-width: 1500px;
     margin: 0 auto;
-    padding: 0 24px 56px;
+    padding: 0 32px 56px;
 }
 
 .docs-sidebar {
@@ -157,14 +157,14 @@ body.docs-page {
 .docs-title {
     margin: 0;
     font-family: var(--mono);
-    font-size: 2.25rem;
+    font-size: 2.5rem;
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.02em;
 }
 
 .docs-lead {
-    max-width: 62ch;
+    max-width: 90ch;
     margin: 14px 0 0;
     color: #3a4150;
     font-size: 1.0625rem;
@@ -214,13 +214,13 @@ body.docs-page {
     margin: 48px 0 12px;
     padding-top: 18px;
     border-top: 1px solid var(--line);
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
 .docs-main h3 {
     margin: 32px 0 8px;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 600;
 }
 
@@ -242,8 +242,8 @@ body.docs-page {
 
 .docs-main p,
 .docs-main li {
-    max-width: 70ch;
-    line-height: 1.65;
+    max-width: 100ch;
+    line-height: 1.7;
 }
 
 .docs-main ul,
@@ -283,8 +283,8 @@ body.docs-page {
     border-radius: 8px;
     background: #fafbfc;
     font-family: var(--mono);
-    font-size: 0.8125rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     tab-size: 4;
 }
 
@@ -300,7 +300,7 @@ body.docs-page {
     width: 100%;
     margin: 6px 0 4px;
     border-collapse: collapse;
-    font-size: 0.9375rem;
+    font-size: 1rem;
 }
 
 .doc-table th {
@@ -315,7 +315,7 @@ body.docs-page {
 }
 
 .doc-table td {
-    padding: 11px 12px 11px 0;
+    padding: 13px 20px 13px 0;
     border-bottom: 1px solid #eef0f3;
     line-height: 1.5;
     vertical-align: top;
@@ -328,11 +328,11 @@ body.docs-page {
 .doc-table code {
     padding: 0;
     background: none;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 }
 
 .doc-name {
-    width: 15rem;
+    width: 17rem;
     font-family: var(--mono);
     white-space: nowrap;
 }
@@ -389,7 +389,7 @@ body.docs-page {
 .doc-attrs {
     margin: 6px 0 0;
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.5;
 }
 
@@ -433,6 +433,155 @@ body.docs-page {
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.8125rem;
+}
+
+/* Sidebar crate title links back to the reference overview. */
+.docs-crate-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.docs-crate-name a:hover {
+    color: #1f47a3;
+}
+
+.docs-toc a[aria-current="page"] {
+    border-left-color: var(--accent);
+    color: #252a34;
+    background: #f2f4f7;
+}
+
+/* Element pages: tag title, badges, and reference tables. */
+.docs-title-tag {
+    letter-spacing: -0.01em;
+}
+
+.doc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+}
+
+.doc-attr-name {
+    width: 13rem;
+}
+
+.doc-attr-name code {
+    font-size: 0.9375rem;
+}
+
+.docs-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.docs-related a {
+    text-decoration: none;
+}
+
+.docs-related a:hover {
+    text-decoration: underline;
+}
+
+.docs-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 40px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.docs-pager a {
+    color: #1f47a3;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.docs-pager a:hover {
+    text-decoration: underline;
+}
+
+.docs-pager a span {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.docs-pager > span {
+    flex: 1;
+}
+
+.docs-pager a:last-child {
+    text-align: right;
+}
+
+/* Overview: category cards and the reference link list. */
+.docs-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 12px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-card a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.docs-card a:hover {
+    border-color: #c8cfda;
+    background: #fafbfc;
+}
+
+.docs-card strong {
+    font-size: 0.98rem;
+}
+
+.docs-card span {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.docs-card small {
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.docs-index-links {
+    padding-left: 1.1rem;
+}
+
+.docs-index-links li {
+    margin: 6px 0;
+}
+
+.docs-search-inline {
+    max-width: 420px;
+    margin: 20px 0 4px;
 }
 
 @media (max-width: 900px) {
