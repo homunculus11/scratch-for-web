@@ -10,7 +10,7 @@
 # Freebuff Desktop project marker, chat metadata, and chat
 # attachments copied into the workspace. Local-only, never versioned.
 /.freebuff/
-/cloud_attachments/
+/.cloud-attachments/
 
 # Installed development dependencies and compiled website output.
 /node_modules/
