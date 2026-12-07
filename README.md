@@ -35,7 +35,21 @@ pnpm preview
 Alternatively, `python tools/serve.py` serves the built `dist/` files.
 Publish the contents of `dist/` to GitHub Pages, including its index.html;
 relative asset URLs support repository subpaths. Publishing the source
-root directly is no longer sufficient. No deployment is configured here.
+root directly is no longer sufficient.
+
+## GitHub Pages deployment
+
+`.github/workflows/deploy-pages.yml` builds and deploys on pushes to
+`main`, or manually from GitHub Actions. It uses Node.js 24 and pinned
+pnpm 11.25.0, installs the lockfile without changes, runs type checking
+and the Vite build, then uploads only `dist/` to GitHub Pages.
+Repository Settings > Pages > Source must be **GitHub Actions**.
+
+The website URL is <https://homunculus11.github.io/scratch-for-web/>.
+Relative asset paths support this repository prefix and all three HTML
+entries. Source TypeScript, local references, and agent files are not
+deployed. Continue using `pnpm dev` locally; opening source HTML through
+`file://` does not compile TypeScript or provide an HTTP module origin.
 
 The dev server excludes local references, agent files, Git metadata,
 and tooling/configuration paths. Dependency scanning uses only the three declared HTML entries; the reference mirror is not scanned or watched. Production
@@ -46,7 +60,7 @@ working file list and text editor. Click the tabs or use Left/Right,
 Home, and End while a tab is focused. Switching views retains their DOM
 and only exposes the selected panel. The navbar links to Main Page (the workspace), Learn, and Documentation,
 with a disabled global settings icon on the right. Learn and Documentation
-live in pages/ with headings and placeholder comments. Standard links
+live in pages/ and contain only the navbar. Standard links
 support browser Back/Forward. Saved files and preferences persist on
 return; temporary UI and undo history can reset when the workspace reloads. The footer is blank.
 
@@ -87,6 +101,10 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   Parent clipping can hide oversized content; arbitrary advanced CSS and
   unusual layouts are not a complete browser-independent constraint
   system.
+- In Project, Ctrl/Cmd+Z undoes and Ctrl+Y or Ctrl/Cmd+Shift+Z redoes
+  visual actions, including while the canvas has focus. Text fields keep
+  native editing shortcuts; dialogs and clean preview do not trigger
+  visual history.
 - Visual HTML/CSS changes share undo/redo and autosave. Undo refuses to
   overwrite a paired stylesheet that has subsequently been edited
   separately. Structural HTML uses the Code indentation preference;
@@ -185,8 +203,9 @@ not implemented yet. Project provides an isolated HTML/CSS preview.
 
 | Path | Purpose |
 | --- | --- |
-| [pages/learn.html](pages/learn.html) | Learn page shell with a placeholder comment. |
-| [pages/documentation.html](pages/documentation.html) | Documentation page shell with a placeholder comment. |
+| [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) | Build and publish dist/ to GitHub Pages. |
+| [pages/learn.html](pages/learn.html) | Navbar-only Learn page. |
+| [pages/documentation.html](pages/documentation.html) | Navbar-only Documentation page. |
 | [index.html](index.html) | Semantic page structure and the two workspace panels. |
 | [src/app/main.ts](src/app/main.ts) | Application module entry point. |
 | [src/shared/types.ts](src/shared/types.ts) | Shared workspace, history, and control types. |
@@ -343,7 +362,44 @@ work presented as completed work.
 
 ## Change log
 
-### 2026-12-07 — Separate HTML pages
+### 2026-12-07 â€” Build and deploy GitHub Pages
+
+- Added an Actions workflow to publish compiled `dist/` instead of raw
+  TypeScript source. Kept relative asset paths for repository hosting.
+- `pnpm build` passed strict type checking and production compilation.
+  Isolated Chrome tests passed against a static `/scratch-for-web/`
+  mount: builder/editor sync, persistence, properties, history, imports
+  of legacy state, exports, private paths, and all navbar destinations.
+- Switched Pages from branch source to GitHub Actions and deployed.
+  The live site passed the same isolated Chrome workspace and navbar
+  checks, without JavaScript errors. User browser data was untouched.
+
+### 2026-12-07 ï¿½ Empty secondary pages and Project shortcuts
+
+- Removed all secondary page content, skip links, and footer elements;
+  Learn and Documentation contain only the navbar. Added a dedicated
+  body layout to keep the header sized correctly on otherwise empty pages.
+- Added Project Ctrl/Cmd+Z undo, Ctrl+Y redo, and Ctrl/Cmd+Shift+Z redo
+  in the shell and preview iframe, reusing guarded paired HTML/CSS history.
+  Native text-field undo, dialogs, clean preview, and Code shortcuts
+  remain separate. No buttons were added.
+- Main Page investigation: controls work at the existing Vite address
+  http://127.0.0.1:5173/ and /index.html. Direct file opening reproduces
+  all controls failing because the browser blocks the TypeScript module.
+  Requested the user's launch method to confirm their reported cause;
+  no separate server-side control failure has been reproduced.
+- Validation: strict typecheck/build passed. Isolated Chrome passed
+  two-way sync, properties/help, preview, paired history, new pages,
+  persistence/legacy data, resizing/parent clamp, explorer moves/link
+  rewrite, imports/exports, file and folder rename/delete, file recovery,
+  settings/indentation, clear/cancel, and keyboard tab navigation.
+  New shortcuts passed with shell/iframe focus, native-field exclusions,
+  and Code history independence. Navbar-only DOM confirmed. Whitespace
+  check passed. Tests used disposable contexts; user data was untouched.
+- No cross-browser/touch matrix. The user's specific failing launch
+  remains unconfirmed; source HTML must run through Vite. No commit/push.
+
+### 2026-12-07 ï¿½ Separate HTML pages
 
 - Kept index.html at the root and added pages/learn.html and
   pages/documentation.html. Both have the shared navbar, a heading,
@@ -360,7 +416,7 @@ work presented as completed work.
   browser-saved files/preferences remain available. Page content and
   deployment are still pending. Changes remain uncommitted.
 
-### 2026-12-07 — Navbar sections
+### 2026-12-07 ï¿½ Navbar sections
 
 - Added Main Page, Learn, and Documentation links with a neutral active
   underline. Main Page retains the workspace; the other sections have
