@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="The CSS value system and all 39 data types, with CSS-wide keywords and calculation rules." />
+        <meta
+            name="description"
+            content="The CSS value system and all 39 data types, with CSS-wide keywords and calculation rules."
+        />
         <title>CSS values and data types — CSS reference</title>
         <link rel="stylesheet" href="../../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../../index.html">Main Page</a>
                     <a href="../../../../pages/learn.html">Learn</a>
-                    <a href="../../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -52,11 +57,20 @@
                     <p class="docs-toc-title">Languages</p>
                     <ul>
                         <li><a href="../../../documentation.html">HTML</a></li>
-                        <li><a href="../../css/index.html" class="docs-lang-current" aria-current="true">CSS <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                     </ul>
                 </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -74,33 +88,39 @@
                     </p>
                 </noscript>
                 <nav class="docs-toc" aria-label="CSS sections">
-                    <p class="docs-toc-title">Contents</p>
-                    <ul>
-                        <li><a href="../../css/index.html">Overview</a></li>
-                        <li><a href="../../css/properties/index.html">Properties</a></li>
-                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                        <li><a href="../../css/functions/index.html">Functions</a></li>
-                        <li><a href="../../css/values/index.html" aria-current="page">Values and data types</a></li>
-                        <li><a href="../../css/units/index.html">Units</a></li>
-                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                        <li><a href="../../css/examples.html">Examples</a></li>
-                        <li><a href="../../css/specifications.html">Specifications</a></li>
-                    </ul>
+                    <details class="docs-toc-group docs-toc-css" open>
+                        <summary class="docs-toc-title">Contents</summary>
+                        <ul>
+                            <li><a href="../../css/index.html">Overview</a></li>
+                            <li><a href="../../css/properties/index.html">Properties</a></li>
+                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                            <li><a href="../../css/functions/index.html">Functions</a></li>
+                            <li
+                                ><a href="../../css/values/index.html" aria-current="page"
+                                    >Values and data types</a
+                                ></li
+                            >
+                            <li><a href="../../css/units/index.html">Units</a></li>
+                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                            <li><a href="../../css/examples.html">Examples</a></li>
+                            <li><a href="../../css/specifications.html">Specifications</a></li>
+                        </ul>
+                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../../../documentation.html">Documentation</a> / <a href="../../css/index.html">CSS</a> / Values and data types
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> / Values and data types
                 </nav>
                 <h1 class="docs-title">CSS values and data types</h1>
                 <p class="docs-lead">
-                    Properties accept values that match their syntax. A value is built from
-                    tokens — identifiers, strings, numbers, dimensions, percentages, functions,
-                    and URLs — and each property's syntax says which of them are valid where.
-                    This page covers the value system and the
-                    39 data types in the inventory; units have their
-                    own <a href="../../css/units/index.html">reference</a>.
+                    Properties accept values that match their syntax. A value is built from tokens —
+                    identifiers, strings, numbers, dimensions, percentages, functions, and URLs —
+                    and each property's syntax says which of them are valid where. This page covers
+                    the value system and the 39 data types in the inventory; units have their own
+                    <a href="../../css/units/index.html">reference</a>.
                 </p>
 
                 <h2>Keywords and identifiers</h2>
@@ -108,44 +128,65 @@
                     A keyword is a bare identifier defined by the property, such as
                     <code>block</code> in <code>display: block</code>. The same word can mean
                     different things in different properties, so keywords are property-specific.
-                    Some identifiers are author-defined: a custom identifier names an animation,
-                    a grid area, or a container, and must not be a CSS-wide keyword.
+                    Some identifiers are author-defined: a custom identifier names an animation, a
+                    grid area, or a container, and must not be a CSS-wide keyword.
                 </p>
 
                 <h2>Numbers, percentages, and dimensions</h2>
                 <p>
-                    A <code>&lt;number&gt;</code> is a unitless value such as <code>1.5</code>.
-                    A <code>&lt;percentage&gt;</code> is <code>50%</code>. A
+                    A <code>&lt;number&gt;</code> is a unitless value such as <code>1.5</code>. A
+                    <code>&lt;percentage&gt;</code> is <code>50%</code>. A
                     <code>&lt;dimension&gt;</code> is a number followed by a unit, so
-                    <code>2rem</code> is a length and <code>45deg</code> is an angle. Angles,
-                    times, frequencies, and resolutions require their units; <code>0</code> is
-                    the only length that may omit one, and even then only where the grammar
-                    allows a number.
+                    <code>2rem</code> is a length and <code>45deg</code> is an angle. Angles, times,
+                    frequencies, and resolutions require their units; <code>0</code> is the only
+                    length that may omit one, and even then only where the grammar allows a number.
                 </p>
 
                 <h2>CSS-wide keywords</h2>
                 <table class="doc-table">
-                    <thead><tr><th scope="col">Keyword</th><th scope="col">Effect</th></tr></thead>
+                    <thead
+                        ><tr><th scope="col">Keyword</th><th scope="col">Effect</th></tr></thead
+                    >
                     <tbody>
-                        <tr><th scope="row"><code>inherit</code></th><td>Uses the computed value of the parent element.</td></tr>
-                        <tr><th scope="row"><code>initial</code></th><td>Uses the property's initial value.</td></tr>
-                        <tr><th scope="row"><code>unset</code></th><td>Behaves as <code>inherit</code> for inherited properties and as <code>initial</code> for the rest.</td></tr>
-                        <tr><th scope="row"><code>revert</code></th><td>Rolls back to the value from the previous cascade origin, such as the user agent stylesheet.</td></tr>
-                        <tr><th scope="row"><code>revert-layer</code></th><td>Rolls back to the value from the previous cascade layer.</td></tr>
+                        <tr
+                            ><th scope="row"><code>inherit</code></th
+                            ><td>Uses the computed value of the parent element.</td></tr
+                        >
+                        <tr
+                            ><th scope="row"><code>initial</code></th
+                            ><td>Uses the property's initial value.</td></tr
+                        >
+                        <tr
+                            ><th scope="row"><code>unset</code></th
+                            ><td
+                                >Behaves as <code>inherit</code> for inherited properties and as
+                                <code>initial</code> for the rest.</td
+                            ></tr
+                        >
+                        <tr
+                            ><th scope="row"><code>revert</code></th
+                            ><td
+                                >Rolls back to the value from the previous cascade origin, such as
+                                the user agent stylesheet.</td
+                            ></tr
+                        >
+                        <tr
+                            ><th scope="row"><code>revert-layer</code></th
+                            ><td>Rolls back to the value from the previous cascade layer.</td></tr
+                        >
                     </tbody>
                 </table>
 
                 <h2>Functions and calculations</h2>
                 <p>
                     <code>calc()</code>, <code>min()</code>, <code>max()</code>, and
-                    <code>clamp()</code> compute numeric values. Their arguments must be
-                    compatible: lengths can be added to lengths, and percentages only where the
-                    property defines what they refer to. <code>calc(100% - 2rem)</code> is valid
-                    because both sides are lengths; <code>calc(10px + 2s)</code> is invalid
-                    because time and length do not add. Spaces around <code>+</code> and
-                    <code>-</code> are required.
+                    <code>clamp()</code> compute numeric values. Their arguments must be compatible:
+                    lengths can be added to lengths, and percentages only where the property defines
+                    what they refer to. <code>calc(100% - 2rem)</code> is valid because both sides
+                    are lengths; <code>calc(10px + 2s)</code> is invalid because time and length do
+                    not add. Spaces around <code>+</code> and <code>-</code> are required.
                 </p>
-<pre class="doc-code"><code>.banner {
+                <pre class="doc-code"><code>.banner {
     width: min(100%, 40rem);
     padding: clamp(0.75rem, 2vw, 1.5rem);
     margin-inline: auto;
@@ -159,209 +200,551 @@
 
                 <h2>Data types</h2>
                 <p class="doc-note">
-                    Type pages list the properties and functions whose syntax mentions the type.
-                    A type being valid does not mean every property accepts it.
+                    Type pages list the properties and functions whose syntax mentions the type. A
+                    type being valid does not mean every property accepts it.
                 </p>
                 <table class="doc-table docs-type-table">
                     <thead>
-                        <tr><th scope="col">Type</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                        <tr
+                            ><th scope="col">Type</th><th scope="col">Syntax</th
+                            ><th scope="col">Description</th></tr
+                        >
                     </thead>
                     <tbody>
-                            <tr>
-                                <td class="doc-name"><a href="angle.html"><code>&lt;angle&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <angle> CSS data type represents an angle value expressed in degrees, gradians, radians, or turns.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="angle-percentage.html"><code>&lt;angle-percentage&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;angle&gt; | &lt;percentage&gt;</code></td>
-                                <td>The <angle-percentage> CSS data type represents a value that can be either an angle or a percentage, with percentage values resolving to angles.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="basic-shape.html"><code>&lt;basic-shape&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;inset()&gt; | &lt;xywh()&gt; | &lt;rect()&gt; | &lt;circle()&gt; | &lt;ellipse()&gt; | &lt;polygon()&gt; | &lt;path()&gt; | shape()</code></td>
-                                <td>The <basic-shape> CSS data type represents a shape.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="blend-mode.html"><code>&lt;blend-mode&gt;</code></a></td>
-                                <td class="doc-syntax"><code>normal | multiply | screen | overlay | darken | lighten | color-dodge | color-burn | hard-light | soft-light | difference | exclusion | hue | saturation | color | luminosity</code></td>
-                                <td>The <blend-mode> CSS data type describes how colors should appear when elements overlap. It is used in the background-blend-mode and mix-blend-mode pr…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="color.html"><code>&lt;color&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;color-base&gt; | currentColor | &lt;system-color&gt; | &lt;light-dark()&gt; | &lt;deprecated-system-color&gt;</code></td>
-                                <td>The color() functional notation allows a color to be specified in a particular, specified color space rather than the implicit sRGB color space that m…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="custom-ident.html"><code>&lt;custom-ident&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <custom-ident> CSS data type denotes an arbitrary user-defined string used as an identifier. It is case-sensitive, and certain values are forbidde…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="dashed-ident.html"><code>&lt;dashed-ident&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <dashed-ident> CSS data type is a case-sensitive custom-ident starting with two dashes that denotes an arbitrary string used as an identifier.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="dimension.html"><code>&lt;dimension&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <dimension> CSS data type represents a <number> with a unit attached to it, for example 10px.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="display-box.html"><code>&lt;display-box&gt;</code></a></td>
-                                <td class="doc-syntax"><code>contents | none</code></td>
-                                <td>These keywords define whether an element generates display boxes at all.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="display-inside.html"><code>&lt;display-inside&gt;</code></a></td>
-                                <td class="doc-syntax"><code>flow | flow-root | table | flex | grid | ruby</code></td>
-                                <td>These keywords specify the element's inner display type, which defines the type of formatting context that lays out its contents (assuming it is a non…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="display-internal.html"><code>&lt;display-internal&gt;</code></a></td>
-                                <td class="doc-syntax"><code>table-row-group | table-header-group | table-footer-group | table-row | table-cell | table-column-group | table-column | table-caption | ruby-base | ruby-text | ruby-base-container | ruby-text-container</code></td>
-                                <td>Some layout models such as table and ruby have a complex internal structure, with several different roles that their children and descendants can fill…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="display-legacy.html"><code>&lt;display-legacy&gt;</code></a></td>
-                                <td class="doc-syntax"><code>inline-block | inline-list-item | inline-table | inline-flex | inline-grid</code></td>
-                                <td>CSS 2 used a single-keyword syntax for the display property, requiring separate keywords for block-level and inline-level variants of the same layout …</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="display-listitem.html"><code>&lt;display-listitem&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;display-outside&gt;? &amp;&amp; [ flow | flow-root ]? &amp;&amp; list-item</code></td>
-                                <td>The list-item keyword causes the element to generate a ::marker pseudo-element with the content specified by its list-style properties (for example a …</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="display-outside.html"><code>&lt;display-outside&gt;</code></a></td>
-                                <td class="doc-syntax"><code>block | inline | run-in</code></td>
-                                <td>The <display-outside> keywords specify the element's outer display type, which is essentially its role in flow layout. These keywords are used as valu…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="easing-function.html"><code>&lt;easing-function&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;linear-easing-function&gt; | &lt;cubic-bezier-easing-function&gt; | &lt;step-easing-function&gt;</code></td>
-                                <td>The <easing-function> CSS data type represents a mathematical function that describes the rate at which a value changes.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="filter-function.html"><code>&lt;filter-function&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;blur()&gt; | &lt;brightness()&gt; | &lt;contrast()&gt; | &lt;drop-shadow()&gt; | &lt;grayscale()&gt; | &lt;hue-rotate()&gt; | &lt;invert()&gt; | &lt;opacity()&gt; | &lt;saturate()&gt; | &lt;sepia()&gt;</code></td>
-                                <td>The <filter-function> CSS data type represents a graphical effect that can change the appearance of an input image. It is used in the filter and backd…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="flex.html"><code>&lt;flex&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td><span class="doc-note">No local description.</span></td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="frequency.html"><code>&lt;frequency&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <frequency> CSS data type represents a frequency dimension, such as the pitch of a speaking voice. It is not currently used in any CSS properties.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="frequency-percentage.html"><code>&lt;frequency-percentage&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;frequency&gt; | &lt;percentage&gt;</code></td>
-                                <td>The <frequency-percentage> CSS data type represents a value that can be either a frequency or a percentage. Frequency values, e.g., the pitch of a spe…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="gradient.html"><code>&lt;gradient&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;linear-gradient()&gt; | &lt;repeating-linear-gradient()&gt; | &lt;radial-gradient()&gt; | &lt;repeating-radial-gradient()&gt; | &lt;conic-gradient()&gt; | &lt;repeating-conic-gradient()&gt;</code></td>
-                                <td>The <gradient> CSS data type is a special type of image that consists of a progressive transition between two or more colors.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="ident.html"><code>&lt;ident&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <ident> CSS data type denotes an arbitrary unquoted string of characters used as an identifier.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="image.html"><code>&lt;image&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;url&gt; | &lt;image()&gt; | &lt;image-set()&gt; | &lt;element()&gt; | &lt;paint()&gt; | &lt;cross-fade()&gt; | &lt;gradient&gt;</code></td>
-                                <td>The <image> CSS data type represents a two-dimensional image.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="integer.html"><code>&lt;integer&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;number-token&gt;</code></td>
-                                <td>The <integer> CSS data type is a special type of number that represents a positive or negative whole number. Integers can be used in numerous CSS prop…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="length.html"><code>&lt;length&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <length> CSS data type represents a distance value. Lengths can be used in numerous CSS properties, such as width, height, margin, padding, border…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="length-percentage.html"><code>&lt;length-percentage&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;length&gt; | &lt;percentage&gt;</code></td>
-                                <td>The <length-percentage> CSS data type represents a value that can be either a length or a percentage.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="line-style.html"><code>&lt;line-style&gt;</code></a></td>
-                                <td class="doc-syntax"><code>none | hidden | dotted | dashed | solid | double | groove | ridge | inset | outset</code></td>
-                                <td>The <line-style> enumerated value type represents keyword values that define the style of a line, or the lack of a line. The <line-style> keyword valu…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="number.html"><code>&lt;number&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <number> CSS data type represents a number, being either an integer, a number with a fractional component, or a base-ten exponent in scientific no…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="overflow.html"><code>&lt;overflow&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td><span class="doc-note">No local description.</span></td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="percentage.html"><code>&lt;percentage&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <percentage> CSS data type represents a percentage value. It is often used to define a size as relative to an element's parent object. Numerous pr…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="position.html"><code>&lt;position&gt;</code></a></td>
-                                <td class="doc-syntax"><code>[ [ left | center | right ] || [ top | center | bottom ] | [ left | center | right | &lt;length-percentage&gt; ] [ top | center | bottom | &lt;length-percentage&gt; ]? | [ [ left | right ] &lt;length-percentage&gt; ] &amp;&amp; [ [ top | bottom ] &lt;length-percentage&gt; ] ]</code></td>
-                                <td><span class="doc-note">No local description.</span></td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="ratio.html"><code>&lt;ratio&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;number [0,∞]&gt; [ / &lt;number [0,∞]&gt; ]?</code></td>
-                                <td>The <ratio> CSS data type describes the proportional relationship between two values. It mostly represents the aspect ratio, which relates width to he…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="resolution.html"><code>&lt;resolution&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <resolution> CSS data type, used for describing resolutions in media queries, denotes the pixel density of an output device, i.e., its resolution.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="shape.html"><code>&lt;shape&gt;</code></a></td>
-                                <td class="doc-syntax"><code>rect(&lt;top&gt;, &lt;right&gt;, &lt;bottom&gt;, &lt;left&gt;)</code></td>
-                                <td>The <shape> CSS data type defines the specific form (shape) of a region. The region represents the part of an element to which the clip property appli…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="string.html"><code>&lt;string&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <string> CSS data type represents a sequence of characters. Strings are used in numerous CSS properties, such as content, font-family, and quotes.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="text-edge.html"><code>&lt;text-edge&gt;</code></a></td>
-                                <td class="doc-syntax"><code>[ text | cap | ex | ideographic | ideographic-ink ] [ text | alphabetic | ideographic | ideographic-ink ]?</code></td>
-                                <td>The <text-edge> enumerated data type defines keywords that specify font metrics representing specific regions on a font's block-start edge and block-e…</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="time.html"><code>&lt;time&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td>The <time> CSS data type represents a time value expressed in seconds or milliseconds. It is used in animation, transition, and related properties.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="time-percentage.html"><code>&lt;time-percentage&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;time&gt; | &lt;percentage&gt;</code></td>
-                                <td>The <time-percentage> CSS data type represents a value that can be either a time or a percentage.</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="transform-function.html"><code>&lt;transform-function&gt;</code></a></td>
-                                <td class="doc-syntax"><code>&lt;matrix()&gt; | &lt;translate()&gt; | &lt;translateX()&gt; | &lt;translateY()&gt; | &lt;scale()&gt; | &lt;scaleX()&gt; | &lt;scaleY()&gt; | &lt;rotate()&gt; | &lt;skew()&gt; | &lt;skewX()&gt; | &lt;skewY()&gt; | &lt;matrix3d()&gt; | &lt;translate3d()&gt; | &lt;translateZ()&gt; | &lt;scale3d()&gt; | &lt;scaleZ()&gt; | &lt;rotate3d()&gt; | &lt;rotateX()&gt; | &lt;rotateY()&gt; | &lt;rotateZ()&gt; | &lt;perspective()&gt;</code></td>
-                                <td>The <transform-function> CSS data type represents a transformation that affects an element's appearance. Transformation functions can rotate, resize, …</td>
-                            </tr>
-                            <tr>
-                                <td class="doc-name"><a href="url.html"><code>&lt;url&gt;</code></a></td>
-                                <td class="doc-syntax"><code>—</code></td>
-                                <td><span class="doc-note">No local description.</span></td>
-                            </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="angle.html"><code>&lt;angle&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;angle&gt; CSS data type represents an angle value expressed
+                                in degrees, gradians, radians, or turns.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="angle-percentage.html"
+                                    ><code>&lt;angle-percentage&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code>&lt;angle&gt; | &lt;percentage&gt;</code></td
+                            >
+                            <td
+                                >The &lt;angle-percentage&gt; CSS data type represents a value that
+                                can be either an angle or a percentage, with percentage values
+                                resolving to angles.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="basic-shape.html"><code>&lt;basic-shape&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;inset()&gt; | &lt;xywh()&gt; | &lt;rect()&gt; |
+                                    &lt;circle()&gt; | &lt;ellipse()&gt; | &lt;polygon()&gt; |
+                                    &lt;path()&gt; | shape()</code
+                                ></td
+                            >
+                            <td>The &lt;basic-shape&gt; CSS data type represents a shape.</td>
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="blend-mode.html"><code>&lt;blend-mode&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >normal | multiply | screen | overlay | darken | lighten |
+                                    color-dodge | color-burn | hard-light | soft-light | difference
+                                    | exclusion | hue | saturation | color | luminosity</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;blend-mode&gt; CSS data type describes how colors should
+                                appear when elements overlap. It is used in the
+                                background-blend-mode and mix-blend-mode pr…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="color.html"><code>&lt;color&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;color-base&gt; | currentColor | &lt;system-color&gt; |
+                                    &lt;light-dark()&gt; | &lt;deprecated-system-color&gt;</code
+                                ></td
+                            >
+                            <td
+                                >The color() functional notation allows a color to be specified in a
+                                particular, specified color space rather than the implicit sRGB
+                                color space that m…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="custom-ident.html"
+                                    ><code>&lt;custom-ident&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;custom-ident&gt; CSS data type denotes an arbitrary
+                                user-defined string used as an identifier. It is case-sensitive, and
+                                certain values are forbidde…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="dashed-ident.html"
+                                    ><code>&lt;dashed-ident&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;dashed-ident&gt; CSS data type is a case-sensitive
+                                custom-ident starting with two dashes that denotes an arbitrary
+                                string used as an identifier.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="dimension.html"><code>&lt;dimension&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;dimension&gt; CSS data type represents a &lt;number&gt;
+                                with a unit attached to it, for example 10px.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="display-box.html"><code>&lt;display-box&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>contents | none</code></td>
+                            <td
+                                >These keywords define whether an element generates display boxes at
+                                all.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="display-inside.html"
+                                    ><code>&lt;display-inside&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code>flow | flow-root | table | flex | grid | ruby</code></td
+                            >
+                            <td
+                                >These keywords specify the element's inner display type, which
+                                defines the type of formatting context that lays out its contents
+                                (assuming it is a non…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="display-internal.html"
+                                    ><code>&lt;display-internal&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >table-row-group | table-header-group | table-footer-group |
+                                    table-row | table-cell | table-column-group | table-column |
+                                    table-caption | ruby-base | ruby-text | ruby-base-container |
+                                    ruby-text-container</code
+                                ></td
+                            >
+                            <td
+                                >Some layout models such as table and ruby have a complex internal
+                                structure, with several different roles that their children and
+                                descendants can fill…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="display-legacy.html"
+                                    ><code>&lt;display-legacy&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >inline-block | inline-list-item | inline-table | inline-flex |
+                                    inline-grid</code
+                                ></td
+                            >
+                            <td
+                                >CSS 2 used a single-keyword syntax for the display property,
+                                requiring separate keywords for block-level and inline-level
+                                variants of the same layout …</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="display-listitem.html"
+                                    ><code>&lt;display-listitem&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;display-outside&gt;? &amp;&amp; [ flow | flow-root ]?
+                                    &amp;&amp; list-item</code
+                                ></td
+                            >
+                            <td
+                                >The list-item keyword causes the element to generate a ::marker
+                                pseudo-element with the content specified by its list-style
+                                properties (for example a …</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="display-outside.html"
+                                    ><code>&lt;display-outside&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"><code>block | inline | run-in</code></td>
+                            <td
+                                >The &lt;display-outside&gt; keywords specify the element's outer
+                                display type, which is essentially its role in flow layout. These
+                                keywords are used as valu…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="easing-function.html"
+                                    ><code>&lt;easing-function&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;linear-easing-function&gt; |
+                                    &lt;cubic-bezier-easing-function&gt; |
+                                    &lt;step-easing-function&gt;</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;easing-function&gt; CSS data type represents a mathematical
+                                function that describes the rate at which a value changes.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="filter-function.html"
+                                    ><code>&lt;filter-function&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;blur()&gt; | &lt;brightness()&gt; | &lt;contrast()&gt; |
+                                    &lt;drop-shadow()&gt; | &lt;grayscale()&gt; |
+                                    &lt;hue-rotate()&gt; | &lt;invert()&gt; | &lt;opacity()&gt; |
+                                    &lt;saturate()&gt; | &lt;sepia()&gt;</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;filter-function&gt; CSS data type represents a graphical
+                                effect that can change the appearance of an input image. It is used
+                                in the filter and backd…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="flex.html"><code>&lt;flex&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td><span class="doc-note">No local description.</span></td>
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="frequency.html"><code>&lt;frequency&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;frequency&gt; CSS data type represents a frequency
+                                dimension, such as the pitch of a speaking voice. It is not
+                                currently used in any CSS properties.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="frequency-percentage.html"
+                                    ><code>&lt;frequency-percentage&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code>&lt;frequency&gt; | &lt;percentage&gt;</code></td
+                            >
+                            <td
+                                >The &lt;frequency-percentage&gt; CSS data type represents a value
+                                that can be either a frequency or a percentage. Frequency values,
+                                e.g., the pitch of a spe…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="gradient.html"><code>&lt;gradient&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;linear-gradient()&gt; | &lt;repeating-linear-gradient()&gt;
+                                    | &lt;radial-gradient()&gt; |
+                                    &lt;repeating-radial-gradient()&gt; | &lt;conic-gradient()&gt; |
+                                    &lt;repeating-conic-gradient()&gt;</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;gradient&gt; CSS data type is a special type of image that
+                                consists of a progressive transition between two or more colors.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="ident.html"><code>&lt;ident&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;ident&gt; CSS data type denotes an arbitrary unquoted
+                                string of characters used as an identifier.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="image.html"><code>&lt;image&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;url&gt; | &lt;image()&gt; | &lt;image-set()&gt; |
+                                    &lt;element()&gt; | &lt;paint()&gt; | &lt;cross-fade()&gt; |
+                                    &lt;gradient&gt;</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;image&gt; CSS data type represents a two-dimensional
+                                image.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="integer.html"><code>&lt;integer&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>&lt;number-token&gt;</code></td>
+                            <td
+                                >The &lt;integer&gt; CSS data type is a special type of number that
+                                represents a positive or negative whole number. Integers can be used
+                                in numerous CSS prop…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="length.html"><code>&lt;length&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;length&gt; CSS data type represents a distance value.
+                                Lengths can be used in numerous CSS properties, such as width,
+                                height, margin, padding, border…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="length-percentage.html"
+                                    ><code>&lt;length-percentage&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code>&lt;length&gt; | &lt;percentage&gt;</code></td
+                            >
+                            <td
+                                >The &lt;length-percentage&gt; CSS data type represents a value that
+                                can be either a length or a percentage.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="line-style.html"><code>&lt;line-style&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >none | hidden | dotted | dashed | solid | double | groove |
+                                    ridge | inset | outset</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;line-style&gt; enumerated value type represents keyword
+                                values that define the style of a line, or the lack of a line. The
+                                &lt;line-style&gt; keyword valu…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="number.html"><code>&lt;number&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;number&gt; CSS data type represents a number, being either
+                                an integer, a number with a fractional component, or a base-ten
+                                exponent in scientific no…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="overflow.html"><code>&lt;overflow&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td><span class="doc-note">No local description.</span></td>
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="percentage.html"><code>&lt;percentage&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;percentage&gt; CSS data type represents a percentage value.
+                                It is often used to define a size as relative to an element's parent
+                                object. Numerous pr…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="position.html"><code>&lt;position&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >[ [ left | center | right ] || [ top | center | bottom ] | [
+                                    left | center | right | &lt;length-percentage&gt; ] [ top |
+                                    center | bottom | &lt;length-percentage&gt; ]? | [ [ left |
+                                    right ] &lt;length-percentage&gt; ] &amp;&amp; [ [ top | bottom
+                                    ] &lt;length-percentage&gt; ] ]</code
+                                ></td
+                            >
+                            <td><span class="doc-note">No local description.</span></td>
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="ratio.html"><code>&lt;ratio&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code>&lt;number [0,∞]&gt; [ / &lt;number [0,∞]&gt; ]?</code></td
+                            >
+                            <td
+                                >The &lt;ratio&gt; CSS data type describes the proportional
+                                relationship between two values. It mostly represents the aspect
+                                ratio, which relates width to he…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="resolution.html"><code>&lt;resolution&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;resolution&gt; CSS data type, used for describing
+                                resolutions in media queries, denotes the pixel density of an output
+                                device, i.e., its resolution.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="shape.html"><code>&lt;shape&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >rect(&lt;top&gt;, &lt;right&gt;, &lt;bottom&gt;,
+                                    &lt;left&gt;)</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;shape&gt; CSS data type defines the specific form (shape)
+                                of a region. The region represents the part of an element to which
+                                the clip property appli…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="string.html"><code>&lt;string&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;string&gt; CSS data type represents a sequence of
+                                characters. Strings are used in numerous CSS properties, such as
+                                content, font-family, and quotes.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="text-edge.html"><code>&lt;text-edge&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >[ text | cap | ex | ideographic | ideographic-ink ] [ text |
+                                    alphabetic | ideographic | ideographic-ink ]?</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;text-edge&gt; enumerated data type defines keywords that
+                                specify font metrics representing specific regions on a font's
+                                block-start edge and block-e…</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="time.html"><code>&lt;time&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td
+                                >The &lt;time&gt; CSS data type represents a time value expressed in
+                                seconds or milliseconds. It is used in animation, transition, and
+                                related properties.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="time-percentage.html"
+                                    ><code>&lt;time-percentage&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code>&lt;time&gt; | &lt;percentage&gt;</code></td
+                            >
+                            <td
+                                >The &lt;time-percentage&gt; CSS data type represents a value that
+                                can be either a time or a percentage.</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="transform-function.html"
+                                    ><code>&lt;transform-function&gt;</code></a
+                                ></td
+                            >
+                            <td class="doc-syntax"
+                                ><code
+                                    >&lt;matrix()&gt; | &lt;translate()&gt; | &lt;translateX()&gt; |
+                                    &lt;translateY()&gt; | &lt;scale()&gt; | &lt;scaleX()&gt; |
+                                    &lt;scaleY()&gt; | &lt;rotate()&gt; | &lt;skew()&gt; |
+                                    &lt;skewX()&gt; | &lt;skewY()&gt; | &lt;matrix3d()&gt; |
+                                    &lt;translate3d()&gt; | &lt;translateZ()&gt; | &lt;scale3d()&gt;
+                                    | &lt;scaleZ()&gt; | &lt;rotate3d()&gt; | &lt;rotateX()&gt; |
+                                    &lt;rotateY()&gt; | &lt;rotateZ()&gt; |
+                                    &lt;perspective()&gt;</code
+                                ></td
+                            >
+                            <td
+                                >The &lt;transform-function&gt; CSS data type represents a
+                                transformation that affects an element's appearance. Transformation
+                                functions can rotate, resize, …</td
+                            >
+                        </tr>
+                        <tr>
+                            <td class="doc-name"
+                                ><a href="url.html"><code>&lt;url&gt;</code></a></td
+                            >
+                            <td class="doc-syntax"><code>—</code></td>
+                            <td><span class="doc-note">No local description.</span></td>
+                        </tr>
                     </tbody>
                 </table>
 
@@ -369,7 +752,11 @@
                 <ul class="docs-related">
                     <li><a href="../../css/units/index.html">Units</a></li>
                     <li><a href="../../css/functions/index.html">Functions</a></li>
-                    <li><a href="../../css/concepts/custom-properties.html">Custom properties</a></li>
+                    <li
+                        ><a href="../../css/concepts/custom-properties.html"
+                            >Custom properties</a
+                        ></li
+                    >
                 </ul>
             </main>
         </div>
@@ -396,7 +783,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

@@ -88,24 +88,26 @@
                     </p>
                 </noscript>
                 <nav class="docs-toc" aria-label="CSS sections">
-                    <p class="docs-toc-title">Contents</p>
-                    <ul>
-                        <li><a href="../../css/index.html">Overview</a></li>
-                        <li
-                            ><a href="../../css/properties/index.html" aria-current="true"
-                                >Properties
-                                <span class="visually-hidden">(current section)</span></a
-                            ></li
-                        >
-                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                        <li><a href="../../css/functions/index.html">Functions</a></li>
-                        <li><a href="../../css/values/index.html">Values and data types</a></li>
-                        <li><a href="../../css/units/index.html">Units</a></li>
-                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                        <li><a href="../../css/examples.html">Examples</a></li>
-                        <li><a href="../../css/specifications.html">Specifications</a></li>
-                    </ul>
+                    <details class="docs-toc-group docs-toc-css" open>
+                        <summary class="docs-toc-title">Contents</summary>
+                        <ul>
+                            <li><a href="../../css/index.html">Overview</a></li>
+                            <li
+                                ><a href="../../css/properties/index.html" aria-current="true"
+                                    >Properties
+                                    <span class="visually-hidden">(current section)</span></a
+                                ></li
+                            >
+                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                            <li><a href="../../css/functions/index.html">Functions</a></li>
+                            <li><a href="../../css/values/index.html">Values and data types</a></li>
+                            <li><a href="../../css/units/index.html">Units</a></li>
+                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                            <li><a href="../../css/examples.html">Examples</a></li>
+                            <li><a href="../../css/specifications.html">Specifications</a></li>
+                        </ul>
+                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
@@ -243,4 +245,40 @@
                 Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
                 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
                 Documentation content on this site is published under
-                <a href="https://creativecommons.org/l
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

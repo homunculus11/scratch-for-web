@@ -283,7 +283,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

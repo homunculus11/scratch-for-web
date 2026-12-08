@@ -805,6 +805,7 @@ body.docs-page {
 
 /* Keyboard focus: every docs link group gets a clear, inset-safe outline. */
 .docs-toc a:focus-visible,
+.docs-langs a:focus-visible,
 .doc-table a:focus-visible,
 .docs-pager a:focus-visible,
 .docs-results a:focus-visible,

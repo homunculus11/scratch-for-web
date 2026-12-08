@@ -16,7 +16,9 @@
                 <div class="navbar-links">
                     <a href="../../../../index.html">Main Page</a>
                     <a href="../../../../pages/learn.html">Learn</a>
-                    <a href="../../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -52,11 +54,20 @@
                     <p class="docs-toc-title">Languages</p>
                     <ul>
                         <li><a href="../../../documentation.html">HTML</a></li>
-                        <li><a href="../../css/index.html" class="docs-lang-current" aria-current="true">CSS <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                     </ul>
                 </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -74,34 +85,46 @@
                     </p>
                 </noscript>
                 <nav class="docs-toc" aria-label="CSS sections">
-                    <p class="docs-toc-title">Contents</p>
-                    <ul>
-                        <li><a href="../../css/index.html">Overview</a></li>
-                        <li><a href="../../css/properties/index.html">Properties</a></li>
-                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                        <li><a href="../../css/functions/index.html">Functions</a></li>
-                        <li><a href="../../css/values/index.html">Values and data types</a></li>
-                        <li><a href="../../css/units/index.html" aria-current="true">Units <span class="visually-hidden">(current section)</span></a></li>
-                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                        <li><a href="../../css/examples.html">Examples</a></li>
-                        <li><a href="../../css/specifications.html">Specifications</a></li>
-                    </ul>
+                    <details class="docs-toc-group docs-toc-css" open>
+                        <summary class="docs-toc-title">Contents</summary>
+                        <ul>
+                            <li><a href="../../css/index.html">Overview</a></li>
+                            <li><a href="../../css/properties/index.html">Properties</a></li>
+                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                            <li><a href="../../css/functions/index.html">Functions</a></li>
+                            <li><a href="../../css/values/index.html">Values and data types</a></li>
+                            <li
+                                ><a href="../../css/units/index.html" aria-current="true"
+                                    >Units <span class="visually-hidden">(current section)</span></a
+                                ></li
+                            >
+                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                            <li><a href="../../css/examples.html">Examples</a></li>
+                            <li><a href="../../css/specifications.html">Specifications</a></li>
+                        </ul>
+                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../../../documentation.html">Documentation</a> / <a href="../../css/index.html">CSS</a> / <a href="../../css/units/index.html">Units</a> / rem
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> /
+                    <a href="../../css/units/index.html">Units</a> / rem
                 </nav>
                 <h1 class="docs-title"><code>rem</code></h1>
-                <p class="docs-meta"><span class="badge badge-standard">standard</span> <span class="docs-meta-sep">·</span> CSS Values and Units</p>
+                <p class="docs-meta"
+                    ><span class="badge badge-standard">standard</span>
+                    <span class="docs-meta-sep">·</span> CSS Values and Units</p
+                >
                 <p class="docs-lead">
-                    The computed font size of the root element, which does not change with the element's own font-size.
+                    The computed font size of the root element, which does not change with the
+                    element's own font-size.
                 </p>
                 <p class="docs-meta">Font-relative length</p>
 
                 <h2>Example</h2>
-<pre class="doc-code"><code>.box {
+                <pre class="doc-code"><code>.box {
     padding: 12rem;
 }</code></pre>
                 <p class="doc-note">
@@ -109,7 +132,14 @@
                     discussion.
                 </p>
 
-                <h2>Related syntax</h2><p>The rem() CSS function returns a remainder left over when the first parameter is divided by the second parameter, similar to the JavaScript remainder operator (%). The remainder is the value left over when one operand, the dividend, is divided by a second operand, the divisor. It always takes the sign of the dividend.</p>
+                <h2>Related syntax</h2
+                ><p
+                    >The rem() CSS function returns a remainder left over when the first parameter
+                    is divided by the second parameter, similar to the JavaScript remainder operator
+                    (%). The remainder is the value left over when one operand, the dividend, is
+                    divided by a second operand, the divisor. It always takes the sign of the
+                    dividend.</p
+                >
 
                 <h2>Related</h2>
                 <ul class="docs-related">
@@ -142,7 +172,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

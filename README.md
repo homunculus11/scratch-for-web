@@ -390,6 +390,76 @@ work presented as completed work.
 
 ## Change log
 
+### 2026-12-08 — Documentation: CSS reference and shared language menu
+
+- Added a CSS reference under `pages/documentation/css/`: an overview,
+  673 property pages, 144 selectors, 19 at-rules, 107 functions, 39 data
+  types, 30 units, 21 core-concept pages, 14 task examples, indexes, and
+  a specifications page. The Documentation section now has 1266 pages.
+- Added a Languages menu to every Documentation sidebar with HTML and
+  CSS. The current language carries `aria-current="true"` and a
+  visually hidden “current language” note; CSS section links mark the
+  current index with `aria-current="page"` and a child page with
+  `aria-current="true"`. The CSS Contents list is a native `<details>`
+  that the existing mobile script collapses below 900px.
+- Property pages show the mdn-data syntax, initial value, inheritance,
+  applicability, animation type, computed value, percentages, media, and
+  order, plus an example, related entries, module specification URLs,
+  browser-compat-data support, and a source note. Selectors, at-rules,
+  functions, data types, and units follow the same pattern. Fields the
+  snapshot does not supply are labelled as missing rather than guessed.
+- The at-rules index notes `@custom-media`, `@function`, and
+  `@color-profile`, which the local MDN source documents but the pinned
+  inventory does not include.
+- Search now spans both languages. `search-index.json` grew from 725 to
+  1772 entries (1047 CSS), results are labelled “CSS property”,
+  “HTML element”, and so on, and `?q=` still selects a query.
+- `config/vite.config.ts`: the mirror deny and watch patterns are now
+  absolute paths. The relative `**/documentation/css/**` also matched
+  the new `pages/documentation/css/` and made those pages return 403;
+  URLs, build inputs, and other settings are unchanged.
+- Checks: Prettier, `tsc -p config/tsconfig.json`, and the Vite build
+  passed. A link check over 1266 pages found 0 broken of 53298 local
+  links and 2453 fragment targets; 1772 search entries resolved with no
+  bad targets or anchors; none of the 1692 code blocks starts with
+  source indentation. In the
+  preview, search returned a labelled CSS result for
+  “grid-template-columns” and mixed HTML/CSS results for “color”. At
+  390px the CSS sidebar collapses to 277px (article at 333px) with no
+  horizontal overflow; the HTML element page improved from 1408px to
+  598px after its sibling list became a collapsible group; at 320px the
+  page does not overflow and tables and code fit. Keyboard focus,
+  screen-reader output, and a JavaScript-disabled load were not
+  exercised: the preview tab cannot hold OS keyboard focus.
+
+### 2026-12-08 — Clarify axis-resize icons
+
+- Use a right arrow for width and a down arrow for height; handle
+  geometry and behavior are unchanged.
+- Checks: `pnpm typecheck` and `pnpm build` passed.
+
+### 2026-12-08 — Align axis handles to canvas borders
+
+- Placed the width and height grips just outside their respective edges,
+  with a slight downward/rightward offset instead of centering them over
+  the border.
+- Checks: `pnpm typecheck` and `pnpm build` passed.
+
+### 2026-12-08 — Keep resize grips usable at small dimensions
+
+- Pointer resizing now keeps a 24px minimum width and height so the grips
+  remain accessible. When the parent has less space, its boundary takes
+  priority and the minimum is reduced to fit.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-08 — Compact resize handles with axis controls
+
+- Reduced the canvas corner resize grip from 20px to 14px and added
+  compact horizontal-only and vertical-only grips on the selected
+  element's right and bottom edges. All handles keep the existing parent
+  boundary limits.
+- Checks: `pnpm typecheck` and `pnpm build` passed.
+
 ### 2026-12-08 — Complete the suggested page filename with Tab
 
 - In the new HTML page dialog, Tab fills an empty filename field with its

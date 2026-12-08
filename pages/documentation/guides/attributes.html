@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="Attributes configure an element: they set its identity, its state, its data, and its behaviour. This guide covers attribute syntax, the global attributes every element accepts, and the families of attributes that recur across the language." />
+        <meta
+            name="description"
+            content="Attributes configure an element: they set its identity, its state, its data, and its behaviour. This guide covers attribute syntax, the global attributes every element accepts, and the families of attributes that recur across the language."
+        />
         <title>Attributes in depth — HTML topic</title>
         <link rel="stylesheet" href="../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
-                    <a href="../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -46,17 +51,28 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"><a href="../../documentation.html">HTML reference</a></p>
+                <p class="docs-sidebar-title"
+                    ><a href="../../documentation.html">HTML reference</a></p
+                >
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <nav class="docs-langs" aria-label="Languages">
                     <p class="docs-toc-title">Languages</p>
                     <ul>
-                        <li><a href="../../documentation.html" class="docs-lang-current" aria-current="true">HTML <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                         <li><a href="../css/index.html">CSS</a></li>
                     </ul>
                 </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -78,17 +94,45 @@
                         <summary class="docs-toc-title">Elements</summary>
                         <ul>
                             <li><a href="../elements/index.html">All elements</a></li>
-                        <li><a href="../elements/index.html#elements-root">Root and metadata</a></li>
-                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
-                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
-                        <li><a href="../elements/index.html#elements-text">Text-level semantics</a></li>
-                        <li><a href="../elements/index.html#elements-embedded">Embedded content</a></li>
-                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
-                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
-                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
-                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
-                        <li><a href="../elements/index.html#elements-interactive">Interactive elements</a></li>
-                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-root"
+                                    >Root and metadata</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-sectioning"
+                                    >Sectioning</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-text"
+                                    >Text-level semantics</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-embedded"
+                                    >Embedded content</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-scripting"
+                                    >Scripting</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                            <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                            <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-foreign"
+                                    >Math and SVG</a
+                                ></li
+                            >
                         </ul>
                     </details>
                     <p class="docs-toc-title">Reference</p>
@@ -134,152 +178,200 @@
                     <a href="index.html">Topics</a> / Attributes in depth
                 </nav>
                 <h1 class="docs-title">Attributes in depth</h1>
-                <p class="docs-lead">Attributes configure an element: they set its identity, its state, its data, and its behaviour. This guide covers attribute syntax, the global attributes every element accepts, and the families of attributes that recur across the language.</p>
+                <p class="docs-lead"
+                    >Attributes configure an element: they set its identity, its state, its data,
+                    and its behaviour. This guide covers attribute syntax, the global attributes
+                    every element accepts, and the families of attributes that recur across the
+                    language.</p
+                >
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
-<li><a href="#syntax">Attribute syntax</a></li>
-<li><a href="#global-groups">The global attributes</a></li>
-<li><a href="#identity">Identity, classes, and inline style</a></li>
-<li><a href="#language">Language, direction, and translation</a></li>
-<li><a href="#state">Hiding, inertness, and focus</a></li>
-<li><a href="#editing-dragging">Editing and dragging</a></li>
-<li><a href="#data-aria-microdata">Data, ARIA, and microdata attributes</a></li>
-<li><a href="#client-side-notes">Reading attributes from script</a></li>
+                        <li><a href="#syntax">Attribute syntax</a></li>
+                        <li><a href="#global-groups">The global attributes</a></li>
+                        <li><a href="#identity">Identity, classes, and inline style</a></li>
+                        <li><a href="#language">Language, direction, and translation</a></li>
+                        <li><a href="#state">Hiding, inertness, and focus</a></li>
+                        <li><a href="#editing-dragging">Editing and dragging</a></li>
+                        <li
+                            ><a href="#data-aria-microdata"
+                                >Data, ARIA, and microdata attributes</a
+                            ></li
+                        >
+                        <li><a href="#client-side-notes">Reading attributes from script</a></li>
                     </ol>
                 </nav>
 
                 <section id="syntax">
                     <h2>Attribute syntax</h2>
                     <p>
-                                        An attribute is a name, optionally followed by <code>=</code> and a value.
-                                        Values may be double-quoted, single-quoted, or unquoted when they contain no
-                                        spaces, quotes, <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, or
-                                        backticks. Quote everything: it avoids a whole class of bugs.
-                                    </p>
-                                    <pre class="doc-code"><code>&lt;input type="text" name="q" value=""&gt;
+                        An attribute is a name, optionally followed by <code>=</code> and a value.
+                        Values may be double-quoted, single-quoted, or unquoted when they contain no
+                        spaces, quotes, <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, or
+                        backticks. Quote everything: it avoids a whole class of bugs.
+                    </p>
+                    <pre class="doc-code"><code>&lt;input type="text" name="q" value=""&gt;
                     &lt;input type='search'&gt;
                     &lt;input type=hidden name=token value=abc123&gt;</code></pre>
-                                    <ul>
-                                        <li>
-                                            An attribute with no value is the empty string:
-                                            <code>class=""</code>. For boolean attributes, that is enough to turn the
-                                            feature on.
-                                        </li>
-                                        <li>
-                                            A <strong>boolean attribute</strong> is true when present, whatever its
-                                            value: <code>disabled</code>, <code>disabled=""</code>, and
-                                            <code>disabled="disabled"</code> are all true. Use the bare name.
-                                        </li>
-                                        <li>
-                                            An <strong>enumerated attribute</strong> accepts a fixed list of keywords,
-                                            such as <code>dir="ltr"</code>. An unknown keyword usually falls back to a
-                                            defined default, so a typo can be silent.
-                                        </li>
-                                        <li>
-                                            Attribute names are lowercased by the parser; values are not.
-                                        </li>
-                                    </ul>
+                    <ul>
+                        <li>
+                            An attribute with no value is the empty string:
+                            <code>class=""</code>. For boolean attributes, that is enough to turn
+                            the feature on.
+                        </li>
+                        <li>
+                            A <strong>boolean attribute</strong> is true when present, whatever its
+                            value: <code>disabled</code>, <code>disabled=""</code>, and
+                            <code>disabled="disabled"</code> are all true. Use the bare name.
+                        </li>
+                        <li>
+                            An <strong>enumerated attribute</strong> accepts a fixed list of
+                            keywords, such as <code>dir="ltr"</code>. An unknown keyword usually
+                            falls back to a defined default, so a typo can be silent.
+                        </li>
+                        <li> Attribute names are lowercased by the parser; values are not. </li>
+                    </ul>
                 </section>
 
                 <section id="global-groups">
                     <h2>The global attributes</h2>
                     <p>
-                                        Global attributes apply to every element, including elements that accept no
-                                        other attributes. They fall into a few families:
-                                    </p>
-                                    <table class="doc-table">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">Family</th>
-                                                <th scope="col">Attributes</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>Identity and hooks</td>
-                                                <td>
-                                                    <a href="../global-attributes/id.html"><code>id</code></a>,
-                                                    <a href="../global-attributes/class.html"><code>class</code></a>,
-                                                    <a href="../global-attributes/style.html"><code>style</code></a>,
-                                                    <a href="../global-attributes/slot.html"><code>slot</code></a>,
-                                                    <a href="../global-attributes/part.html"><code>part</code></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Language and text</td>
-                                                <td>
-                                                    <a href="../global-attributes/lang.html"><code>lang</code></a>,
-                                                    <a href="../global-attributes/dir.html"><code>dir</code></a>,
-                                                    <a href="../global-attributes/translate.html"><code>translate</code></a>,
-                                                    <a href="../global-attributes/spellcheck.html"><code>spellcheck</code></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>State and visibility</td>
-                                                <td>
-                                                    <a href="../global-attributes/hidden.html"><code>hidden</code></a>,
-                                                    <a href="../global-attributes/inert.html"><code>inert</code></a>,
-                                                    <a href="../global-attributes/popover.html"><code>popover</code></a>,
-                                                    <a href="../global-attributes/tabindex.html"><code>tabindex</code></a>,
-                                                    <a href="../global-attributes/autofocus.html"><code>autofocus</code></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Editing and input</td>
-                                                <td>
-                                                    <a href="../global-attributes/contenteditable.html"><code>contenteditable</code></a>,
-                                                    <a href="../global-attributes/draggable.html"><code>draggable</code></a>,
-                                                    <a href="../global-attributes/inputmode.html"><code>inputmode</code></a>,
-                                                    <a href="../global-attributes/enterkeyhint.html"><code>enterkeyhint</code></a>,
-                                                    <a href="../global-attributes/accesskey.html"><code>accesskey</code></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>Document and data</td>
-                                                <td>
-                                                    <a href="../global-attributes/data-attributes.html"><code>data-*</code></a>,
-                                                    <a href="../global-attributes/nonce.html"><code>nonce</code></a>,
-                                                    <a href="../global-attributes/is.html"><code>is</code></a>,
-                                                    <a href="../global-attributes/exportparts.html"><code>exportparts</code></a>,
-                                                    <a href="../global-attributes/itemscope.html"><code>itemscope</code></a>,
-                                                    <a href="../global-attributes/itemprop.html"><code>itemprop</code></a>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                    <p>
-                                        The full list, with a page for each attribute, is in the
-                                        <a href="../global-attributes/index.html">global attributes reference</a>.
-                                    </p>
+                        Global attributes apply to every element, including elements that accept no
+                        other attributes. They fall into a few families:
+                    </p>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Family</th>
+                                <th scope="col">Attributes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Identity and hooks</td>
+                                <td>
+                                    <a href="../global-attributes/id.html"><code>id</code></a
+                                    >,
+                                    <a href="../global-attributes/class.html"><code>class</code></a
+                                    >,
+                                    <a href="../global-attributes/style.html"><code>style</code></a
+                                    >, <a href="../global-attributes/slot.html"><code>slot</code></a
+                                    >,
+                                    <a href="../global-attributes/part.html"><code>part</code></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Language and text</td>
+                                <td>
+                                    <a href="../global-attributes/lang.html"><code>lang</code></a
+                                    >, <a href="../global-attributes/dir.html"><code>dir</code></a
+                                    >,
+                                    <a href="../global-attributes/translate.html"
+                                        ><code>translate</code></a
+                                    >,
+                                    <a href="../global-attributes/spellcheck.html"
+                                        ><code>spellcheck</code></a
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>State and visibility</td>
+                                <td>
+                                    <a href="../global-attributes/hidden.html"
+                                        ><code>hidden</code></a
+                                    >,
+                                    <a href="../global-attributes/inert.html"><code>inert</code></a
+                                    >,
+                                    <a href="../global-attributes/popover.html"
+                                        ><code>popover</code></a
+                                    >,
+                                    <a href="../global-attributes/tabindex.html"
+                                        ><code>tabindex</code></a
+                                    >,
+                                    <a href="../global-attributes/autofocus.html"
+                                        ><code>autofocus</code></a
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Editing and input</td>
+                                <td>
+                                    <a href="../global-attributes/contenteditable.html"
+                                        ><code>contenteditable</code></a
+                                    >,
+                                    <a href="../global-attributes/draggable.html"
+                                        ><code>draggable</code></a
+                                    >,
+                                    <a href="../global-attributes/inputmode.html"
+                                        ><code>inputmode</code></a
+                                    >,
+                                    <a href="../global-attributes/enterkeyhint.html"
+                                        ><code>enterkeyhint</code></a
+                                    >,
+                                    <a href="../global-attributes/accesskey.html"
+                                        ><code>accesskey</code></a
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Document and data</td>
+                                <td>
+                                    <a href="../global-attributes/data-attributes.html"
+                                        ><code>data-*</code></a
+                                    >,
+                                    <a href="../global-attributes/nonce.html"><code>nonce</code></a
+                                    >, <a href="../global-attributes/is.html"><code>is</code></a
+                                    >,
+                                    <a href="../global-attributes/exportparts.html"
+                                        ><code>exportparts</code></a
+                                    >,
+                                    <a href="../global-attributes/itemscope.html"
+                                        ><code>itemscope</code></a
+                                    >,
+                                    <a href="../global-attributes/itemprop.html"
+                                        ><code>itemprop</code></a
+                                    >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        The full list, with a page for each attribute, is in the
+                        <a href="../global-attributes/index.html">global attributes reference</a>.
+                    </p>
                 </section>
 
                 <section id="identity">
                     <h2>Identity, classes, and inline style</h2>
                     <p>
-                                        <code>id</code> gives an element a document-unique identifier. It is the
-                                        target of fragment links (<code>#section</code>), the value returned by
-                                        <code>document.getElementById()</code>, and the reference used by
-                                        <code>aria-labelledby</code>, <code>for</code> on labels, and
-                                        <code>headers</code> on table cells.
-                                    </p>
-                                    <ul>
-                                        <li>Identifiers may not contain spaces and must be unique in the document.</li>
-                                        <li>
-                                            A fragment matching an <code>id</code> scrolls to that element; focus
-                                            moves there only if the element is focusable.
-                                        </li>
-                                        <li>
-                                            <code>class</code> is a space-separated list of tokens with no meaning
-                                            beyond what CSS and script assign. An element may have many.
-                                        </li>
-                                        <li>
-                                            <code>style</code> holds a CSS declaration list for one element. It has
-                                            very high specificity and is awkward to override, so reserve it for values
-                                            that genuinely come from script or data.
-                                        </li>
-                                    </ul>
-                                    <pre class="doc-code"><code>&lt;section id="installation" class="guide-section"&gt;
+                        <code>id</code> gives an element a document-unique identifier. It is the
+                        target of fragment links (<code>#section</code>), the value returned by
+                        <code>document.getElementById()</code>, and the reference used by
+                        <code>aria-labelledby</code>, <code>for</code> on labels, and
+                        <code>headers</code> on table cells.
+                    </p>
+                    <ul>
+                        <li
+                            >Identifiers may not contain spaces and must be unique in the
+                            document.</li
+                        >
+                        <li>
+                            A fragment matching an <code>id</code> scrolls to that element; focus
+                            moves there only if the element is focusable.
+                        </li>
+                        <li>
+                            <code>class</code> is a space-separated list of tokens with no meaning
+                            beyond what CSS and script assign. An element may have many.
+                        </li>
+                        <li>
+                            <code>style</code> holds a CSS declaration list for one element. It has
+                            very high specificity and is awkward to override, so reserve it for
+                            values that genuinely come from script or data.
+                        </li>
+                    </ul>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;section id="installation" class="guide-section"&gt;
                         &lt;h2&gt;Installation&lt;/h2&gt;
                     &lt;/section&gt;
                     &lt;a href="#installation"&gt;Skip to installation&lt;/a&gt;</code></pre>
@@ -288,96 +380,125 @@
                 <section id="language">
                     <h2>Language, direction, and translation</h2>
                     <p>
-                                        <code>lang</code> names the natural language of an element's text and
-                                        attributes, as a BCP 47 tag such as <code>en</code>, <code>en-GB</code>, or
-                                        <code>zh-Hant</code>. It affects hyphenation, spell-checking, screen-reader
-                                        pronunciation, and translation tools.
-                                    </p>
-                                    <ul>
-                                        <li>Set it once on <code>html</code>; override it on quotations and foreign phrases.</li>
-                                        <li><code>dir</code> sets base direction: <code>ltr</code>, <code>rtl</code>, or <code>auto</code>.</li>
-                                        <li><code>translate="no"</code> tells translators to leave a name or code sample alone.</li>
-                                        <li><code>spellcheck="false"</code> turns off checking in editable content and fields.</li>
-                                    </ul>
-                                    <pre class="doc-code"><code>&lt;p lang="en"&gt;The French say &lt;span lang="fr"&gt;c'est la vie&lt;/span&gt;.&lt;/p&gt;
+                        <code>lang</code> names the natural language of an element's text and
+                        attributes, as a BCP 47 tag such as <code>en</code>, <code>en-GB</code>, or
+                        <code>zh-Hant</code>. It affects hyphenation, spell-checking, screen-reader
+                        pronunciation, and translation tools.
+                    </p>
+                    <ul>
+                        <li
+                            >Set it once on <code>html</code>; override it on quotations and foreign
+                            phrases.</li
+                        >
+                        <li
+                            ><code>dir</code> sets base direction: <code>ltr</code>,
+                            <code>rtl</code>, or <code>auto</code>.</li
+                        >
+                        <li
+                            ><code>translate="no"</code> tells translators to leave a name or code
+                            sample alone.</li
+                        >
+                        <li
+                            ><code>spellcheck="false"</code> turns off checking in editable content
+                            and fields.</li
+                        >
+                    </ul>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;p lang="en"&gt;The French say &lt;span lang="fr"&gt;c'est la vie&lt;/span&gt;.&lt;/p&gt;
                     &lt;p dir="rtl" lang="ar"&gt;مرحبا بالعالم&lt;/p&gt;</code></pre>
                 </section>
 
                 <section id="state">
                     <h2>Hiding, inertness, and focus</h2>
                     <p>
-                                        Four attributes control whether content is available, and they are easy to
-                                        confuse:
-                                    </p>
-                                    <ul>
-                                        <li>
-                                            <code>hidden</code> removes the element from rendering. It is a "not
-                                            relevant yet" signal, not a security boundary.
-                                        </li>
-                                        <li>
-                                            <code>inert</code> keeps the element rendered but makes it and its
-                                            descendants unfocusable and unclickable, and hides it from accessibility
-                                            APIs. It is the right tool for the page behind a modal.
-                                        </li>
-                                        <li>
-                                            <code>tabindex="0"</code> puts a normally unfocusable element into the tab
-                                            order. <code>tabindex="-1"</code> makes it programmatically focusable
-                                            without adding it to the tab order.
-                                        </li>
-                                        <li>
-                                            <code>autofocus</code> focuses an element when the page loads. Use it once
-                                            at most, and never on a page where it would steal focus from reading.
-                                        </li>
-                                    </ul>
-                                    <p>
-                                        Prefer native controls and links over adding <code>tabindex</code> to a
-                                        <code>div</code>: a focusable div still has no role, no keyboard activation,
-                                        and no accessible name.
-                                    </p>
+                        Four attributes control whether content is available, and they are easy to
+                        confuse:
+                    </p>
+                    <ul>
+                        <li>
+                            <code>hidden</code> removes the element from rendering. It is a "not
+                            relevant yet" signal, not a security boundary.
+                        </li>
+                        <li>
+                            <code>inert</code> keeps the element rendered but makes it and its
+                            descendants unfocusable and unclickable, and hides it from accessibility
+                            APIs. It is the right tool for the page behind a modal.
+                        </li>
+                        <li>
+                            <code>tabindex="0"</code> puts a normally unfocusable element into the
+                            tab order. <code>tabindex="-1"</code> makes it programmatically
+                            focusable without adding it to the tab order.
+                        </li>
+                        <li>
+                            <code>autofocus</code> focuses an element when the page loads. Use it
+                            once at most, and never on a page where it would steal focus from
+                            reading.
+                        </li>
+                    </ul>
+                    <p>
+                        Prefer native controls and links over adding <code>tabindex</code> to a
+                        <code>div</code>: a focusable div still has no role, no keyboard activation,
+                        and no accessible name.
+                    </p>
                 </section>
 
                 <section id="editing-dragging">
                     <h2>Editing and dragging</h2>
                     <p>
-                                        <code>contenteditable="true"</code> makes an element's subtree user-editable
-                                        in place. The browser implements a rich-text editor with an inconsistent
-                                        command set, so most production editors use <code>contenteditable</code> with
-                                        a library and sanitise the pasted HTML.
-                                    </p>
-                                    <ul>
-                                        <li><code>contenteditable="plaintext-only"</code> restricts editing to text.</li>
-                                        <li>Editable regions are focusable automatically and expose a textbox role.</li>
-                                        <li><code>draggable="true"</code> makes an element a drag source for the HTML drag-and-drop API.</li>
-                                        <li>Drag and drop is mouse-only unless you also implement keyboard alternatives.</li>
-                                    </ul>
+                        <code>contenteditable="true"</code> makes an element's subtree user-editable
+                        in place. The browser implements a rich-text editor with an inconsistent
+                        command set, so most production editors use
+                        <code>contenteditable</code> with a library and sanitise the pasted HTML.
+                    </p>
+                    <ul>
+                        <li
+                            ><code>contenteditable="plaintext-only"</code> restricts editing to
+                            text.</li
+                        >
+                        <li
+                            >Editable regions are focusable automatically and expose a textbox
+                            role.</li
+                        >
+                        <li
+                            ><code>draggable="true"</code> makes an element a drag source for the
+                            HTML drag-and-drop API.</li
+                        >
+                        <li
+                            >Drag and drop is mouse-only unless you also implement keyboard
+                            alternatives.</li
+                        >
+                    </ul>
                 </section>
 
                 <section id="data-aria-microdata">
                     <h2>Data, ARIA, and microdata attributes</h2>
                     <p>
-                                        Three families of attribute exist to attach machine-readable information:
-                                    </p>
-                                    <ul>
-                                        <li>
-                                            <strong><code>data-*</code></strong> — custom data for your own script, read
-                                            with <code>element.dataset</code>. The name after <code>data-</code> must be
-                                            lowercase and may contain hyphens, which become camelCase in
-                                            <code>dataset</code>.
-                                        </li>
-                                        <li>
-                                            <strong><code>role</code> and <code>aria-*</code></strong> — the accessibility
-                                            tree, defined by WAI-ARIA rather than HTML. Use them only when no native
-                                            element expresses the semantics, and never instead of a name, a label, or a
-                                            keyboard handler.
-                                        </li>
-                                        <li>
-                                            <strong>Microdata</strong> — <code>itemscope</code>, <code>itemtype</code>,
-                                            <code>itemprop</code>, <code>itemid</code>, <code>itemref</code>. It attaches
-                                            schema.org vocabulary to markup for search engines; see
-                                            <a href="structured-data.html">Structured data</a>.
-                                        </li>
-                                    </ul>
-                                    <pre class="doc-code"><code>&lt;li data-product-id="42" data-stock="12"&gt;Widget&lt;/li&gt;
+                        Three families of attribute exist to attach machine-readable information:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong><code>data-*</code></strong> — custom data for your own script,
+                            read with <code>element.dataset</code>. The name after
+                            <code>data-</code> must be lowercase and may contain hyphens, which
+                            become camelCase in <code>dataset</code>.
+                        </li>
+                        <li>
+                            <strong><code>role</code> and <code>aria-*</code></strong> — the
+                            accessibility tree, defined by WAI-ARIA rather than HTML. Use them only
+                            when no native element expresses the semantics, and never instead of a
+                            name, a label, or a keyboard handler.
+                        </li>
+                        <li>
+                            <strong>Microdata</strong> — <code>itemscope</code>,
+                            <code>itemtype</code>, <code>itemprop</code>, <code>itemid</code>,
+                            <code>itemref</code>. It attaches schema.org vocabulary to markup for
+                            search engines; see <a href="structured-data.html">Structured data</a>.
+                        </li>
+                    </ul>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;li data-product-id="42" data-stock="12"&gt;Widget&lt;/li&gt;
                     &lt;button aria-expanded="false" aria-controls="menu"&gt;Menu&lt;/button&gt;
                     &lt;div itemscope itemtype="https://schema.org/Book"&gt;
                         &lt;span itemprop="name"&gt;The Living Standard&lt;/span&gt;
@@ -386,36 +507,39 @@
 
                 <section id="client-side-notes">
                     <h2>Reading attributes from script</h2>
+                    <p> Attributes and DOM properties are related but not identical: </p>
+                    <ul>
+                        <li>
+                            <code>element.getAttribute("href")</code> returns the literal string;
+                            <code>element.href</code> returns the resolved absolute URL.
+                        </li>
+                        <li>
+                            <code>input.checked</code> is live state;
+                            <code>input.getAttribute("checked")</code> is the initial value and does
+                            not change when the user clicks.
+                        </li>
+                        <li>
+                            <code>setAttribute()</code> changes the attribute and, through
+                            reflection, the property. Setting the property does not always write the
+                            attribute.
+                        </li>
+                        <li>
+                            <code>classList</code>, <code>dataset</code>, and boolean properties are
+                            the convenient wrappers.
+                        </li>
+                    </ul>
                     <p>
-                                        Attributes and DOM properties are related but not identical:
-                                    </p>
-                                    <ul>
-                                        <li>
-                                            <code>element.getAttribute("href")</code> returns the literal string;
-                                            <code>element.href</code> returns the resolved absolute URL.
-                                        </li>
-                                        <li>
-                                            <code>input.checked</code> is live state;
-                                            <code>input.getAttribute("checked")</code> is the initial value and does
-                                            not change when the user clicks.
-                                        </li>
-                                        <li>
-                                            <code>setAttribute()</code> changes the attribute and, through reflection,
-                                            the property. Setting the property does not always write the attribute.
-                                        </li>
-                                        <li>
-                                            <code>classList</code>, <code>dataset</code>, and boolean properties are
-                                            the convenient wrappers.
-                                        </li>
-                                    </ul>
-                                    <p>
-                                        Attribute changes are observable with a <code>MutationObserver</code>, which
-                                        is how custom elements learn that their configuration changed.
-                                    </p>
+                        Attribute changes are observable with a <code>MutationObserver</code>, which
+                        is how custom elements learn that their configuration changed.
+                    </p>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
-                    <a href="document-structure.html"><span>Previous topic</span>Document structure</a>
-                    <a href="metadata.html"><span>Next topic</span>Metadata and the document head</a>
+                    <a href="document-structure.html"
+                        ><span>Previous topic</span>Document structure</a
+                    >
+                    <a href="metadata.html"
+                        ><span>Next topic</span>Metadata and the document head</a
+                    >
                 </nav>
             </main>
         </div>
@@ -442,7 +566,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="Longer explanations of HTML: document structure, metadata, text, links, media, tables, forms, semantics, accessibility, scripting, parsing, performance, and security." />
+        <meta
+            name="description"
+            content="Longer explanations of HTML: document structure, metadata, text, links, media, tables, forms, semantics, accessibility, scripting, parsing, performance, and security."
+        />
         <title>Topics — HTML reference</title>
         <link rel="stylesheet" href="../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
-                    <a href="../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -46,17 +51,28 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"><a href="../../documentation.html">HTML reference</a></p>
+                <p class="docs-sidebar-title"
+                    ><a href="../../documentation.html">HTML reference</a></p
+                >
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <nav class="docs-langs" aria-label="Languages">
                     <p class="docs-toc-title">Languages</p>
                     <ul>
-                        <li><a href="../../documentation.html" class="docs-lang-current" aria-current="true">HTML <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                         <li><a href="../css/index.html">CSS</a></li>
                     </ul>
                 </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -78,17 +94,45 @@
                         <summary class="docs-toc-title">Elements</summary>
                         <ul>
                             <li><a href="../elements/index.html">All elements</a></li>
-                        <li><a href="../elements/index.html#elements-root">Root and metadata</a></li>
-                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
-                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
-                        <li><a href="../elements/index.html#elements-text">Text-level semantics</a></li>
-                        <li><a href="../elements/index.html#elements-embedded">Embedded content</a></li>
-                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
-                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
-                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
-                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
-                        <li><a href="../elements/index.html#elements-interactive">Interactive elements</a></li>
-                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-root"
+                                    >Root and metadata</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-sectioning"
+                                    >Sectioning</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-text"
+                                    >Text-level semantics</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-embedded"
+                                    >Embedded content</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-scripting"
+                                    >Scripting</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                            <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                            <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-foreign"
+                                    >Math and SVG</a
+                                ></li
+                            >
                         </ul>
                     </details>
                     <p class="docs-toc-title">Reference</p>
@@ -135,45 +179,158 @@
                 </nav>
                 <h1 class="docs-title">Topics</h1>
                 <p class="docs-lead">
-                    Longer explanations of how HTML works, for when a reference entry is not
-                    enough. Look up the element, attribute, or control first; these pages connect
-                    the pieces and explain the rules behind them.
+                    Longer explanations of how HTML works, for when a reference entry is not enough.
+                    Look up the element, attribute, or control first; these pages connect the pieces
+                    and explain the rules behind them.
                 </p>
 
                 <h2>Structure</h2>
                 <ul class="docs-topic-list">
-                    <li><a href="getting-started.html">Getting started with HTML</a> — HTML is the layer that gives a web page its structure and its meaning. This guide explains what the language does, how a browser turns a file of markup into a page, and how to read the rest of this reference.</li>
-                    <li><a href="document-structure.html">Document structure</a> — Every HTML document is a tree with one root, a head of metadata, and a body of content. This guide covers the doctype, element and attribute syntax, character references, whitespace, content models, and the parsing rules that decide what your markup really means.</li>
-                    <li><a href="attributes.html">Attributes in depth</a> — Attributes configure an element: they set its identity, its state, its data, and its behaviour. This guide covers attribute syntax, the global attributes every element accepts, and the families of attributes that recur across the language.</li>
-                    <li><a href="metadata.html">Metadata and the document head</a> — The head describes the document: its encoding, title, viewport, styles, scripts, icons, canonical address, and preview data. This guide covers each element that belongs there and the metadata conventions browsers, search engines, and social platforms read.</li>
+                    <li
+                        ><a href="getting-started.html">Getting started with HTML</a> — HTML is the
+                        layer that gives a web page its structure and its meaning. This guide
+                        explains what the language does, how a browser turns a file of markup into a
+                        page, and how to read the rest of this reference.</li
+                    >
+                    <li
+                        ><a href="document-structure.html">Document structure</a> — Every HTML
+                        document is a tree with one root, a head of metadata, and a body of content.
+                        This guide covers the doctype, element and attribute syntax, character
+                        references, whitespace, content models, and the parsing rules that decide
+                        what your markup really means.</li
+                    >
+                    <li
+                        ><a href="attributes.html">Attributes in depth</a> — Attributes configure an
+                        element: they set its identity, its state, its data, and its behaviour. This
+                        guide covers attribute syntax, the global attributes every element accepts,
+                        and the families of attributes that recur across the language.</li
+                    >
+                    <li
+                        ><a href="metadata.html">Metadata and the document head</a> — The head
+                        describes the document: its encoding, title, viewport, styles, scripts,
+                        icons, canonical address, and preview data. This guide covers each element
+                        that belongs there and the metadata conventions browsers, search engines,
+                        and social platforms read.</li
+                    >
                 </ul>
 
                 <h2>Content</h2>
                 <ul class="docs-topic-list">
-                    <li><a href="text-content.html">Text content and inline semantics</a> — Most of a page is text, and HTML has a rich vocabulary for describing it: headings, paragraphs, lists, quotations, code, and inline elements that mark emphasis, definitions, abbreviations, times, and edits. This guide covers the choices and when each one is the right one.</li>
-                    <li><a href="links.html">Links and navigation</a> — The anchor is the element that made the web a web. This guide covers URL forms, how relative references resolve, link text and accessibility, new-tab behaviour, downloads, image maps, and the navigation structures built from links.</li>
-                    <li><a href="images-and-media.html">Images and media</a> — Images, video, and audio are the heaviest things most pages load, and the elements that embed them carry the details that make them fast, accessible, and adaptable. This guide covers alt text, responsive images, modern formats, audio and video, captions, and embedded documents.</li>
-                    <li><a href="tables.html">Tables</a> — A table is for data with two or more dimensions, not for page layout. This guide covers the full table anatomy, header cells and scope, column groups, captions, accessibility, and the responsive techniques that keep wide tables usable.</li>
-                    <li><a href="svg-and-mathml.html">SVG and MathML in HTML</a> — HTML is not the only markup in an HTML document. Inline SVG and MathML share the same tree and can be styled, scripted, and made accessible alongside the rest of the page. This guide covers both foreign content models.</li>
+                    <li
+                        ><a href="text-content.html">Text content and inline semantics</a> — Most of
+                        a page is text, and HTML has a rich vocabulary for describing it: headings,
+                        paragraphs, lists, quotations, code, and inline elements that mark emphasis,
+                        definitions, abbreviations, times, and edits. This guide covers the choices
+                        and when each one is the right one.</li
+                    >
+                    <li
+                        ><a href="links.html">Links and navigation</a> — The anchor is the element
+                        that made the web a web. This guide covers URL forms, how relative
+                        references resolve, link text and accessibility, new-tab behaviour,
+                        downloads, image maps, and the navigation structures built from links.</li
+                    >
+                    <li
+                        ><a href="images-and-media.html">Images and media</a> — Images, video, and
+                        audio are the heaviest things most pages load, and the elements that embed
+                        them carry the details that make them fast, accessible, and adaptable. This
+                        guide covers alt text, responsive images, modern formats, audio and video,
+                        captions, and embedded documents.</li
+                    >
+                    <li
+                        ><a href="tables.html">Tables</a> — A table is for data with two or more
+                        dimensions, not for page layout. This guide covers the full table anatomy,
+                        header cells and scope, column groups, captions, accessibility, and the
+                        responsive techniques that keep wide tables usable.</li
+                    >
+                    <li
+                        ><a href="svg-and-mathml.html">SVG and MathML in HTML</a> — HTML is not the
+                        only markup in an HTML document. Inline SVG and MathML share the same tree
+                        and can be styled, scripted, and made accessible alongside the rest of the
+                        page. This guide covers both foreign content models.</li
+                    >
                 </ul>
 
                 <h2>Forms and interaction</h2>
                 <ul class="docs-topic-list">
-                    <li><a href="forms.html">Forms</a> — Forms are how a document sends data back to a server. This guide covers the form element, labelling, every family of control, constraint validation, autofill, submission encodings, and the accessibility rules that keep a form usable by keyboard and screen reader.</li>
-                    <li><a href="semantic-structure.html">Semantic structure and landmarks</a> — A page is easier to navigate when its regions are named by elements rather than by class names. This guide covers the landmark elements, sectioning content, heading structure, the div-and-span fallback, and the page patterns that use them.</li>
-                    <li><a href="accessibility.html">Accessibility</a> — Accessible HTML is mostly correct HTML: real elements, real labels, real headings, and a keyboard path through everything. This guide covers names and roles, alt text and labels, focus, landmarks, live regions, ARIA, and how to test.</li>
-                    <li><a href="interactive-elements.html">Interactive elements</a> — Several HTML elements implement interaction natively: details, dialog, popover, datalist, progress, and meter. Using them is less code and more accessible than rebuilding the widget. This guide covers each one and the patterns they replace.</li>
-                    <li><a href="scripting.html">Scripting and the DOM</a> — HTML is a declarative language with a programmable surface. This guide covers the script element, classic scripts versus modules, defer and async, progressive enhancement, the DOM operations you need every day, and when to use the template element.</li>
-                    <li><a href="web-components.html">Web components</a> — Custom elements, shadow DOM, templates, and slots let HTML grow new elements. This guide explains the four specifications, how they fit together, and where the accessibility and styling pitfalls are.</li>
+                    <li
+                        ><a href="forms.html">Forms</a> — Forms are how a document sends data back
+                        to a server. This guide covers the form element, labelling, every family of
+                        control, constraint validation, autofill, submission encodings, and the
+                        accessibility rules that keep a form usable by keyboard and screen
+                        reader.</li
+                    >
+                    <li
+                        ><a href="semantic-structure.html">Semantic structure and landmarks</a> — A
+                        page is easier to navigate when its regions are named by elements rather
+                        than by class names. This guide covers the landmark elements, sectioning
+                        content, heading structure, the div-and-span fallback, and the page patterns
+                        that use them.</li
+                    >
+                    <li
+                        ><a href="accessibility.html">Accessibility</a> — Accessible HTML is mostly
+                        correct HTML: real elements, real labels, real headings, and a keyboard path
+                        through everything. This guide covers names and roles, alt text and labels,
+                        focus, landmarks, live regions, ARIA, and how to test.</li
+                    >
+                    <li
+                        ><a href="interactive-elements.html">Interactive elements</a> — Several HTML
+                        elements implement interaction natively: details, dialog, popover, datalist,
+                        progress, and meter. Using them is less code and more accessible than
+                        rebuilding the widget. This guide covers each one and the patterns they
+                        replace.</li
+                    >
+                    <li
+                        ><a href="scripting.html">Scripting and the DOM</a> — HTML is a declarative
+                        language with a programmable surface. This guide covers the script element,
+                        classic scripts versus modules, defer and async, progressive enhancement,
+                        the DOM operations you need every day, and when to use the template
+                        element.</li
+                    >
+                    <li
+                        ><a href="web-components.html">Web components</a> — Custom elements, shadow
+                        DOM, templates, and slots let HTML grow new elements. This guide explains
+                        the four specifications, how they fit together, and where the accessibility
+                        and styling pitfalls are.</li
+                    >
                 </ul>
 
                 <h2>Platform and delivery</h2>
                 <ul class="docs-topic-list">
-                    <li><a href="parsing-and-errors.html">Parsing and error recovery</a> — HTML parsers are specified down to the last error case, which is why the same broken markup looks the same in every browser. This guide covers the tokenizer, tree construction, foster parenting, quirks mode, and the differences between HTML and XHTML syntax.</li>
-                    <li><a href="performance.html">Performance in the markup</a> — Most performance work happens in HTML: which resources load, when they load, how much space they reserve, and whether they block rendering. This guide covers the loading attributes, resource hints, image and font strategy, frames, and the metrics that measure the result.</li>
-                    <li><a href="security-and-privacy.html">Security and privacy in markup</a> — HTML has a security surface: it decides what a document may load, where data may be sent, and what embedded content may do. This guide covers injection, escaping, sandboxing, Content Security Policy, referrer policy, permissions, and the privacy cost of embeds.</li>
-                    <li><a href="structured-data.html">Structured data and machine-readable markup</a> — Search engines, feed readers, and social platforms read more than text. This guide covers microdata, JSON-LD, schema.org types, link preview metadata, and the limits of what markup can promise.</li>
-                    <li><a href="standards-and-support.html">Standards and browser support</a> — HTML is a living standard, not a numbered edition. This guide explains who writes it, how features move from proposal to baseline, what deprecation means, and how to check support without guessing.</li>
+                    <li
+                        ><a href="parsing-and-errors.html">Parsing and error recovery</a> — HTML
+                        parsers are specified down to the last error case, which is why the same
+                        broken markup looks the same in every browser. This guide covers the
+                        tokenizer, tree construction, foster parenting, quirks mode, and the
+                        differences between HTML and XHTML syntax.</li
+                    >
+                    <li
+                        ><a href="performance.html">Performance in the markup</a> — Most performance
+                        work happens in HTML: which resources load, when they load, how much space
+                        they reserve, and whether they block rendering. This guide covers the
+                        loading attributes, resource hints, image and font strategy, frames, and the
+                        metrics that measure the result.</li
+                    >
+                    <li
+                        ><a href="security-and-privacy.html">Security and privacy in markup</a> —
+                        HTML has a security surface: it decides what a document may load, where data
+                        may be sent, and what embedded content may do. This guide covers injection,
+                        escaping, sandboxing, Content Security Policy, referrer policy, permissions,
+                        and the privacy cost of embeds.</li
+                    >
+                    <li
+                        ><a href="structured-data.html"
+                            >Structured data and machine-readable markup</a
+                        >
+                        — Search engines, feed readers, and social platforms read more than text.
+                        This guide covers microdata, JSON-LD, schema.org types, link preview
+                        metadata, and the limits of what markup can promise.</li
+                    >
+                    <li
+                        ><a href="standards-and-support.html">Standards and browser support</a> —
+                        HTML is a living standard, not a numbered edition. This guide explains who
+                        writes it, how features move from proposal to baseline, what deprecation
+                        means, and how to check support without guessing.</li
+                    >
                 </ul>
             </main>
         </div>
@@ -200,7 +357,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

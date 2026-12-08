@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="All 30 CSS units, grouped as absolute, font-relative, viewport-relative, angle, time, and other units." />
+        <meta
+            name="description"
+            content="All 30 CSS units, grouped as absolute, font-relative, viewport-relative, angle, time, and other units."
+        />
         <title>CSS units — CSS reference</title>
         <link rel="stylesheet" href="../../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../../index.html">Main Page</a>
                     <a href="../../../../pages/learn.html">Learn</a>
-                    <a href="../../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -52,11 +57,20 @@
                     <p class="docs-toc-title">Languages</p>
                     <ul>
                         <li><a href="../../../documentation.html">HTML</a></li>
-                        <li><a href="../../css/index.html" class="docs-lang-current" aria-current="true">CSS <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                     </ul>
                 </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -74,61 +88,66 @@
                     </p>
                 </noscript>
                 <nav class="docs-toc" aria-label="CSS sections">
-                    <p class="docs-toc-title">Contents</p>
-                    <ul>
-                        <li><a href="../../css/index.html">Overview</a></li>
-                        <li><a href="../../css/properties/index.html">Properties</a></li>
-                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                        <li><a href="../../css/functions/index.html">Functions</a></li>
-                        <li><a href="../../css/values/index.html">Values and data types</a></li>
-                        <li><a href="../../css/units/index.html" aria-current="page">Units</a></li>
-                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                        <li><a href="../../css/examples.html">Examples</a></li>
-                        <li><a href="../../css/specifications.html">Specifications</a></li>
-                    </ul>
+                    <details class="docs-toc-group docs-toc-css" open>
+                        <summary class="docs-toc-title">Contents</summary>
+                        <ul>
+                            <li><a href="../../css/index.html">Overview</a></li>
+                            <li><a href="../../css/properties/index.html">Properties</a></li>
+                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                            <li><a href="../../css/functions/index.html">Functions</a></li>
+                            <li><a href="../../css/values/index.html">Values and data types</a></li>
+                            <li
+                                ><a href="../../css/units/index.html" aria-current="page"
+                                    >Units</a
+                                ></li
+                            >
+                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                            <li><a href="../../css/examples.html">Examples</a></li>
+                            <li><a href="../../css/specifications.html">Specifications</a></li>
+                        </ul>
+                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../../../documentation.html">Documentation</a> / <a href="../../css/index.html">CSS</a> / Units
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> / Units
                 </nav>
                 <h1 class="docs-title">CSS units</h1>
                 <p class="docs-lead">
-                    A unit turns a number into a dimension: a length, an angle, a time, a
-                    frequency, or a resolution. Units belong to their data type and cannot be
-                    mixed across types. These are the 30 units in the
-                    pinned inventory.
+                    A unit turns a number into a dimension: a length, an angle, a time, a frequency,
+                    or a resolution. Units belong to their data type and cannot be mixed across
+                    types. These are the 30 units in the pinned inventory.
                 </p>
 
                 <h2>Absolute lengths</h2>
                 <p>
                     Absolute units have a fixed relation to the CSS pixel. <code>1in</code> is
                     <code>96px</code>, <code>1cm</code> is <code>96px / 2.54</code>, and
-                    <code>1pt</code> is <code>4px / 3</code>. They are useful when a document
-                    must match physical measurements, such as print margins; for screens,
-                    font-relative and viewport-relative units usually adapt better.
+                    <code>1pt</code> is <code>4px / 3</code>. They are useful when a document must
+                    match physical measurements, such as print margins; for screens, font-relative
+                    and viewport-relative units usually adapt better.
                 </p>
 
                 <h2>Relative lengths</h2>
                 <p>
-                    <code>rem</code> follows the root font size, while <code>em</code> follows
-                    the current element's font size and therefore compounds through nested
-                    elements. <code>vw</code> and <code>vh</code> refer to the viewport, with
-                    <code>svh</code>, <code>lvh</code>, and <code>dvh</code> accounting for
-                    mobile browser chrome. Container query units such as <code>cqw</code> refer
-                    to the nearest query container.
+                    <code>rem</code> follows the root font size, while <code>em</code> follows the
+                    current element's font size and therefore compounds through nested elements.
+                    <code>vw</code> and <code>vh</code> refer to the viewport, with
+                    <code>svh</code>, <code>lvh</code>, and <code>dvh</code> accounting for mobile
+                    browser chrome. Container query units such as <code>cqw</code> refer to the
+                    nearest query container.
                 </p>
 
                 <h2>Mixing units</h2>
                 <p>
-                    <code>calc()</code> combines compatible dimensions, so lengths and
-                    percentages can be mixed when the property defines the percentage basis:
-                    <code>calc(100% - 2rem)</code>. Angles mix with angles, and times with
-                    times. A bare number is not a length; <code>calc(100% - 2)</code> is
-                    invalid.
+                    <code>calc()</code> combines compatible dimensions, so lengths and percentages
+                    can be mixed when the property defines the percentage basis:
+                    <code>calc(100% - 2rem)</code>. Angles mix with angles, and times with times. A
+                    bare number is not a length; <code>calc(100% - 2)</code> is invalid.
                 </p>
-<pre class="doc-code"><code>.sidebar {
+                <pre class="doc-code"><code>.sidebar {
     flex: 0 0 16rem;
     padding-block: 1.5em;
     border-block-end: 1px solid currentColor;
@@ -141,31 +160,49 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="cm.html"><code>cm</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="cm.html"><code>cm</code></a></td
+                                >
                                 <td>One centimeter, defined as 96px / 2.54.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="in.html"><code>in</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="in.html"><code>in</code></a></td
+                                >
                                 <td>One inch, defined as 96px.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="mm.html"><code>mm</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="mm.html"><code>mm</code></a></td
+                                >
                                 <td>One millimeter, defined as 96px / 25.4.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="pc.html"><code>pc</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="pc.html"><code>pc</code></a></td
+                                >
                                 <td>One pica, defined as 16px (1/6 inch).</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="pt.html"><code>pt</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="pt.html"><code>pt</code></a></td
+                                >
                                 <td>One point, defined as 4/3 px (1/72 inch).</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="px.html"><code>px</code></a></td>
-                                <td>One CSS pixel, the reference unit for absolute lengths. At the default zoom it is the same as one device-independent pixel, not necessarily one physical screen pixel.</td>
+                                <td class="doc-name"
+                                    ><a href="px.html"><code>px</code></a></td
+                                >
+                                <td
+                                    >One CSS pixel, the reference unit for absolute lengths. At the
+                                    default zoom it is the same as one device-independent pixel, not
+                                    necessarily one physical screen pixel.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="q.html"><code>Q</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="q.html"><code>Q</code></a></td
+                                >
                                 <td>A quarter of a millimeter, defined as 96px / 101.6.</td>
                             </tr>
                         </tbody>
@@ -179,28 +216,55 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="cap.html"><code>cap</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="cap.html"><code>cap</code></a></td
+                                >
                                 <td>The cap height of the element's font.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ch.html"><code>ch</code></a></td>
-                                <td>The advance width of the 0 glyph in the element's font, useful for measuring characters.</td>
+                                <td class="doc-name"
+                                    ><a href="ch.html"><code>ch</code></a></td
+                                >
+                                <td
+                                    >The advance width of the 0 glyph in the element's font, useful
+                                    for measuring characters.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="em.html"><code>em</code></a></td>
-                                <td>The computed font size of the element, or the parent's font size when used in font-size itself.</td>
+                                <td class="doc-name"
+                                    ><a href="em.html"><code>em</code></a></td
+                                >
+                                <td
+                                    >The computed font size of the element, or the parent's font
+                                    size when used in font-size itself.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ex.html"><code>ex</code></a></td>
-                                <td>The x-height of the element's font, approximately the height of a lowercase x.</td>
+                                <td class="doc-name"
+                                    ><a href="ex.html"><code>ex</code></a></td
+                                >
+                                <td
+                                    >The x-height of the element's font, approximately the height of
+                                    a lowercase x.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ic.html"><code>ic</code></a></td>
-                                <td>The advance width of the ideographic character 水 in the element's font.</td>
+                                <td class="doc-name"
+                                    ><a href="ic.html"><code>ic</code></a></td
+                                >
+                                <td
+                                    >The advance width of the ideographic character 水 in the
+                                    element's font.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="rem.html"><code>rem</code></a></td>
-                                <td>The computed font size of the root element, which does not change with the element's own font-size.</td>
+                                <td class="doc-name"
+                                    ><a href="rem.html"><code>rem</code></a></td
+                                >
+                                <td
+                                    >The computed font size of the root element, which does not
+                                    change with the element's own font-size.</td
+                                >
                             </tr>
                         </tbody>
                     </table>
@@ -213,24 +277,37 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="s.html"><code>s</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="s.html"><code>s</code></a></td
+                                >
                                 <td>One second, used for durations and delays.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="vh.html"><code>vh</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="vh.html"><code>vh</code></a></td
+                                >
                                 <td>1% of the viewport height.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="vmax.html"><code>vmax</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="vmax.html"><code>vmax</code></a></td
+                                >
                                 <td>1% of the larger viewport dimension.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="vmin.html"><code>vmin</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="vmin.html"><code>vmin</code></a></td
+                                >
                                 <td>1% of the smaller viewport dimension.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="vw.html"><code>vw</code></a></td>
-                                <td>1% of the viewport width, including the scrollbar in the initial containing block on some platforms.</td>
+                                <td class="doc-name"
+                                    ><a href="vw.html"><code>vw</code></a></td
+                                >
+                                <td
+                                    >1% of the viewport width, including the scrollbar in the
+                                    initial containing block on some platforms.</td
+                                >
                             </tr>
                         </tbody>
                     </table>
@@ -244,19 +321,27 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="deg.html"><code>deg</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="deg.html"><code>deg</code></a></td
+                                >
                                 <td>One degree, 1/360 of a full turn.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="grad.html"><code>grad</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="grad.html"><code>grad</code></a></td
+                                >
                                 <td>One gradian, 1/400 of a full turn.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="rad.html"><code>rad</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="rad.html"><code>rad</code></a></td
+                                >
                                 <td>One radian, about 57.3 degrees; a full turn is 2π radians.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="turn.html"><code>turn</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="turn.html"><code>turn</code></a></td
+                                >
                                 <td>One full turn, equal to 360 degrees.</td>
                             </tr>
                         </tbody>
@@ -270,7 +355,9 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="ms.html"><code>ms</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms.html"><code>ms</code></a></td
+                                >
                                 <td>One millisecond, one thousandth of a second.</td>
                             </tr>
                         </tbody>
@@ -284,11 +371,15 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="hz.html"><code>Hz</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="hz.html"><code>Hz</code></a></td
+                                >
                                 <td>One hertz, one cycle per second, used for pitch in speech.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="khz.html"><code>kHz</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="khz.html"><code>kHz</code></a></td
+                                >
                                 <td>One kilohertz, one thousand cycles per second.</td>
                             </tr>
                         </tbody>
@@ -302,19 +393,27 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="dpcm.html"><code>dpcm</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="dpcm.html"><code>dpcm</code></a></td
+                                >
                                 <td>Dots per centimeter.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="dpi.html"><code>dpi</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="dpi.html"><code>dpi</code></a></td
+                                >
                                 <td>Dots per inch, used for image resolution.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="dppx.html"><code>dppx</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="dppx.html"><code>dppx</code></a></td
+                                >
                                 <td>Dots per CSS pixel; 1dppx equals 96dpi.</td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="x.html"><code>x</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="x.html"><code>x</code></a></td
+                                >
                                 <td>An alias for dppx.</td>
                             </tr>
                         </tbody>
@@ -328,13 +427,17 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="fr.html"><code>fr</code></a></td>
-                                <td>A fraction of the free space in a grid container. Not a length; it only works in grid track sizing.</td>
+                                <td class="doc-name"
+                                    ><a href="fr.html"><code>fr</code></a></td
+                                >
+                                <td
+                                    >A fraction of the free space in a grid container. Not a length;
+                                    it only works in grid track sizing.</td
+                                >
                             </tr>
                         </tbody>
                     </table>
                 </section>
-
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
@@ -360,7 +463,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="All 144 CSS selectors in the reference, grouped by kind." />
+        <meta
+            name="description"
+            content="All 144 CSS selectors in the reference, grouped by kind."
+        />
         <title>CSS selectors — CSS reference</title>
         <link rel="stylesheet" href="../../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../../index.html">Main Page</a>
                     <a href="../../../../pages/learn.html">Learn</a>
-                    <a href="../../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -52,11 +57,20 @@
                     <p class="docs-toc-title">Languages</p>
                     <ul>
                         <li><a href="../../../documentation.html">HTML</a></li>
-                        <li><a href="../../css/index.html" class="docs-lang-current" aria-current="true">CSS <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                     </ul>
                 </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -74,37 +88,44 @@
                     </p>
                 </noscript>
                 <nav class="docs-toc" aria-label="CSS sections">
-                    <p class="docs-toc-title">Contents</p>
-                    <ul>
-                        <li><a href="../../css/index.html">Overview</a></li>
-                        <li><a href="../../css/properties/index.html">Properties</a></li>
-                        <li><a href="../../css/selectors/index.html" aria-current="page">Selectors</a></li>
-                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                        <li><a href="../../css/functions/index.html">Functions</a></li>
-                        <li><a href="../../css/values/index.html">Values and data types</a></li>
-                        <li><a href="../../css/units/index.html">Units</a></li>
-                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                        <li><a href="../../css/examples.html">Examples</a></li>
-                        <li><a href="../../css/specifications.html">Specifications</a></li>
-                    </ul>
+                    <details class="docs-toc-group docs-toc-css" open>
+                        <summary class="docs-toc-title">Contents</summary>
+                        <ul>
+                            <li><a href="../../css/index.html">Overview</a></li>
+                            <li><a href="../../css/properties/index.html">Properties</a></li>
+                            <li
+                                ><a href="../../css/selectors/index.html" aria-current="page"
+                                    >Selectors</a
+                                ></li
+                            >
+                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                            <li><a href="../../css/functions/index.html">Functions</a></li>
+                            <li><a href="../../css/values/index.html">Values and data types</a></li>
+                            <li><a href="../../css/units/index.html">Units</a></li>
+                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                            <li><a href="../../css/examples.html">Examples</a></li>
+                            <li><a href="../../css/specifications.html">Specifications</a></li>
+                        </ul>
+                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../../../documentation.html">Documentation</a> / <a href="../../css/index.html">CSS</a> / Selectors
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> / Selectors
                 </nav>
                 <h1 class="docs-title">CSS selectors</h1>
                 <p class="docs-lead">
-                    A selector is a pattern that matches elements in the document tree. This
-                    index covers the 144 selectors in the pinned
-                    inventory: simple selectors, combinators, pseudo-classes, and
-                    pseudo-elements, including vendor-specific and experimental entries.
+                    A selector is a pattern that matches elements in the document tree. This index
+                    covers the 144 selectors in the pinned inventory: simple selectors, combinators,
+                    pseudo-classes, and pseudo-elements, including vendor-specific and experimental
+                    entries.
                 </p>
                 <p>
                     Selectors combine into a list when separated by commas. A compound selector
-                    chains simple selectors without whitespace, combinators join compound
-                    selectors, and a pseudo-element can appear only after the last compound
-                    selector of a complex selector. When rules conflict,
+                    chains simple selectors without whitespace, combinators join compound selectors,
+                    and a pseudo-element can appear only after the last compound selector of a
+                    complex selector. When rules conflict,
                     <a href="../../css/concepts/specificity.html">specificity</a> and source order
                     decide which declaration applies.
                 </p>
@@ -112,33 +133,73 @@
                     <h2>Basic selectors <span class="docs-count">5</span></h2>
                     <table class="doc-table docs-selector-table">
                         <thead>
-                            <tr><th scope="col">Selector</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                            <tr
+                                ><th scope="col">Selector</th><th scope="col">Syntax</th
+                                ><th scope="col">Description</th></tr
+                            >
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="attribute-selectors.html"><code>Attribute selectors</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="attribute-selectors.html"
+                                        ><code>Attribute selectors</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>[attr=value]</code></td>
-                                <td>The CSS attribute selector matches elements based on the element having a given attribute explicitly set, with options for defining an attribute value or substring value match.</td>
+                                <td
+                                    >The CSS attribute selector matches elements based on the
+                                    element having a given attribute explicitly set, with options
+                                    for defining an attribute value or substring value match.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="class-selectors.html"><code>Class selectors</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="class-selectors.html"
+                                        ><code>Class selectors</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>.class</code></td>
-                                <td>The CSS class selector matches elements based on the contents of their class attribute.</td>
+                                <td
+                                    >The CSS class selector matches elements based on the contents
+                                    of their class attribute.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="id-selectors.html"><code>ID selectors</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="id-selectors.html"><code>ID selectors</code></a></td
+                                >
                                 <td class="doc-syntax"><code>#id</code></td>
-                                <td>The CSS ID selector matches an element based on the value of the element's id attribute. In order for the element to be selected, its id attribute must match exactly the value give…</td>
+                                <td
+                                    >The CSS ID selector matches an element based on the value of
+                                    the element's id attribute. In order for the element to be
+                                    selected, its id attribute must match exactly the value
+                                    give…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="type-selectors.html"><code>Type selectors</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="type-selectors.html"
+                                        ><code>Type selectors</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>element</code></td>
-                                <td>The CSS type selector matches elements by node name. In other words, it selects all elements of the given type within a document.</td>
+                                <td
+                                    >The CSS type selector matches elements by node name. In other
+                                    words, it selects all elements of the given type within a
+                                    document.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="universal-selectors.html"><code>Universal selectors</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="universal-selectors.html"
+                                        ><code>Universal selectors</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>*</code></td>
-                                <td>The CSS universal selector (*) matches elements of any type.</td>
+                                <td
+                                    >The CSS universal selector (*) matches elements of any
+                                    type.</td
+                                >
                             </tr>
                         </tbody>
                     </table>
@@ -147,36 +208,78 @@
                     <h2>Combinators and selector lists <span class="docs-count">6</span></h2>
                     <table class="doc-table docs-selector-table">
                         <thead>
-                            <tr><th scope="col">Selector</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                            <tr
+                                ><th scope="col">Selector</th><th scope="col">Syntax</th
+                                ><th scope="col">Description</th></tr
+                            >
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="child-combinator.html"><code>Child combinator</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="child-combinator.html"
+                                        ><code>Child combinator</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A &gt; B</code></td>
-                                <td>The child combinator (>) is placed between two CSS selectors. It matches only those elements matched by the second selector that are the direct children of elements matched by the …</td>
+                                <td
+                                    >The child combinator (&gt;) is placed between two CSS
+                                    selectors. It matches only those elements matched by the second
+                                    selector that are the direct children of elements matched by the
+                                    …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="column-combinator.html"><code>Column combinator</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="column-combinator.html"
+                                        ><code>Column combinator</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A || B</code></td>
-                                <td>The column combinator (||) is placed between two CSS selectors. It matches only those elements matched by the second selector that belong to the column elements matched by the firs…</td>
+                                <td
+                                    >The column combinator (||) is placed between two CSS selectors.
+                                    It matches only those elements matched by the second selector
+                                    that belong to the column elements matched by the firs…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="descendant-combinator.html"><code>Descendant combinator</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="descendant-combinator.html"
+                                        ><code>Descendant combinator</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A B</code></td>
-                                <td>The descendant combinator — typically represented by a single space (" ") character — combines two selectors such that elements matched by the second selector are selected if they …</td>
+                                <td
+                                    >The descendant combinator — typically represented by a single
+                                    space (&quot; &quot;) character — combines two selectors such
+                                    that elements matched by the second selector are selected if
+                                    they …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="next-sibling-combinator.html"><code>Next-sibling combinator</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="next-sibling-combinator.html"
+                                        ><code>Next-sibling combinator</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A + B</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="selector-list.html"><code>Selector list</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="selector-list.html"><code>Selector list</code></a></td
+                                >
                                 <td class="doc-syntax"><code>,</code></td>
-                                <td>The CSS selector list (,) selects all the matching nodes. A selector list is a comma-separated list of selectors.</td>
+                                <td
+                                    >The CSS selector list (,) selects all the matching nodes. A
+                                    selector list is a comma-separated list of selectors.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="subsequent-sibling-combinator.html"><code>Subsequent-sibling combinator</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="subsequent-sibling-combinator.html"
+                                        ><code>Subsequent-sibling combinator</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A ~ B</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
@@ -187,331 +290,760 @@
                     <h2>Pseudo-classes <span class="docs-count">65</span></h2>
                     <table class="doc-table docs-selector-table">
                         <thead>
-                            <tr><th scope="col">Selector</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                            <tr
+                                ><th scope="col">Selector</th><th scope="col">Syntax</th
+                                ><th scope="col">Description</th></tr
+                            >
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="active.html"><code>:active</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="active.html"><code>:active</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:active</code></td>
-                                <td>The :active CSS pseudo-class represents an element (such as a button) that is being activated by the user. When using a mouse, "activation" typically starts when the user presses d…</td>
+                                <td
+                                    >The :active CSS pseudo-class represents an element (such as a
+                                    button) that is being activated by the user. When using a mouse,
+                                    &quot;activation&quot; typically starts when the user presses
+                                    d…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="any-link.html"><code>:any-link</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="any-link.html"><code>:any-link</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:any-link</code></td>
-                                <td>The :any-link CSS pseudo-class selector represents an element that acts as the source anchor of a hyperlink, independent of whether it has been visited. In other words, it matches …</td>
+                                <td
+                                    >The :any-link CSS pseudo-class selector represents an element
+                                    that acts as the source anchor of a hyperlink, independent of
+                                    whether it has been visited. In other words, it matches …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="autofill.html"><code>:autofill</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="autofill.html"><code>:autofill</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:autofill</code></td>
-                                <td>The :autofill CSS pseudo-class matches when an input element has its value autofilled by the browser. The class stops matching if the user edits the field.</td>
+                                <td
+                                    >The :autofill CSS pseudo-class matches when an input element
+                                    has its value autofilled by the browser. The class stops
+                                    matching if the user edits the field.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="buffering.html"><code>:buffering</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="buffering.html"><code>:buffering</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:buffering</code></td>
-                                <td>The :buffering CSS pseudo-class selector represents an element that is playable, such as audio or video, when the playable element is buffering a media resource.</td>
+                                <td
+                                    >The :buffering CSS pseudo-class selector represents an element
+                                    that is playable, such as audio or video, when the playable
+                                    element is buffering a media resource.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="checked.html"><code>:checked</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="checked.html"><code>:checked</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:checked</code></td>
-                                <td>The :checked CSS pseudo-class selector represents any radio (<input type="radio">), checkbox (<input type="checkbox">), or option (option in a select element) that is checked or to…</td>
+                                <td
+                                    >The :checked CSS pseudo-class selector represents any radio
+                                    (&lt;input type=&quot;radio&quot;&gt;), checkbox (&lt;input
+                                    type=&quot;checkbox&quot;&gt;), or option (option in a select
+                                    element) that is checked or to…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="current.html"><code>:current</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="current.html"><code>:current</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:current</code></td>
-                                <td>The :current CSS pseudo-class selector represents an element or the ancestor of an element that is currently being displayed or highlighted.</td>
+                                <td
+                                    >The :current CSS pseudo-class selector represents an element or
+                                    the ancestor of an element that is currently being displayed or
+                                    highlighted.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="default.html"><code>:default</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="default.html"><code>:default</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:default</code></td>
-                                <td>The :default CSS pseudo-class selects form elements that are the default in a group of related elements.</td>
+                                <td
+                                    >The :default CSS pseudo-class selects form elements that are
+                                    the default in a group of related elements.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="defined.html"><code>:defined</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="defined.html"><code>:defined</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:defined</code></td>
-                                <td>The :defined CSS pseudo-class represents any element that has been defined. This includes any standard element built into the browser and custom elements that have been successfull…</td>
+                                <td
+                                    >The :defined CSS pseudo-class represents any element that has
+                                    been defined. This includes any standard element built into the
+                                    browser and custom elements that have been successfull…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="dir.html"><code>:dir()</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="dir.html"><code>:dir()</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:dir( [ ltr | rtl ] )</code></td>
-                                <td>The :dir() CSS pseudo-class matches elements based on the directionality of the text contained in them.</td>
+                                <td
+                                    >The :dir() CSS pseudo-class matches elements based on the
+                                    directionality of the text contained in them.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="disabled.html"><code>:disabled</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="disabled.html"><code>:disabled</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:disabled</code></td>
-                                <td>The :disabled CSS pseudo-class represents any disabled element. An element is disabled if it can't be activated (selected, clicked on, typed into, etc.) or accept focus. The elemen…</td>
+                                <td
+                                    >The :disabled CSS pseudo-class represents any disabled element.
+                                    An element is disabled if it can't be activated (selected,
+                                    clicked on, typed into, etc.) or accept focus. The elemen…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="empty.html"><code>:empty</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="empty.html"><code>:empty</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:empty</code></td>
-                                <td>The :empty CSS pseudo-class represents any element that has no children. Children can be either element nodes or text (including whitespace). Comments, processing instructions, and…</td>
+                                <td
+                                    >The :empty CSS pseudo-class represents any element that has no
+                                    children. Children can be either element nodes or text
+                                    (including whitespace). Comments, processing instructions,
+                                    and…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="enabled.html"><code>:enabled</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="enabled.html"><code>:enabled</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:enabled</code></td>
-                                <td>The :enabled CSS pseudo-class represents any enabled element. An element is enabled if it can be activated (selected, clicked on, typed into, etc.) or accept focus. The element als…</td>
+                                <td
+                                    >The :enabled CSS pseudo-class represents any enabled element.
+                                    An element is enabled if it can be activated (selected, clicked
+                                    on, typed into, etc.) or accept focus. The element als…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="first-child.html"><code>:first-child</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="first-child.html"><code>:first-child</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:first-child</code></td>
-                                <td>The :first-child CSS pseudo-class represents the first element among a group of sibling elements.</td>
+                                <td
+                                    >The :first-child CSS pseudo-class represents the first element
+                                    among a group of sibling elements.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="first-of-type.html"><code>:first-of-type</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="first-of-type.html"
+                                        ><code>:first-of-type</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:first-of-type</code></td>
-                                <td>The :first-of-type CSS pseudo-class represents the first element of its type (tag name) among a group of sibling elements.</td>
+                                <td
+                                    >The :first-of-type CSS pseudo-class represents the first
+                                    element of its type (tag name) among a group of sibling
+                                    elements.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="focus.html"><code>:focus</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="focus.html"><code>:focus</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:focus</code></td>
-                                <td>The :focus CSS pseudo-class represents an element (such as a form input) that has received focus. It is generally triggered when the user clicks or taps on an element or selects it…</td>
+                                <td
+                                    >The :focus CSS pseudo-class represents an element (such as a
+                                    form input) that has received focus. It is generally triggered
+                                    when the user clicks or taps on an element or selects it…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="focus-visible.html"><code>:focus-visible</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="focus-visible.html"
+                                        ><code>:focus-visible</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:focus-visible</code></td>
-                                <td>The :focus-visible pseudo-class applies while an element matches the :focus pseudo-class and the UA (User Agent) determines via heuristics that the focus should be made evident on …</td>
+                                <td
+                                    >The :focus-visible pseudo-class applies while an element
+                                    matches the :focus pseudo-class and the UA (User Agent)
+                                    determines via heuristics that the focus should be made evident
+                                    on …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="focus-within.html"><code>:focus-within</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="focus-within.html"><code>:focus-within</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:focus-within</code></td>
-                                <td>The :focus-within CSS pseudo-class matches an element if the element or any of its descendants are focused. In other words, it represents an element that is itself matched by the :…</td>
+                                <td
+                                    >The :focus-within CSS pseudo-class matches an element if the
+                                    element or any of its descendants are focused. In other words,
+                                    it represents an element that is itself matched by the :…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="fullscreen.html"><code>:fullscreen</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="fullscreen.html"><code>:fullscreen</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:fullscreen</code></td>
-                                <td>The :fullscreen CSS pseudo-class matches every element that is currently in fullscreen mode. If multiple elements have been put into fullscreen mode, this selects them all.</td>
+                                <td
+                                    >The :fullscreen CSS pseudo-class matches every element that is
+                                    currently in fullscreen mode. If multiple elements have been put
+                                    into fullscreen mode, this selects them all.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="future.html"><code>:future</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="future.html"><code>:future</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:future</code></td>
-                                <td>The :future CSS pseudo-class selector is a time-dimensional pseudo-class that will match for any element which appears entirely after an element that matches :current. For example …</td>
+                                <td
+                                    >The :future CSS pseudo-class selector is a time-dimensional
+                                    pseudo-class that will match for any element which appears
+                                    entirely after an element that matches :current. For example
+                                    …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="has.html"><code>:has()</code></a></td>
-                                <td class="doc-syntax"><code>:has( &lt;forgiving-relative-selector-list&gt; )</code></td>
-                                <td>The functional :has() CSS pseudo-class represents an element if any of the relative selectors that are passed as an argument match at least one element when anchored against this e…</td>
+                                <td class="doc-name"
+                                    ><a href="has.html"><code>:has()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >:has( &lt;forgiving-relative-selector-list&gt; )</code
+                                    ></td
+                                >
+                                <td
+                                    >The functional :has() CSS pseudo-class represents an element if
+                                    any of the relative selectors that are passed as an argument
+                                    match at least one element when anchored against this e…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="hover.html"><code>:hover</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="hover.html"><code>:hover</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:hover</code></td>
-                                <td>The :hover CSS pseudo-class matches an element when a user interacts with it using a pointing device. The pseudo-class is generally triggered when the user moves the cursor (mouse …</td>
+                                <td
+                                    >The :hover CSS pseudo-class matches an element when a user
+                                    interacts with it using a pointing device. The pseudo-class is
+                                    generally triggered when the user moves the cursor (mouse …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="in-range.html"><code>:in-range</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="in-range.html"><code>:in-range</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:in-range</code></td>
-                                <td>The :in-range CSS pseudo-class represents an input element whose current value is within the range limits specified by the min and max attributes.</td>
+                                <td
+                                    >The :in-range CSS pseudo-class represents an input element
+                                    whose current value is within the range limits specified by the
+                                    min and max attributes.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="indeterminate.html"><code>:indeterminate</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="indeterminate.html"
+                                        ><code>:indeterminate</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:indeterminate</code></td>
-                                <td>The :indeterminate CSS pseudo-class represents any form element whose state is indeterminate, such as checkboxes that have been set to an indeterminate state with JavaScript, radio…</td>
+                                <td
+                                    >The :indeterminate CSS pseudo-class represents any form element
+                                    whose state is indeterminate, such as checkboxes that have been
+                                    set to an indeterminate state with JavaScript, radio…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="invalid.html"><code>:invalid</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="invalid.html"><code>:invalid</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:invalid</code></td>
-                                <td>The :invalid CSS pseudo-class represents any form, fieldset, input or other form element whose contents fail to validate.</td>
+                                <td
+                                    >The :invalid CSS pseudo-class represents any form, fieldset,
+                                    input or other form element whose contents fail to validate.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="is.html"><code>:is()</code></a></td>
-                                <td class="doc-syntax"><code>:is( &lt;forgiving-selector-list&gt; )</code></td>
-                                <td>The :is() CSS pseudo-class function takes a selector list as its argument, and selects any element that can be selected by one of the selectors in that list. This is useful for wri…</td>
+                                <td class="doc-name"
+                                    ><a href="is.html"><code>:is()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:is( &lt;forgiving-selector-list&gt; )</code></td
+                                >
+                                <td
+                                    >The :is() CSS pseudo-class function takes a selector list as
+                                    its argument, and selects any element that can be selected by
+                                    one of the selectors in that list. This is useful for wri…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="lang.html"><code>:lang()</code></a></td>
-                                <td class="doc-syntax"><code>:lang( &lt;language-code&gt; )</code></td>
-                                <td>The :lang() CSS pseudo-class matches elements based on the language they are determined to be in.</td>
+                                <td class="doc-name"
+                                    ><a href="lang.html"><code>:lang()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:lang( &lt;language-code&gt; )</code></td
+                                >
+                                <td
+                                    >The :lang() CSS pseudo-class matches elements based on the
+                                    language they are determined to be in.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="last-child.html"><code>:last-child</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="last-child.html"><code>:last-child</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:last-child</code></td>
-                                <td>The :last-child CSS pseudo-class represents the last element among a group of sibling elements.</td>
+                                <td
+                                    >The :last-child CSS pseudo-class represents the last element
+                                    among a group of sibling elements.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="last-of-type.html"><code>:last-of-type</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="last-of-type.html"><code>:last-of-type</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:last-of-type</code></td>
-                                <td>The :last-of-type CSS pseudo-class represents the last element of its type (tag name) among a group of sibling elements.</td>
+                                <td
+                                    >The :last-of-type CSS pseudo-class represents the last element
+                                    of its type (tag name) among a group of sibling elements.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="link.html"><code>:link</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="link.html"><code>:link</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:link</code></td>
-                                <td>The :link CSS pseudo-class represents an element that has not yet been visited. It matches every unvisited a or area element that has an href attribute.</td>
+                                <td
+                                    >The :link CSS pseudo-class represents an element that has not
+                                    yet been visited. It matches every unvisited a or area element
+                                    that has an href attribute.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="local-link.html"><code>:local-link</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="local-link.html"><code>:local-link</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:local-link</code></td>
-                                <td>The :local-link CSS pseudo-class represents a link to the same document. Therefore an element that is the source anchor of a hyperlink whose target's absolute URL matches the eleme…</td>
+                                <td
+                                    >The :local-link CSS pseudo-class represents a link to the same
+                                    document. Therefore an element that is the source anchor of a
+                                    hyperlink whose target's absolute URL matches the eleme…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="modal.html"><code>:modal</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="modal.html"><code>:modal</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:modal</code></td>
-                                <td>The :modal CSS pseudo-class matches an element that is in a state in which it excludes all interaction with elements outside it until the interaction has been dismissed. Multiple e…</td>
+                                <td
+                                    >The :modal CSS pseudo-class matches an element that is in a
+                                    state in which it excludes all interaction with elements outside
+                                    it until the interaction has been dismissed. Multiple e…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="muted.html"><code>:muted</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="muted.html"><code>:muted</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:muted</code></td>
-                                <td>The :muted CSS pseudo-class selector represents an element that is capable of making sound, such as audio or video, but is muted (forced silent).</td>
+                                <td
+                                    >The :muted CSS pseudo-class selector represents an element that
+                                    is capable of making sound, such as audio or video, but is muted
+                                    (forced silent).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="not.html"><code>:not()</code></a></td>
-                                <td class="doc-syntax"><code>:not( &lt;complex-selector-list&gt; )</code></td>
-                                <td>The :not() CSS pseudo-class represents elements that do not match a list of selectors. Since it prevents specific items from being selected, it is known as the negation pseudo-clas…</td>
+                                <td class="doc-name"
+                                    ><a href="not.html"><code>:not()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:not( &lt;complex-selector-list&gt; )</code></td
+                                >
+                                <td
+                                    >The :not() CSS pseudo-class represents elements that do not
+                                    match a list of selectors. Since it prevents specific items from
+                                    being selected, it is known as the negation pseudo-clas…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="nth-child.html"><code>:nth-child()</code></a></td>
-                                <td class="doc-syntax"><code>:nth-child( &lt;an+b&gt; [ of &lt;complex-selector-list&gt; ]? )</code></td>
-                                <td>The :nth-child() CSS pseudo-class matches elements based on the indexes of the elements in the child list of their parents. In other words, the :nth-child() selector selects child …</td>
+                                <td class="doc-name"
+                                    ><a href="nth-child.html"><code>:nth-child()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >:nth-child( &lt;an+b&gt; [ of &lt;complex-selector-list&gt;
+                                        ]? )</code
+                                    ></td
+                                >
+                                <td
+                                    >The :nth-child() CSS pseudo-class matches elements based on the
+                                    indexes of the elements in the child list of their parents. In
+                                    other words, the :nth-child() selector selects child …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="nth-last-child.html"><code>:nth-last-child()</code></a></td>
-                                <td class="doc-syntax"><code>:nth-last-child( &lt;an+b&gt; [ of &lt;complex-selector-list&gt; ]? )</code></td>
-                                <td>The :nth-last-child() CSS pseudo-class matches elements based on their position among a group of siblings, counting from the end.</td>
+                                <td class="doc-name"
+                                    ><a href="nth-last-child.html"
+                                        ><code>:nth-last-child()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >:nth-last-child( &lt;an+b&gt; [ of
+                                        &lt;complex-selector-list&gt; ]? )</code
+                                    ></td
+                                >
+                                <td
+                                    >The :nth-last-child() CSS pseudo-class matches elements based
+                                    on their position among a group of siblings, counting from the
+                                    end.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="nth-last-of-type.html"><code>:nth-last-of-type()</code></a></td>
-                                <td class="doc-syntax"><code>:nth-last-of-type( &lt;an+b&gt; )</code></td>
-                                <td>The :nth-last-of-type() CSS pseudo-class matches elements based on their position among siblings of the same type (tag name), counting from the end.</td>
+                                <td class="doc-name"
+                                    ><a href="nth-last-of-type.html"
+                                        ><code>:nth-last-of-type()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:nth-last-of-type( &lt;an+b&gt; )</code></td
+                                >
+                                <td
+                                    >The :nth-last-of-type() CSS pseudo-class matches elements based
+                                    on their position among siblings of the same type (tag name),
+                                    counting from the end.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="nth-of-type.html"><code>:nth-of-type()</code></a></td>
-                                <td class="doc-syntax"><code>:nth-of-type( &lt;an+b&gt; )</code></td>
-                                <td>The :nth-of-type() CSS pseudo-class matches elements based on their position among siblings of the same type (tag name).</td>
+                                <td class="doc-name"
+                                    ><a href="nth-of-type.html"><code>:nth-of-type()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:nth-of-type( &lt;an+b&gt; )</code></td
+                                >
+                                <td
+                                    >The :nth-of-type() CSS pseudo-class matches elements based on
+                                    their position among siblings of the same type (tag name).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="only-child.html"><code>:only-child</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="only-child.html"><code>:only-child</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:only-child</code></td>
-                                <td>The :only-child CSS pseudo-class represents an element without any siblings. This is the same as :first-child:last-child or :nth-child(1):nth-last-child(1), but with a lower specif…</td>
+                                <td
+                                    >The :only-child CSS pseudo-class represents an element without
+                                    any siblings. This is the same as :first-child:last-child or
+                                    :nth-child(1):nth-last-child(1), but with a lower specif…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="only-of-type.html"><code>:only-of-type</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="only-of-type.html"><code>:only-of-type</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:only-of-type</code></td>
-                                <td>The :only-of-type CSS pseudo-class represents an element that has no siblings of the same type (tag name).</td>
+                                <td
+                                    >The :only-of-type CSS pseudo-class represents an element that
+                                    has no siblings of the same type (tag name).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="open.html"><code>:open</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="open.html"><code>:open</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:open</code></td>
-                                <td>The :open CSS pseudo-class represents an element that has open and closed states, only when it is currently in the open state.</td>
+                                <td
+                                    >The :open CSS pseudo-class represents an element that has open
+                                    and closed states, only when it is currently in the open
+                                    state.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="optional.html"><code>:optional</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="optional.html"><code>:optional</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:optional</code></td>
-                                <td>The :optional CSS pseudo-class represents any input, select, or textarea element that does not have the required attribute set on it.</td>
+                                <td
+                                    >The :optional CSS pseudo-class represents any input, select, or
+                                    textarea element that does not have the required attribute set
+                                    on it.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="out-of-range.html"><code>:out-of-range</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="out-of-range.html"><code>:out-of-range</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:out-of-range</code></td>
-                                <td>The :out-of-range CSS pseudo-class represents an input element whose current value is outside the range limits specified by the min and max attributes.</td>
+                                <td
+                                    >The :out-of-range CSS pseudo-class represents an input element
+                                    whose current value is outside the range limits specified by the
+                                    min and max attributes.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="past.html"><code>:past</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="past.html"><code>:past</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:past</code></td>
-                                <td>The :past CSS pseudo-class selector is a time-dimensional pseudo-class that will match for any element which appears entirely before an element that matches :current. For example i…</td>
+                                <td
+                                    >The :past CSS pseudo-class selector is a time-dimensional
+                                    pseudo-class that will match for any element which appears
+                                    entirely before an element that matches :current. For example
+                                    i…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="paused.html"><code>:paused</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="paused.html"><code>:paused</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:paused</code></td>
-                                <td>The :paused CSS pseudo-class selector represents an element that is playable, such as audio or video, when that element is "paused" (i.e., not "playing").</td>
+                                <td
+                                    >The :paused CSS pseudo-class selector represents an element
+                                    that is playable, such as audio or video, when that element is
+                                    &quot;paused&quot; (i.e., not &quot;playing&quot;).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="picture-in-picture.html"><code>:picture-in-picture</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="picture-in-picture.html"
+                                        ><code>:picture-in-picture</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:picture-in-picture</code></td>
-                                <td>The :picture-in-picture CSS pseudo-class matches the element which is currently in picture-in-picture mode.</td>
+                                <td
+                                    >The :picture-in-picture CSS pseudo-class matches the element
+                                    which is currently in picture-in-picture mode.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="placeholder-shown.html"><code>:placeholder-shown</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="placeholder-shown.html"
+                                        ><code>:placeholder-shown</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:placeholder-shown</code></td>
-                                <td>The :placeholder-shown CSS pseudo-class represents any input or textarea element that is currently displaying placeholder text.</td>
+                                <td
+                                    >The :placeholder-shown CSS pseudo-class represents any input or
+                                    textarea element that is currently displaying placeholder
+                                    text.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="playing.html"><code>:playing</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="playing.html"><code>:playing</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:playing</code></td>
-                                <td>The :playing CSS pseudo-class selector represents the playback state of an element that is playable, such as audio or video, when that element is "playing". An element is considere…</td>
+                                <td
+                                    >The :playing CSS pseudo-class selector represents the playback
+                                    state of an element that is playable, such as audio or video,
+                                    when that element is &quot;playing&quot;. An element is
+                                    considere…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="popover-open.html"><code>:popover-open</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="popover-open.html"><code>:popover-open</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:popover-open</code></td>
-                                <td>The :popover-open CSS pseudo-class represents a , element (i.e., one with a popover attribute) that is in the showing state. You can use this to apply style to popover elements onl…</td>
+                                <td
+                                    >The :popover-open CSS pseudo-class represents a , element
+                                    (i.e., one with a popover attribute) that is in the showing
+                                    state. You can use this to apply style to popover elements
+                                    onl…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="read-only.html"><code>:read-only</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="read-only.html"><code>:read-only</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:read-only</code></td>
-                                <td>The :read-only CSS pseudo-class selects elements (such as certain input types and textarea) that are not editable by the user. Elements on which the HTML attribute readonly doesn't…</td>
+                                <td
+                                    >The :read-only CSS pseudo-class selects elements (such as
+                                    certain input types and textarea) that are not editable by the
+                                    user. Elements on which the HTML attribute readonly doesn't…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="read-write.html"><code>:read-write</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="read-write.html"><code>:read-write</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:read-write</code></td>
-                                <td>The :read-write CSS pseudo-class represents an element (such as input or textarea) that is editable by the user.</td>
+                                <td
+                                    >The :read-write CSS pseudo-class represents an element (such as
+                                    input or textarea) that is editable by the user.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="required.html"><code>:required</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="required.html"><code>:required</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:required</code></td>
-                                <td>The :required CSS pseudo-class represents any input, select, or textarea element that has the required attribute set on it.</td>
+                                <td
+                                    >The :required CSS pseudo-class represents any input, select, or
+                                    textarea element that has the required attribute set on it.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="root.html"><code>:root</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="root.html"><code>:root</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:root</code></td>
-                                <td>The :root CSS pseudo-class matches the root element of a tree representing the document. In HTML, :root represents the html element and is identical to the selector html, except th…</td>
+                                <td
+                                    >The :root CSS pseudo-class matches the root element of a tree
+                                    representing the document. In HTML, :root represents the html
+                                    element and is identical to the selector html, except th…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="scope.html"><code>:scope</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="scope.html"><code>:scope</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:scope</code></td>
-                                <td>The :scope CSS pseudo-class represents elements that are a reference point, or scope, for selectors to match against.</td>
+                                <td
+                                    >The :scope CSS pseudo-class represents elements that are a
+                                    reference point, or scope, for selectors to match against.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="seeking.html"><code>:seeking</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="seeking.html"><code>:seeking</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:seeking</code></td>
-                                <td>The :seeking CSS pseudo-class selector represents an element that is playable, such as audio or video, when the playable element is seeking a playback position in the media resourc…</td>
+                                <td
+                                    >The :seeking CSS pseudo-class selector represents an element
+                                    that is playable, such as audio or video, when the playable
+                                    element is seeking a playback position in the media resourc…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="stalled.html"><code>:stalled</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="stalled.html"><code>:stalled</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:stalled</code></td>
-                                <td>The :stalled CSS pseudo-class selector represents an element that is playable, such as audio or video, when playback is stalled. A resource is considered to be stalled if the user …</td>
+                                <td
+                                    >The :stalled CSS pseudo-class selector represents an element
+                                    that is playable, such as audio or video, when playback is
+                                    stalled. A resource is considered to be stalled if the user
+                                    …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="state.html"><code>:state()</code></a></td>
-                                <td class="doc-syntax"><code>:state( &lt;custom-ident&gt; )</code></td>
-                                <td>The :state() CSS pseudo-class matches custom elements that have the specified custom state.</td>
+                                <td class="doc-name"
+                                    ><a href="state.html"><code>:state()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:state( &lt;custom-ident&gt; )</code></td
+                                >
+                                <td
+                                    >The :state() CSS pseudo-class matches custom elements that have
+                                    the specified custom state.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="target.html"><code>:target</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="target.html"><code>:target</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:target</code></td>
-                                <td>The :target CSS pseudo-class selects the target element of the document. When the document is loaded, the target element is derived using the document's URL fragment identifier.</td>
+                                <td
+                                    >The :target CSS pseudo-class selects the target element of the
+                                    document. When the document is loaded, the target element is
+                                    derived using the document's URL fragment identifier.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="target-within.html"><code>:target-within</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="target-within.html"
+                                        ><code>:target-within</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:target-within</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="user-invalid.html"><code>:user-invalid</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="user-invalid.html"><code>:user-invalid</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:user-invalid</code></td>
-                                <td>The :user-invalid CSS pseudo-class represents any validated form element whose value isn't valid based on their validation constraints, after the user has interacted with it.</td>
+                                <td
+                                    >The :user-invalid CSS pseudo-class represents any validated
+                                    form element whose value isn't valid based on their validation
+                                    constraints, after the user has interacted with it.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="user-valid.html"><code>:user-valid</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="user-valid.html"><code>:user-valid</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:user-valid</code></td>
-                                <td>The :user-valid CSS pseudo-class represents any validated form element whose value validates correctly based on its validation constraints. However, unlike :valid it only matches o…</td>
+                                <td
+                                    >The :user-valid CSS pseudo-class represents any validated form
+                                    element whose value validates correctly based on its validation
+                                    constraints. However, unlike :valid it only matches o…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="valid.html"><code>:valid</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="valid.html"><code>:valid</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:valid</code></td>
-                                <td>The :valid CSS pseudo-class represents any input or other form element whose contents validate successfully. This allows you to easily make valid fields adopt an appearance that he…</td>
+                                <td
+                                    >The :valid CSS pseudo-class represents any input or other form
+                                    element whose contents validate successfully. This allows you to
+                                    easily make valid fields adopt an appearance that he…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="visited.html"><code>:visited</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="visited.html"><code>:visited</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:visited</code></td>
-                                <td>The :visited CSS pseudo-class applies once the link has been visited by the user. For privacy reasons, the styles that can be modified using this selector are very limited. The :vi…</td>
+                                <td
+                                    >The :visited CSS pseudo-class applies once the link has been
+                                    visited by the user. For privacy reasons, the styles that can be
+                                    modified using this selector are very limited. The :vi…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="volume-locked.html"><code>:volume-locked</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="volume-locked.html"
+                                        ><code>:volume-locked</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:volume-locked</code></td>
-                                <td>The :volume-locked CSS pseudo-class selector represents an element that is capable of making sound, such as audio or video, but the audio volume of the media element is currently "…</td>
+                                <td
+                                    >The :volume-locked CSS pseudo-class selector represents an
+                                    element that is capable of making sound, such as audio or video,
+                                    but the audio volume of the media element is currently
+                                    &quot;…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="where.html"><code>:where()</code></a></td>
-                                <td class="doc-syntax"><code>:where( &lt;complex-selector-list&gt; )</code></td>
-                                <td>The :where() CSS pseudo-class function takes a selector list as its argument, and selects any element that can be selected by one of the selectors in that list.</td>
+                                <td class="doc-name"
+                                    ><a href="where.html"><code>:where()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:where( &lt;complex-selector-list&gt; )</code></td
+                                >
+                                <td
+                                    >The :where() CSS pseudo-class function takes a selector list as
+                                    its argument, and selects any element that can be selected by
+                                    one of the selectors in that list.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="pseudo-classes.html"><code>Pseudo-classes</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="pseudo-classes.html"
+                                        ><code>Pseudo-classes</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
@@ -522,81 +1054,177 @@
                     <h2>Pseudo-elements <span class="docs-count">15</span></h2>
                     <table class="doc-table docs-selector-table">
                         <thead>
-                            <tr><th scope="col">Selector</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                            <tr
+                                ><th scope="col">Selector</th><th scope="col">Syntax</th
+                                ><th scope="col">Description</th></tr
+                            >
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="after.html"><code>::after</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="after.html"><code>::after</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::after</code></td>
-                                <td>In CSS, ::after creates a pseudo-element that is the last child of the selected element. It is often used to add cosmetic content to an element with the content property. It is inl…</td>
+                                <td
+                                    >In CSS, ::after creates a pseudo-element that is the last child
+                                    of the selected element. It is often used to add cosmetic
+                                    content to an element with the content property. It is inl…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="backdrop.html"><code>::backdrop</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="backdrop.html"><code>::backdrop</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::backdrop</code></td>
-                                <td>The ::backdrop CSS pseudo-element is a box the size of the viewport, which is rendered immediately beneath any element being presented in the top layer.</td>
+                                <td
+                                    >The ::backdrop CSS pseudo-element is a box the size of the
+                                    viewport, which is rendered immediately beneath any element
+                                    being presented in the top layer.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="before.html"><code>::before</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="before.html"><code>::before</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::before</code></td>
-                                <td>In CSS, ::before creates a pseudo-element that is the first child of the selected element. It is often used to add cosmetic content to an element with the content property. It is i…</td>
+                                <td
+                                    >In CSS, ::before creates a pseudo-element that is the first
+                                    child of the selected element. It is often used to add cosmetic
+                                    content to an element with the content property. It is i…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="details-content.html"><code>::details-content</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="details-content.html"
+                                        ><code>::details-content</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::details-content</code></td>
-                                <td>The ::details-content CSS pseudo-element represents the expandable/collapsible contents of a details element.</td>
+                                <td
+                                    >The ::details-content CSS pseudo-element represents the
+                                    expandable/collapsible contents of a details element.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="file-selector-button.html"><code>::file-selector-button</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="file-selector-button.html"
+                                        ><code>::file-selector-button</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::file-selector-button</code></td>
-                                <td>The ::file-selector-button CSS pseudo-element represents the button of an input of type="file".</td>
+                                <td
+                                    >The ::file-selector-button CSS pseudo-element represents the
+                                    button of an input of type=&quot;file&quot;.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="first-letter.html"><code>::first-letter</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="first-letter.html"><code>::first-letter</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::first-letter</code></td>
-                                <td>The ::first-letter CSS pseudo-element applies styles to the first letter of the first line of a block container, but only when not preceded by other content (such as images or inli…</td>
+                                <td
+                                    >The ::first-letter CSS pseudo-element applies styles to the
+                                    first letter of the first line of a block container, but only
+                                    when not preceded by other content (such as images or inli…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="first-line.html"><code>::first-line</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="first-line.html"><code>::first-line</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::first-line</code></td>
-                                <td>The ::first-line CSS pseudo-element applies styles to the first line of a block container.</td>
+                                <td
+                                    >The ::first-line CSS pseudo-element applies styles to the first
+                                    line of a block container.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="grammar-error.html"><code>::grammar-error</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="grammar-error.html"
+                                        ><code>::grammar-error</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::grammar-error</code></td>
-                                <td>The ::grammar-error CSS pseudo-element represents a text segment which the user agent has flagged as grammatically incorrect.</td>
+                                <td
+                                    >The ::grammar-error CSS pseudo-element represents a text
+                                    segment which the user agent has flagged as grammatically
+                                    incorrect.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="highlight.html"><code>::highlight()</code></a></td>
-                                <td class="doc-syntax"><code>::highlight( &lt;custom-ident&gt; )</code></td>
-                                <td>The ::highlight() CSS pseudo-element applies styles to a custom highlight.</td>
+                                <td class="doc-name"
+                                    ><a href="highlight.html"><code>::highlight()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>::highlight( &lt;custom-ident&gt; )</code></td
+                                >
+                                <td
+                                    >The ::highlight() CSS pseudo-element applies styles to a custom
+                                    highlight.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="marker.html"><code>::marker</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="marker.html"><code>::marker</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::marker</code></td>
-                                <td>The ::marker CSS pseudo-element selects the marker box of a list item, which typically contains a bullet or number. It works on any element or pseudo-element set to display: list-i…</td>
+                                <td
+                                    >The ::marker CSS pseudo-element selects the marker box of a
+                                    list item, which typically contains a bullet or number. It works
+                                    on any element or pseudo-element set to display: list-i…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="placeholder.html"><code>::placeholder</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="placeholder.html"><code>::placeholder</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::placeholder</code></td>
-                                <td>The ::placeholder CSS pseudo-element represents the placeholder text in an input or textarea element.</td>
+                                <td
+                                    >The ::placeholder CSS pseudo-element represents the placeholder
+                                    text in an input or textarea element.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="selection.html"><code>::selection</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="selection.html"><code>::selection</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::selection</code></td>
-                                <td>The ::selection CSS pseudo-element applies styles to the part of a document that has been highlighted by the user (such as clicking and dragging the mouse across text).</td>
+                                <td
+                                    >The ::selection CSS pseudo-element applies styles to the part
+                                    of a document that has been highlighted by the user (such as
+                                    clicking and dragging the mouse across text).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="spelling-error.html"><code>::spelling-error</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="spelling-error.html"
+                                        ><code>::spelling-error</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::spelling-error</code></td>
-                                <td>The ::spelling-error CSS pseudo-element represents a text segment which the user agent has flagged as incorrectly spelled.</td>
+                                <td
+                                    >The ::spelling-error CSS pseudo-element represents a text
+                                    segment which the user agent has flagged as incorrectly
+                                    spelled.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="target-text.html"><code>::target-text</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="target-text.html"><code>::target-text</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::target-text</code></td>
-                                <td>The ::target-text CSS pseudo-element represents the text that has been scrolled to if the browser supports text fragments. It allows authors to choose how to highlight that section…</td>
+                                <td
+                                    >The ::target-text CSS pseudo-element represents the text that
+                                    has been scrolled to if the browser supports text fragments. It
+                                    allows authors to choose how to highlight that section…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="pseudo-elements.html"><code>Pseudo-elements</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="pseudo-elements.html"
+                                        ><code>Pseudo-elements</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
@@ -607,158 +1235,395 @@
                     <h2>Scoped, paged, and experimental <span class="docs-count">30</span></h2>
                     <table class="doc-table docs-selector-table">
                         <thead>
-                            <tr><th scope="col">Selector</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                            <tr
+                                ><th scope="col">Selector</th><th scope="col">Syntax</th
+                                ><th scope="col">Description</th></tr
+                            >
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="checkmark.html"><code>::checkmark</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="checkmark.html"><code>::checkmark</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::checkmark</code></td>
-                                <td>The ::checkmark CSS pseudo-element targets the checkmark placed inside the currently-selected option element of a customizable select element. It can be used to provide a visual in…</td>
+                                <td
+                                    >The ::checkmark CSS pseudo-element targets the checkmark placed
+                                    inside the currently-selected option element of a customizable
+                                    select element. It can be used to provide a visual in…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="cue.html"><code>::cue</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="cue.html"><code>::cue</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::cue</code></td>
-                                <td>The ::cue CSS pseudo-element matches WebVTT cues within a selected element. This can be used to style captions and other cues in media with VTT tracks.</td>
+                                <td
+                                    >The ::cue CSS pseudo-element matches WebVTT cues within a
+                                    selected element. This can be used to style captions and other
+                                    cues in media with VTT tracks.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="cue-function.html"><code>::cue()</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="cue-function.html"><code>::cue()</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::cue( &lt;selector&gt; )</code></td>
-                                <td>The ::cue CSS pseudo-element matches WebVTT cues within a selected element. This can be used to style captions and other cues in media with VTT tracks.</td>
+                                <td
+                                    >The ::cue CSS pseudo-element matches WebVTT cues within a
+                                    selected element. This can be used to style captions and other
+                                    cues in media with VTT tracks.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="cue-region.html"><code>::cue-region</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="cue-region.html"><code>::cue-region</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::cue-region</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="cue-region-function.html"><code>::cue-region()</code></a></td>
-                                <td class="doc-syntax"><code>::cue-region( &lt;selector&gt; )</code></td>
+                                <td class="doc-name"
+                                    ><a href="cue-region-function.html"
+                                        ><code>::cue-region()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>::cue-region( &lt;selector&gt; )</code></td
+                                >
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="part.html"><code>::part()</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="part.html"><code>::part()</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::part( &lt;ident&gt;+ )</code></td>
-                                <td>The ::part CSS pseudo-element represents any element within a shadow tree that has a matching part attribute.</td>
+                                <td
+                                    >The ::part CSS pseudo-element represents any element within a
+                                    shadow tree that has a matching part attribute.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="picker.html"><code>::picker()</code></a></td>
-                                <td class="doc-syntax"><code>::picker( &lt;form-control-identifier&gt;+ )</code></td>
-                                <td>The ::picker() CSS pseudo-element targets the picker part of an element, for example the drop-down picker of a customizable select element.</td>
+                                <td class="doc-name"
+                                    ><a href="picker.html"><code>::picker()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>::picker( &lt;form-control-identifier&gt;+ )</code></td
+                                >
+                                <td
+                                    >The ::picker() CSS pseudo-element targets the picker part of an
+                                    element, for example the drop-down picker of a customizable
+                                    select element.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="picker-icon.html"><code>::picker-icon</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="picker-icon.html"><code>::picker-icon</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::picker-icon</code></td>
-                                <td>The ::picker-icon CSS pseudo-element targets the picker icon inside form controls that have an icon associated with them. In the case of a customizable select element, it selects t…</td>
+                                <td
+                                    >The ::picker-icon CSS pseudo-element targets the picker icon
+                                    inside form controls that have an icon associated with them. In
+                                    the case of a customizable select element, it selects t…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="scroll-marker.html"><code>::scroll-marker</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="scroll-marker.html"
+                                        ><code>::scroll-marker</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::scroll-marker</code></td>
-                                <td>The ::scroll-marker CSS pseudo-element can be generated inside any element and represents its scroll marker. All elements can have a ::scroll-marker pseudo-element, which is placed…</td>
+                                <td
+                                    >The ::scroll-marker CSS pseudo-element can be generated inside
+                                    any element and represents its scroll marker. All elements can
+                                    have a ::scroll-marker pseudo-element, which is placed…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="scroll-marker-group.html"><code>::scroll-marker-group</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="scroll-marker-group.html"
+                                        ><code>::scroll-marker-group</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::scroll-marker-group</code></td>
-                                <td>The ::scroll-marker-group CSS pseudo-element is generated inside a scroll container and contains any ::scroll-marker pseudo-elements generated on descendants of the scroll containe…</td>
+                                <td
+                                    >The ::scroll-marker-group CSS pseudo-element is generated
+                                    inside a scroll container and contains any ::scroll-marker
+                                    pseudo-elements generated on descendants of the scroll
+                                    containe…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="slotted.html"><code>::slotted()</code></a></td>
-                                <td class="doc-syntax"><code>::slotted( &lt;compound-selector&gt; )</code></td>
-                                <td>The ::slotted() CSS pseudo-element represents any element that has been placed into a slot inside an HTML template (see Using templates and slots for more information).</td>
+                                <td class="doc-name"
+                                    ><a href="slotted.html"><code>::slotted()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>::slotted( &lt;compound-selector&gt; )</code></td
+                                >
+                                <td
+                                    >The ::slotted() CSS pseudo-element represents any element that
+                                    has been placed into a slot inside an HTML template (see Using
+                                    templates and slots for more information).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="view-transition.html"><code>::view-transition</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="view-transition.html"
+                                        ><code>::view-transition</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::view-transition</code></td>
-                                <td>The ::view-transition CSS pseudo-element represents the root of the view transitions overlay, which contains all view transition snapshot groups and sits over the top of all other …</td>
+                                <td
+                                    >The ::view-transition CSS pseudo-element represents the root of
+                                    the view transitions overlay, which contains all view transition
+                                    snapshot groups and sits over the top of all other …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="view-transition-group.html"><code>::view-transition-group()</code></a></td>
-                                <td class="doc-syntax"><code>::view-transition-group([ '*' | &lt;custom-ident&gt; ])</code></td>
-                                <td>The ::view-transition-group() CSS pseudo-element represents a single view transition snapshot group.</td>
+                                <td class="doc-name"
+                                    ><a href="view-transition-group.html"
+                                        ><code>::view-transition-group()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >::view-transition-group([ '*' | &lt;custom-ident&gt;
+                                        ])</code
+                                    ></td
+                                >
+                                <td
+                                    >The ::view-transition-group() CSS pseudo-element represents a
+                                    single view transition snapshot group.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="view-transition-image-pair.html"><code>::view-transition-image-pair()</code></a></td>
-                                <td class="doc-syntax"><code>::view-transition-image-pair([ '*' | &lt;custom-ident&gt; ])</code></td>
-                                <td>The ::view-transition-image-pair() CSS pseudo-element represents a container for a view transition's "old" and "new" view states — before and after the transition.</td>
+                                <td class="doc-name"
+                                    ><a href="view-transition-image-pair.html"
+                                        ><code>::view-transition-image-pair()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >::view-transition-image-pair([ '*' | &lt;custom-ident&gt;
+                                        ])</code
+                                    ></td
+                                >
+                                <td
+                                    >The ::view-transition-image-pair() CSS pseudo-element
+                                    represents a container for a view transition's &quot;old&quot;
+                                    and &quot;new&quot; view states — before and after the
+                                    transition.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="view-transition-new.html"><code>::view-transition-new()</code></a></td>
-                                <td class="doc-syntax"><code>::view-transition-new([ '*' | &lt;custom-ident&gt; ])</code></td>
-                                <td>The ::view-transition-new() CSS pseudo-element represents the "new" view state of a view transition — a snapshot live representation of the state after the transition.</td>
+                                <td class="doc-name"
+                                    ><a href="view-transition-new.html"
+                                        ><code>::view-transition-new()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >::view-transition-new([ '*' | &lt;custom-ident&gt; ])</code
+                                    ></td
+                                >
+                                <td
+                                    >The ::view-transition-new() CSS pseudo-element represents the
+                                    &quot;new&quot; view state of a view transition — a snapshot
+                                    live representation of the state after the transition.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="view-transition-old.html"><code>::view-transition-old()</code></a></td>
-                                <td class="doc-syntax"><code>::view-transition-old([ '*' | &lt;custom-ident&gt; ])</code></td>
-                                <td>The ::view-transition-old() CSS pseudo-element represents the "old" view state of a view transition — a static snapshot of the old view, before the transition.</td>
+                                <td class="doc-name"
+                                    ><a href="view-transition-old.html"
+                                        ><code>::view-transition-old()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >::view-transition-old([ '*' | &lt;custom-ident&gt; ])</code
+                                    ></td
+                                >
+                                <td
+                                    >The ::view-transition-old() CSS pseudo-element represents the
+                                    &quot;old&quot; view state of a view transition — a static
+                                    snapshot of the old view, before the transition.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="active-view-transition.html"><code>:active-view-transition</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="active-view-transition.html"
+                                        ><code>:active-view-transition</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:active-view-transition</code></td>
-                                <td>The :active-view-transition CSS pseudo-class matches the root element of a document when a view transition is in progress (active) and stops matching once the transition has comple…</td>
+                                <td
+                                    >The :active-view-transition CSS pseudo-class matches the root
+                                    element of a document when a view transition is in progress
+                                    (active) and stops matching once the transition has comple…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="active-view-transition-type.html"><code>:active-view-transition-type()</code></a></td>
-                                <td class="doc-syntax"><code>:active-view-transition-type( &lt;custom-ident&gt;# )</code></td>
-                                <td>The functional :active-view-transition-type() CSS pseudo-class matches elements when a view transition with one or more specific types is in progress (is active) and stops matching…</td>
+                                <td class="doc-name"
+                                    ><a href="active-view-transition-type.html"
+                                        ><code>:active-view-transition-type()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >:active-view-transition-type( &lt;custom-ident&gt;# )</code
+                                    ></td
+                                >
+                                <td
+                                    >The functional :active-view-transition-type() CSS pseudo-class
+                                    matches elements when a view transition with one or more
+                                    specific types is in progress (is active) and stops
+                                    matching…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="blank.html"><code>:blank</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="blank.html"><code>:blank</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:blank</code></td>
-                                <td>The :blank CSS pseudo-class selects empty user input elements (e.g., input or textarea).</td>
+                                <td
+                                    >The :blank CSS pseudo-class selects empty user input elements
+                                    (e.g., input or textarea).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="first.html"><code>:first</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="first.html"><code>:first</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:first</code></td>
-                                <td>The :first CSS pseudo-class, used with the @page at-rule, represents the first page of a printed document. (See :first-child for general first element of a node.)</td>
+                                <td
+                                    >The :first CSS pseudo-class, used with the @page at-rule,
+                                    represents the first page of a printed document. (See
+                                    :first-child for general first element of a node.)</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="has-slotted.html"><code>:has-slotted</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="has-slotted.html"><code>:has-slotted</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:has-slotted</code></td>
-                                <td>The :has-slotted CSS pseudo-class matches when the content of a slot element is not empty or not using the default value (see Using templates and slots for more information).</td>
+                                <td
+                                    >The :has-slotted CSS pseudo-class matches when the content of a
+                                    slot element is not empty or not using the default value (see
+                                    Using templates and slots for more information).</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="host.html"><code>:host</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="host.html"><code>:host</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:host</code></td>
-                                <td>The :host CSS pseudo-class selects the shadow host of the shadow DOM containing the CSS it is used inside — in other words, this allows you to select a custom element from inside i…</td>
+                                <td
+                                    >The :host CSS pseudo-class selects the shadow host of the
+                                    shadow DOM containing the CSS it is used inside — in other
+                                    words, this allows you to select a custom element from inside
+                                    i…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="host-function.html"><code>:host()</code></a></td>
-                                <td class="doc-syntax"><code>:host( &lt;compound-selector&gt; )</code></td>
-                                <td>The :host CSS pseudo-class selects the shadow host of the shadow DOM containing the CSS it is used inside — in other words, this allows you to select a custom element from inside i…</td>
+                                <td class="doc-name"
+                                    ><a href="host-function.html"><code>:host()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:host( &lt;compound-selector&gt; )</code></td
+                                >
+                                <td
+                                    >The :host CSS pseudo-class selects the shadow host of the
+                                    shadow DOM containing the CSS it is used inside — in other
+                                    words, this allows you to select a custom element from inside
+                                    i…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="host-context.html"><code>:host-context()</code></a></td>
-                                <td class="doc-syntax"><code>:host-context( &lt;compound-selector&gt; )</code></td>
-                                <td>The :host-context() CSS pseudo-class allows you to style elements within a shadow DOM differently based on the selector of the shadow host (the element that has the shadow root) an…</td>
+                                <td class="doc-name"
+                                    ><a href="host-context.html"
+                                        ><code>:host-context()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>:host-context( &lt;compound-selector&gt; )</code></td
+                                >
+                                <td
+                                    >The :host-context() CSS pseudo-class allows you to style
+                                    elements within a shadow DOM differently based on the selector
+                                    of the shadow host (the element that has the shadow root)
+                                    an…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="left.html"><code>:left</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="left.html"><code>:left</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:left</code></td>
-                                <td>The :left CSS pseudo-class, used with the @page at-rule, represents all left-hand pages of a printed document.</td>
+                                <td
+                                    >The :left CSS pseudo-class, used with the @page at-rule,
+                                    represents all left-hand pages of a printed document.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="right.html"><code>:right</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="right.html"><code>:right</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:right</code></td>
-                                <td>The :right CSS pseudo-class, used with the @page at-rule, represents all right-hand pages of a printed document.</td>
+                                <td
+                                    >The :right CSS pseudo-class, used with the @page at-rule,
+                                    represents all right-hand pages of a printed document.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="target-current.html"><code>:target-current</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="target-current.html"
+                                        ><code>:target-current</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>:target-current</code></td>
-                                <td>The :target-current CSS pseudo-class selects the active scroll marker — the scroll marker of a scroll-marker-group that is currently scrolled to. This selector can be used to style…</td>
+                                <td
+                                    >The :target-current CSS pseudo-class selects the active scroll
+                                    marker — the scroll marker of a scroll-marker-group that is
+                                    currently scrolled to. This selector can be used to style…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="xr-overlay.html"><code>:xr-overlay</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="xr-overlay.html"><code>:xr-overlay</code></a></td
+                                >
                                 <td class="doc-syntax"><code>:xr-overlay</code></td>
-                                <td>The :xr-overlay CSS pseudo-class, defined in the WebXR DOM overlays module, matches the DOM overlay element when a web page is being viewed in an immersive AR or VR environment.</td>
+                                <td
+                                    >The :xr-overlay CSS pseudo-class, defined in the WebXR DOM
+                                    overlays module, matches the DOM overlay element when a web page
+                                    is being viewed in an immersive AR or VR environment.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="namespace-separator.html"><code>Namespace separator</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="namespace-separator.html"
+                                        ><code>Namespace separator</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A | B</code></td>
-                                <td>The namespace separator (|) separates the selector from the namespace, identifying the namespace, or lack thereof, for a type selector.</td>
+                                <td
+                                    >The namespace separator (|) separates the selector from the
+                                    namespace, identifying the namespace, or lack thereof, for a
+                                    type selector.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="nesting-selector.html"><code>Nesting selector</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="nesting-selector.html"
+                                        ><code>Nesting selector</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>A { &amp;B { } }</code></td>
-                                <td>The CSS & nesting selector explicitly states the relationship between parent and child rules when using CSS nesting. It makes the nested child rule selectors relative to the parent…</td>
+                                <td
+                                    >The CSS &amp; nesting selector explicitly states the
+                                    relationship between parent and child rules when using CSS
+                                    nesting. It makes the nested child rule selectors relative to
+                                    the parent…</td
+                                >
                             </tr>
                         </tbody>
                     </table>
@@ -767,123 +1632,237 @@
                     <h2>Vendor extensions <span class="docs-count">23</span></h2>
                     <table class="doc-table docs-selector-table">
                         <thead>
-                            <tr><th scope="col">Selector</th><th scope="col">Syntax</th><th scope="col">Description</th></tr>
+                            <tr
+                                ><th scope="col">Selector</th><th scope="col">Syntax</th
+                                ><th scope="col">Description</th></tr
+                            >
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="doc-name"><a href="moz-progress-bar.html"><code>::-moz-progress-bar</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="moz-progress-bar.html"
+                                        ><code>::-moz-progress-bar</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-moz-progress-bar</code></td>
-                                <td>The ::-moz-progress-bar CSS pseudo-element is a Mozilla extension that represents the progress bar inside a progress element. (The bar represents the amount of progress that has be…</td>
+                                <td
+                                    >The ::-moz-progress-bar CSS pseudo-element is a Mozilla
+                                    extension that represents the progress bar inside a progress
+                                    element. (The bar represents the amount of progress that has
+                                    be…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="moz-range-progress.html"><code>::-moz-range-progress</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="moz-range-progress.html"
+                                        ><code>::-moz-range-progress</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-moz-range-progress</code></td>
-                                <td>The ::-moz-range-progress CSS pseudo-element is a Mozilla extension that represents the lower portion of the track (i.e., groove) in which the indicator slides in an input of type=…</td>
+                                <td
+                                    >The ::-moz-range-progress CSS pseudo-element is a Mozilla
+                                    extension that represents the lower portion of the track (i.e.,
+                                    groove) in which the indicator slides in an input of type=…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="moz-range-thumb.html"><code>::-moz-range-thumb</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="moz-range-thumb.html"
+                                        ><code>::-moz-range-thumb</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-moz-range-thumb</code></td>
-                                <td>The ::-moz-range-thumb CSS pseudo-element is a Mozilla extension that represents the thumb (i.e., virtual knob) of an input of type="range". The user can move the thumb along the i…</td>
+                                <td
+                                    >The ::-moz-range-thumb CSS pseudo-element is a Mozilla
+                                    extension that represents the thumb (i.e., virtual knob) of an
+                                    input of type=&quot;range&quot;. The user can move the thumb
+                                    along the i…</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="moz-range-track.html"><code>::-moz-range-track</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="moz-range-track.html"
+                                        ><code>::-moz-range-track</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-moz-range-track</code></td>
-                                <td>The ::-moz-range-track CSS pseudo-element is a Mozilla extension that represents the track (i.e., groove) in which the indicator slides in an input of type="range".</td>
+                                <td
+                                    >The ::-moz-range-track CSS pseudo-element is a Mozilla
+                                    extension that represents the track (i.e., groove) in which the
+                                    indicator slides in an input of type=&quot;range&quot;.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-browse.html"><code>::-ms-browse</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-browse.html"><code>::-ms-browse</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-browse</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-check.html"><code>::-ms-check</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-check.html"><code>::-ms-check</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-check</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-clear.html"><code>::-ms-clear</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-clear.html"><code>::-ms-clear</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-clear</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-expand.html"><code>::-ms-expand</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-expand.html"><code>::-ms-expand</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-expand</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-fill.html"><code>::-ms-fill</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-fill.html"><code>::-ms-fill</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-fill</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-fill-lower.html"><code>::-ms-fill-lower</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-fill-lower.html"
+                                        ><code>::-ms-fill-lower</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-fill-lower</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-fill-upper.html"><code>::-ms-fill-upper</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-fill-upper.html"
+                                        ><code>::-ms-fill-upper</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-fill-upper</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-reveal.html"><code>::-ms-reveal</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-reveal.html"><code>::-ms-reveal</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-reveal</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-thumb.html"><code>::-ms-thumb</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-thumb.html"><code>::-ms-thumb</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-thumb</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-ticks-after.html"><code>::-ms-ticks-after</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-ticks-after.html"
+                                        ><code>::-ms-ticks-after</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-ticks-after</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-ticks-before.html"><code>::-ms-ticks-before</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-ticks-before.html"
+                                        ><code>::-ms-ticks-before</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-ticks-before</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-tooltip.html"><code>::-ms-tooltip</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-tooltip.html"><code>::-ms-tooltip</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-tooltip</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-track.html"><code>::-ms-track</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-track.html"><code>::-ms-track</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-track</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="ms-value.html"><code>::-ms-value</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="ms-value.html"><code>::-ms-value</code></a></td
+                                >
                                 <td class="doc-syntax"><code>::-ms-value</code></td>
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="webkit-progress-bar.html"><code>::-webkit-progress-bar</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="webkit-progress-bar.html"
+                                        ><code>::-webkit-progress-bar</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-webkit-progress-bar</code></td>
-                                <td>The ::-webkit-progress-bar CSS pseudo-element represents the entire bar of a progress element. Normally it's only visible as the unfilled portion of the bar, since by default it's …</td>
+                                <td
+                                    >The ::-webkit-progress-bar CSS pseudo-element represents the
+                                    entire bar of a progress element. Normally it's only visible as
+                                    the unfilled portion of the bar, since by default it's …</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="webkit-progress-inner-value.html"><code>::-webkit-progress-inner-value</code></a></td>
-                                <td class="doc-syntax"><code>::-webkit-progress-inner-value</code></td>
+                                <td class="doc-name"
+                                    ><a href="webkit-progress-inner-value.html"
+                                        ><code>::-webkit-progress-inner-value</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>::-webkit-progress-inner-value</code></td
+                                >
                                 <td><span class="doc-note">No local description.</span></td>
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="webkit-progress-value.html"><code>::-webkit-progress-value</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="webkit-progress-value.html"
+                                        ><code>::-webkit-progress-value</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-webkit-progress-value</code></td>
-                                <td>The ::-webkit-progress-value CSS pseudo-element represents the filled-in portion of the bar of a progress element. It is a child of the ::-webkit-progress-bar pseudo-element.</td>
+                                <td
+                                    >The ::-webkit-progress-value CSS pseudo-element represents the
+                                    filled-in portion of the bar of a progress element. It is a
+                                    child of the ::-webkit-progress-bar pseudo-element.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="webkit-slider-runnable-track.html"><code>::-webkit-slider-runnable-track</code></a></td>
-                                <td class="doc-syntax"><code>::-webkit-slider-runnable-track</code></td>
-                                <td>The ::-webkit-slider-runnable-track CSS pseudo-element represents the "track" (the groove in which the indicator slides) of an >.</td>
+                                <td class="doc-name"
+                                    ><a href="webkit-slider-runnable-track.html"
+                                        ><code>::-webkit-slider-runnable-track</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>::-webkit-slider-runnable-track</code></td
+                                >
+                                <td
+                                    >The ::-webkit-slider-runnable-track CSS pseudo-element
+                                    represents the &quot;track&quot; (the groove in which the
+                                    indicator slides) of an &gt;.</td
+                                >
                             </tr>
                             <tr>
-                                <td class="doc-name"><a href="webkit-slider-thumb.html"><code>::-webkit-slider-thumb</code></a></td>
+                                <td class="doc-name"
+                                    ><a href="webkit-slider-thumb.html"
+                                        ><code>::-webkit-slider-thumb</code></a
+                                    ></td
+                                >
                                 <td class="doc-syntax"><code>::-webkit-slider-thumb</code></td>
-                                <td>The ::-webkit-slider-thumb CSS pseudo-element represents the "thumb" that the user can move within the "groove" of an input of type="range" to alter its numerical value.</td>
+                                <td
+                                    >The ::-webkit-slider-thumb CSS pseudo-element represents the
+                                    &quot;thumb&quot; that the user can move within the
+                                    &quot;groove&quot; of an input of type=&quot;range&quot; to
+                                    alter its numerical value.</td
+                                >
                             </tr>
                         </tbody>
                     </table>
@@ -919,7 +1898,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

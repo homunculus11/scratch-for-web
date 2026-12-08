@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="A table is for data with two or more dimensions, not for page layout. This guide covers the full table anatomy, header cells and scope, column groups, captions, accessibility, and the responsive techniques that keep wide tables usable." />
+        <meta
+            name="description"
+            content="A table is for data with two or more dimensions, not for page layout. This guide covers the full table anatomy, header cells and scope, column groups, captions, accessibility, and the responsive techniques that keep wide tables usable."
+        />
         <title>Tables — HTML topic</title>
         <link rel="stylesheet" href="../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
-                    <a href="../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -46,17 +51,28 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"><a href="../../documentation.html">HTML reference</a></p>
+                <p class="docs-sidebar-title"
+                    ><a href="../../documentation.html">HTML reference</a></p
+                >
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <nav class="docs-langs" aria-label="Languages">
                     <p class="docs-toc-title">Languages</p>
                     <ul>
-                        <li><a href="../../documentation.html" class="docs-lang-current" aria-current="true">HTML <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                         <li><a href="../css/index.html">CSS</a></li>
                     </ul>
                 </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -78,17 +94,45 @@
                         <summary class="docs-toc-title">Elements</summary>
                         <ul>
                             <li><a href="../elements/index.html">All elements</a></li>
-                        <li><a href="../elements/index.html#elements-root">Root and metadata</a></li>
-                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
-                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
-                        <li><a href="../elements/index.html#elements-text">Text-level semantics</a></li>
-                        <li><a href="../elements/index.html#elements-embedded">Embedded content</a></li>
-                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
-                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
-                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
-                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
-                        <li><a href="../elements/index.html#elements-interactive">Interactive elements</a></li>
-                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-root"
+                                    >Root and metadata</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-sectioning"
+                                    >Sectioning</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-text"
+                                    >Text-level semantics</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-embedded"
+                                    >Embedded content</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-scripting"
+                                    >Scripting</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                            <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                            <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-foreign"
+                                    >Math and SVG</a
+                                ></li
+                            >
                         </ul>
                     </details>
                     <p class="docs-toc-title">Reference</p>
@@ -134,27 +178,32 @@
                     <a href="index.html">Topics</a> / Tables
                 </nav>
                 <h1 class="docs-title">Tables</h1>
-                <p class="docs-lead">A table is for data with two or more dimensions, not for page layout. This guide covers the full table anatomy, header cells and scope, column groups, captions, accessibility, and the responsive techniques that keep wide tables usable.</p>
+                <p class="docs-lead"
+                    >A table is for data with two or more dimensions, not for page layout. This
+                    guide covers the full table anatomy, header cells and scope, column groups,
+                    captions, accessibility, and the responsive techniques that keep wide tables
+                    usable.</p
+                >
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
-<li><a href="#anatomy">Table anatomy</a></li>
-<li><a href="#headers">Header cells and scope</a></li>
-<li><a href="#spans">Merging cells</a></li>
-<li><a href="#accessibility">Table accessibility</a></li>
-<li><a href="#layout-tables">Why not to use tables for layout</a></li>
-<li><a href="#responsive">Wide tables on small screens</a></li>
-<li><a href="#styling">Styling tables</a></li>
+                        <li><a href="#anatomy">Table anatomy</a></li>
+                        <li><a href="#headers">Header cells and scope</a></li>
+                        <li><a href="#spans">Merging cells</a></li>
+                        <li><a href="#accessibility">Table accessibility</a></li>
+                        <li><a href="#layout-tables">Why not to use tables for layout</a></li>
+                        <li><a href="#responsive">Wide tables on small screens</a></li>
+                        <li><a href="#styling">Styling tables</a></li>
                     </ol>
                 </nav>
 
                 <section id="anatomy">
                     <h2>Table anatomy</h2>
                     <p>
-                                        A table is built from row groups, rows, and cells, with an optional caption
-                                        and optional column groups:
-                                    </p>
-                                    <pre class="doc-code"><code>&lt;table&gt;
+                        A table is built from row groups, rows, and cells, with an optional caption
+                        and optional column groups:
+                    </p>
+                    <pre class="doc-code"><code>&lt;table&gt;
                         &lt;caption&gt;Quarterly revenue, in millions&lt;/caption&gt;
                         &lt;colgroup&gt;
                             &lt;col /&gt;
@@ -182,44 +231,66 @@
                             &lt;/tr&gt;
                         &lt;/tfoot&gt;
                     &lt;/table&gt;</code></pre>
-                                    <ul>
-                                        <li><code>caption</code> gives the table its accessible name and should be the first child.</li>
-                                        <li><code>thead</code>, <code>tbody</code>, and <code>tfoot</code> group rows. The browser inserts <code>tbody</code> when you omit it.</li>
-                                        <li><code>colgroup</code> and <code>col</code> describe columns for styling and assistive technology; <code>span</code> covers several columns.</li>
-                                        <li><code>tr</code> holds cells only. <code>td</code> is data, <code>th</code> is a header.</li>
-                                    </ul>
+                    <ul>
+                        <li
+                            ><code>caption</code> gives the table its accessible name and should be
+                            the first child.</li
+                        >
+                        <li
+                            ><code>thead</code>, <code>tbody</code>, and <code>tfoot</code> group
+                            rows. The browser inserts <code>tbody</code> when you omit it.</li
+                        >
+                        <li
+                            ><code>colgroup</code> and <code>col</code> describe columns for styling
+                            and assistive technology; <code>span</code> covers several columns.</li
+                        >
+                        <li
+                            ><code>tr</code> holds cells only. <code>td</code> is data,
+                            <code>th</code> is a header.</li
+                        >
+                    </ul>
                 </section>
 
                 <section id="headers">
                     <h2>Header cells and scope</h2>
                     <p>
-                                        A table is only accessible when the relationship between a data cell and its
-                                        headers is machine-readable. <code>scope</code> is the normal tool:
-                                    </p>
-                                    <ul>
-                                        <li><code>scope="col"</code> — the header applies to the cells below it.</li>
-                                        <li><code>scope="row"</code> — the header applies to the cells to its right.</li>
-                                        <li><code>scope="colgroup"</code> and <code>scope="rowgroup"</code> — the header applies to a whole group.</li>
-                                    </ul>
-                                    <p>
-                                        For irregular tables, use <code>id</code> on headers and
-                                        <code>headers="id id"</code> on each data cell. It is verbose and rarely
-                                        needed, but it is the only correct tool when scope cannot express the layout.
-                                    </p>
-                                    <p class="doc-note">
-                                        The obsolete <code>axis</code> and <code>abbr</code> attributes on
-                                        <code>th</code> are gone. Screen readers use <code>scope</code>,
-                                        <code>headers</code>, and the header's text.
-                                    </p>
+                        A table is only accessible when the relationship between a data cell and its
+                        headers is machine-readable. <code>scope</code> is the normal tool:
+                    </p>
+                    <ul>
+                        <li
+                            ><code>scope="col"</code> — the header applies to the cells below
+                            it.</li
+                        >
+                        <li
+                            ><code>scope="row"</code> — the header applies to the cells to its
+                            right.</li
+                        >
+                        <li
+                            ><code>scope="colgroup"</code> and <code>scope="rowgroup"</code> — the
+                            header applies to a whole group.</li
+                        >
+                    </ul>
+                    <p>
+                        For irregular tables, use <code>id</code> on headers and
+                        <code>headers="id id"</code> on each data cell. It is verbose and rarely
+                        needed, but it is the only correct tool when scope cannot express the
+                        layout.
+                    </p>
+                    <p class="doc-note">
+                        The obsolete <code>axis</code> and <code>abbr</code> attributes on
+                        <code>th</code> are gone. Screen readers use <code>scope</code>,
+                        <code>headers</code>, and the header's text.
+                    </p>
                 </section>
 
                 <section id="spans">
                     <h2>Merging cells</h2>
                     <p>
-                                        <code>colspan</code> and <code>rowspan</code> merge cells. The grid is
-                                        computed before rendering, so a merge must keep every row rectangular:
-                                    </p>
-                                    <pre class="doc-code"><code>&lt;tr&gt;
+                        <code>colspan</code> and <code>rowspan</code> merge cells. The grid is
+                        computed before rendering, so a merge must keep every row rectangular:
+                    </p>
+                    <pre class="doc-code"><code>&lt;tr&gt;
                         &lt;th rowspan="2" scope="col"&gt;Region&lt;/th&gt;
                         &lt;th colspan="2" scope="colgroup"&gt;2025&lt;/th&gt;
                     &lt;/tr&gt;
@@ -227,71 +298,98 @@
                         &lt;th scope="col"&gt;Revenue&lt;/th&gt;
                         &lt;th scope="col"&gt;Growth&lt;/th&gt;
                     &lt;/tr&gt;</code></pre>
-                                    <p>
-                                        A row with too few cells gets empty grid positions; a row with too many is an
-                                        error. Read the table back as a grid before publishing it, and check that
-                                        merged header cells still announce the right label for every data cell.
-                                    </p>
+                    <p>
+                        A row with too few cells gets empty grid positions; a row with too many is
+                        an error. Read the table back as a grid before publishing it, and check that
+                        merged header cells still announce the right label for every data cell.
+                    </p>
                 </section>
 
                 <section id="accessibility">
                     <h2>Table accessibility</h2>
                     <ul>
-                                        <li>Always provide a <code>caption</code>, or name the table with <code>aria-labelledby</code>.</li>
-                                        <li>Use <code>th</code> for every header, including the stub column on the left.</li>
-                                        <li>Do not put headings inside cells to fake structure; use <code>th</code>.</li>
-                                        <li>Keep one value per cell. "3.1 (+4%)" forces every reader to parse two fields.</li>
-                                        <li>Empty cells are announced as blank; use an em dash or a note where blank would be ambiguous.</li>
-                                        <li>Sortable columns need <code>aria-sort="ascending"</code> or <code>descending</code> on the active header, updated by script.</li>
-                                        <li>Do not use <code>role="presentation"</code> on a data table; it strips the semantics.</li>
-                                    </ul>
+                        <li
+                            >Always provide a <code>caption</code>, or name the table with
+                            <code>aria-labelledby</code>.</li
+                        >
+                        <li
+                            >Use <code>th</code> for every header, including the stub column on the
+                            left.</li
+                        >
+                        <li
+                            >Do not put headings inside cells to fake structure; use
+                            <code>th</code>.</li
+                        >
+                        <li
+                            >Keep one value per cell. "3.1 (+4%)" forces every reader to parse two
+                            fields.</li
+                        >
+                        <li
+                            >Empty cells are announced as blank; use an em dash or a note where
+                            blank would be ambiguous.</li
+                        >
+                        <li
+                            >Sortable columns need <code>aria-sort="ascending"</code> or
+                            <code>descending</code> on the active header, updated by script.</li
+                        >
+                        <li
+                            >Do not use <code>role="presentation"</code> on a data table; it strips
+                            the semantics.</li
+                        >
+                    </ul>
                 </section>
 
                 <section id="layout-tables">
                     <h2>Why not to use tables for layout</h2>
                     <p>
-                                        Before CSS, tables were the only reliable way to build a page grid. A layout
-                                        table still parses, but it announces itself as a table with rows and columns,
-                                        it breaks reflow, and it forces the reading order to match the visual grid.
-                                    </p>
-                                    <p>Replacements for the common cases:</p>
-                                    <ul>
-                                        <li>Page regions — <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code>, <code>footer</code>.</li>
-                                        <li>Columns — CSS grid or flexbox.</li>
-                                        <li>Equal-height cards — grid or flexbox.</li>
-                                        <li>Form layout — <code>fieldset</code>, labels, and CSS grid.</li>
-                                    </ul>
-                                    <p>
-                                        If a table is genuinely presentational, remove its table semantics with
-                                        <code>role="presentation"</code> — but the better fix is to stop using a
-                                        table.
-                                    </p>
+                        Before CSS, tables were the only reliable way to build a page grid. A layout
+                        table still parses, but it announces itself as a table with rows and
+                        columns, it breaks reflow, and it forces the reading order to match the
+                        visual grid.
+                    </p>
+                    <p>Replacements for the common cases:</p>
+                    <ul>
+                        <li
+                            >Page regions — <code>header</code>, <code>nav</code>,
+                            <code>main</code>, <code>aside</code>, <code>footer</code>.</li
+                        >
+                        <li>Columns — CSS grid or flexbox.</li>
+                        <li>Equal-height cards — grid or flexbox.</li>
+                        <li>Form layout — <code>fieldset</code>, labels, and CSS grid.</li>
+                    </ul>
+                    <p>
+                        If a table is genuinely presentational, remove its table semantics with
+                        <code>role="presentation"</code> — but the better fix is to stop using a
+                        table.
+                    </p>
                 </section>
 
                 <section id="responsive">
                     <h2>Wide tables on small screens</h2>
                     <p>
-                                        A table cannot reflow like prose. Three techniques, in order of preference:
-                                    </p>
-                                    <ol>
-                                        <li>
-                                            <strong>Let it scroll.</strong> Wrap the table in a container with
-                                            <code>overflow-x: auto</code> and give the wrapper
-                                            <code>tabindex="0"</code> so keyboard users can scroll it. Add a visible
-                                            hint that the table scrolls.
-                                        </li>
-                                        <li>
-                                            <strong>Collapse less important columns.</strong> Hide columns with CSS and
-                                            keep the key ones; make the full data available another way.
-                                        </li>
-                                        <li>
-                                            <strong>Stack the rows.</strong> At narrow widths, display each row as a
-                                            block and label cells with their header text using <code>data-label</code>
-                                            and a generated <code>::before</code>. This loses the table relationships
-                                            unless the markup still exposes them.
-                                        </li>
-                                    </ol>
-                                    <pre class="doc-code"><code>&lt;div class="table-scroll" tabindex="0" role="region" aria-label="Quarterly revenue"&gt;
+                        A table cannot reflow like prose. Three techniques, in order of preference:
+                    </p>
+                    <ol>
+                        <li>
+                            <strong>Let it scroll.</strong> Wrap the table in a container with
+                            <code>overflow-x: auto</code> and give the wrapper
+                            <code>tabindex="0"</code> so keyboard users can scroll it. Add a visible
+                            hint that the table scrolls.
+                        </li>
+                        <li>
+                            <strong>Collapse less important columns.</strong> Hide columns with CSS
+                            and keep the key ones; make the full data available another way.
+                        </li>
+                        <li>
+                            <strong>Stack the rows.</strong> At narrow widths, display each row as a
+                            block and label cells with their header text using
+                            <code>data-label</code> and a generated <code>::before</code>. This
+                            loses the table relationships unless the markup still exposes them.
+                        </li>
+                    </ol>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;div class="table-scroll" tabindex="0" role="region" aria-label="Quarterly revenue"&gt;
                         &lt;table&gt;…&lt;/table&gt;
                     &lt;/div&gt;</code></pre>
                 </section>
@@ -299,17 +397,32 @@
                 <section id="styling">
                     <h2>Styling tables</h2>
                     <p>
-                                        Prefer CSS for presentation; the old presentational attributes
-                                        (<code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>,
-                                        <code>align</code>, <code>bgcolor</code>, <code>width</code>) are obsolete.
-                                    </p>
-                                    <ul>
-                                        <li><code>border-collapse: collapse</code> for ruled tables, <code>separate</code> for card-like tables.</li>
-                                        <li><code>table-layout: fixed</code> when column widths must be predictable.</li>
-                                        <li><code>text-align: right</code> for numeric columns, aligned on the decimal point where possible.</li>
-                                        <li><code>font-variant-numeric: tabular-nums</code> keeps digits in columns.</li>
-                                        <li>Zebra striping helps wide tables; a hover highlight helps long rows.</li>
-                                    </ul>
+                        Prefer CSS for presentation; the old presentational attributes
+                        (<code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>,
+                        <code>align</code>, <code>bgcolor</code>, <code>width</code>) are obsolete.
+                    </p>
+                    <ul>
+                        <li
+                            ><code>border-collapse: collapse</code> for ruled tables,
+                            <code>separate</code> for card-like tables.</li
+                        >
+                        <li
+                            ><code>table-layout: fixed</code> when column widths must be
+                            predictable.</li
+                        >
+                        <li
+                            ><code>text-align: right</code> for numeric columns, aligned on the
+                            decimal point where possible.</li
+                        >
+                        <li
+                            ><code>font-variant-numeric: tabular-nums</code> keeps digits in
+                            columns.</li
+                        >
+                        <li
+                            >Zebra striping helps wide tables; a hover highlight helps long
+                            rows.</li
+                        >
+                    </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="images-and-media.html"><span>Previous topic</span>Images and media</a>
@@ -340,7 +453,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }

@@ -4,7 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta name="description" content="HTML is a declarative language with a programmable surface. This guide covers the script element, classic scripts versus modules, defer and async, progressive enhancement, the DOM operations you need every day, and when to use the template element." />
+        <meta
+            name="description"
+            content="HTML is a declarative language with a programmable surface. This guide covers the script element, classic scripts versus modules, defer and async, progressive enhancement, the DOM operations you need every day, and when to use the template element."
+        />
         <title>Scripting and the DOM — HTML topic</title>
         <link rel="stylesheet" href="../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../src/styles/documentation.css" />
@@ -16,7 +19,9 @@
                 <div class="navbar-links">
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
-                    <a href="../../../pages/documentation.html" aria-current="page">Documentation</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
                 </div>
                 <button
                     class="settings-button"
@@ -46,17 +51,28 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"><a href="../../documentation.html">HTML reference</a></p>
+                <p class="docs-sidebar-title"
+                    ><a href="../../documentation.html">HTML reference</a></p
+                >
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <nav class="docs-langs" aria-label="Languages">
                     <p class="docs-toc-title">Languages</p>
                     <ul>
-                        <li><a href="../../documentation.html" class="docs-lang-current" aria-current="true">HTML <span class="visually-hidden">(current language)</span></a></li>
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
                         <li><a href="../css/index.html">CSS</a></li>
                     </ul>
                 </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -78,17 +94,45 @@
                         <summary class="docs-toc-title">Elements</summary>
                         <ul>
                             <li><a href="../elements/index.html">All elements</a></li>
-                        <li><a href="../elements/index.html#elements-root">Root and metadata</a></li>
-                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
-                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
-                        <li><a href="../elements/index.html#elements-text">Text-level semantics</a></li>
-                        <li><a href="../elements/index.html#elements-embedded">Embedded content</a></li>
-                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
-                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
-                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
-                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
-                        <li><a href="../elements/index.html#elements-interactive">Interactive elements</a></li>
-                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-root"
+                                    >Root and metadata</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-sectioning"
+                                    >Sectioning</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-text"
+                                    >Text-level semantics</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-embedded"
+                                    >Embedded content</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-scripting"
+                                    >Scripting</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                            <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                            <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-foreign"
+                                    >Math and SVG</a
+                                ></li
+                            >
                         </ul>
                     </details>
                     <p class="docs-toc-title">Reference</p>
@@ -134,17 +178,22 @@
                     <a href="index.html">Topics</a> / Scripting and the DOM
                 </nav>
                 <h1 class="docs-title">Scripting and the DOM</h1>
-                <p class="docs-lead">HTML is a declarative language with a programmable surface. This guide covers the script element, classic scripts versus modules, defer and async, progressive enhancement, the DOM operations you need every day, and when to use the template element.</p>
+                <p class="docs-lead"
+                    >HTML is a declarative language with a programmable surface. This guide covers
+                    the script element, classic scripts versus modules, defer and async, progressive
+                    enhancement, the DOM operations you need every day, and when to use the template
+                    element.</p
+                >
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
-<li><a href="#script-element">The script element</a></li>
-<li><a href="#placement">Where to put scripts</a></li>
-<li><a href="#progressive-enhancement">Progressive enhancement</a></li>
-<li><a href="#dom-basics">Working with the DOM</a></li>
-<li><a href="#template">Templates</a></li>
-<li><a href="#availability">Script, CSS, and the order of events</a></li>
-<li><a href="#limits">Knowing the limits</a></li>
+                        <li><a href="#script-element">The script element</a></li>
+                        <li><a href="#placement">Where to put scripts</a></li>
+                        <li><a href="#progressive-enhancement">Progressive enhancement</a></li>
+                        <li><a href="#dom-basics">Working with the DOM</a></li>
+                        <li><a href="#template">Templates</a></li>
+                        <li><a href="#availability">Script, CSS, and the order of events</a></li>
+                        <li><a href="#limits">Knowing the limits</a></li>
                     </ol>
                 </nav>
 
@@ -155,56 +204,102 @@
                     &lt;script&gt;
                         console.log("inline");
                     &lt;/script&gt;</code></pre>
-                                    <ul>
-                                        <li><code>src</code> — load an external file; the element's own content is then ignored.</li>
-                                        <li><code>type</code> — omit it (or use <code>text/javascript</code>) for a classic script; use <code>module</code> for an ES module; any other value makes the content a data block that is not executed.</li>
-                                        <li><code>defer</code> — classic scripts only: download in parallel, run after parsing, in document order.</li>
-                                        <li><code>async</code> — download in parallel, run as soon as it arrives, in arbitrary order.</li>
-                                        <li><code>integrity</code> and <code>crossorigin</code> — verify a third-party file's hash and enable CORS error reporting.</li>
-                                        <li><code>nonce</code> — authorise an inline script under a Content Security Policy.</li>
-                                        <li><code>nomodule</code> — a fallback for browsers without module support; almost never needed now.</li>
-                                    </ul>
-                                    <p>
-                                        Modules are deferred by default, run in strict mode, have their own scope, and
-                                        can import other modules. Classic scripts share the global scope and execute
-                                        where they appear, blocking the parser until they finish.
-                                    </p>
+                    <ul>
+                        <li
+                            ><code>src</code> — load an external file; the element's own content is
+                            then ignored.</li
+                        >
+                        <li
+                            ><code>type</code> — omit it (or use <code>text/javascript</code>) for a
+                            classic script; use <code>module</code> for an ES module; any other
+                            value makes the content a data block that is not executed.</li
+                        >
+                        <li
+                            ><code>defer</code> — classic scripts only: download in parallel, run
+                            after parsing, in document order.</li
+                        >
+                        <li
+                            ><code>async</code> — download in parallel, run as soon as it arrives,
+                            in arbitrary order.</li
+                        >
+                        <li
+                            ><code>integrity</code> and <code>crossorigin</code> — verify a
+                            third-party file's hash and enable CORS error reporting.</li
+                        >
+                        <li
+                            ><code>nonce</code> — authorise an inline script under a Content
+                            Security Policy.</li
+                        >
+                        <li
+                            ><code>nomodule</code> — a fallback for browsers without module support;
+                            almost never needed now.</li
+                        >
+                    </ul>
+                    <p>
+                        Modules are deferred by default, run in strict mode, have their own scope,
+                        and can import other modules. Classic scripts share the global scope and
+                        execute where they appear, blocking the parser until they finish.
+                    </p>
                 </section>
 
                 <section id="placement">
                     <h2>Where to put scripts</h2>
                     <p>
-                                        A classic script in the head blocks parsing: the browser must fetch and run it
-                                        before it can continue. Three placements avoid that:
-                                    </p>
-                                    <ul>
-                                        <li><code>&lt;script src="..." defer&gt;</code> in the head — parsed early, executed after the document.</li>
-                                        <li><code>&lt;script type="module"&gt;</code> in the head — deferred automatically.</li>
-                                        <li>A classic script at the end of the body — the old workaround; still correct, but less explicit.</li>
-                                    </ul>
-                                    <p>
-                                        Inline scripts cannot be deferred. If they must run early, keep them tiny and
-                                        never let them touch the DOM before it exists.
-                                    </p>
+                        A classic script in the head blocks parsing: the browser must fetch and run
+                        it before it can continue. Three placements avoid that:
+                    </p>
+                    <ul>
+                        <li
+                            ><code>&lt;script src="..." defer&gt;</code> in the head — parsed early,
+                            executed after the document.</li
+                        >
+                        <li
+                            ><code>&lt;script type="module"&gt;</code> in the head — deferred
+                            automatically.</li
+                        >
+                        <li
+                            >A classic script at the end of the body — the old workaround; still
+                            correct, but less explicit.</li
+                        >
+                    </ul>
+                    <p>
+                        Inline scripts cannot be deferred. If they must run early, keep them tiny
+                        and never let them touch the DOM before it exists.
+                    </p>
                 </section>
 
                 <section id="progressive-enhancement">
                     <h2>Progressive enhancement</h2>
                     <p>
-                                        Build the page so it works with HTML alone, then add behaviour with script.
-                                        The practical rules:
-                                    </p>
-                                    <ul>
-                                        <li>Links navigate, forms submit, and content is visible without JavaScript.</li>
-                                        <li>Script adds convenience: validation hints, instant search, richer widgets.</li>
-                                        <li>Do not generate all content in script if the same content could be markup.</li>
-                                        <li>Use <code>&lt;noscript&gt;</code> for a short message, not for a duplicate site.</li>
-                                        <li>Handle the failure path: a request that fails should leave the page usable.</li>
-                                    </ul>
-                                    <p>
-                                        A page that renders nothing without script is also invisible to many crawlers
-                                        and unavailable when a script fails to load.
-                                    </p>
+                        Build the page so it works with HTML alone, then add behaviour with script.
+                        The practical rules:
+                    </p>
+                    <ul>
+                        <li
+                            >Links navigate, forms submit, and content is visible without
+                            JavaScript.</li
+                        >
+                        <li
+                            >Script adds convenience: validation hints, instant search, richer
+                            widgets.</li
+                        >
+                        <li
+                            >Do not generate all content in script if the same content could be
+                            markup.</li
+                        >
+                        <li
+                            >Use <code>&lt;noscript&gt;</code> for a short message, not for a
+                            duplicate site.</li
+                        >
+                        <li
+                            >Handle the failure path: a request that fails should leave the page
+                            usable.</li
+                        >
+                    </ul>
+                    <p>
+                        A page that renders nothing without script is also invisible to many
+                        crawlers and unavailable when a script fails to load.
+                    </p>
                 </section>
 
                 <section id="dom-basics">
@@ -228,22 +323,35 @@
                         if (!link) return;
                         console.log(link.href);
                     });</code></pre>
-                                    <ul>
-                                        <li><code>textContent</code> inserts text safely; <code>innerHTML</code> parses HTML and is an injection risk.</li>
-                                        <li><code>append()</code> takes nodes and strings; <code>insertAdjacentHTML()</code> is the controlled way to add markup.</li>
-                                        <li>Event delegation on a container survives re-rendering of its children.</li>
-                                        <li>Read layout in one batch and write in another to avoid forced reflow.</li>
-                                    </ul>
+                    <ul>
+                        <li
+                            ><code>textContent</code> inserts text safely;
+                            <code>innerHTML</code> parses HTML and is an injection risk.</li
+                        >
+                        <li
+                            ><code>append()</code> takes nodes and strings;
+                            <code>insertAdjacentHTML()</code> is the controlled way to add
+                            markup.</li
+                        >
+                        <li
+                            >Event delegation on a container survives re-rendering of its
+                            children.</li
+                        >
+                        <li
+                            >Read layout in one batch and write in another to avoid forced
+                            reflow.</li
+                        >
+                    </ul>
                 </section>
 
                 <section id="template">
                     <h2>Templates</h2>
                     <p>
-                                        <code>template</code> holds inert markup: it is parsed, but its content is not
-                                        rendered, its images are not loaded, and its scripts do not run. Clone it when
-                                        you need a new instance.
-                                    </p>
-                                    <pre class="doc-code"><code>&lt;template id="row"&gt;
+                        <code>template</code> holds inert markup: it is parsed, but its content is
+                        not rendered, its images are not loaded, and its scripts do not run. Clone
+                        it when you need a new instance.
+                    </p>
+                    <pre class="doc-code"><code>&lt;template id="row"&gt;
                         &lt;tr&gt;
                             &lt;td class="name"&gt;&lt;/td&gt;
                             &lt;td class="count"&gt;&lt;/td&gt;
@@ -256,40 +364,73 @@
                         row.querySelector(".name").textContent = "Example";
                         document.querySelector("tbody").append(row);
                     &lt;/script&gt;</code></pre>
-                                    <p>
-                                        Access the contents through <code>template.content</code>. The element is also
-                                        the declarative building block for shadow DOM, described in
-                                        <a href="web-components.html">Web components</a>.
-                                    </p>
+                    <p>
+                        Access the contents through <code>template.content</code>. The element is
+                        also the declarative building block for shadow DOM, described in
+                        <a href="web-components.html">Web components</a>.
+                    </p>
                 </section>
 
                 <section id="availability">
                     <h2>Script, CSS, and the order of events</h2>
                     <ul>
-                                        <li><code>DOMContentLoaded</code> fires when the document is parsed and deferred scripts have run; images may still be loading.</li>
-                                        <li><code>load</code> fires when all resources are done; it is too late for most setup.</li>
-                                        <li>Stylesheets block rendering and can block classic scripts that follow them, because a script may read layout.</li>
-                                        <li><code>document.readyState</code> reports <code>loading</code>, <code>interactive</code>, or <code>complete</code>.</li>
-                                        <li>Module scripts always run after parsing, so top-level DOM access works.</li>
-                                    </ul>
+                        <li
+                            ><code>DOMContentLoaded</code> fires when the document is parsed and
+                            deferred scripts have run; images may still be loading.</li
+                        >
+                        <li
+                            ><code>load</code> fires when all resources are done; it is too late for
+                            most setup.</li
+                        >
+                        <li
+                            >Stylesheets block rendering and can block classic scripts that follow
+                            them, because a script may read layout.</li
+                        >
+                        <li
+                            ><code>document.readyState</code> reports <code>loading</code>,
+                            <code>interactive</code>, or <code>complete</code>.</li
+                        >
+                        <li
+                            >Module scripts always run after parsing, so top-level DOM access
+                            works.</li
+                        >
+                    </ul>
                 </section>
 
                 <section id="limits">
                     <h2>Knowing the limits</h2>
                     <p>
-                                        Script can do anything to the DOM, which is exactly why the markup should not
-                                        depend on it. Keep these boundaries in mind:
-                                    </p>
-                                    <ul>
-                                        <li>Accessibility semantics belong in markup; script can expose state and manage focus, not invent roles without behaviour.</li>
-                                        <li>Content that matters for search and sharing should exist in the HTML response.</li>
-                                        <li>Anything that runs in the page is untrusted from the server's point of view; validate on both sides.</li>
-                                        <li>Heavy script delays interaction; the cheapest performance work is often deleting script.</li>
-                                        <li>Prefer platform features — <code>dialog</code>, <code>popover</code>, <code>details</code>, form validation — over libraries that reimplement them.</li>
-                                    </ul>
+                        Script can do anything to the DOM, which is exactly why the markup should
+                        not depend on it. Keep these boundaries in mind:
+                    </p>
+                    <ul>
+                        <li
+                            >Accessibility semantics belong in markup; script can expose state and
+                            manage focus, not invent roles without behaviour.</li
+                        >
+                        <li
+                            >Content that matters for search and sharing should exist in the HTML
+                            response.</li
+                        >
+                        <li
+                            >Anything that runs in the page is untrusted from the server's point of
+                            view; validate on both sides.</li
+                        >
+                        <li
+                            >Heavy script delays interaction; the cheapest performance work is often
+                            deleting script.</li
+                        >
+                        <li
+                            >Prefer platform features — <code>dialog</code>, <code>popover</code>,
+                            <code>details</code>, form validation — over libraries that reimplement
+                            them.</li
+                        >
+                    </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
-                    <a href="interactive-elements.html"><span>Previous topic</span>Interactive elements</a>
+                    <a href="interactive-elements.html"
+                        ><span>Previous topic</span>Interactive elements</a
+                    >
                     <a href="web-components.html"><span>Next topic</span>Web components</a>
                 </nav>
             </main>
@@ -317,7 +458,9 @@
                         if (narrow.matches) {
                             groups[i].open = false;
                         } else if (
-                            groups[i].classList.contains("docs-toc-elements")
+                            groups[i].classList.contains("docs-toc-elements") ||
+                            groups[i].classList.contains("docs-toc-css") ||
+                            groups[i].classList.contains("docs-toc-siblings")
                         ) {
                             groups[i].open = true;
                         }
