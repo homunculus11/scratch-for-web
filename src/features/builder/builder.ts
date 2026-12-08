@@ -836,6 +836,7 @@ import { $ } from "../../shared/dom";
         );
         if (!target) return;
         const rect = target.getBoundingClientRect();
+        const viewport = doc.documentElement;
         const overlay = doc.createElement("div");
         overlay.dataset.editorOverlay = "";
         overlay.style.cssText =
@@ -853,11 +854,19 @@ import { $ } from "../../shared/dom";
         handle.textContent = "↘";
         handle.setAttribute("aria-label", "Resize selected element");
         handle.style.cssText =
-            "position:absolute;right:-9px;bottom:-9px;width:20px;height:20px;border:1px solid #536b95;background:white;color:#304767;cursor:nwse-resize;pointer-events:auto;touch-action:none";
+            "position:absolute;right:" +
+            (rect.right + 11 > viewport.clientWidth ? "0" : "-9px") +
+            ";bottom:" +
+            (rect.bottom + 11 > viewport.clientHeight ? "0" : "-9px") +
+            ";width:20px;height:20px;border:1px solid #536b95;background:white;color:#304767;cursor:nwse-resize;pointer-events:auto;touch-action:none";
         const badge = doc.createElement("span");
         badge.textContent = "<" + elements[selected].localName + ">";
         badge.style.cssText =
-            "position:absolute;top:-20px;left:-2px;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
+            "position:absolute;top:" +
+            (rect.top < 22 ? "2px" : "-20px") +
+            ";left:" +
+            (rect.left < 2 ? "2px" : "-2px") +
+            ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
         overlay.append(badge, handle);
         doc.body.append(overlay);
         handle.addEventListener("pointerdown", (event) => {

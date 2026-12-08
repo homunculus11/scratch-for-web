@@ -38,6 +38,7 @@ body.docs-page {
     max-height: 100vh;
     padding: 28px 20px 32px 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     border-right: 1px solid var(--line);
 }
 
@@ -136,10 +137,52 @@ body.docs-page {
     text-decoration: none;
 }
 
+/* Collapsible guide list: native <details>, so it works without script. */
+.docs-toc-group {
+    margin: 0;
+}
+
+.docs-toc-group > summary {
+    cursor: pointer;
+}
+
+.docs-toc-group > summary:hover {
+    color: #252a34;
+}
+
+.docs-toc-count {
+    margin-left: 4px;
+    color: #4b5261;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0;
+}
+
 .docs-toc a:hover {
     border-left-color: var(--line);
     color: #252a34;
     background: #f2f4f7;
+}
+
+/* The category that owns the current element page. This is a location cue,
+   not the current page, so it deliberately carries no aria-current. */
+.docs-toc a.docs-toc-current-category {
+    border-left-color: var(--accent);
+    color: #252a34;
+    font-weight: 600;
+    background: #f2f4f7;
+}
+
+.docs-search-note {
+    max-width: 100ch;
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.docs-search-note a {
+    color: #1f47a3;
 }
 
 /* Article column. */
@@ -458,6 +501,7 @@ body.docs-page {
 .docs-toc a[aria-current="page"] {
     border-left-color: var(--accent);
     color: #252a34;
+    font-weight: 600;
     background: #f2f4f7;
 }
 
@@ -731,12 +775,85 @@ body.docs-page {
     margin: 6px 0;
 }
 
+/* Overview: the three primary entry points, above the catalogs. */
+.docs-hero {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 26px 0 0;
+}
+
+.docs-hero-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 16px 18px 18px;
+    border: 1px solid #cfd6e2;
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    background: #fbfcfe;
+}
+
+.docs-hero-card:hover {
+    border-color: #b9c3d4;
+    border-top-color: var(--accent);
+    background: white;
+}
+
+.docs-hero-kicker {
+    color: #4b5261;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.docs-hero-card strong {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.docs-hero-text {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+/* Keyboard focus: every docs link group gets a clear, inset-safe outline. */
+.docs-toc a:focus-visible,
+.docs-card a:focus-visible,
+.doc-table a:focus-visible,
+.docs-pager a:focus-visible,
+.docs-results a:focus-visible,
+.docs-hero-card:focus-visible,
+.docs-search-note a:focus-visible,
+.docs-main a:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.docs-card:focus-within {
+    border-color: var(--accent);
+}
+
+.docs-toc-group > summary:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .docs-search-inline {
     max-width: 420px;
     margin: 20px 0 4px;
 }
 
 @media (max-width: 900px) {
+    .docs-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
     .docs-shell {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
@@ -756,6 +873,13 @@ body.docs-page {
     }
     .docs-toc-title:first-of-type {
         margin-top: 12px;
+    }
+    /* The open guide list is contextual on guide pages; keep it scrollable so
+       it cannot push the article an entire screen down on a phone. */
+    .docs-toc-group[open] > ul {
+        max-height: 220px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
     .docs-main {
         padding-top: 24px;
