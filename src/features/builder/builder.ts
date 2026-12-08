@@ -139,14 +139,11 @@ import { $ } from "../../shared/dom";
         $("project-layout").hidden = !fileId;
         document
             .querySelectorAll<HTMLButtonElement>(
-                "[data-add-tag], #project-undo, #project-redo",
+                "[data-add-tag]",
             )
             .forEach((el) => {
                 el.disabled = !fileId || state.blocked;
             });
-        const history = workspace.historyState(fileId);
-        $("project-undo").disabled = state.blocked || !history.undo;
-        $("project-redo").disabled = state.blocked || !history.redo;
         const file = state.files.find((item) => item.id === fileId);
         const next = JSON.stringify([
             file,
@@ -198,11 +195,10 @@ import { $ } from "../../shared/dom";
         if (!elements[selected]) selected = -1;
         inspector();
         renderFrame(state.files, file.name);
-        message(
-            state.blocked
-                ? "Workspace changed elsewhere or storage is unreadable. Reload before editing."
-                : "Editing " + file.name,
-        );
+        if (state.blocked)
+            message(
+                "Workspace changed elsewhere or storage is unreadable. Reload before editing.",
+            );
     }
     // Update selection without writing editing markers into the source.
     function select(index: number) {
@@ -951,7 +947,7 @@ import { $ } from "../../shared/dom";
             style.display = "inline-block";
         writeStyle(el, style);
     }
-    // Use the same guarded HTML/CSS history for buttons and shortcuts.
+    // Use the shared guarded HTML/CSS history for keyboard shortcuts.
     function changeHistory(redo: boolean) {
         if (!fileId || workspace.snapshot().blocked) return;
         workspace.select(fileId);
@@ -1135,7 +1131,11 @@ import { $ } from "../../shared/dom";
         $("project-layout").classList.toggle("preview-only", preview);
         refresh(true);
     });
-    $("project-properties").addEventListener("submit", (event) => {
+    const propertiesForm = $("project-properties");
+    propertiesForm.addEventListener("change", () =>
+        propertiesForm.requestSubmit(),
+    );
+    propertiesForm.addEventListener("submit", (event) => {
         event.preventDefault();
         const el = elements[selected];
         if (!el || workspace.snapshot().blocked) return;
@@ -1183,29 +1183,6 @@ import { $ } from "../../shared/dom";
             }
         });
     });
-    $("project-remove").addEventListener("click", removeSelection);
-    for (const [id, direction] of [
-        ["project-up", -1],
-        ["project-down", 1],
-    ] as const)
-        $(id).addEventListener("click", () =>
-            mutate(() => {
-                const el = elements[selected];
-                if (!el) return;
-                const sibling =
-                    direction < 0
-                        ? el.previousElementSibling
-                        : el.nextElementSibling;
-                if (sibling)
-                    direction < 0 ? sibling.before(el) : sibling.after(el);
-                selected = -1;
-            }),
-        );
-    for (const [id, redo] of [
-        ["project-undo", false],
-        ["project-redo", true],
-    ] as const)
-        $(id).addEventListener("click", () => changeHistory(redo));
     window.addEventListener("workspace-change", schedule);
     new MutationObserver(() => {
         if (!$("project-view").hidden) refresh(true);

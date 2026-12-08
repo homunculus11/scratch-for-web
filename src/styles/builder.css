@@ -203,12 +203,6 @@
 .builder-inspector textarea {
     resize: vertical;
 }
-.builder-order {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 12px;
-}
 .builder-inspector .small-note {
     font-size: 0.75rem;
 }
