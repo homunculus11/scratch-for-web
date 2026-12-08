@@ -51,7 +51,7 @@
             <aside class="docs-sidebar" aria-label="Documentation contents">
                 <p class="docs-eyebrow">Reference</p>
                 <p class="docs-crate-name"><a href="../documentation.html">HTML</a></p>
-                <p class="docs-crate-edition">Living Standard · 116 elements</p>
+                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
                 <form class="docs-search" action="search.html" method="get" role="search">
                     <label class="visually-hidden" for="docs-q">Search the reference</label>
                     <input
@@ -63,6 +63,34 @@
                     />
                 </form>
                 <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Guides</p>
+                    <ul>
+                        <li><a href="guides/index.html">All guides</a></li>
+                        <li><a href="guides/getting-started.html">Getting started</a></li>
+                        <li><a href="guides/document-structure.html">Document structure</a></li>
+                        <li><a href="guides/attributes.html">Attributes</a></li>
+                        <li><a href="guides/metadata.html">Metadata and head</a></li>
+                        <li><a href="guides/text-content.html">Text content</a></li>
+                        <li><a href="guides/links.html">Links</a></li>
+                        <li><a href="guides/images-and-media.html">Images and media</a></li>
+                        <li><a href="guides/tables.html">Tables</a></li>
+                        <li><a href="guides/forms.html">Forms</a></li>
+                        <li><a href="guides/semantic-structure.html">Semantic structure</a></li>
+                        <li><a href="guides/accessibility.html">Accessibility</a></li>
+                        <li><a href="guides/interactive-elements.html">Interactive elements</a></li>
+                        <li><a href="guides/scripting.html">Scripting</a></li>
+                        <li><a href="guides/web-components.html">Web components</a></li>
+                        <li><a href="guides/svg-and-mathml.html">SVG and MathML</a></li>
+                        <li><a href="guides/parsing-and-errors.html">Parsing and errors</a></li>
+                        <li><a href="guides/performance.html">Performance</a></li>
+                        <li><a href="guides/security-and-privacy.html">Security and privacy</a></li>
+                        <li
+                            ><a href="guides/standards-and-support.html"
+                                >Standards and support</a
+                            ></li
+                        >
+                        <li><a href="guides/structured-data.html">Structured data</a></li>
+                    </ul>
                     <p class="docs-toc-title">Elements</p>
                     <ul>
                         <li><a href="elements/index.html">All elements</a></li>
@@ -92,18 +120,22 @@
                     </ul>
                     <p class="docs-toc-title">Reference</p>
                     <ul>
-                        <li><a href="global-attributes.html">Global attributes</a></li>
-                        <li><a href="content-categories.html">Content categories</a></li>
-                        <li><a href="input-types.html">Input types</a></li>
-                        <li><a href="obsolete.html">Obsolete elements</a></li>
-                        <li><a href="specifications.html">Specifications</a></li>
+                        <li><a href="global-attributes/index.html">Global attributes</a></li>
+                        <li><a href="content-categories/index.html">Content categories</a></li>
+                        <li><a href="input-types/index.html">Input types</a></li>
+                        <li><a href="obsolete/index.html">Obsolete elements</a></li>
+                        <li
+                            ><a href="specifications.html" aria-current="page"
+                                >Specifications</a
+                            ></li
+                        >
                     </ul>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
-                <p class="docs-breadcrumb"
-                    ><a href="../documentation.html">Documentation</a> / Specifications</p
-                >
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../documentation.html">Documentation</a> / Specifications
+                </nav>
                 <h1 class="docs-title">Specifications and sources</h1>
                 <p class="docs-lead">
                     HTML is defined by a single continuously updated standard, not by numbered
@@ -120,6 +152,11 @@
                         <strong>Compatibility:</strong>
                         <a href="https://github.com/mdn/browser-compat-data">browser-compat-data</a>
                         — per-feature support tables maintained by MDN.
+                    </p>
+                    <p>
+                        <strong>Accessibility:</strong>
+                        <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> and
+                        <a href="https://www.w3.org/TR/wai-aria-1.2/">WAI-ARIA 1.2</a>.
                     </p>
                 </div>
 
@@ -152,13 +189,37 @@
                     >
                 </ul>
 
+                <h2>How these pages are built</h2>
+                <p>
+                    The documentation is generated as static HTML from content modules and then
+                    checked in; nothing is templated at runtime. Clockwise:
+                </p>
+                <ol>
+                    <li
+                        >Element summaries, attributes, and technical summaries are extracted from
+                        the local MDN mirror.</li
+                    >
+                    <li
+                        >Guides, examples, and per-attribute notes were written for this
+                        project.</li
+                    >
+                    <li
+                        >A build script emits one page per element, guide, global attribute, content
+                        category, and input type.</li
+                    >
+                    <li
+                        >A search index is inlined into <a href="search.html">search.html</a> and
+                        filtered in the browser.</li
+                    >
+                </ol>
+
                 <h2>About these pages</h2>
                 <p>
                     Attribute descriptions and technical summaries are adapted from MDN Web Docs by
                     Mozilla Contributors and used under CC BY-SA 4.0; the documentation content on
-                    this site is published under the same licence. Element overviews, examples, and
-                    notes were written for this project. The WHATWG standard is published under CC
-                    BY 4.0. Consult their notices before redistributing excerpts.
+                    this site is published under the same licence. Element overviews, examples,
+                    guides, and notes were written for this project. The WHATWG standard is
+                    published under CC BY 4.0. Consult their notices before redistributing excerpts.
                 </p>
             </main>
         </div>

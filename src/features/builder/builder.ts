@@ -1102,7 +1102,10 @@ import { $ } from "../../shared/dom";
         const element = elements[selected];
         if (!element || element.hidden) return;
         event.preventDefault();
-        mutate(() => setElementHidden(element, true));
+        mutate(() => {
+            setElementHidden(element, true);
+            selected = -1;
+        });
     }
 
     document.addEventListener("keydown", historyShortcut);

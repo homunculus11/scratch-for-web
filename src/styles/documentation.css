@@ -671,6 +671,35 @@ body.docs-page {
     line-height: 1.5;
 }
 
+/* Guides: in-page contents box and section rhythm. */
+.docs-inline-toc {
+    max-width: 100ch;
+    margin: 22px 0 0;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fafbfc;
+}
+
+.docs-inline-toc .docs-toc-title {
+    margin: 0;
+}
+
+.docs-inline-toc ol {
+    margin: 6px 0 0;
+    padding-left: 1.2rem;
+}
+
+.docs-inline-toc li {
+    margin: 2px 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.docs-main section > h2 {
+    scroll-margin-top: 16px;
+}
+
 /* Technical summary rows read like a definition list. */
 .doc-summary th {
     width: 12rem;

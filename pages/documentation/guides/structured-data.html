@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Search engines, feed readers, and social platforms read more than text. This guide covers microdata, JSON-LD, schema.org types, link preview metadata, and the limits of what markup can promise."
+        />
+        <title>Structured data and machine-readable markup — HTML guide</title>
+        <link rel="stylesheet" href="../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../index.html">Main Page</a>
+                    <a href="../../../pages/learn.html">Learn</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-eyebrow">Reference</p>
+                <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
+                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
+                <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Guides</p>
+                    <ul>
+                        <li><a href="index.html">All guides</a></li>
+                        <li><a href="getting-started.html">Getting started</a></li>
+                        <li><a href="document-structure.html">Document structure</a></li>
+                        <li><a href="attributes.html">Attributes</a></li>
+                        <li><a href="metadata.html">Metadata and head</a></li>
+                        <li><a href="text-content.html">Text content</a></li>
+                        <li><a href="links.html">Links</a></li>
+                        <li><a href="images-and-media.html">Images and media</a></li>
+                        <li><a href="tables.html">Tables</a></li>
+                        <li><a href="forms.html">Forms</a></li>
+                        <li><a href="semantic-structure.html">Semantic structure</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="interactive-elements.html">Interactive elements</a></li>
+                        <li><a href="scripting.html">Scripting</a></li>
+                        <li><a href="web-components.html">Web components</a></li>
+                        <li><a href="svg-and-mathml.html">SVG and MathML</a></li>
+                        <li><a href="parsing-and-errors.html">Parsing and errors</a></li>
+                        <li><a href="performance.html">Performance</a></li>
+                        <li><a href="security-and-privacy.html">Security and privacy</a></li>
+                        <li><a href="standards-and-support.html">Standards and support</a></li>
+                        <li
+                            ><a href="structured-data.html" aria-current="page"
+                                >Structured data</a
+                            ></li
+                        >
+                    </ul>
+                    <p class="docs-toc-title">Elements</p>
+                    <ul>
+                        <li><a href="../elements/index.html">All elements</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-root"
+                                >Root and metadata</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
+                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-text"
+                                >Text-level semantics</a
+                            ></li
+                        >
+                        <li
+                            ><a href="../elements/index.html#elements-embedded"
+                                >Embedded content</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
+                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-interactive"
+                                >Interactive elements</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Reference</p>
+                    <ul>
+                        <li><a href="../global-attributes/index.html">Global attributes</a></li>
+                        <li><a href="../content-categories/index.html">Content categories</a></li>
+                        <li><a href="../input-types/index.html">Input types</a></li>
+                        <li><a href="../obsolete/index.html">Obsolete elements</a></li>
+                        <li><a href="../specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../documentation.html">Documentation</a> /
+                    <a href="index.html">Guides</a> / Structured data and machine-readable markup
+                </nav>
+                <h1 class="docs-title">Structured data and machine-readable markup</h1>
+                <p class="docs-lead"
+                    >Search engines, feed readers, and social platforms read more than text. This
+                    guide covers microdata, JSON-LD, schema.org types, link preview metadata, and
+                    the limits of what markup can promise.</p
+                >
+                <p class="docs-meta">Guide · 6 sections · about 2 min read</p>
+                <nav class="docs-inline-toc" aria-label="In this guide">
+                    <p class="docs-toc-title">In this guide</p>
+                    <ol>
+                        <li><a href="#why">What structured data is for</a></li>
+                        <li><a href="#microdata">Microdata</a></li>
+                        <li><a href="#json-ld">JSON-LD</a></li>
+                        <li><a href="#schema-types">Common schema.org types</a></li>
+                        <li><a href="#metadata-practice">Beyond schema.org</a></li>
+                        <li><a href="#limits">Limits</a></li>
+                    </ol>
+                </nav>
+
+                <section id="why">
+                    <h2>What structured data is for</h2>
+                    <p>
+                        Structured data states facts about a page in a vocabulary a machine
+                        understands: this is a recipe, this is its cooking time, this is the author.
+                        It does not change ranking by itself, but it enables rich results, better
+                        previews, and reliable extraction.
+                    </p>
+                    <p>
+                        Two formats are in use: microdata (attributes in the markup) and JSON-LD (a
+                        script block). Search engines prefer JSON-LD because it separates data from
+                        presentation.
+                    </p>
+                </section>
+
+                <section id="microdata">
+                    <h2>Microdata</h2>
+                    <p>
+                        Microdata uses five attributes: <code>itemscope</code> starts an item,
+                        <code>itemtype</code> names its vocabulary, <code>itemprop</code> names a
+                        property, <code>itemid</code> gives it a global identifier, and
+                        <code>itemref</code> pulls properties in from elsewhere in the document.
+                    </p>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;article itemscope itemtype="https://schema.org/Article"&gt;
+                        &lt;h1 itemprop="headline"&gt;Forms, explained&lt;/h1&gt;
+                        &lt;p itemprop="description"&gt;How forms collect and submit data.&lt;/p&gt;
+                        &lt;time itemprop="datePublished" datetime="2026-12-08"&gt;8 December 2026&lt;/time&gt;
+                        &lt;div itemprop="author" itemscope itemtype="https://schema.org/Person"&gt;
+                            &lt;span itemprop="name"&gt;The editor&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/article&gt;</code></pre>
+                    <p>
+                        The markup must already be visible and meaningful; microdata adds names, it
+                        does not add content.
+                    </p>
+                </section>
+
+                <section id="json-ld">
+                    <h2>JSON-LD</h2>
+                    <p>
+                        JSON-LD is a <code>script type="application/ld+json"</code> block. It is not
+                        executed and does not affect rendering.
+                    </p>
+                    <pre class="doc-code"><code>&lt;script type="application/ld+json"&gt;
+                        {
+                            "@context": "https://schema.org",
+                            "@type": "Article",
+                            "headline": "Forms, explained",
+                            "datePublished": "2026-12-08",
+                            "author": { "@type": "Person", "name": "The editor" }
+                        }
+                    &lt;/script&gt;</code></pre>
+                    <ul>
+                        <li>Use absolute URLs for images, authors, and canonical links.</li>
+                        <li
+                            >Keep the JSON in sync with the visible page; mismatches can disqualify
+                            rich results.</li
+                        >
+                        <li>One block per entity, or an <code>@graph</code> array of entities.</li>
+                        <li
+                            >Nest related entities (<code>author</code>, <code>publisher</code>)
+                            rather than duplicating them.</li
+                        >
+                    </ul>
+                </section>
+
+                <section id="schema-types">
+                    <h2>Common schema.org types</h2>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Page kind</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Key properties</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                ><td>Article, blog post</td
+                                ><td><code>Article</code>, <code>BlogPosting</code></td
+                                ><td
+                                    ><code>headline</code>, <code>datePublished</code>,
+                                    <code>author</code>, <code>image</code></td
+                                ></tr
+                            >
+                            <tr
+                                ><td>Product</td><td><code>Product</code></td
+                                ><td
+                                    ><code>name</code>, <code>offers</code>,
+                                    <code>aggregateRating</code>, <code>image</code></td
+                                ></tr
+                            >
+                            <tr
+                                ><td>Recipe</td><td><code>Recipe</code></td
+                                ><td
+                                    ><code>ingredients</code>, <code>cookTime</code>,
+                                    <code>recipeYield</code>, <code>nutrition</code></td
+                                ></tr
+                            >
+                            <tr
+                                ><td>Local business</td><td><code>LocalBusiness</code></td
+                                ><td
+                                    ><code>address</code>, <code>openingHours</code>,
+                                    <code>telephone</code></td
+                                ></tr
+                            >
+                            <tr
+                                ><td>Event</td><td><code>Event</code></td
+                                ><td
+                                    ><code>startDate</code>, <code>location</code>,
+                                    <code>offers</code></td
+                                ></tr
+                            >
+                            <tr
+                                ><td>Documentation</td><td><code>TechArticle</code></td
+                                ><td><code>headline</code>, <code>proficiencyLevel</code></td></tr
+                            >
+                            <tr
+                                ><td>Breadcrumb</td><td><code>BreadcrumbList</code></td
+                                ><td
+                                    ><code>itemListElement</code> with <code>position</code>,
+                                    <code>name</code>, <code>item</code></td
+                                ></tr
+                            >
+                            <tr
+                                ><td>FAQ</td><td><code>FAQPage</code></td
+                                ><td
+                                    ><code>mainEntity</code> with <code>Question</code> and
+                                    <code>acceptedAnswer</code></td
+                                ></tr
+                            >
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="metadata-practice">
+                    <h2>Beyond schema.org</h2>
+                    <ul>
+                        <li
+                            ><code>title</code> and <code>meta name="description"</code> remain the
+                            most-read metadata.</li
+                        >
+                        <li
+                            >Open Graph supplies link previews for social platforms; Twitter cards
+                            have their own names.</li
+                        >
+                        <li
+                            ><code>link rel="canonical"</code> tells crawlers which URL represents
+                            the content.</li
+                        >
+                        <li><code>hreflang</code> links name language and regional alternates.</li>
+                        <li
+                            ><code>robots.txt</code> and sitemaps are separate files; markup cannot
+                            substitute for them.</li
+                        >
+                        <li
+                            >Use the platform's own validator before trusting a rich result to
+                            appear.</li
+                        >
+                    </ul>
+                </section>
+
+                <section id="limits">
+                    <h2>Limits</h2>
+                    <ul>
+                        <li
+                            >Rich results are opt-in: a search engine decides whether to show
+                            them.</li
+                        >
+                        <li>Never mark up content that is not visible to users.</li>
+                        <li
+                            >Fabricated ratings and reviews violate the terms of every major
+                            platform.</li
+                        >
+                        <li
+                            >Structured data is not a ranking shortcut and is not a substitute for
+                            clear headings and prose.</li
+                        >
+                        <li
+                            >Keep it generated from the same source as the page, so it cannot
+                            drift.</li
+                        >
+                    </ul>
+                </section>
+                <nav class="docs-pager" aria-label="Guide pagination">
+                    <a href="standards-and-support.html"
+                        ><span>Previous guide</span>Standards and browser support</a
+                    >
+                    <span></span>
+                </nav>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+    </body>
+</html>

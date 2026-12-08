@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Forms are how a document sends data back to a server. This guide covers the form element, labelling, every family of control, constraint validation, autofill, submission encodings, and the accessibility rules that keep a form usable by keyboard and screen reader."
+        />
+        <title>Forms — HTML guide</title>
+        <link rel="stylesheet" href="../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../index.html">Main Page</a>
+                    <a href="../../../pages/learn.html">Learn</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-eyebrow">Reference</p>
+                <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
+                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
+                <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Guides</p>
+                    <ul>
+                        <li><a href="index.html">All guides</a></li>
+                        <li><a href="getting-started.html">Getting started</a></li>
+                        <li><a href="document-structure.html">Document structure</a></li>
+                        <li><a href="attributes.html">Attributes</a></li>
+                        <li><a href="metadata.html">Metadata and head</a></li>
+                        <li><a href="text-content.html">Text content</a></li>
+                        <li><a href="links.html">Links</a></li>
+                        <li><a href="images-and-media.html">Images and media</a></li>
+                        <li><a href="tables.html">Tables</a></li>
+                        <li><a href="forms.html" aria-current="page">Forms</a></li>
+                        <li><a href="semantic-structure.html">Semantic structure</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="interactive-elements.html">Interactive elements</a></li>
+                        <li><a href="scripting.html">Scripting</a></li>
+                        <li><a href="web-components.html">Web components</a></li>
+                        <li><a href="svg-and-mathml.html">SVG and MathML</a></li>
+                        <li><a href="parsing-and-errors.html">Parsing and errors</a></li>
+                        <li><a href="performance.html">Performance</a></li>
+                        <li><a href="security-and-privacy.html">Security and privacy</a></li>
+                        <li><a href="standards-and-support.html">Standards and support</a></li>
+                        <li><a href="structured-data.html">Structured data</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Elements</p>
+                    <ul>
+                        <li><a href="../elements/index.html">All elements</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-root"
+                                >Root and metadata</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
+                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-text"
+                                >Text-level semantics</a
+                            ></li
+                        >
+                        <li
+                            ><a href="../elements/index.html#elements-embedded"
+                                >Embedded content</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
+                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-interactive"
+                                >Interactive elements</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Reference</p>
+                    <ul>
+                        <li><a href="../global-attributes/index.html">Global attributes</a></li>
+                        <li><a href="../content-categories/index.html">Content categories</a></li>
+                        <li><a href="../input-types/index.html">Input types</a></li>
+                        <li><a href="../obsolete/index.html">Obsolete elements</a></li>
+                        <li><a href="../specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../documentation.html">Documentation</a> /
+                    <a href="index.html">Guides</a> / Forms
+                </nav>
+                <h1 class="docs-title">Forms</h1>
+                <p class="docs-lead"
+                    >Forms are how a document sends data back to a server. This guide covers the
+                    form element, labelling, every family of control, constraint validation,
+                    autofill, submission encodings, and the accessibility rules that keep a form
+                    usable by keyboard and screen reader.</p
+                >
+                <p class="docs-meta">Guide · 8 sections · about 5 min read</p>
+                <nav class="docs-inline-toc" aria-label="In this guide">
+                    <p class="docs-toc-title">In this guide</p>
+                    <ol>
+                        <li><a href="#form-element">The form element</a></li>
+                        <li><a href="#labelling">Labels and instructions</a></li>
+                        <li><a href="#controls">The controls</a></li>
+                        <li><a href="#names-and-values">Names, values, and submission</a></li>
+                        <li><a href="#validation">Constraint validation</a></li>
+                        <li><a href="#autofill">Autofill and input hints</a></li>
+                        <li><a href="#accessibility">Form accessibility</a></li>
+                        <li><a href="#files-and-multipart">File uploads</a></li>
+                    </ol>
+                </nav>
+
+                <section id="form-element">
+                    <h2>The form element</h2>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;form action="/subscribe" method="post" enctype="multipart/form-data"&gt;
+                        &lt;label for="email"&gt;Email address&lt;/label&gt;
+                        &lt;input id="email" name="email" type="email" autocomplete="email" required /&gt;
+                        &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+                    &lt;/form&gt;</code></pre>
+                    <ul>
+                        <li
+                            ><code>action</code> — where to send the data. An empty or missing value
+                            submits to the current URL.</li
+                        >
+                        <li
+                            ><code>method</code> — <code>get</code> puts the data in the query
+                            string; <code>post</code> sends it in the body. Use
+                            <code>post</code> for anything that changes state or carries personal
+                            data.</li
+                        >
+                        <li
+                            ><code>enctype</code> —
+                            <code>application/x-www-form-urlencoded</code> by default,
+                            <code>multipart/form-data</code> for file uploads,
+                            <code>text/plain</code> for debugging only.</li
+                        >
+                        <li
+                            ><code>novalidate</code> — let the server do the checking; the browser
+                            skips constraint validation.</li
+                        >
+                        <li
+                            ><code>autocomplete</code> — on the form, controls whether the browser
+                            may autofill the whole form.</li
+                        >
+                        <li
+                            ><code>target</code>, <code>rel</code> — where and how the response
+                            opens.</li
+                        >
+                    </ul>
+                    <p>
+                        Controls do not have to be descendants of the form: the
+                        <code>form="id"</code> attribute associates any control elsewhere in the
+                        document.
+                    </p>
+                </section>
+
+                <section id="labelling">
+                    <h2>Labels and instructions</h2>
+                    <p>
+                        Every control needs an accessible name. The label element is the reliable
+                        way to provide one, and it also enlarges the click target:
+                    </p>
+                    <ul>
+                        <li
+                            ><strong>Wrapping</strong> —
+                            <code>&lt;label&gt;Email &lt;input name="email"&gt;&lt;/label&gt;</code
+                            >.</li
+                        >
+                        <li
+                            ><strong><code>for</code> plus <code>id</code></strong> — separates
+                            label and control, which CSS layout often needs.</li
+                        >
+                        <li
+                            ><strong><code>aria-label</code></strong> — names a control with no
+                            visible label; use only when the design genuinely has none.</li
+                        >
+                        <li
+                            ><strong><code>aria-labelledby</code></strong> — borrows the text of
+                            another element, such as a heading.</li
+                        >
+                    </ul>
+                    <p>
+                        Placeholders are not labels: they disappear on input, have low contrast, and
+                        are not reliably announced as names. Hints belong in
+                        <code>aria-describedby</code> text, not inside the placeholder.
+                    </p>
+                    <p>
+                        Group related controls with <code>fieldset</code> and <code>legend</code>.
+                        Radio buttons always need a group; a set of address fields usually does too.
+                    </p>
+                </section>
+
+                <section id="controls">
+                    <h2>The controls</h2>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Element</th>
+                                <th scope="col">Use for</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                ><td><code>input</code></td
+                                ><td
+                                    >Single-line fields, checkboxes, radios, files, dates, and more;
+                                    the <code>type</code> chooses.</td
+                                ></tr
+                            >
+                            <tr
+                                ><td><code>textarea</code></td
+                                ><td>Multi-line free text.</td></tr
+                            >
+                            <tr
+                                ><td
+                                    ><code>select</code>, <code>option</code>,
+                                    <code>optgroup</code></td
+                                ><td>One or more choices from a list.</td></tr
+                            >
+                            <tr
+                                ><td><code>datalist</code></td
+                                ><td
+                                    >Suggestions for a text field that still accepts free input.</td
+                                ></tr
+                            >
+                            <tr
+                                ><td><code>button</code></td
+                                ><td>Submit, reset, or a scripted action.</td></tr
+                            >
+                            <tr
+                                ><td><code>output</code></td
+                                ><td>The result of a calculation.</td></tr
+                            >
+                            <tr
+                                ><td><code>progress</code></td
+                                ><td>Progress of a task.</td></tr
+                            >
+                            <tr
+                                ><td><code>meter</code></td
+                                ><td>A scalar measurement within a known range.</td></tr
+                            >
+                        </tbody>
+                    </table>
+                    <p>
+                        There are 22 <code>input</code> types; each has its own page in the
+                        <a href="../input-types/index.html">input types reference</a>. Prefer a
+                        specific type — <code>email</code>, <code>url</code>, <code>date</code>,
+                        <code>number</code> — because it selects a keyboard, adds validation, and
+                        helps autofill, then style it to match the design.
+                    </p>
+                </section>
+
+                <section id="names-and-values">
+                    <h2>Names, values, and submission</h2>
+                    <p>
+                        Only controls with a <code>name</code> are submitted. The pair sent is the
+                        name and the current value:
+                    </p>
+                    <ul>
+                        <li
+                            >A checkbox with no <code>value</code> sends <code>on</code> when
+                            checked, and nothing when unchecked.</li
+                        >
+                        <li
+                            >Radio buttons in one group share a <code>name</code>; the checked one's
+                            value is sent.</li
+                        >
+                        <li
+                            >A submit button's name and value are included only when that button
+                            submitted the form.</li
+                        >
+                        <li
+                            ><code>disabled</code> controls are not submitted and are not focusable.
+                            <code>readonly</code> controls are submitted but not editable.</li
+                        >
+                        <li>A <code>select multiple</code> sends one pair per selected option.</li>
+                        <li
+                            >Fields inside a <code>datalist</code> are suggestions, not submitted
+                            values.</li
+                        >
+                    </ul>
+                    <pre class="doc-code"><code>&lt;label&gt;
+                        &lt;input type="checkbox" name="topics" value="html" checked /&gt;
+                        HTML
+                    &lt;/label&gt;</code></pre>
+                    <p>
+                        Script reads the same data with <code>new FormData(form)</code>, which
+                        includes file inputs and correctly handles multi-value fields.
+                    </p>
+                </section>
+
+                <section id="validation">
+                    <h2>Constraint validation</h2>
+                    <p>
+                        The browser can enforce simple constraints before submission, with no
+                        script:
+                    </p>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Attribute</th>
+                                <th scope="col">Constraint</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                ><td><code>required</code></td
+                                ><td>The field must not be empty.</td></tr
+                            >
+                            <tr
+                                ><td><code>minlength</code>, <code>maxlength</code></td
+                                ><td>Text length bounds.</td></tr
+                            >
+                            <tr
+                                ><td><code>min</code>, <code>max</code>, <code>step</code></td
+                                ><td>Numeric and date bounds, and valid increments.</td></tr
+                            >
+                            <tr
+                                ><td><code>pattern</code></td
+                                ><td
+                                    >A regular expression the whole value must match; always
+                                    describe the rule in text too.</td
+                                ></tr
+                            >
+                            <tr
+                                ><td><code>type</code></td
+                                ><td
+                                    ><code>email</code>, <code>url</code>, and the date types apply
+                                    built-in syntax checks.</td
+                                ></tr
+                            >
+                            <tr
+                                ><td><code>accept</code></td
+                                ><td>Limits the file types a file input offers.</td></tr
+                            >
+                        </tbody>
+                    </table>
+                    <p>
+                        Invalid controls match <code>:invalid</code> and block submission with a
+                        browser message. For consistent styling, use <code>:user-invalid</code> so
+                        an untouched empty field is not marked red on load.
+                    </p>
+                    <ul>
+                        <li><code>form.checkValidity()</code> returns a boolean.</li>
+                        <li
+                            ><code>input.setCustomValidity("message")</code> adds a custom
+                            constraint; clear it with an empty string.</li
+                        >
+                        <li
+                            ><code>novalidate</code> on the form disables the browser check so the
+                            server or script can validate.</li
+                        >
+                        <li
+                            >Server-side validation is still required: client constraints are a
+                            convenience, not a security boundary.</li
+                        >
+                    </ul>
+                </section>
+
+                <section id="autofill">
+                    <h2>Autofill and input hints</h2>
+                    <p>
+                        <code>autocomplete</code> tokens tell the browser what a field means, so it
+                        can fill it from stored data. Correct tokens measurably improve completion
+                        rates.
+                    </p>
+                    <pre class="doc-code"><code>&lt;input name="name" autocomplete="name" /&gt;
+                    &lt;input name="email" type="email" autocomplete="email" /&gt;
+                    &lt;input name="street" autocomplete="street-address" /&gt;
+                    &lt;input name="card" autocomplete="cc-number" inputmode="numeric" /&gt;
+                    &lt;input name="code" autocomplete="one-time-code" /&gt;</code></pre>
+                    <ul>
+                        <li
+                            ><code>autocomplete="off"</code> is widely ignored by browsers; use a
+                            specific token, or a new <code>name</code>, when autofill is genuinely
+                            wrong.</li
+                        >
+                        <li
+                            >For passwords: <code>current-password</code> and
+                            <code>new-password</code>.</li
+                        >
+                        <li
+                            ><code>inputmode</code> chooses the on-screen keyboard:
+                            <code>numeric</code>, <code>decimal</code>, <code>tel</code>,
+                            <code>email</code>, <code>url</code>, <code>search</code>.</li
+                        >
+                        <li><code>enterkeyhint</code> labels the keyboard's action key.</li>
+                        <li
+                            ><code>autocapitalize="none"</code> stops mobile keyboards capitalising
+                            usernames and codes.</li
+                        >
+                    </ul>
+                </section>
+
+                <section id="accessibility">
+                    <h2>Form accessibility</h2>
+                    <ul>
+                        <li>One visible label per control. Do not rely on placeholder text.</li>
+                        <li
+                            >Mark required fields in text, not only with an asterisk; add
+                            <code>required</code> so the state is announced.</li
+                        >
+                        <li
+                            >Put the error message next to the field, describe it with
+                            <code>aria-describedby</code>, and move focus to the first invalid
+                            control on submit.</li
+                        >
+                        <li
+                            >Do not disable the submit button until the form is valid: a keyboard
+                            user may never learn why.</li
+                        >
+                        <li
+                            >Keep the tab order equal to the visual order; avoid positive
+                            <code>tabindex</code>.</li
+                        >
+                        <li
+                            >Group radios and related checkboxes in a <code>fieldset</code> with a
+                            <code>legend</code>.</li
+                        >
+                        <li
+                            >Never use colour alone to indicate an error. Add text and an icon with
+                            an accessible name.</li
+                        >
+                        <li
+                            >Give file inputs a description of the accepted formats and any size
+                            limit.</li
+                        >
+                    </ul>
+                    <pre class="doc-code"><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+                    &lt;input
+                        id="email"
+                        name="email"
+                        type="email"
+                        aria-describedby="email-error"
+                        aria-invalid="true"
+                        required
+                    /&gt;
+                    &lt;p id="email-error"&gt;Enter an address in the form name@example.com.&lt;/p&gt;</code></pre>
+                </section>
+
+                <section id="files-and-multipart">
+                    <h2>File uploads</h2>
+                    <p>
+                        File inputs need a form with <code>method="post"</code> and
+                        <code>enctype="multipart/form-data"</code>. Without the encoding, only the
+                        filename is sent.
+                    </p>
+                    <pre
+                        class="doc-code"
+                    ><code>&lt;form action="/upload" method="post" enctype="multipart/form-data"&gt;
+                        &lt;label for="doc"&gt;Choose a document (PDF, up to 5 MB)&lt;/label&gt;
+                        &lt;input id="doc" name="doc" type="file" accept=".pdf,application/pdf" /&gt;
+                        &lt;button type="submit"&gt;Upload&lt;/button&gt;
+                    &lt;/form&gt;</code></pre>
+                    <ul>
+                        <li
+                            ><code>multiple</code> allows several files; each arrives as a separate
+                            part.</li
+                        >
+                        <li><code>accept</code> filters the picker but is not enforcement.</li>
+                        <li
+                            ><code>capture</code> asks a mobile browser for the camera or
+                            microphone.</li
+                        >
+                        <li
+                            >Limit size and type on the server; the browser's checks are
+                            advisory.</li
+                        >
+                    </ul>
+                </section>
+                <nav class="docs-pager" aria-label="Guide pagination">
+                    <a href="tables.html"><span>Previous guide</span>Tables</a>
+                    <a href="semantic-structure.html"
+                        ><span>Next guide</span>Semantic structure and landmarks</a
+                    >
+                </nav>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+    </body>
+</html>

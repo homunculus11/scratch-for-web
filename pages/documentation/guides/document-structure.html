@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Every HTML document is a tree with one root, a head of metadata, and a body of content. This guide covers the doctype, element and attribute syntax, character references, whitespace, content models, and the parsing rules that decide what your markup really means."
+        />
+        <title>Document structure — HTML guide</title>
+        <link rel="stylesheet" href="../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../index.html">Main Page</a>
+                    <a href="../../../pages/learn.html">Learn</a>
+                    <a href="../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-eyebrow">Reference</p>
+                <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
+                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search the reference"
+                        autocomplete="off"
+                    />
+                </form>
+                <nav class="docs-toc" aria-label="Sections">
+                    <p class="docs-toc-title">Guides</p>
+                    <ul>
+                        <li><a href="index.html">All guides</a></li>
+                        <li><a href="getting-started.html">Getting started</a></li>
+                        <li
+                            ><a href="document-structure.html" aria-current="page"
+                                >Document structure</a
+                            ></li
+                        >
+                        <li><a href="attributes.html">Attributes</a></li>
+                        <li><a href="metadata.html">Metadata and head</a></li>
+                        <li><a href="text-content.html">Text content</a></li>
+                        <li><a href="links.html">Links</a></li>
+                        <li><a href="images-and-media.html">Images and media</a></li>
+                        <li><a href="tables.html">Tables</a></li>
+                        <li><a href="forms.html">Forms</a></li>
+                        <li><a href="semantic-structure.html">Semantic structure</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="interactive-elements.html">Interactive elements</a></li>
+                        <li><a href="scripting.html">Scripting</a></li>
+                        <li><a href="web-components.html">Web components</a></li>
+                        <li><a href="svg-and-mathml.html">SVG and MathML</a></li>
+                        <li><a href="parsing-and-errors.html">Parsing and errors</a></li>
+                        <li><a href="performance.html">Performance</a></li>
+                        <li><a href="security-and-privacy.html">Security and privacy</a></li>
+                        <li><a href="standards-and-support.html">Standards and support</a></li>
+                        <li><a href="structured-data.html">Structured data</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Elements</p>
+                    <ul>
+                        <li><a href="../elements/index.html">All elements</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-root"
+                                >Root and metadata</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
+                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-text"
+                                >Text-level semantics</a
+                            ></li
+                        >
+                        <li
+                            ><a href="../elements/index.html#elements-embedded"
+                                >Embedded content</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
+                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                        <li
+                            ><a href="../elements/index.html#elements-interactive"
+                                >Interactive elements</a
+                            ></li
+                        >
+                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
+                    </ul>
+                    <p class="docs-toc-title">Reference</p>
+                    <ul>
+                        <li><a href="../global-attributes/index.html">Global attributes</a></li>
+                        <li><a href="../content-categories/index.html">Content categories</a></li>
+                        <li><a href="../input-types/index.html">Input types</a></li>
+                        <li><a href="../obsolete/index.html">Obsolete elements</a></li>
+                        <li><a href="../specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../documentation.html">Documentation</a> /
+                    <a href="index.html">Guides</a> / Document structure
+                </nav>
+                <h1 class="docs-title">Document structure</h1>
+                <p class="docs-lead"
+                    >Every HTML document is a tree with one root, a head of metadata, and a body of
+                    content. This guide covers the doctype, element and attribute syntax, character
+                    references, whitespace, content models, and the parsing rules that decide what
+                    your markup really means.</p
+                >
+                <p class="docs-meta">Guide · 9 sections · about 5 min read</p>
+                <nav class="docs-inline-toc" aria-label="In this guide">
+                    <p class="docs-toc-title">In this guide</p>
+                    <ol>
+                        <li><a href="#doctype">The doctype and rendering modes</a></li>
+                        <li><a href="#tree">The document tree</a></li>
+                        <li><a href="#element-anatomy">The anatomy of an element</a></li>
+                        <li
+                            ><a href="#void-and-self-closing"
+                                >Void elements and self-closing syntax</a
+                            ></li
+                        >
+                        <li
+                            ><a href="#character-references"
+                                >Character references and escaping</a
+                            ></li
+                        >
+                        <li><a href="#whitespace">Whitespace and text</a></li>
+                        <li><a href="#content-models">Content models and nesting</a></li>
+                        <li><a href="#raw-text-and-comments">Raw text, RCDATA, and comments</a></li>
+                        <li><a href="#outline">The outline and landmarks</a></li>
+                    </ol>
+                </nav>
+
+                <section id="doctype">
+                    <h2>The doctype and rendering modes</h2>
+                    <p>
+                        A document begins with <code>&lt;!doctype html&gt;</code>. It is not an
+                        element and has no closing tag. Its only job is to select standards mode,
+                        where the browser follows the current parsing and layout rules.
+                    </p>
+                    <ul>
+                        <li> <strong>Standards mode</strong> — the doctype above. Use it. </li>
+                        <li>
+                            <strong>Quirks mode</strong> — no doctype, or an old one. Line heights,
+                            table sizing, and percentage heights behave differently.
+                        </li>
+                        <li>
+                            <strong>Limited quirks mode</strong> — a few legacy doctypes. Almost
+                            standards mode, with exceptions for inline-block and table cells.
+                        </li>
+                    </ul>
+                    <p>
+                        A doctype written before the root element is the only reliable switch. A
+                        comment or an XML declaration before it does not break the switch in modern
+                        browsers, but it does make the file look like XML.
+                    </p>
+                </section>
+
+                <section id="tree">
+                    <h2>The document tree</h2>
+                    <p>
+                        An HTML document has a single <code>html</code> root with exactly two
+                        element children: one <code>head</code> and one <code>body</code>. Both are
+                        optional in source, but the parser always creates them.
+                    </p>
+                    <pre class="doc-code"><code>Document
+                    └── html
+                        ├── head
+                        │   ├── meta (charset)
+                        │   ├── title
+                        │   └── link (stylesheet)
+                        └── body
+                            ├── header
+                            │   └── h1
+                            ├── main
+                            │   ├── p
+                            │   └── ul
+                            │       ├── li
+                            │       └── li
+                            └── footer</code></pre>
+                    <p>
+                        Text between elements becomes text nodes, including whitespace-only nodes.
+                        Comments are nodes too, and they are visible to anyone who opens the source,
+                        so they are not a place for secrets.
+                    </p>
+                </section>
+
+                <section id="element-anatomy">
+                    <h2>The anatomy of an element</h2>
+                    <p>
+                        An element is written with a start tag, optional content, and — unless the
+                        element is void — an end tag:
+                    </p>
+                    <pre class="doc-code"><code>&lt;p class="note" id="intro"&gt;Hello&lt;/p&gt;
+                     │  └────┬────┘ └───┬───┘ │       │
+                     │       │          │     │       └── end tag
+                     │       │          │     └── content
+                     │       │          └── another attribute
+                     │       └── attribute name and value
+                     └── tag name</code></pre>
+                    <ul>
+                        <li>
+                            <strong>Tag names</strong> are ASCII case-insensitive;
+                            <code>&lt;DIV&gt;</code> and <code>&lt;div&gt;</code> are the same.
+                            Lowercase is the convention.
+                        </li>
+                        <li>
+                            <strong>Attribute names</strong> are also case-insensitive. The parser
+                            lowercases them, so <code>onClick</code> becomes <code>onclick</code>.
+                        </li>
+                        <li>
+                            <strong>Attribute values</strong> keep their case. Quoting with double
+                            quotes is the convention and the safest choice.
+                        </li>
+                        <li>
+                            <strong>Duplicates:</strong> when an attribute appears twice, the first
+                            value wins and the second is discarded.
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="void-and-self-closing">
+                    <h2>Void elements and self-closing syntax</h2>
+                    <p>
+                        Some elements never have content, so they have no end tag:
+                        <code>area</code>, <code>base</code>, <code>br</code>, <code>col</code>,
+                        <code>embed</code>, <code>hr</code>, <code>img</code>, <code>input</code>,
+                        <code>link</code>, <code>meta</code>, <code>source</code>,
+                        <code>track</code>, and <code>wbr</code>.
+                    </p>
+                    <p>
+                        The trailing slash in <code>&lt;img src="a.png" /&gt;</code> is allowed and
+                        ignored by the HTML parser. It is required only in XML serialisations. Do
+                        not self-close a non-void element: <code>&lt;div /&gt;</code> does not close
+                        the div, it just ignores the slash and keeps parsing children.
+                    </p>
+                    <p>
+                        Optional end tags are different from void elements. The end tags of
+                        <code>li</code>, <code>p</code>, <code>dt</code>, <code>dd</code>,
+                        <code>tr</code>, <code>td</code>, <code>th</code>, <code>option</code>,
+                        <code>thead</code>, <code>tbody</code>, <code>tfoot</code>,
+                        <code>colgroup</code>, <code>html</code>, <code>head</code>, and
+                        <code>body</code> may be omitted under rules the parser enforces. Writing
+                        them keeps the source readable and unambiguous.
+                    </p>
+                </section>
+
+                <section id="character-references">
+                    <h2>Character references and escaping</h2>
+                    <p>
+                        Three characters must be escaped in text and in quoted attribute values:
+                    </p>
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Character</th>
+                                <th scope="col">Reference</th>
+                                <th scope="col">Why</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>&amp;</code></td>
+                                <td><code>&amp;amp;</code></td>
+                                <td>Starts a character reference.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;</code></td>
+                                <td><code>&amp;lt;</code></td>
+                                <td>Starts a tag in text.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&gt;</code></td>
+                                <td><code>&amp;gt;</code></td>
+                                <td>Closes a tag; safe to escape for symmetry.</td>
+                            </tr>
+                            <tr>
+                                <td><code>"</code></td>
+                                <td><code>&amp;quot;</code></td>
+                                <td>Ends a double-quoted attribute value.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        Named references such as <code>&amp;copy;</code>, <code>&amp;mdash;</code>,
+                        and <code>&amp;nbsp;</code> are fine, and numeric references
+                        (<code>&amp;#169;</code>, <code>&amp;#x1F600;</code>) work for any Unicode
+                        code point. A non-breaking space is not a layout tool: use CSS for spacing.
+                    </p>
+                    <p class="doc-note">
+                        Inside <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code>, character
+                        references are <em>not</em> decoded. To put a literal
+                        <code>&lt;/script&gt;</code> in a string, split it (<code
+                            >"&lt;/scr" + "ipt&gt;"</code
+                        >) or write the data as JSON.
+                    </p>
+                </section>
+
+                <section id="whitespace">
+                    <h2>Whitespace and text</h2>
+                    <p>
+                        In normal flow, runs of spaces, tabs, and newlines collapse to a single
+                        space, and leading and trailing whitespace in a block is trimmed. That is
+                        why markup can be indented freely. It also means you cannot align text with
+                        spaces outside <code>&lt;pre&gt;</code>.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong><code>pre</code></strong> preserves whitespace and line breaks,
+                            and drops a single newline immediately after the start tag.
+                        </li>
+                        <li>
+                            <strong><code>textarea</code></strong> preserves the initial value's
+                            line breaks; indentation inside the tag becomes part of the value.
+                        </li>
+                        <li>
+                            <strong><code>br</code></strong> forces a line break inside a paragraph.
+                            Use it for addresses and poetry, not to space out paragraphs.
+                        </li>
+                        <li>
+                            <strong><code>wbr</code></strong> suggests a break opportunity in a long
+                            unbreakable word.
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="content-models">
+                    <h2>Content models and nesting</h2>
+                    <p>
+                        Every element has a content model: the categories of content it accepts.
+                        Nested markup that violates the model is repaired in a predictable but
+                        surprising way.
+                    </p>
+                    <ul>
+                        <li>
+                            A <code>p</code> accepts phrasing content only. A
+                            <code>&lt;div&gt;</code> inside it closes the paragraph first, so the
+                            div becomes a sibling.
+                        </li>
+                        <li>
+                            An <code>a</code> must not contain interactive content such as another
+                            <code>a</code>, a <code>button</code>, or a form control.
+                        </li>
+                        <li>
+                            Lists accept <code>li</code> (and script-supporting elements) only. Text
+                            directly inside <code>ul</code> is moved out or wrapped by the parser.
+                        </li>
+                        <li>
+                            A <code>table</code> accepts <code>caption</code>, column groups, and
+                            row groups. Stray elements are "foster parented" before the table.
+                        </li>
+                        <li>
+                            Heading ranks are not nesting: <code>h1</code>–<code>h6</code> are all
+                            phrasing containers, and skipping a rank is a convention violation, not
+                            a parse error.
+                        </li>
+                    </ul>
+                    <p>
+                        Consult the
+                        <a href="../content-categories/index.html">content categories</a>
+                        reference for the full list, and each element page for its own model.
+                    </p>
+                </section>
+
+                <section id="raw-text-and-comments">
+                    <h2>Raw text, RCDATA, and comments</h2>
+                    <p> Four elements have content the tokenizer treats specially: </p>
+                    <ul>
+                        <li>
+                            <code>script</code> and <code>style</code> hold <em>raw text</em>: no
+                            tags, no character references. The first matching end tag ends the
+                            element, even inside a JavaScript string.
+                        </li>
+                        <li>
+                            <code>textarea</code> and <code>title</code> hold <em>RCDATA</em>:
+                            character references work, tags do not.
+                        </li>
+                    </ul>
+                    <p>
+                        Comments are written <code>&lt;!-- like this --&gt;</code>. They may not
+                        contain <code>--</code>, must not end with <code>-</code>, and cannot nest.
+                        Conditional comments (<code>&lt;!--[if IE]&gt;</code>) are obsolete and are
+                        parsed as ordinary comments.
+                    </p>
+                </section>
+
+                <section id="outline">
+                    <h2>The outline and landmarks</h2>
+                    <p>
+                        Headings form an outline. A well-built page reads as a table of contents:
+                        one <code>h1</code> naming the page, then <code>h2</code> sections, with
+                        <code>h3</code> only beneath an <code>h2</code>.
+                    </p>
+                    <p>
+                        Sectioning elements — <code>article</code>, <code>section</code>,
+                        <code>nav</code>, <code>aside</code> — used to create their own heading
+                        scopes in a proposed outlining algorithm. Browsers never shipped it, so rank
+                        order is what assistive technology follows today. Give every sectioning
+                        element an accessible name, usually with a heading and
+                        <code>aria-labelledby</code>.
+                    </p>
+                    <p>
+                        Landmarks are the coarse navigation layer:
+                        <code>header</code>, <code>nav</code>, <code>main</code>,
+                        <code>aside</code>, <code>footer</code>, <code>search</code>, and
+                        <code>form</code>. They are covered in
+                        <a href="semantic-structure.html">Semantic structure</a>.
+                    </p>
+                </section>
+                <nav class="docs-pager" aria-label="Guide pagination">
+                    <a href="getting-started.html"
+                        ><span>Previous guide</span>Getting started with HTML</a
+                    >
+                    <a href="attributes.html"><span>Next guide</span>Attributes in depth</a>
+                </nav>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+    </body>
+</html>
