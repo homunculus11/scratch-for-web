@@ -1026,13 +1026,94 @@ import { $ } from "../../shared/dom";
         removeSelection();
     }
 
+    // Toggle persistent visibility using HTML state and the page CSS rule.
+    function setElementHidden(el: HTMLElement, hidden: boolean) {
+        const marker = "data-web-scratch-hidden-display";
+        const style = styleFor(el);
+        if (hidden) {
+            if (el.hasAttribute(marker) || el.hidden) return;
+            el.setAttribute(
+                marker,
+                JSON.stringify({
+                    value: style.getPropertyValue("display"),
+                    priority: style.getPropertyPriority("display"),
+                }),
+            );
+            el.hidden = true;
+            style.setProperty("display", "none", "important");
+            writeStyle(el, style);
+            return;
+        }
+
+        const previous = el.getAttribute(marker);
+        el.hidden = false;
+        el.removeAttribute(marker);
+        if (previous) {
+            try {
+                const saved = JSON.parse(previous) as {
+                    value: string;
+                    priority: string;
+                };
+                if (saved.value)
+                    style.setProperty("display", saved.value, saved.priority);
+                else style.removeProperty("display");
+                writeStyle(el, style);
+            } catch {
+                /* Keep the current CSS if the saved marker is malformed. */
+            }
+        }
+    }
+
+    function visibilityShortcut(event: KeyboardEvent) {
+        const key = event.key.toLowerCase();
+        if (
+            key !== "h" ||
+            !event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.repeat ||
+            $("project-view").hidden ||
+            preview ||
+            !fileId ||
+            workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        )
+            return;
+
+        const target = event.target as Element | null;
+        if (
+            target?.nodeType === 1 &&
+            target.closest("input, textarea, select, [contenteditable]")
+        )
+            return;
+
+        if (event.altKey) {
+            const hidden = [
+                ...model!.body.querySelectorAll<HTMLElement>("[hidden]"),
+            ];
+            if (!hidden.length) return;
+            event.preventDefault();
+            mutate(() => hidden.forEach((el) => setElementHidden(el, false)));
+            return;
+        }
+
+        const element = elements[selected];
+        if (!element || element.hidden) return;
+        event.preventDefault();
+        mutate(() => setElementHidden(element, true));
+    }
+
     document.addEventListener("keydown", historyShortcut);
     document.addEventListener("keydown", deleteShortcut);
+    document.addEventListener("keydown", visibilityShortcut);
     frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         if (!doc) return;
         doc.addEventListener("keydown", historyShortcut);
         doc.addEventListener("keydown", deleteShortcut);
+        doc.addEventListener("keydown", visibilityShortcut);
         doc.addEventListener("focusin", (event) => {
             if (preview) return;
             const target = (event.target as Element).closest<HTMLElement>(

@@ -109,6 +109,9 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   children. Clicking an element or focusing it in the canvas selects it.
   Undo restores the deleted subtree. Text fields retain normal editing;
   clean preview, dialogs, and the Code tab do not trigger this shortcut.
+- Ctrl+H hides the selected Project element; Ctrl+Alt+H unhides hidden
+  elements on the current page. These changes share HTML/CSS history and
+  are listed with other shortcuts in [Shortcuts.MD](Shortcuts.MD).
 - Visual HTML/CSS changes share undo/redo and autosave. Undo refuses to
   overwrite a paired stylesheet that has subsequently been edited
   separately. Structural HTML uses the Code indentation preference;
@@ -369,6 +372,14 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-08 - Project visibility shortcuts and shortcut reference
+
+- Added Ctrl+H to hide the selected element and Ctrl+Alt+H to unhide
+  hidden elements on the current page. Visibility is saved in HTML and
+  linked CSS and participates in the existing guarded undo history.
+- Added root Shortcuts.MD covering Project, Code, and workspace navigation.
+- Validation pending.
 
 ### 2026-12-07 — Full attribute coverage, richer category index, search
 
