@@ -6,9 +6,9 @@
         <meta name="color-scheme" content="light" />
         <meta
             name="description"
-            content="Complete HTML reference: a guide series, every element with its own page, and per-item pages for global attributes, content categories, and input types."
+            content="HTML reference: elements, attributes, forms, content models, document structure, and examples, adapted from the WHATWG standard and MDN Web Docs."
         />
-        <title>HTML reference | Project workspace</title>
+        <title>HTML reference</title>
         <link rel="stylesheet" href="../src/styles/shell.css" />
         <link rel="stylesheet" href="../src/styles/documentation.css" />
     </head>
@@ -49,16 +49,17 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-eyebrow">Reference</p>
-                <p class="docs-crate-name"><a href="documentation.html">HTML</a></p>
-                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
+                <p class="docs-sidebar-title"><a href="documentation.html">HTML reference</a></p>
+                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <form
                     class="docs-search"
                     action="documentation/search.html"
                     method="get"
                     role="search"
                 >
-                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -67,134 +68,76 @@
                         autocomplete="off"
                     />
                 </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="documentation/elements/index.html">element index</a>, the
+                        <a href="documentation/global-attributes/index.html">attribute index</a>, or
+                        the <a href="documentation/examples.html">examples</a> instead.
+                    </p>
+                </noscript>
                 <nav class="docs-toc" aria-label="Sections">
-                    <p class="docs-toc-title">Guides</p>
-                    <ul>
-                        <li><a href="documentation/guides/index.html">All guides</a></li>
-                        <li
-                            ><a href="documentation/guides/getting-started.html"
-                                >Getting started</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/guides/document-structure.html"
-                                >Document structure</a
-                            ></li
-                        >
-                        <li><a href="documentation/guides/attributes.html">Attributes</a></li>
-                        <li><a href="documentation/guides/metadata.html">Metadata and head</a></li>
-                        <li><a href="documentation/guides/text-content.html">Text content</a></li>
-                        <li><a href="documentation/guides/links.html">Links</a></li>
-                        <li
-                            ><a href="documentation/guides/images-and-media.html"
-                                >Images and media</a
-                            ></li
-                        >
-                        <li><a href="documentation/guides/tables.html">Tables</a></li>
-                        <li><a href="documentation/guides/forms.html">Forms</a></li>
-                        <li
-                            ><a href="documentation/guides/semantic-structure.html"
-                                >Semantic structure</a
-                            ></li
-                        >
-                        <li><a href="documentation/guides/accessibility.html">Accessibility</a></li>
-                        <li
-                            ><a href="documentation/guides/interactive-elements.html"
-                                >Interactive elements</a
-                            ></li
-                        >
-                        <li><a href="documentation/guides/scripting.html">Scripting</a></li>
-                        <li
-                            ><a href="documentation/guides/web-components.html"
-                                >Web components</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/guides/svg-and-mathml.html"
-                                >SVG and MathML</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/guides/parsing-and-errors.html"
-                                >Parsing and errors</a
-                            ></li
-                        >
-                        <li><a href="documentation/guides/performance.html">Performance</a></li>
-                        <li
-                            ><a href="documentation/guides/security-and-privacy.html"
-                                >Security and privacy</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/guides/standards-and-support.html"
-                                >Standards and support</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/guides/structured-data.html"
-                                >Structured data</a
-                            ></li
-                        >
-                    </ul>
-                    <p class="docs-toc-title">Elements</p>
-                    <ul>
-                        <li><a href="documentation/elements/index.html">All elements</a></li>
-                        <li
-                            ><a href="documentation/elements/index.html#elements-root"
-                                >Root and metadata</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-sectioning"
-                                >Sectioning</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-grouping"
-                                >Grouping</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-text"
-                                >Text-level semantics</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-embedded"
-                                >Embedded content</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-scripting"
-                                >Scripting</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-edits"
-                                >Edits</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-tables"
-                                >Tables</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-forms"
-                                >Forms</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-interactive"
-                                >Interactive elements</a
-                            ></li
-                        >
-                        <li
-                            ><a href="documentation/elements/index.html#elements-foreign"
-                                >Math and SVG</a
-                            ></li
-                        >
-                    </ul>
+                    <details class="docs-toc-group" open>
+                        <summary class="docs-toc-title">Elements</summary>
+                        <ul>
+                            <li><a href="documentation/elements/index.html">All elements</a></li>
+                            <li
+                                ><a href="documentation/elements/index.html#elements-root"
+                                    >Root and metadata</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-sectioning"
+                                    >Sectioning</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-grouping"
+                                    >Grouping</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-text"
+                                    >Text-level semantics</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-embedded"
+                                    >Embedded content</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-scripting"
+                                    >Scripting</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-edits"
+                                    >Edits</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-tables"
+                                    >Tables</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-forms"
+                                    >Forms</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li
+                                ><a href="documentation/elements/index.html#elements-foreign"
+                                    >Math and SVG</a
+                                ></li
+                            >
+                        </ul>
+                    </details>
                     <p class="docs-toc-title">Reference</p>
                     <ul>
                         <li
@@ -208,60 +151,14 @@
                             ></li
                         >
                         <li><a href="documentation/input-types/index.html">Input types</a></li>
+                        <li><a href="documentation/examples.html">Examples</a></li>
                         <li><a href="documentation/obsolete/index.html">Obsolete elements</a></li>
                         <li><a href="documentation/specifications.html">Specifications</a></li>
                     </ul>
-                </nav>
-            </aside>
-            <main id="main" class="docs-main" tabindex="-1">
-                <h1 class="docs-title">HTML</h1>
-                <p class="docs-lead">
-                    HyperText Markup Language describes the structure and meaning of web documents.
-                    A browser parses a tree of elements, each with attributes, and renders it with
-                    CSS and script. This reference covers the language end to end: a guide series on
-                    how HTML is used, one page for every element, and per-item pages for global
-                    attributes, content categories, and input types.
-                </p>
-                <p class="docs-meta">
-                    116 elements · 20 guides · adapted from MDN Web Docs and the WHATWG HTML Living
-                    Standard · CC BY-SA 4.0
-                </p>
-
-                <h2>Start here</h2>
-                <ul class="docs-index-links">
-                    <li
-                        ><a href="documentation/guides/getting-started.html"
-                            >Getting started with HTML</a
-                        >
-                        — what the language does and how a browser reads it.</li
-                    >
-                    <li
-                        ><a href="documentation/guides/document-structure.html"
-                            >Document structure</a
-                        >
-                        — the skeleton, syntax, and content models.</li
-                    >
-                    <li
-                        ><a href="documentation/guides/semantic-structure.html"
-                            >Semantic structure</a
-                        >
-                        — landmarks and sectioning.</li
-                    >
-                    <li
-                        ><a href="documentation/guides/accessibility.html">Accessibility</a> —
-                        names, roles, focus, and testing.</li
-                    >
-                </ul>
-
-                <h2>Guides</h2>
-                <p>
-                    20 guides in four parts, from first principles to delivery. Each one is a
-                    standalone page with examples and links into the reference.
-                </p>
-                <ul class="docs-cards">
-                    <li class="docs-card">
-                        <h3>Foundations</h3>
-                        <ul class="docs-card-elements">
+                    <details class="docs-toc-group">
+                        <summary class="docs-toc-title">Topics</summary>
+                        <ul>
+                            <li><a href="documentation/guides/index.html">All topics</a></li>
                             <li
                                 ><a href="documentation/guides/getting-started.html"
                                     >Getting started</a
@@ -278,11 +175,6 @@
                                     >Metadata and head</a
                                 ></li
                             >
-                        </ul>
-                    </li>
-                    <li class="docs-card">
-                        <h3>Content</h3>
-                        <ul class="docs-card-elements">
                             <li
                                 ><a href="documentation/guides/text-content.html"
                                     >Text content</a
@@ -295,16 +187,6 @@
                                 ></li
                             >
                             <li><a href="documentation/guides/tables.html">Tables</a></li>
-                            <li
-                                ><a href="documentation/guides/svg-and-mathml.html"
-                                    >SVG and MathML</a
-                                ></li
-                            >
-                        </ul>
-                    </li>
-                    <li class="docs-card">
-                        <h3>Interaction</h3>
-                        <ul class="docs-card-elements">
                             <li><a href="documentation/guides/forms.html">Forms</a></li>
                             <li
                                 ><a href="documentation/guides/semantic-structure.html"
@@ -327,11 +209,11 @@
                                     >Web components</a
                                 ></li
                             >
-                        </ul>
-                    </li>
-                    <li class="docs-card">
-                        <h3>Delivery</h3>
-                        <ul class="docs-card-elements">
+                            <li
+                                ><a href="documentation/guides/svg-and-mathml.html"
+                                    >SVG and MathML</a
+                                ></li
+                            >
                             <li
                                 ><a href="documentation/guides/parsing-and-errors.html"
                                     >Parsing and errors</a
@@ -344,59 +226,69 @@
                                 ></li
                             >
                             <li
-                                ><a href="documentation/guides/structured-data.html"
-                                    >Structured data</a
-                                ></li
-                            >
-                            <li
                                 ><a href="documentation/guides/standards-and-support.html"
                                     >Standards and support</a
                                 ></li
                             >
+                            <li
+                                ><a href="documentation/guides/structured-data.html"
+                                    >Structured data</a
+                                ></li
+                            >
                         </ul>
-                    </li>
-                </ul>
-
-                <h2>Reference</h2>
-                <ul class="docs-index-links">
-                    <li
-                        ><a href="documentation/elements/index.html">All elements</a> — every
-                        element, grouped by category.</li
-                    >
-                    <li
-                        ><a href="documentation/global-attributes/index.html">Global attributes</a>
-                        — one page for each of the 40 attributes valid everywhere.</li
-                    >
-                    <li
-                        ><a href="documentation/content-categories/index.html"
-                            >Content categories</a
-                        >
-                        — what each element may contain.</li
-                    >
-                    <li
-                        ><a href="documentation/input-types/index.html">Input types</a> — the 22
-                        behaviours of <code>&lt;input&gt;</code>.</li
-                    >
-                    <li
-                        ><a href="documentation/obsolete/index.html">Obsolete elements</a> — removed
-                        from the standard, with replacements.</li
-                    >
-                    <li
-                        ><a href="documentation/search.html">Search the reference</a> — elements,
-                        attributes, categories, types, and guide sections.</li
-                    >
-                    <li
-                        ><a href="documentation/specifications.html">Specifications and sources</a
-                        >.</li
-                    >
-                </ul>
-
-                <h2>Document syntax</h2>
-                <p>
-                    A document starts with a doctype, then a single root <code>html</code> element
-                    holding a <code>head</code> of metadata and a <code>body</code> of rendered
-                    content.
+                    </details>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <h1 class="docs-title">HTML reference</h1>
+                <p class="docs-lead">
+                    Elements, attributes, forms, content models, and document structure, each with
+                    the syntax, the rules that apply, and an example you can copy.
                 </p>
+                <p class="docs-meta">
+                    Adapted from the WHATWG HTML Living Standard and MDN Web Docs.
+                </p>
+
+                <h2>Contents</h2>
+                <ul class="docs-contents">
+                    <li
+                        ><a href="documentation/elements/index.html">Elements</a
+                        ><span
+                            >Every current element, grouped by category, with syntax, attributes,
+                            and examples.</span
+                        ></li
+                    >
+                    <li
+                        ><a href="documentation/global-attributes/index.html">Attributes</a
+                        ><span>Global attributes, plus the attributes each element adds.</span></li
+                    >
+                    <li
+                        ><a href="documentation/input-types/index.html">Forms and input types</a
+                        ><span>Controls, labels, validation, and submission.</span></li
+                    >
+                    <li
+                        ><a href="documentation/content-categories/index.html">Content models</a
+                        ><span
+                            >Which elements may sit inside which, and the rules that decide
+                            it.</span
+                        ></li
+                    >
+                    <li
+                        ><a href="documentation/examples.html">Examples</a
+                        ><span>Complete patterns: a page, a navigation, a table, a form.</span></li
+                    >
+                    <li
+                        ><a href="documentation/search.html">Search</a
+                        ><span>Look up an element, attribute, or input type by name.</span></li
+                    >
+                    <li
+                        ><a href="documentation/specifications.html">Specifications and support</a
+                        ><span>Source authority, status, and browser compatibility.</span></li
+                    >
+                </ul>
+
+                <h2>A minimal document</h2>
+                <p>A complete page needs a doctype, one root, and a head of metadata:</p>
                 <pre class="doc-code"><code>&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
     &lt;head&gt;
@@ -410,277 +302,180 @@
     &lt;/body&gt;
 &lt;/html&gt;</code></pre>
                 <p>
-                    The rules behind that skeleton — optional tags, character references,
-                    whitespace, nesting, and the parser's error recovery — are covered in
-                    <a href="documentation/guides/document-structure.html">Document structure</a>
-                    and
-                    <a href="documentation/guides/parsing-and-errors.html">Parsing and errors</a>.
+                    The doctype selects standards mode, the <code>head</code> declares encoding,
+                    viewport, and title, and the <code>body</code> holds the content. For the rules
+                    behind the skeleton — optional tags, character references, nesting, and parser
+                    error recovery — see
+                    <a href="documentation/guides/document-structure.html">Document structure</a>.
                 </p>
 
-                <h2>Element categories</h2>
-                <ul class="docs-cards">
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-root"
-                                >Root and metadata</a
-                            ></h3
+                <h2>Elements by category</h2>
+                <ul class="docs-contents">
+                    <li
+                        ><a href="documentation/elements/index.html#elements-root"
+                            >Root and metadata</a
+                        ><span>The document skeleton and the metadata that never renders.</span></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-sectioning"
+                            >Sectioning</a
+                        ><span
+                            >Elements that carve the document into parts and give it an
+                            outline.</span
+                        ></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-grouping">Grouping</a
+                        ><span>Blocks that collect prose, lists, and figures.</span></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-text"
+                            >Text-level semantics</a
+                        ><span
+                            >Inline elements that describe the meaning of a run of text.</span
+                        ></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-embedded"
+                            >Embedded content</a
+                        ><span>Images, media, frames, and other external resources.</span></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-scripting">Scripting</a
+                        ><span>Script, fallbacks, templates, and shadow-tree slots.</span></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-edits">Edits</a
+                        ><span
+                            >Insertions and deletions that carry their own change metadata.</span
+                        ></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-tables">Tables</a
+                        ><span
+                            >Tabular data and the rows, cells, and column groups it is built
+                            from.</span
+                        ></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-forms">Forms</a
+                        ><span>Controls that collect input and submit it.</span></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-interactive"
+                            >Interactive elements</a
+                        ><span>Widgets whose behaviour the browser implements.</span></li
+                    >
+                    <li
+                        ><a href="documentation/elements/index.html#elements-foreign"
+                            >Math and SVG</a
+                        ><span>Roots for embedded MathML and SVG markup.</span></li
+                    >
+                </ul>
+
+                <h2>Topics</h2>
+                <p>
+                    Longer explanations of how the language works. The entries above answer “what is
+                    this?”; a topic explains the rules behind a group of them.
+                </p>
+                <div class="docs-topic-groups">
+                    <h3>Structure</h3>
+                    <ul class="docs-topic-links">
+                        <li
+                            ><a href="documentation/guides/getting-started.html"
+                                >Getting started</a
+                            ></li
                         >
-                        <p>The document skeleton and the metadata that never renders.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/html.html">&lt;html&gt;</a></li
-                            ><li><a href="documentation/elements/head.html">&lt;head&gt;</a></li
-                            ><li><a href="documentation/elements/title.html">&lt;title&gt;</a></li
-                            ><li><a href="documentation/elements/base.html">&lt;base&gt;</a></li
-                            ><li><a href="documentation/elements/link.html">&lt;link&gt;</a></li
-                            ><li><a href="documentation/elements/meta.html">&lt;meta&gt;</a></li
-                            ><li><a href="documentation/elements/style.html">&lt;style&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/body.html">&lt;body&gt;</a></li
-                            ></ul
+                        <li
+                            ><a href="documentation/guides/document-structure.html"
+                                >Document structure</a
+                            ></li
                         >
-                        <p class="docs-card-count">8 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-sectioning"
-                                >Sectioning</a
-                            ></h3
+                        <li><a href="documentation/guides/attributes.html">Attributes</a></li>
+                        <li><a href="documentation/guides/metadata.html">Metadata and head</a></li>
+                    </ul>
+                    <h3>Content</h3>
+                    <ul class="docs-topic-links">
+                        <li><a href="documentation/guides/text-content.html">Text content</a></li>
+                        <li><a href="documentation/guides/links.html">Links</a></li>
+                        <li
+                            ><a href="documentation/guides/images-and-media.html"
+                                >Images and media</a
+                            ></li
                         >
-                        <p>Elements that carve the document into parts and give it an outline.</p>
-                        <ul class="docs-card-elements"
-                            ><li
-                                ><a href="documentation/elements/address.html"
-                                    >&lt;address&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/article.html"
-                                    >&lt;article&gt;</a
-                                ></li
-                            ><li><a href="documentation/elements/aside.html">&lt;aside&gt;</a></li
-                            ><li><a href="documentation/elements/footer.html">&lt;footer&gt;</a></li
-                            ><li><a href="documentation/elements/header.html">&lt;header&gt;</a></li
-                            ><li><a href="documentation/elements/hgroup.html">&lt;hgroup&gt;</a></li
-                            ><li><a href="documentation/elements/main.html">&lt;main&gt;</a></li
-                            ><li><a href="documentation/elements/nav.html">&lt;nav&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/index.html#elements-sectioning"
-                                    >+8 more</a
-                                ></li
-                            ></ul
+                        <li><a href="documentation/guides/tables.html">Tables</a></li>
+                        <li
+                            ><a href="documentation/guides/svg-and-mathml.html"
+                                >SVG and MathML</a
+                            ></li
                         >
-                        <p class="docs-card-count">16 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-grouping"
-                                >Grouping</a
-                            ></h3
+                    </ul>
+                    <h3>Forms and interaction</h3>
+                    <ul class="docs-topic-links">
+                        <li><a href="documentation/guides/forms.html">Forms</a></li>
+                        <li
+                            ><a href="documentation/guides/semantic-structure.html"
+                                >Semantic structure</a
+                            ></li
                         >
-                        <p>Blocks that collect prose, lists, and figures.</p>
-                        <ul class="docs-card-elements"
-                            ><li
-                                ><a href="documentation/elements/blockquote.html"
-                                    >&lt;blockquote&gt;</a
-                                ></li
-                            ><li><a href="documentation/elements/div.html">&lt;div&gt;</a></li
-                            ><li><a href="documentation/elements/dl.html">&lt;dl&gt;</a></li
-                            ><li><a href="documentation/elements/dt.html">&lt;dt&gt;</a></li
-                            ><li><a href="documentation/elements/dd.html">&lt;dd&gt;</a></li
-                            ><li><a href="documentation/elements/figure.html">&lt;figure&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/figcaption.html"
-                                    >&lt;figcaption&gt;</a
-                                ></li
-                            ><li><a href="documentation/elements/hr.html">&lt;hr&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/index.html#elements-grouping"
-                                    >+6 more</a
-                                ></li
-                            ></ul
-                        >
-                        <p class="docs-card-count">14 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-text"
-                                >Text-level semantics</a
-                            ></h3
-                        >
-                        <p>Inline elements that describe the meaning of a run of text.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/a.html">&lt;a&gt;</a></li
-                            ><li><a href="documentation/elements/abbr.html">&lt;abbr&gt;</a></li
-                            ><li><a href="documentation/elements/b.html">&lt;b&gt;</a></li
-                            ><li><a href="documentation/elements/bdi.html">&lt;bdi&gt;</a></li
-                            ><li><a href="documentation/elements/bdo.html">&lt;bdo&gt;</a></li
-                            ><li><a href="documentation/elements/br.html">&lt;br&gt;</a></li
-                            ><li><a href="documentation/elements/cite.html">&lt;cite&gt;</a></li
-                            ><li><a href="documentation/elements/code.html">&lt;code&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/index.html#elements-text"
-                                    >+21 more</a
-                                ></li
-                            ></ul
-                        >
-                        <p class="docs-card-count">29 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-embedded"
-                                >Embedded content</a
-                            ></h3
-                        >
-                        <p>Images, media, frames, and other external resources.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/area.html">&lt;area&gt;</a></li
-                            ><li><a href="documentation/elements/audio.html">&lt;audio&gt;</a></li
-                            ><li><a href="documentation/elements/canvas.html">&lt;canvas&gt;</a></li
-                            ><li><a href="documentation/elements/embed.html">&lt;embed&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/fencedframe.html"
-                                    >&lt;fencedframe&gt;</a
-                                ></li
-                            ><li><a href="documentation/elements/iframe.html">&lt;iframe&gt;</a></li
-                            ><li><a href="documentation/elements/img.html">&lt;img&gt;</a></li
-                            ><li><a href="documentation/elements/map.html">&lt;map&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/index.html#elements-embedded"
-                                    >+6 more</a
-                                ></li
-                            ></ul
-                        >
-                        <p class="docs-card-count">14 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-scripting"
-                                >Scripting</a
-                            ></h3
-                        >
-                        <p>Script, fallbacks, templates, and shadow-tree slots.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/script.html">&lt;script&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/noscript.html"
-                                    >&lt;noscript&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/template.html"
-                                    >&lt;template&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/slot.html">&lt;slot&gt;</a></li
-                            ></ul
-                        >
-                        <p class="docs-card-count">4 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-edits"
-                                >Edits</a
-                            ></h3
-                        >
-                        <p>Insertions and deletions that carry their own change metadata.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/del.html">&lt;del&gt;</a></li
-                            ><li><a href="documentation/elements/ins.html">&lt;ins&gt;</a></li></ul
-                        >
-                        <p class="docs-card-count">2 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-tables"
-                                >Tables</a
-                            ></h3
-                        >
-                        <p>Tabular data and the rows, cells, and column groups it is built from.</p>
-                        <ul class="docs-card-elements"
-                            ><li
-                                ><a href="documentation/elements/caption.html"
-                                    >&lt;caption&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/colgroup.html"
-                                    >&lt;colgroup&gt;</a
-                                ></li
-                            ><li><a href="documentation/elements/col.html">&lt;col&gt;</a></li
-                            ><li><a href="documentation/elements/table.html">&lt;table&gt;</a></li
-                            ><li><a href="documentation/elements/thead.html">&lt;thead&gt;</a></li
-                            ><li><a href="documentation/elements/tbody.html">&lt;tbody&gt;</a></li
-                            ><li><a href="documentation/elements/tfoot.html">&lt;tfoot&gt;</a></li
-                            ><li><a href="documentation/elements/tr.html">&lt;tr&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/index.html#elements-tables"
-                                    >+2 more</a
-                                ></li
-                            ></ul
-                        >
-                        <p class="docs-card-count">10 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-forms"
-                                >Forms</a
-                            ></h3
-                        >
-                        <p>Controls that collect input and submit it.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/form.html">&lt;form&gt;</a></li
-                            ><li><a href="documentation/elements/label.html">&lt;label&gt;</a></li
-                            ><li><a href="documentation/elements/input.html">&lt;input&gt;</a></li
-                            ><li><a href="documentation/elements/button.html">&lt;button&gt;</a></li
-                            ><li><a href="documentation/elements/select.html">&lt;select&gt;</a></li
-                            ><li><a href="documentation/elements/option.html">&lt;option&gt;</a></li
-                            ><li
-                                ><a href="documentation/elements/optgroup.html"
-                                    >&lt;optgroup&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/datalist.html"
-                                    >&lt;datalist&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/index.html#elements-forms"
-                                    >+6 more</a
-                                ></li
-                            ></ul
-                        >
-                        <p class="docs-card-count">14 elements</p>
-                    </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-interactive"
+                        <li><a href="documentation/guides/accessibility.html">Accessibility</a></li>
+                        <li
+                            ><a href="documentation/guides/interactive-elements.html"
                                 >Interactive elements</a
-                            ></h3
+                            ></li
                         >
-                        <p>Widgets whose behaviour the browser implements.</p>
-                        <ul class="docs-card-elements"
-                            ><li
-                                ><a href="documentation/elements/details.html"
-                                    >&lt;details&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/summary.html"
-                                    >&lt;summary&gt;</a
-                                ></li
-                            ><li
-                                ><a href="documentation/elements/dialog.html">&lt;dialog&gt;</a></li
-                            ></ul
+                        <li><a href="documentation/guides/scripting.html">Scripting</a></li>
+                        <li
+                            ><a href="documentation/guides/web-components.html"
+                                >Web components</a
+                            ></li
                         >
-                        <p class="docs-card-count">3 elements</p>
+                    </ul>
+                    <h3>Platform and delivery</h3>
+                    <ul class="docs-topic-links">
+                        <li
+                            ><a href="documentation/guides/parsing-and-errors.html"
+                                >Parsing and errors</a
+                            ></li
+                        >
+                        <li><a href="documentation/guides/performance.html">Performance</a></li>
+                        <li
+                            ><a href="documentation/guides/security-and-privacy.html"
+                                >Security and privacy</a
+                            ></li
+                        >
+                        <li
+                            ><a href="documentation/guides/structured-data.html"
+                                >Structured data</a
+                            ></li
+                        >
+                        <li
+                            ><a href="documentation/guides/standards-and-support.html"
+                                >Standards and support</a
+                            ></li
+                        >
+                    </ul>
+                </div>
+
+                <h2>How to read this reference</h2>
+                <ul>
+                    <li>
+                        <strong>Normative.</strong> Statements about what conforming HTML is come
+                        from the WHATWG HTML Living Standard.
                     </li>
-                    <li class="docs-card">
-                        <h3
-                            ><a href="documentation/elements/index.html#elements-foreign"
-                                >Math and SVG</a
-                            ></h3
-                        >
-                        <p>Roots for embedded MathML and SVG markup.</p>
-                        <ul class="docs-card-elements"
-                            ><li><a href="documentation/elements/math.html">&lt;math&gt;</a></li
-                            ><li><a href="documentation/elements/svg.html">&lt;svg&gt;</a></li></ul
-                        >
-                        <p class="docs-card-count">2 elements</p>
+                    <li>
+                        <strong>Explanatory.</strong> Usage advice, notes, and examples were written
+                        for this site. They follow the standard but are not part of it.
+                    </li>
+                    <li>
+                        <strong>Status.</strong> Badges mark void, new, deprecated, and obsolete
+                        entries; obsolete elements have a separate index with their replacements.
+                    </li>
+                    <li>
+                        <strong>Support.</strong> The standard does not guarantee that a browser
+                        implements a feature. Check
+                        <a href="documentation/specifications.html">Specifications and sources</a>
+                        before relying on a newer element or attribute.
                     </li>
                 </ul>
             </main>

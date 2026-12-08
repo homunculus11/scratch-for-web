@@ -76,30 +76,46 @@
                     aria-labelledby="project-tab"
                     tabindex="0"
                 >
-                    <div class="builder-toolbar">
-                        <div
-                            ><h1>Website canvas</h1><label for="project-file">HTML file</label>
-                            <select id="project-file" aria-label="HTML file"></select>
-                            <button id="project-create" class="text-button"
-                                >Create index.html</button
-                            >
-                            <button id="project-new-page" class="text-button"
-                                >+ New page</button
-                            ></div
+                    <div class="project-pagebar">
+                        <div class="project-tab-strip">
+                            <button
+                                id="project-pages-left"
+                                class="project-scroll-button"
+                                type="button"
+                                aria-label="Scroll to previous pages"
+                                hidden
+                                >‹</button>
+                            <div
+                                id="project-pages"
+                                class="project-pages"
+                                role="tablist"
+                                aria-label="Website pages"
+                            ></div>
+                            <button
+                                id="project-pages-right"
+                                class="project-scroll-button"
+                                type="button"
+                                aria-label="Scroll to more pages"
+                                hidden
+                                >›</button>
+                        </div>
+                        <button
+                            id="project-preview"
+                            class="primary-button"
+                            aria-pressed="false"
+                            >Preview website</button
                         >
-                        <div class="builder-actions"
-                            ><button
-                                id="project-preview"
-                                class="primary-button"
-                                aria-pressed="false"
-                                >Preview website</button
-                            ></div
+                        <button id="project-new-page" class="text-button"
+                            >+ New page</button
+                        >
+                        <button id="project-create" class="text-button"
+                            >Create index.html</button
                         >
                     </div>
-                    <div id="project-empty" class="builder-empty"
-                        ><h2>Start with an HTML file</h2
-                        ><p>Create index.html above, or import an HTML file in Code.</p></div
-                    >
+                    <div id="project-empty" class="builder-empty">
+                        <h2>Start with an HTML file</h2>
+                        <p>Create index.html or add a page above, or import an HTML file in Code.</p>
+                    </div>
                     <div id="project-layout" class="builder-layout" hidden>
                         <aside class="builder-outline" aria-label="Page structure"
                             ><h2 class="pane-title">Elements</h2>

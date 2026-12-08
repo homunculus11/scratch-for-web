@@ -8,7 +8,7 @@
             name="description"
             content="HTML is not the only markup in an HTML document. Inline SVG and MathML share the same tree and can be styled, scripted, and made accessible alongside the rest of the page. This guide covers both foreign content models."
         />
-        <title>SVG and MathML in HTML — HTML guide</title>
+        <title>SVG and MathML in HTML — HTML topic</title>
         <link rel="stylesheet" href="../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../src/styles/documentation.css" />
     </head>
@@ -51,11 +51,14 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-eyebrow">Reference</p>
-                <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
-                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
+                <p class="docs-sidebar-title"
+                    ><a href="../../documentation.html">HTML reference</a></p
+                >
+                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -64,80 +67,105 @@
                         autocomplete="off"
                     />
                 </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../elements/index.html">element index</a>, the
+                        <a href="../global-attributes/index.html">attribute index</a>, or the
+                        <a href="../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
                 <nav class="docs-toc" aria-label="Sections">
-                    <p class="docs-toc-title">Guides</p>
-                    <ul>
-                        <li><a href="index.html">All guides</a></li>
-                        <li><a href="getting-started.html">Getting started</a></li>
-                        <li><a href="document-structure.html">Document structure</a></li>
-                        <li><a href="attributes.html">Attributes</a></li>
-                        <li><a href="metadata.html">Metadata and head</a></li>
-                        <li><a href="text-content.html">Text content</a></li>
-                        <li><a href="links.html">Links</a></li>
-                        <li><a href="images-and-media.html">Images and media</a></li>
-                        <li><a href="tables.html">Tables</a></li>
-                        <li><a href="forms.html">Forms</a></li>
-                        <li><a href="semantic-structure.html">Semantic structure</a></li>
-                        <li><a href="accessibility.html">Accessibility</a></li>
-                        <li><a href="interactive-elements.html">Interactive elements</a></li>
-                        <li><a href="scripting.html">Scripting</a></li>
-                        <li><a href="web-components.html">Web components</a></li>
-                        <li
-                            ><a href="svg-and-mathml.html" aria-current="page"
-                                >SVG and MathML</a
-                            ></li
-                        >
-                        <li><a href="parsing-and-errors.html">Parsing and errors</a></li>
-                        <li><a href="performance.html">Performance</a></li>
-                        <li><a href="security-and-privacy.html">Security and privacy</a></li>
-                        <li><a href="standards-and-support.html">Standards and support</a></li>
-                        <li><a href="structured-data.html">Structured data</a></li>
-                    </ul>
-                    <p class="docs-toc-title">Elements</p>
-                    <ul>
-                        <li><a href="../elements/index.html">All elements</a></li>
-                        <li
-                            ><a href="../elements/index.html#elements-root"
-                                >Root and metadata</a
-                            ></li
-                        >
-                        <li><a href="../elements/index.html#elements-sectioning">Sectioning</a></li>
-                        <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
-                        <li
-                            ><a href="../elements/index.html#elements-text"
-                                >Text-level semantics</a
-                            ></li
-                        >
-                        <li
-                            ><a href="../elements/index.html#elements-embedded"
-                                >Embedded content</a
-                            ></li
-                        >
-                        <li><a href="../elements/index.html#elements-scripting">Scripting</a></li>
-                        <li><a href="../elements/index.html#elements-edits">Edits</a></li>
-                        <li><a href="../elements/index.html#elements-tables">Tables</a></li>
-                        <li><a href="../elements/index.html#elements-forms">Forms</a></li>
-                        <li
-                            ><a href="../elements/index.html#elements-interactive"
-                                >Interactive elements</a
-                            ></li
-                        >
-                        <li><a href="../elements/index.html#elements-foreign">Math and SVG</a></li>
-                    </ul>
+                    <details class="docs-toc-group" open>
+                        <summary class="docs-toc-title">Elements</summary>
+                        <ul>
+                            <li><a href="../elements/index.html">All elements</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-root"
+                                    >Root and metadata</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-sectioning"
+                                    >Sectioning</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-text"
+                                    >Text-level semantics</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-embedded"
+                                    >Embedded content</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-scripting"
+                                    >Scripting</a
+                                ></li
+                            >
+                            <li><a href="../elements/index.html#elements-edits">Edits</a></li>
+                            <li><a href="../elements/index.html#elements-tables">Tables</a></li>
+                            <li><a href="../elements/index.html#elements-forms">Forms</a></li>
+                            <li
+                                ><a href="../elements/index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../elements/index.html#elements-foreign"
+                                    >Math and SVG</a
+                                ></li
+                            >
+                        </ul>
+                    </details>
                     <p class="docs-toc-title">Reference</p>
                     <ul>
                         <li><a href="../global-attributes/index.html">Global attributes</a></li>
                         <li><a href="../content-categories/index.html">Content categories</a></li>
                         <li><a href="../input-types/index.html">Input types</a></li>
+                        <li><a href="../examples.html">Examples</a></li>
                         <li><a href="../obsolete/index.html">Obsolete elements</a></li>
                         <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
+                    <details class="docs-toc-group" open>
+                        <summary class="docs-toc-title">Topics</summary>
+                        <ul>
+                            <li><a href="index.html">All topics</a></li>
+                            <li><a href="getting-started.html">Getting started</a></li>
+                            <li><a href="document-structure.html">Document structure</a></li>
+                            <li><a href="attributes.html">Attributes</a></li>
+                            <li><a href="metadata.html">Metadata and head</a></li>
+                            <li><a href="text-content.html">Text content</a></li>
+                            <li><a href="links.html">Links</a></li>
+                            <li><a href="images-and-media.html">Images and media</a></li>
+                            <li><a href="tables.html">Tables</a></li>
+                            <li><a href="forms.html">Forms</a></li>
+                            <li><a href="semantic-structure.html">Semantic structure</a></li>
+                            <li><a href="accessibility.html">Accessibility</a></li>
+                            <li><a href="interactive-elements.html">Interactive elements</a></li>
+                            <li><a href="scripting.html">Scripting</a></li>
+                            <li><a href="web-components.html">Web components</a></li>
+                            <li
+                                ><a href="svg-and-mathml.html" aria-current="page"
+                                    >SVG and MathML</a
+                                ></li
+                            >
+                            <li><a href="parsing-and-errors.html">Parsing and errors</a></li>
+                            <li><a href="performance.html">Performance</a></li>
+                            <li><a href="security-and-privacy.html">Security and privacy</a></li>
+                            <li><a href="standards-and-support.html">Standards and support</a></li>
+                            <li><a href="structured-data.html">Structured data</a></li>
+                        </ul>
+                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
-                    <a href="index.html">Guides</a> / SVG and MathML in HTML
+                    <a href="index.html">Topics</a> / SVG and MathML in HTML
                 </nav>
                 <h1 class="docs-title">SVG and MathML in HTML</h1>
                 <p class="docs-lead"
@@ -145,9 +173,8 @@
                     the same tree and can be styled, scripted, and made accessible alongside the
                     rest of the page. This guide covers both foreign content models.</p
                 >
-                <p class="docs-meta">Guide · 5 sections · about 2 min read</p>
-                <nav class="docs-inline-toc" aria-label="In this guide">
-                    <p class="docs-toc-title">In this guide</p>
+                <nav class="docs-inline-toc" aria-label="In this topic">
+                    <p class="docs-toc-title">In this topic</p>
                     <ol>
                         <li><a href="#foreign-content">Foreign content</a></li>
                         <li><a href="#svg-basics">SVG basics</a></li>
@@ -325,10 +352,10 @@
                         information when the graphic cannot be seen.
                     </p>
                 </section>
-                <nav class="docs-pager" aria-label="Guide pagination">
-                    <a href="web-components.html"><span>Previous guide</span>Web components</a>
+                <nav class="docs-pager" aria-label="Topic pagination">
+                    <a href="web-components.html"><span>Previous topic</span>Web components</a>
                     <a href="parsing-and-errors.html"
-                        ><span>Next guide</span>Parsing and error recovery</a
+                        ><span>Next topic</span>Parsing and error recovery</a
                     >
                 </nav>
             </main>

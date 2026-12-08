@@ -38,6 +38,48 @@ import { $ } from "../../shared/dom";
     const message = (text: string) => {
         $("project-status").textContent = text;
     };
+    // Show tab scroll controls only when the page strip overflows.
+    function updatePageScrollControls(revealActive = false) {
+        const pages = $("project-pages");
+        const previous = $("project-pages-left");
+        const next = $("project-pages-right");
+        const overflowing = pages.scrollWidth > pages.clientWidth + 1;
+        previous.hidden = !overflowing;
+        next.hidden = !overflowing;
+        if (revealActive && overflowing) {
+            const active = pages.querySelector<HTMLElement>(
+                '[role="tab"][aria-selected="true"]',
+            );
+            if (active) {
+                const strip = pages.getBoundingClientRect();
+                const tab = active.getBoundingClientRect();
+                let target = pages.scrollLeft;
+                if (tab.left < strip.left)
+                    target -= strip.left - tab.left;
+                else if (tab.right > strip.right)
+                    target += tab.right - strip.right;
+                if (target !== pages.scrollLeft) {
+                    pages.style.scrollBehavior = "auto";
+                    pages.scrollLeft = target;
+                    pages.style.removeProperty("scroll-behavior");
+                }
+            }
+        }
+        previous.disabled = pages.scrollLeft <= 0;
+        next.disabled =
+            pages.scrollLeft + pages.clientWidth >= pages.scrollWidth - 1;
+    }
+    $("project-pages-left").addEventListener("click", () => {
+        const pages = $("project-pages");
+        pages.scrollBy({ left: -pages.clientWidth * 0.8 });
+    });
+    $("project-pages-right").addEventListener("click", () => {
+        const pages = $("project-pages");
+        pages.scrollBy({ left: pages.clientWidth * 0.8 });
+    });
+    $("project-pages").addEventListener("scroll", () =>
+        updatePageScrollControls(),
+    );
     const excluded = new Set([
         "SCRIPT",
         "STYLE",
@@ -121,15 +163,55 @@ import { $ } from "../../shared/dom";
                 )?.id ||
                 htmlFiles[0]?.id ||
                 null;
-        $("project-file").replaceChildren();
+        const pageTabs = $("project-pages");
+        const previousScrollLeft = pageTabs.scrollLeft;
+        const focusedPageId = pageTabs.querySelector<HTMLButtonElement>(
+            '[role="tab"]:focus',
+        )?.dataset.fileId;
+        pageTabs.replaceChildren();
         for (const file of htmlFiles) {
-            const option = document.createElement("option");
-            option.value = file.id;
-            option.textContent = file.name;
-            $("project-file").append(option);
+            const tab = document.createElement("button");
+            tab.type = "button";
+            tab.className = "project-page-tab";
+            tab.dataset.fileId = file.id;
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("aria-selected", String(file.id === fileId));
+            tab.tabIndex = file.id === fileId ? 0 : -1;
+            tab.textContent = file.name.split("/").pop() || file.name;
+            tab.title = file.name;
+            tab.setAttribute("aria-label", file.name);
+            tab.addEventListener("click", () => {
+                if (fileId === file.id) return;
+                fileId = file.id;
+                selected = -1;
+                workspace.select(file.id);
+                refresh(true);
+            });
+            tab.addEventListener("keydown", (event) => {
+                const tabs = [...pageTabs.querySelectorAll<HTMLButtonElement>(
+                    '[role="tab"]',
+                )];
+                const index = tabs.indexOf(tab);
+                const next =
+                    event.key === "ArrowRight"
+                        ? (index + 1) % tabs.length
+                        : event.key === "ArrowLeft"
+                          ? (index - 1 + tabs.length) % tabs.length
+                          : event.key === "Home"
+                            ? 0
+                            : event.key === "End"
+                              ? tabs.length - 1
+                              : -1;
+                if (next < 0) return;
+                event.preventDefault();
+                tabs[next].focus();
+                tabs[next].click();
+            });
+            pageTabs.append(tab);
+            if (file.id === focusedPageId) tab.focus();
         }
-        $("project-file").value = fileId || "";
-        $("project-file").disabled = !htmlFiles.length;
+        pageTabs.scrollLeft = previousScrollLeft;
+        updatePageScrollControls(true);
         $("project-create").hidden = state.files.some(
             (file) => file.name.toLowerCase() === "index.html",
         );
@@ -1228,7 +1310,10 @@ import { $ } from "../../shared/dom";
         }
         decorate();
     });
-    window.addEventListener("resize", decorate);
+    window.addEventListener("resize", () => {
+        decorate();
+        updatePageScrollControls();
+    });
     document
         .querySelectorAll<HTMLButtonElement>("[data-add-tag]")
         .forEach((button) => {
@@ -1247,12 +1332,6 @@ import { $ } from "../../shared/dom";
                 startDrag(event, { tag: button.dataset.addTag! }),
             );
         });
-    $("project-file").addEventListener("change", () => {
-        fileId = $("project-file").value;
-        selected = -1;
-        workspace.select(fileId);
-        refresh(true);
-    });
     $("project-new-page").addEventListener("click", () => workspace.newPage());
     $("project-create").addEventListener("click", () => {
         if (!workspace.createIndex())

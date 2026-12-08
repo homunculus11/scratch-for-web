@@ -373,6 +373,103 @@ work presented as completed work.
 
 ## Change log
 
+### 2026-12-08 — Documentation: reference-first structure and examples
+
+- Removed the promotional entry cards, the guide-card catalog, read-time
+  and section-count labels, and the rustdoc “crate” wording. The overview
+  now opens with a compact contents index, then a minimal complete
+  document, the element categories, a secondary Topics list, and a short
+  note separating normative, explanatory, status, and support-dependent
+  statements.
+- Retitled guides as Topics in the sidebar, breadcrumbs, headings,
+  pagination, search kinds, and page titles. The guide bodies are
+  unchanged and remain reachable from the sidebar, the overview, and
+  search.
+- Added `pages/documentation/examples.html` with five complete task
+  patterns (page skeleton, site navigation, data table, responsive image,
+  labelled form) and focused per-element examples for 18 elements,
+  including local, external, fragment, new-tab, and download links, a
+  labelled form with validation, and a complete table.
+- Replaced the ASCII document tree and element-anatomy diagrams in the
+  Document structure topic with real markup samples.
+- Element pages now end with a source-and-status line naming the
+  standard, the MDN-adapted synopsis, and where support is checked. The
+  sidebar leads with Elements and Reference, keeps Topics last and
+  collapsible, and makes the element categories a native disclosure so
+  they can be collapsed on narrow screens.
+- Checks: the generator emitted 116 element pages, 20 topics, 40 global
+  attributes, 22 input types, 15 categories, and 5 examples; Prettier,
+  `tsc -p config/tsconfig.json`, the Vite production build, and the link
+  checker (223 pages, 15471 local links, 0 broken) passed. At 390px the
+  overview has no horizontal overflow and its article starts at 692px;
+  the contents index, Topics list, and an example page were inspected in
+  the preview. The 1280px layout was checked structurally only, because
+  the preview panel crops captures to its own width; keyboard focus and
+  scripting-off rendering were not exercised.
+
+### 2026-12-08 — Documentation review: navigation, search fallback, focus
+
+- Removed `aria-current="true"` from the element sidebar's category links.
+  The owning category now gets a visual `docs-toc-current-category` cue and
+  a visually hidden “(current category)” note, while `aria-current="page"`
+  is reserved for the element page itself.
+- Made the 20-link guide list a native `<details>` group: collapsed by
+  default, open on guide pages so the current guide stays marked, and
+  scroll-capped at narrow widths so it cannot push the article a full
+  screen down.
+- Added a no-JavaScript path: the sidebar search is labelled as needing
+  JavaScript and shows `<noscript>` links to the element and reference
+  indexes, and the search page's `<noscript>` block now links every index.
+- Added a three-card entry area to the overview (learn, look up, search)
+  above the catalogs, and retitled the page from “HTML reference | Project
+  workspace” to “HTML reference”. Counts in the sidebar, overview, and
+  indexes stay generated from the content inventory.
+- Added explicit `:focus-visible` outlines for sidebar links, cards,
+  tables, pagers, search results, hero cards, and `<summary>`, plus a
+  stronger current-page treatment.
+- Checks: Prettier wrote 222 pages and the stylesheet with no parse
+  errors, `tsc -p config/tsconfig.json` and the Vite production build
+  passed, and the link checker found 0 broken local links. In the preview,
+  the overview renders three hero cards (stacked at 390px), the element
+  page shows no `aria-current="true"`, the current category is styled, and
+  no horizontal overflow appears at 375px. Focus rings and JavaScript-off
+  rendering were not exercised in the browser.
+
+### 2026-12-08 — HTML guides and per-item reference pages
+
+- Split the documentation by subject as well as by element. Added a
+  20-page guide series in `pages/documentation/guides/`, grouped into
+  Foundations, Content, Interaction, and Delivery: getting started,
+  document structure, attributes, metadata, text content, links, images
+  and media, tables, forms, semantic structure, accessibility, interactive
+  elements, scripting, web components, SVG and MathML, parsing and errors,
+  performance, security and privacy, structured data, and standards.
+- Split the reference tables into one page per item. The 40 global
+  attributes, 22 input types, and 15 content categories now each have a
+  page under `global-attributes/`, `input-types/`, or
+  `content-categories/`, with syntax, values, examples, usage notes, and
+  the elements they apply to. The index pages link to those pages instead
+  of repeating everything in one table; obsolete elements stay a single
+  table because their entries are replacements, not subjects.
+- Rebuilt the shared sidebar into three sections — Guides, Elements, and
+  Reference — and made the guides index a card grid by group, with section
+  counts and reading times. Guide pages carry an in-page contents box,
+  anchored sections, and previous/next guide paging.
+- Reworked the overview: a “Start here” reading order, guide groups, the
+  expanded reference list, and a shorter syntax section that links to the
+  structure and parsing guides. The category cards are unchanged.
+- Search now indexes 712 entries — 20 guides, 140 guide sections, 116
+  elements, 359 element attributes, 40 global attributes, 22 input types,
+  and 15 content categories — and every result links to its page or
+  anchor.
+- Checks: Prettier wrote all 222 documentation files with no parse errors,
+  `tsc -p config/tsconfig.json` and the Vite production build passed, and
+  the link checker found 0 broken of 14475 local links across 222 pages.
+  The dev server returned 200 for the overview, guides index, a guide, an
+  attribute page, a category page, an input type page, and search. Search
+  was exercised in the browser (`viewport` → 8 results, first a guide
+  section). Layouts at other widths were not reviewed.
+
 ### 2026-12-08 - Project visibility shortcuts and shortcut reference
 
 - Added Ctrl+H to hide the selected element and Ctrl+Alt+H to unhide

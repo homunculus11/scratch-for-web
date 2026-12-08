@@ -51,11 +51,14 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-eyebrow">Reference</p>
-                <p class="docs-crate-name"><a href="../../documentation.html">HTML</a></p>
-                <p class="docs-crate-edition">Living Standard · 116 elements · 20 guides</p>
+                <p class="docs-sidebar-title"
+                    ><a href="../../documentation.html">HTML reference</a></p
+                >
+                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q">Search the reference</label>
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
                     <input
                         id="docs-q"
                         type="search"
@@ -64,71 +67,103 @@
                         autocomplete="off"
                     />
                 </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="index.html">element index</a>, the
+                        <a href="../global-attributes/index.html">attribute index</a>, or the
+                        <a href="../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
                 <nav class="docs-toc" aria-label="Sections">
-                    <p class="docs-toc-title">Guides</p>
-                    <ul>
-                        <li><a href="../guides/index.html">All guides</a></li>
-                        <li><a href="../guides/getting-started.html">Getting started</a></li>
-                        <li><a href="../guides/document-structure.html">Document structure</a></li>
-                        <li><a href="../guides/attributes.html">Attributes</a></li>
-                        <li><a href="../guides/metadata.html">Metadata and head</a></li>
-                        <li><a href="../guides/text-content.html">Text content</a></li>
-                        <li><a href="../guides/links.html">Links</a></li>
-                        <li><a href="../guides/images-and-media.html">Images and media</a></li>
-                        <li><a href="../guides/tables.html">Tables</a></li>
-                        <li><a href="../guides/forms.html">Forms</a></li>
-                        <li><a href="../guides/semantic-structure.html">Semantic structure</a></li>
-                        <li><a href="../guides/accessibility.html">Accessibility</a></li>
-                        <li
-                            ><a href="../guides/interactive-elements.html"
-                                >Interactive elements</a
-                            ></li
-                        >
-                        <li><a href="../guides/scripting.html">Scripting</a></li>
-                        <li><a href="../guides/web-components.html">Web components</a></li>
-                        <li><a href="../guides/svg-and-mathml.html">SVG and MathML</a></li>
-                        <li><a href="../guides/parsing-and-errors.html">Parsing and errors</a></li>
-                        <li><a href="../guides/performance.html">Performance</a></li>
-                        <li
-                            ><a href="../guides/security-and-privacy.html"
-                                >Security and privacy</a
-                            ></li
-                        >
-                        <li
-                            ><a href="../guides/standards-and-support.html"
-                                >Standards and support</a
-                            ></li
-                        >
-                        <li><a href="../guides/structured-data.html">Structured data</a></li>
-                    </ul>
-                    <p class="docs-toc-title">Elements</p>
-                    <ul>
-                        <li><a href="index.html">All elements</a></li>
-                        <li><a href="index.html#elements-root">Root and metadata</a></li>
-                        <li><a href="index.html#elements-sectioning">Sectioning</a></li>
-                        <li><a href="index.html#elements-grouping">Grouping</a></li>
-                        <li
-                            ><a href="index.html#elements-text" aria-current="true"
-                                >Text-level semantics</a
-                            ></li
-                        >
-                        <li><a href="index.html#elements-embedded">Embedded content</a></li>
-                        <li><a href="index.html#elements-scripting">Scripting</a></li>
-                        <li><a href="index.html#elements-edits">Edits</a></li>
-                        <li><a href="index.html#elements-tables">Tables</a></li>
-                        <li><a href="index.html#elements-forms">Forms</a></li>
-                        <li><a href="index.html#elements-interactive">Interactive elements</a></li>
-                        <li><a href="index.html#elements-foreign">Math and SVG</a></li>
-                    </ul>
+                    <details class="docs-toc-group" open>
+                        <summary class="docs-toc-title">Elements</summary>
+                        <ul>
+                            <li><a href="index.html">All elements</a></li>
+                            <li><a href="index.html#elements-root">Root and metadata</a></li>
+                            <li><a href="index.html#elements-sectioning">Sectioning</a></li>
+                            <li><a href="index.html#elements-grouping">Grouping</a></li>
+                            <li
+                                ><a
+                                    href="index.html#elements-text"
+                                    class="docs-toc-current-category"
+                                    >Text-level semantics
+                                    <span class="visually-hidden">(current category)</span></a
+                                ></li
+                            >
+                            <li><a href="index.html#elements-embedded">Embedded content</a></li>
+                            <li><a href="index.html#elements-scripting">Scripting</a></li>
+                            <li><a href="index.html#elements-edits">Edits</a></li>
+                            <li><a href="index.html#elements-tables">Tables</a></li>
+                            <li><a href="index.html#elements-forms">Forms</a></li>
+                            <li
+                                ><a href="index.html#elements-interactive"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li><a href="index.html#elements-foreign">Math and SVG</a></li>
+                        </ul>
+                    </details>
                     <p class="docs-toc-title">Reference</p>
                     <ul>
                         <li><a href="../global-attributes/index.html">Global attributes</a></li>
                         <li><a href="../content-categories/index.html">Content categories</a></li>
                         <li><a href="../input-types/index.html">Input types</a></li>
+                        <li><a href="../examples.html">Examples</a></li>
                         <li><a href="../obsolete/index.html">Obsolete elements</a></li>
                         <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
-                    <p class="docs-toc-title">Text-level semantics</p>
+                    <details class="docs-toc-group">
+                        <summary class="docs-toc-title">Topics</summary>
+                        <ul>
+                            <li><a href="../guides/index.html">All topics</a></li>
+                            <li><a href="../guides/getting-started.html">Getting started</a></li>
+                            <li
+                                ><a href="../guides/document-structure.html"
+                                    >Document structure</a
+                                ></li
+                            >
+                            <li><a href="../guides/attributes.html">Attributes</a></li>
+                            <li><a href="../guides/metadata.html">Metadata and head</a></li>
+                            <li><a href="../guides/text-content.html">Text content</a></li>
+                            <li><a href="../guides/links.html">Links</a></li>
+                            <li><a href="../guides/images-and-media.html">Images and media</a></li>
+                            <li><a href="../guides/tables.html">Tables</a></li>
+                            <li><a href="../guides/forms.html">Forms</a></li>
+                            <li
+                                ><a href="../guides/semantic-structure.html"
+                                    >Semantic structure</a
+                                ></li
+                            >
+                            <li><a href="../guides/accessibility.html">Accessibility</a></li>
+                            <li
+                                ><a href="../guides/interactive-elements.html"
+                                    >Interactive elements</a
+                                ></li
+                            >
+                            <li><a href="../guides/scripting.html">Scripting</a></li>
+                            <li><a href="../guides/web-components.html">Web components</a></li>
+                            <li><a href="../guides/svg-and-mathml.html">SVG and MathML</a></li>
+                            <li
+                                ><a href="../guides/parsing-and-errors.html"
+                                    >Parsing and errors</a
+                                ></li
+                            >
+                            <li><a href="../guides/performance.html">Performance</a></li>
+                            <li
+                                ><a href="../guides/security-and-privacy.html"
+                                    >Security and privacy</a
+                                ></li
+                            >
+                            <li
+                                ><a href="../guides/standards-and-support.html"
+                                    >Standards and support</a
+                                ></li
+                            >
+                            <li><a href="../guides/structured-data.html">Structured data</a></li>
+                        </ul>
+                    </details>
+                    <p class="docs-toc-title"> In Text-level semantics </p>
                     <ul>
                         <li><a href="a.html" aria-current="page">&lt;a&gt;</a></li>
                         <li><a href="abbr.html">&lt;abbr&gt;</a></li>
@@ -265,11 +300,60 @@
                     </tbody>
                 </table>
 
-                <h2>Example</h2>
+                <h2>Examples</h2>
+                <h3>A local link</h3>
+                <pre class="doc-code"><code>&lt;a href=&quot;/pricing/&quot;&gt;Pricing&lt;/a&gt;
+&lt;a href=&quot;../setup/install.html&quot;&gt;Install&lt;/a&gt;</code></pre>
+                <p
+                    >A root-relative URL starts at the site root; a relative URL resolves against
+                    the current page. Name the destination in the link text rather than writing
+                    “click here”, which is useless out of context.</p
+                >
+
+                <h3>An external link</h3>
                 <pre
                     class="doc-code"
-                ><code>&lt;a href=&quot;/guide/semantics&quot;&gt;Structural elements&lt;/a&gt;
-&lt;a href=&quot;#syntax&quot;&gt;Jump to syntax&lt;/a&gt;</code></pre>
+                ><code>&lt;a href=&quot;https://example.com/report&quot;&gt;Annual report&lt;/a&gt;</code></pre>
+                <p
+                    >An absolute URL leaves the site. Nothing marks it as external for assistive
+                    technology, so add the hint in the text when the change of site matters.</p
+                >
+
+                <h3>A link to a section</h3>
+                <pre
+                    class="doc-code"
+                ><code>&lt;a href=&quot;#attributes&quot;&gt;Jump to attributes&lt;/a&gt;
+
+&lt;h2 id=&quot;attributes&quot;&gt;Attributes&lt;/h2&gt;</code></pre>
+                <p
+                    >A fragment scrolls to the element with that id, on this page or another page
+                    (<code>page.html#attributes</code>). Ids must be unique within a document.</p
+                >
+
+                <h3>A link that opens a new tab</h3>
+                <pre
+                    class="doc-code"
+                ><code>&lt;a href=&quot;https://example.com/map&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
+    Open the map (new tab)
+&lt;/a&gt;</code></pre>
+                <p
+                    ><code>target="_blank"</code> opens a new browsing context.
+                    <code>rel="noopener"</code> prevents the new page from reaching back through
+                    <code>window.opener</code>. Say “new tab” in the text so the change of context
+                    is not a surprise.</p
+                >
+
+                <h3>A download</h3>
+                <pre
+                    class="doc-code"
+                ><code>&lt;a href=&quot;/files/invoice-2026-03.pdf&quot; download=&quot;invoice-2026-03.pdf&quot;&gt;
+    Download the March invoice
+&lt;/a&gt;</code></pre>
+                <p
+                    ><code>download</code> suggests saving the target instead of navigating to it.
+                    It is honoured only for same-origin URLs; a cross-origin link downloads or
+                    navigates according to the response headers.</p
+                >
 
                 <h2>Usage</h2>
                 <ul>
@@ -341,6 +425,12 @@
                     ><li><a href="dfn.html">&lt;dfn&gt;</a></li
                     ><li><a href="em.html">&lt;em&gt;</a></li>
                 </ul>
+                <p class="doc-sources">
+                    <strong>Source and status:</strong> the normative definition is in the WHATWG
+                    HTML Living Standard; this synopsis is adapted from MDN Web Docs. Browser
+                    support varies by feature — see
+                    <a href="../specifications.html">Specifications and sources</a>.
+                </p>
                 <nav class="docs-pager" aria-label="Element pagination">
                     <a href="ul.html"><span>Previous</span>&lt;ul&gt;</a>
                     <a href="abbr.html"><span>Next</span>&lt;abbr&gt;</a>

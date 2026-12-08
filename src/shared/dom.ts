@@ -6,7 +6,9 @@ interface ShellElements {
     "project-tab": HTMLButtonElement;
     "code-tab": HTMLButtonElement;
     "project-view": HTMLElement;
-    "project-file": HTMLSelectElement;
+    "project-pages": HTMLElement;
+    "project-pages-left": HTMLButtonElement;
+    "project-pages-right": HTMLButtonElement;
     "project-create": HTMLButtonElement;
     "project-new-page": HTMLButtonElement;
     "project-undo": HTMLButtonElement;
