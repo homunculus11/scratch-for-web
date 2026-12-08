@@ -1013,16 +1013,37 @@ import { $ } from "../../shared/dom";
             "px;height:" +
             rect.height +
             "px";
-        const handle = doc.createElement("button");
-        handle.type = "button";
-        handle.textContent = "↘";
-        handle.setAttribute("aria-label", "Resize selected element");
-        handle.style.cssText =
-            "position:absolute;right:" +
-            (rect.right + 11 > viewport.clientWidth ? "0" : "-9px") +
+        const cornerHandle = createResizeHandle(
+            doc,
+            "↘",
+            "Resize width and height",
+            "nwse-resize",
+        );
+        cornerHandle.style.cssText +=
+            ";position:absolute;right:" +
+            (rect.right + 7 > viewport.clientWidth ? "0" : "-7px") +
             ";bottom:" +
-            (rect.bottom + 11 > viewport.clientHeight ? "0" : "-9px") +
-            ";width:20px;height:20px;border:1px solid #536b95;background:white;color:#304767;cursor:nwse-resize;pointer-events:auto;touch-action:none";
+            (rect.bottom + 7 > viewport.clientHeight ? "0" : "-7px");
+        const widthHandle = createResizeHandle(
+            doc,
+            "→",
+            "Resize width only",
+            "ew-resize",
+        );
+        widthHandle.style.cssText +=
+            ";position:absolute;right:" +
+            (rect.right + 14 > viewport.clientWidth ? "0" : "-14px") +
+            ";top:calc(50% + 2px);transform:translateY(-50%)";
+        const heightHandle = createResizeHandle(
+            doc,
+            "↓",
+            "Resize height only",
+            "ns-resize",
+        );
+        heightHandle.style.cssText +=
+            ";position:absolute;bottom:" +
+            (rect.bottom + 14 > viewport.clientHeight ? "0" : "-14px") +
+            ";left:calc(50% + 2px);transform:translateX(-50%)";
         const badge = doc.createElement("span");
         badge.textContent = "<" + elements[selected].localName + ">";
         badge.style.cssText =
@@ -1031,9 +1052,17 @@ import { $ } from "../../shared/dom";
             ";left:" +
             (rect.left < 2 ? "2px" : "-2px") +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
-        overlay.append(badge, handle);
+        overlay.append(
+            badge,
+            cornerHandle,
+            widthHandle,
+            heightHandle,
+        );
         doc.body.append(overlay);
-        handle.addEventListener("pointerdown", (event) => {
+        const startResize = (
+            handle: HTMLButtonElement,
+            axis: "both" | "width" | "height",
+        ) => handle.addEventListener("pointerdown", (event) => {
             if (workspace.snapshot().blocked) return;
             event.preventDefault();
             event.stopPropagation();
@@ -1046,25 +1075,39 @@ import { $ } from "../../shared/dom";
                 target.parentElement === doc.body
                     ? 10000
                     : availableWithinParent(target, "height");
+            const minWidth = Math.min(24, maxWidth);
+            const minHeight = Math.min(24, maxHeight);
             let width = rect.width,
                 height = rect.height;
             const move = (e: PointerEvent) => {
-                width = Math.max(
-                    1,
-                    Math.min(
-                        maxWidth,
-                        Math.round(rect.width + e.clientX - startX),
-                    ),
-                );
-                height = Math.max(
-                    1,
-                    Math.min(
-                        maxHeight,
-                        Math.round(rect.height + e.clientY - startY),
-                    ),
-                );
-                target.style.setProperty("width", width + "px", "important");
-                target.style.setProperty("height", height + "px", "important");
+                if (axis !== "height")
+                    width = Math.max(
+                        minWidth,
+                        Math.min(
+                            maxWidth,
+                            Math.round(rect.width + e.clientX - startX),
+                        ),
+                    );
+                if (axis !== "width")
+                    height = Math.max(
+                        minHeight,
+                        Math.min(
+                            maxHeight,
+                            Math.round(rect.height + e.clientY - startY),
+                        ),
+                    );
+                if (axis !== "height")
+                    target.style.setProperty(
+                        "width",
+                        width + "px",
+                        "important",
+                    );
+                if (axis !== "width")
+                    target.style.setProperty(
+                        "height",
+                        height + "px",
+                        "important",
+                    );
                 target.style.boxSizing = "border-box";
                 target.style.display = "block";
                 overlay.style.width = width + "px";
@@ -1085,6 +1128,26 @@ import { $ } from "../../shared/dom";
                 { once: true },
             );
         });
+        startResize(cornerHandle, "both");
+        startResize(widthHandle, "width");
+        startResize(heightHandle, "height");
+    }
+    // Create a compact, labelled resize grip for one or both axes.
+    function createResizeHandle(
+        doc: Document,
+        symbol: string,
+        label: string,
+        cursor: string,
+    ) {
+        const handle = doc.createElement("button");
+        handle.type = "button";
+        handle.textContent = symbol;
+        handle.setAttribute("aria-label", label);
+        handle.style.cssText =
+            "width:14px;height:14px;padding:0;border:1px solid #536b95;border-radius:2px;background:white;color:#304767;font:10px/12px sans-serif;cursor:" +
+            cursor +
+            ";pointer-events:auto;touch-action:none;user-select:none";
+        return handle;
     }
     // Limit a resized border box to the parent's content box, accounting
     // for the child's margins and the parent's padding and border.
