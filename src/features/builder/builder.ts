@@ -714,12 +714,20 @@ import { $ } from "../../shared/dom";
             writeStyle(el, style);
         } else el.textContent = tag === "p" ? "Your paragraph" : "Your link";
         if (tag === "a") el.setAttribute("href", "#");
+        if (parent && containers.has(parent.tagName))
+            ensureParentFits(parent);
         (parent || model!.body).append(el);
         elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(
             editable,
         );
         selected = elements.indexOf(el);
         return el;
+    }
+    // Let a fixed-height container grow when a new child needs more room.
+    function ensureParentFits(parent: HTMLElement) {
+        const style = styleFor(parent);
+        style.minHeight = "max-content";
+        writeStyle(parent, style);
     }
     // Capture the palette tag or existing element for a canvas drop.
     function startDrag(event: DragEvent, value: DragPayload) {
@@ -753,9 +761,12 @@ import { $ } from "../../shared/dom";
             return;
         }
         mutate(() => {
-            const el = moving || add(payload.tag!, model!.body);
+            const el = moving || add(payload.tag!, null);
             if (mode === "after") target.after(el);
-            else target.append(el);
+            else {
+                ensureParentFits(target);
+                target.append(el);
+            }
             elements = [
                 ...model!.body.querySelectorAll<HTMLElement>("*"),
             ].filter(editable);
@@ -877,12 +888,11 @@ import { $ } from "../../shared/dom";
             const startX = event.clientX,
                 startY = event.clientY,
                 element = elements[selected];
-            const parentRect = target.parentElement!.getBoundingClientRect();
-            const maxWidth = Math.max(1, parentRect.right - rect.left);
+            const maxWidth = availableWithinParent(target, "width");
             const maxHeight =
                 target.parentElement === doc.body
                     ? 10000
-                    : Math.max(1, parentRect.bottom - rect.top);
+                    : availableWithinParent(target, "height");
             let width = rect.width,
                 height = rect.height;
             const move = (e: PointerEvent) => {
@@ -923,21 +933,56 @@ import { $ } from "../../shared/dom";
             );
         });
     }
+    // Limit a resized border box to the parent's content box, accounting
+    // for the child's margins and the parent's padding and border.
+    function availableWithinParent(
+        el: HTMLElement,
+        axis: "width" | "height",
+    ) {
+        const parent = el.parentElement;
+        const view = el.ownerDocument.defaultView;
+        if (!parent || !view) return 1;
+        const parentRect = parent.getBoundingClientRect();
+        const elementRect = el.getBoundingClientRect();
+        const parentStyle = view.getComputedStyle(parent);
+        const elementStyle = view.getComputedStyle(el);
+        const horizontal = axis === "width";
+        const padding = Number.parseFloat(
+            parentStyle[horizontal ? "paddingRight" : "paddingBottom"],
+        );
+        const margin = Number.parseFloat(
+            elementStyle[horizontal ? "marginRight" : "marginBottom"],
+        );
+        const start = horizontal ? parentRect.left : parentRect.top;
+        const clientEdge =
+            start +
+            (horizontal ? parent.clientLeft : parent.clientTop) +
+            (horizontal ? parent.clientWidth : parent.clientHeight) -
+            (Number.isFinite(padding) ? padding : 0);
+        const elementStart = horizontal ? elementRect.left : elementRect.top;
+        return Math.max(
+            1,
+            clientEdge -
+                elementStart -
+                (Number.isFinite(margin) ? margin : 0),
+        );
+    }
     // Clamp pixel dimensions to the rendered parent and write linked
     // CSS.
     function setSize(el: HTMLElement, width: number, height: number) {
         const style = styleFor(el);
-        const rendered = frame.contentDocument?.querySelector(
+        const rendered = frame.contentDocument?.querySelector<HTMLElement>(
             `[data-workspace-element="${elements.indexOf(el)}"]`,
         );
         if (rendered) {
-            const rect = rendered.getBoundingClientRect(),
-                parent = rendered.parentElement!.getBoundingClientRect();
-            width = Math.min(width, Math.max(1, parent.right - rect.left));
+            width = Math.min(
+                width,
+                availableWithinParent(rendered, "width"),
+            );
             if (rendered.parentElement !== frame.contentDocument!.body)
                 height = Math.min(
                     height,
-                    Math.max(1, parent.bottom - rect.top),
+                    availableWithinParent(rendered, "height"),
                 );
         }
         for (const [name, value] of [

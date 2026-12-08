@@ -113,7 +113,7 @@ body.docs-page {
 
 .docs-toc-title {
     margin: 22px 0 6px;
-    color: var(--muted);
+    color: #4b5261;
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.09em;
@@ -848,6 +848,14 @@ body.docs-page {
 .docs-search-inline {
     max-width: 420px;
     margin: 20px 0 4px;
+}
+
+/* Small uppercase labels get a darker muted tone than body metadata. */
+.doc-table th,
+.docs-card-count,
+.docs-result-kind,
+.docs-crate-edition {
+    color: #4b5261;
 }
 
 @media (max-width: 900px) {
