@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta name="description" content="How CSS is specified across W3C modules, what the status labels mean, how browser compatibility is recorded, and the licensing of this reference." />
+        <title>CSS specifications and support — CSS reference</title>
+        <link rel="stylesheet" href="../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../index.html">Main Page</a>
+                    <a href="../../../pages/learn.html">Learn</a>
+                    <a href="../../../pages/documentation.html" aria-current="page">Documentation</a>
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-sidebar-title"><a href="../css/index.html">CSS reference</a></p>
+                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../documentation.html">HTML</a></li>
+                        <li><a href="../css/index.html" class="docs-lang-current" aria-current="true">CSS <span class="visually-hidden">(current language)</span></a></li>
+                    </ul>
+                </nav>
+                <form class="docs-search" action="../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search HTML and CSS"
+                        autocomplete="off"
+                    />
+                </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../elements/index.html">element index</a>, the
+                        <a href="../css/properties/index.html">property index</a>, or the
+                        <a href="../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
+                <nav class="docs-toc" aria-label="CSS sections">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul>
+                        <li><a href="../css/index.html">Overview</a></li>
+                        <li><a href="../css/properties/index.html">Properties</a></li>
+                        <li><a href="../css/selectors/index.html">Selectors</a></li>
+                        <li><a href="../css/at-rules/index.html">At-rules</a></li>
+                        <li><a href="../css/functions/index.html">Functions</a></li>
+                        <li><a href="../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../css/units/index.html">Units</a></li>
+                        <li><a href="../css/concepts/index.html">Core concepts</a></li>
+                        <li><a href="../css/examples.html">Examples</a></li>
+                        <li><a href="../css/specifications.html" aria-current="page">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../documentation.html">Documentation</a> / <a href="../css/index.html">CSS</a> / Specifications and support
+                </nav>
+                <h1 class="docs-title">CSS specifications and support</h1>
+                <p class="docs-lead">
+                    CSS is not defined by one document. It is a family of W3C modules, each
+                    covering a part of the language, and the modules progress independently.
+                    Browser support is a separate question from specification status.
+                </p>
+
+                <h2>How CSS is specified</h2>
+                <p>
+                    The CSS Working Group publishes modules such as CSS Color, CSS Grid Layout,
+                    and CSS Values and Units. Each module has its own maturity level. A
+                    <em>Working Draft</em> is under development, a <em>Candidate
+                    Recommendation</em> is considered stable enough for implementation, and a
+                    <em>Recommendation</em> is a published standard. The CSS Working Group also
+                    maintains editor's drafts that are newer than the published snapshots.
+                </p>
+                <p>
+                    A feature can be implemented by browsers while its module is still a draft,
+                    and a published module can contain features that no browser supports. The
+                    specification URL on each entry points at the module that defines that
+                    feature; the status label on the entry comes from the metadata snapshot, not
+                    from a browser.
+                </p>
+
+                <h2>Status labels</h2>
+                <table class="doc-table">
+                    <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><span class="badge badge-standard">standard</span></th><td>Part of a current CSS module and tracked as standard by the snapshot.</td></tr>
+                        <tr><th scope="row"><span class="badge badge-experimental">experimental</span></th><td>Defined in a draft or recent module; support is uneven and behaviour may change.</td></tr>
+                        <tr><th scope="row"><span class="badge badge-nonstandard">non-standard</span></th><td>Not on a standards track; often vendor-specific and kept for compatibility.</td></tr>
+                        <tr><th scope="row"><span class="badge badge-obsolete">obsolete</span></th><td>Superseded and no longer recommended; it may still be parsed.</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>Compatibility data</h2>
+                <p>
+                    Browser support tables show the first version recorded by
+                    <code>browser-compat-data</code> for Chrome, Edge, Firefox, Safari, and
+                    Internet Explorer. A missing row means the local data records nothing for
+                    that browser, not that the feature is unsupported. A dash or “Unknown” is
+                    also a gap in the data. Mobile browsers can differ even when their desktop
+                    counterpart supports a feature.
+                </p>
+                <p>
+                    Support is per feature, not per module. A module can be widely implemented
+                    except for one function or one value. Test the feature you use rather than
+                    the module name.
+                </p>
+
+                <h2>Local sources and their limits</h2>
+                <ul>
+                    <li>
+                        <strong>Specifications:</strong> published W3C module snapshots, editor
+                        drafts, and the CSSWG source repository under
+                        <code>documentation/css/standards/</code> and
+                        <code>documentation/css/specification-source/</code>.
+                    </li>
+                    <li>
+                        <strong>Metadata:</strong> the pinned <code>mdn-data</code> CSS
+                        inventory, which supplies property syntax, initial values, inheritance,
+                        applicability, animation behaviour, computed values, and status.
+                    </li>
+                    <li>
+                        <strong>Compatibility:</strong> the pinned
+                        <code>browser-compat-data</code> CSS tree.
+                    </li>
+                    <li>
+                        <strong>Descriptions:</strong> MDN Web Docs pages in the local snapshot,
+                        adapted and shortened. Examples from MDN are used under its licence;
+                        examples written for this site are marked.
+                    </li>
+                </ul>
+                <p>
+                    The snapshot is fixed. Newer modules and newer browser releases are not
+                    reflected until the library is refreshed.
+                </p>
+
+                <h2>Licensing and attribution</h2>
+                <p>
+                    MDN content is licensed under CC BY-SA 4.0 and its code samples under CC0.
+                    W3C specifications carry their own copyright and licence notices, which are
+                    preserved in the local files. Content on this site is published under
+                    CC BY-SA 4.0. See the library's
+                    <code>licenses/</code> directory for the original notices.
+                </p>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

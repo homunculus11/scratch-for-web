@@ -48,26 +48,35 @@
         </header>
         <main id="main" class="main-window" tabindex="-1">
             <div id="main-page" class="workspace">
-                <div class="view-switcher" role="tablist" aria-label="Workspace view">
-                    <button
-                        id="project-tab"
-                        class="view-tab"
-                        type="button"
-                        role="tab"
-                        aria-selected="true"
-                        aria-controls="project-view"
-                                      >Project</button
+                <div class="workspace-toolbar">
+                    <div
+                        class="view-switcher"
+                        role="tablist"
+                        aria-label="Workspace view"
                     >
+                        <button
+                            id="project-tab"
+                            class="view-tab"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="project-view"
+                            >Project</button>
+                        <button
+                            id="code-tab"
+                            class="view-tab"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="code-view"
+                            tabindex="-1"
+                            >Code</button>
+                    </div>
                     <button
-                        id="code-tab"
-                        class="view-tab"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="code-view"
-                        tabindex="-1"
-                        >Code</button
-                    >
+                        id="project-preview"
+                        class="primary-button"
+                        aria-pressed="false"
+                        >Preview website</button>
                 </div>
                 <section
                     id="project-view"
@@ -99,22 +108,13 @@
                                 hidden
                                 >›</button>
                         </div>
-                        <button
-                            id="project-preview"
-                            class="primary-button"
-                            aria-pressed="false"
-                            >Preview website</button
-                        >
                         <button id="project-new-page" class="text-button"
                             >+ New page</button
-                        >
-                        <button id="project-create" class="text-button"
-                            >Create index.html</button
                         >
                     </div>
                     <div id="project-empty" class="builder-empty">
                         <h2>Start with an HTML file</h2>
-                        <p>Create index.html or add a page above, or import an HTML file in Code.</p>
+                        <p>Add a page above or import an HTML file in Code.</p>
                     </div>
                     <div id="project-layout" class="builder-layout" hidden>
                         <aside class="builder-outline" aria-label="Page structure"

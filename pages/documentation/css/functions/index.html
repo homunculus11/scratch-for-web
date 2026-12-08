@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="All 107 CSS functions in the reference, grouped by use."
+        />
+        <title>CSS functions — CSS reference</title>
+        <link rel="stylesheet" href="../../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../../index.html">Main Page</a>
+                    <a href="../../../../pages/learn.html">Learn</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
+                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
+                    </ul>
+                </nav>
+                <form class="docs-search" action="../../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search HTML and CSS"
+                        autocomplete="off"
+                    />
+                </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../../elements/index.html">element index</a>, the
+                        <a href="../../css/properties/index.html">property index</a>, or the
+                        <a href="../../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
+                <nav class="docs-toc" aria-label="CSS sections">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul>
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li><a href="../../css/properties/index.html">Properties</a></li>
+                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li
+                            ><a href="../../css/functions/index.html" aria-current="page"
+                                >Functions</a
+                            ></li
+                        >
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> / Functions
+                </nav>
+                <h1 class="docs-title">CSS functions</h1>
+                <p class="docs-lead">
+                    A function appears inside a value, takes arguments in parentheses, and returns a
+                    value of a particular type. Functions do not run code: they are evaluated by the
+                    browser as part of value computation. These are the 107 functions in the pinned
+                    inventory.
+                </p>
+                <p class="doc-note">
+                    Functions such as <code>url()</code> are also value syntax rather than
+                    computation; where the inventory does not define a function entry, the value
+                    page describes the syntax instead.
+                </p>
+                <section id="group-math-and-comparison">
+                    <h2>Math and comparison <span class="docs-count">23</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="abs.html"><code>abs()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>abs( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="acos.html"><code>acos()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>acos( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="asin.html"><code>asin()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>asin( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="atan.html"><code>atan()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>atan( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="atan2.html"><code>atan2()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>atan2( &lt;calc-sum&gt;, &lt;calc-sum&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="calc.html"><code>calc()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>calc( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="calc-size.html"><code>calc-size()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >calc-size( &lt;calc-size-basis&gt;, &lt;calc-sum&gt;
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="clamp.html"><code>clamp()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>clamp( &lt;calc-sum&gt;#{3} )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="cos.html"><code>cos()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>cos( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="exp.html"><code>exp()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>exp( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="hypot.html"><code>hypot()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>hypot( &lt;calc-sum&gt;# )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="log.html"><code>log()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>log( &lt;calc-sum&gt;, &lt;calc-sum&gt;? )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="max.html"><code>max()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>max( &lt;calc-sum&gt;# )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="min.html"><code>min()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>min( &lt;calc-sum&gt;# )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="mod.html"><code>mod()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>mod( &lt;calc-sum&gt;, &lt;calc-sum&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="param.html"><code>param()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >mod( &lt;dashed-ident&gt;, &lt;declaration-value&gt;?
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="pow.html"><code>pow()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>pow( &lt;calc-sum&gt;, &lt;calc-sum&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rem.html"><code>rem()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>rem( &lt;calc-sum&gt;, &lt;calc-sum&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="round.html"><code>round()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >round( &lt;rounding-strategy&gt;?, &lt;calc-sum&gt;,
+                                        &lt;calc-sum&gt; )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="sign.html"><code>sign()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>sign( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="sin.html"><code>sin()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>sin( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="sqrt.html"><code>sqrt()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>sqrt( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="tan.html"><code>tan()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>tan( &lt;calc-sum&gt; )</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-color">
+                    <h2>Color <span class="docs-count">14</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="alpha.html"><code>alpha()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >alpha( from &lt;color&gt; / [ &lt;alpha-value&gt; | none ]
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="color.html"><code>color()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >color( [ from &lt;color&gt; ]? &lt;colorspace-params&gt; [
+                                        / [ &lt;alpha-value&gt; | none ] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="color-mix.html"><code>color-mix()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >color-mix( &lt;color-interpolation-method&gt; , [
+                                        &lt;color&gt; &amp;&amp; &lt;percentage [0,100]&gt;?
+                                        ]#{2})</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="hsl.html"><code>hsl()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >hsl( &lt;hue&gt;, &lt;percentage&gt;, &lt;percentage&gt;,
+                                        &lt;alpha-value&gt;? ) | hsl( [ &lt;hue&gt; | none ] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none ] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none ] [ / [
+                                        &lt;alpha-value&gt; | none ] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="hsla.html"><code>hsla()</code></a>
+                                    <span class="badge badge-nonstandard">non-standard</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >hsla( &lt;hue&gt;, &lt;percentage&gt;, &lt;percentage&gt;,
+                                        &lt;alpha-value&gt;? ) | hsla( [ &lt;hue&gt; | none ] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none ] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none ] [ / [
+                                        &lt;alpha-value&gt; | none ] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="hwb.html"><code>hwb()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >hwb( [ &lt;hue&gt; | none ] [ &lt;percentage&gt; |
+                                        &lt;number&gt; | none ] [ &lt;percentage&gt; |
+                                        &lt;number&gt; | none ] [ / [ &lt;alpha-value&gt; | none ]
+                                        ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="lab.html"><code>lab()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >lab( [&lt;percentage&gt; | &lt;number&gt; | none] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none] [ /
+                                        [&lt;alpha-value&gt; | none] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="lch.html"><code>lch()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >lch( [&lt;percentage&gt; | &lt;number&gt; | none] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;hue&gt; |
+                                        none] [ / [&lt;alpha-value&gt; | none] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="light-dark.html"><code>light-dark()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>light-dark( &lt;color&gt;, &lt;color&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="oklab.html"><code>oklab()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >oklab( [ &lt;percentage&gt; | &lt;number&gt; | none] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none] [ /
+                                        [&lt;alpha-value&gt; | none] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="oklch.html"><code>oklch()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >oklch( [ &lt;percentage&gt; | &lt;number&gt; | none] [
+                                        &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;hue&gt; |
+                                        none] [ / [&lt;alpha-value&gt; | none] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="palette-mix.html"><code>palette-mix()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >palette-mix(&lt;color-interpolation-method&gt; , [ [normal
+                                        | light | dark | &lt;palette-identifier&gt; |
+                                        &lt;palette-mix()&gt; ] &amp;&amp; &lt;percentage
+                                        [0,100]&gt;? ]#{2})</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rgb.html"><code>rgb()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >rgb( &lt;percentage&gt;#{3} , &lt;alpha-value&gt;? ) | rgb(
+                                        &lt;number&gt;#{3} , &lt;alpha-value&gt;? ) | rgb( [
+                                        &lt;number&gt; | &lt;percentage&gt; | none ]{3} [ / [
+                                        &lt;alpha-value&gt; | none ] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rgba.html"><code>rgba()</code></a>
+                                    <span class="badge badge-nonstandard">non-standard</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >rgba( &lt;percentage&gt;#{3} , &lt;alpha-value&gt;? ) |
+                                        rgba( &lt;number&gt;#{3} , &lt;alpha-value&gt;? ) | rgba( [
+                                        &lt;number&gt; | &lt;percentage&gt; | none ]{3} [ / [
+                                        &lt;alpha-value&gt; | none ] ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-transform">
+                    <h2>Transform <span class="docs-count">22</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="matrix.html"><code>matrix()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>matrix( &lt;number&gt;#{6} )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="matrix3d.html"><code>matrix3d()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>matrix3d( &lt;number&gt;#{16} )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="perspective.html"><code>perspective()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>perspective( [ &lt;length [0,∞]&gt; | none ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="ray.html"><code>ray()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >ray( &lt;angle&gt; &amp;&amp; &lt;ray-size&gt;? &amp;&amp;
+                                        contain? &amp;&amp; [at &lt;position&gt;]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rotate.html"><code>rotate()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>rotate( [ &lt;angle&gt; | &lt;zero&gt; ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rotate3d.html"><code>rotate3d()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >rotate3d( &lt;number&gt; , &lt;number&gt; , &lt;number&gt;
+                                        , [ &lt;angle&gt; | &lt;zero&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rotatex.html"><code>rotateX()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>rotateX( [ &lt;angle&gt; | &lt;zero&gt; ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rotatey.html"><code>rotateY()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>rotateY( [ &lt;angle&gt; | &lt;zero&gt; ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rotatez.html"><code>rotateZ()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>rotateZ( [ &lt;angle&gt; | &lt;zero&gt; ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="scale.html"><code>scale()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >scale( [ &lt;number&gt; | &lt;percentage&gt; ]#{1,2}
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="scale3d.html"><code>scale3d()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >scale3d( [ &lt;number&gt; | &lt;percentage&gt; ]#{3}
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="scalex.html"><code>scaleX()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >scaleX( [ &lt;number&gt; | &lt;percentage&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="scaley.html"><code>scaleY()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >scaleY( [ &lt;number&gt; | &lt;percentage&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="scalez.html"><code>scaleZ()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >scaleZ( [ &lt;number&gt; | &lt;percentage&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="skew.html"><code>skew()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >skew( [ &lt;angle&gt; | &lt;zero&gt; ] , [ &lt;angle&gt; |
+                                        &lt;zero&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="skewx.html"><code>skewX()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>skewX( [ &lt;angle&gt; | &lt;zero&gt; ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="skewy.html"><code>skewY()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>skewY( [ &lt;angle&gt; | &lt;zero&gt; ] )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="translate.html"><code>translate()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >translate( &lt;length-percentage&gt; ,
+                                        &lt;length-percentage&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="translate3d.html"><code>translate3d()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >translate3d( &lt;length-percentage&gt; ,
+                                        &lt;length-percentage&gt; , &lt;length&gt; )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="translatex.html"><code>translateX()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>translateX( &lt;length-percentage&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="translatey.html"><code>translateY()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>translateY( &lt;length-percentage&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="translatez.html"><code>translateZ()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>translateZ( &lt;length&gt; )</code></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-gradient-and-image">
+                    <h2>Gradient and image <span class="docs-count">10</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="conic-gradient.html"
+                                        ><code>conic-gradient()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >conic-gradient( [ &lt;conic-gradient-syntax&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="cross-fade.html"><code>cross-fade()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >cross-fade( &lt;cf-mixing-image&gt; ,
+                                        &lt;cf-final-image&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="element.html"><code>element()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>element( &lt;id-selector&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="image.html"><code>image()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >image( &lt;image-tags&gt;? [ &lt;image-src&gt;? ,
+                                        &lt;color&gt;? ]! )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="image-set.html"><code>image-set()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>image-set( &lt;image-set-option&gt;# )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="linear-gradient.html"
+                                        ><code>linear-gradient()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >linear-gradient( [ &lt;linear-gradient-syntax&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="radial-gradient.html"
+                                        ><code>radial-gradient()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >radial-gradient( [ &lt;radial-gradient-syntax&gt; ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="repeating-conic-gradient.html"
+                                        ><code>repeating-conic-gradient()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >repeating-conic-gradient( [ &lt;conic-gradient-syntax&gt; ]
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="repeating-linear-gradient.html"
+                                        ><code>repeating-linear-gradient()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >repeating-linear-gradient( [ &lt;linear-gradient-syntax&gt;
+                                        ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="repeating-radial-gradient.html"
+                                        ><code>repeating-radial-gradient()</code></a
+                                    ></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >repeating-radial-gradient( [ &lt;radial-gradient-syntax&gt;
+                                        ] )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-filter">
+                    <h2>Filter <span class="docs-count">10</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="blur.html"><code>blur()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>blur( &lt;length&gt;? )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="brightness.html"><code>brightness()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >brightness( [ &lt;number&gt; | &lt;percentage&gt; ]?
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="contrast.html"><code>contrast()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >contrast( [ &lt;number&gt; | &lt;percentage&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="drop-shadow.html"><code>drop-shadow()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >drop-shadow( [ &lt;color&gt;? &amp;&amp;
+                                        &lt;length&gt;{2,3} ] )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="grayscale.html"><code>grayscale()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >grayscale( [ &lt;number&gt; | &lt;percentage&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="hue-rotate.html"><code>hue-rotate()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >hue-rotate( [ &lt;angle&gt; | &lt;zero&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="invert.html"><code>invert()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >invert( [ &lt;number&gt; | &lt;percentage&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="opacity.html"><code>opacity()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >opacity( [ &lt;number&gt; | &lt;percentage&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="saturate.html"><code>saturate()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >saturate( [ &lt;number&gt; | &lt;percentage&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="sepia.html"><code>sepia()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >sepia( [ &lt;number&gt; | &lt;percentage&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-easing-and-timing">
+                    <h2>Easing and timing <span class="docs-count">3</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="cubic-bezier.html"><code>cubic-bezier()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >cubic-bezier( [ &lt;number [0,1]&gt;, &lt;number&gt; ]#{2}
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="linear.html"><code>linear()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >linear( [ &lt;number&gt; &amp;&amp; &lt;percentage&gt;{0,2}
+                                        ]# )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="steps.html"><code>steps()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >steps( &lt;integer&gt;, &lt;step-position&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-shapes">
+                    <h2>Shapes <span class="docs-count">7</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="circle.html"><code>circle()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >circle( &lt;radial-size&gt;? [ at &lt;position&gt; ]?
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="ellipse.html"><code>ellipse()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >ellipse( &lt;radial-size&gt;? [ at &lt;position&gt; ]?
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="inset.html"><code>inset()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >inset( &lt;length-percentage&gt;{1,4} [ round
+                                        &lt;'border-radius'&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="path.html"><code>path()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>path( &lt;'fill-rule'&gt;? , &lt;string&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="polygon.html"><code>polygon()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >polygon( &lt;'fill-rule'&gt;? , [ &lt;length-percentage&gt;
+                                        &lt;length-percentage&gt; ]# )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="rect.html"><code>rect()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >rect( [ &lt;length-percentage&gt; | auto ]{4} [ round
+                                        &lt;'border-radius'&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="xywh.html"><code>xywh()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >xywh( &lt;length-percentage&gt;{2} &lt;length-percentage
+                                        [0,∞]&gt;{2} [ round &lt;'border-radius'&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-counters-and-generated-content">
+                    <h2>Counters and generated content <span class="docs-count">7</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="counter.html"><code>counter()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >counter( &lt;counter-name&gt;, &lt;counter-style&gt;?
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="counters.html"><code>counters()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >counters( &lt;counter-name&gt;, &lt;string&gt;,
+                                        &lt;counter-style&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="leader.html"><code>leader()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>leader( &lt;leader-type&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="symbols.html"><code>symbols()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >symbols( &lt;symbols-type&gt;? [ &lt;string&gt; |
+                                        &lt;image&gt; ]+ )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="target-counter.html"><code>target-counter()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >target-counter( [ &lt;string&gt; | &lt;url&gt; ] ,
+                                        &lt;custom-ident&gt; , &lt;counter-style&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="target-counters.html"
+                                        ><code>target-counters()</code></a
+                                    >
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >target-counters( [ &lt;string&gt; | &lt;url&gt; ] ,
+                                        &lt;custom-ident&gt; , &lt;string&gt; ,
+                                        &lt;counter-style&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="target-text.html"><code>target-text()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >target-text( [ &lt;string&gt; | &lt;url&gt; ] , [ content |
+                                        before | after | first-letter ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-grid-and-layout-functions">
+                    <h2>Grid and layout functions <span class="docs-count">2</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="fit-content.html"><code>fit-content()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code>fit-content( &lt;length-percentage [0,∞]&gt; )</code></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="minmax.html"><code>minmax()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >minmax( [ &lt;length-percentage&gt; | min-content |
+                                        max-content | auto ] , [ &lt;length-percentage&gt; |
+                                        &lt;flex&gt; | min-content | max-content | auto ] )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-scroll-timelines">
+                    <h2>Scroll timelines <span class="docs-count">2</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="scroll.html"><code>scroll()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >scroll( [ &lt;scroller&gt; || &lt;axis&gt; ]? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="view.html"><code>view()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >view([&lt;axis&gt; ||
+                                        &lt;'view-timeline-inset'&gt;]?)</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-container-and-anchor-functions">
+                    <h2>Container and anchor functions <span class="docs-count">2</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="anchor.html"><code>anchor()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >anchor( &lt;anchor-name&gt;? &amp;&amp;
+                                        &lt;anchor-side&gt;, &lt;length-percentage&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="anchor-size.html"><code>anchor-size()</code></a>
+                                    <span class="badge badge-experimental">experimental</span></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >anchor-size( [ &lt;anchor-name&gt; || &lt;anchor-size&gt;
+                                        ]? , &lt;length-percentage&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-attribute-and-url-functions">
+                    <h2>Attribute and URL functions <span class="docs-count">1</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="attr.html"><code>attr()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >attr( &lt;attr-name&gt; &lt;attr-type&gt;? ,
+                                        &lt;declaration-value&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-environment-and-custom-properties">
+                    <h2>Environment and custom properties <span class="docs-count">2</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="env.html"><code>env()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >env( &lt;custom-ident&gt; , &lt;declaration-value&gt;?
+                                        )</code
+                                    ></td
+                                >
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="var.html"><code>var()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >var( &lt;custom-property-name&gt; ,
+                                        &lt;declaration-value&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="group-other">
+                    <h2>Other <span class="docs-count">2</span></h2>
+                    <table class="doc-table docs-function-table">
+                        <thead>
+                            <tr><th scope="col">Function</th><th scope="col">Syntax</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="layer.html"><code>layer()</code></a></td
+                                >
+                                <td class="doc-syntax"><code>layer( &lt;layer-name&gt; )</code></td>
+                            </tr>
+                            <tr>
+                                <td class="doc-name"
+                                    ><a href="paint.html"><code>paint()</code></a></td
+                                >
+                                <td class="doc-syntax"
+                                    ><code
+                                        >paint( &lt;ident&gt;, &lt;declaration-value&gt;? )</code
+                                    ></td
+                                >
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

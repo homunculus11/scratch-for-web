@@ -149,11 +149,19 @@ button {
     overflow: clip;
 }
 
-.view-switcher {
+.workspace-toolbar {
     display: flex;
+    align-items: center;
     gap: 4px;
     padding: 8px;
     border-bottom: 1px solid var(--line);
+}
+.view-switcher {
+    display: flex;
+    gap: 4px;
+}
+.workspace-toolbar #project-preview {
+    margin-left: auto;
 }
 .view-tab {
     min-height: 40px;

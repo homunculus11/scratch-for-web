@@ -18,18 +18,26 @@ const collect = (relative: string): string[] =>
 
 const pages = ["index.html", ...collect("")];
 
-// The reference mirror at the project root is never served or watched.
+// The reference mirror at the project root is never served or watched. Each
+// pattern is resolved to an absolute path so it cannot also match the app's
+// own pages/documentation/ tree (which contains a css/ directory too).
+const mirrorPath = (pattern: string): string =>
+    fileURLToPath(new URL("../documentation/" + pattern, import.meta.url)).replace(
+        /\\/g,
+        "/",
+    );
+
 const referenceMirror = [
-    "**/documentation/html/**",
-    "**/documentation/css/**",
-    "**/documentation/javascript/**",
-    "**/documentation/shared/**",
-    "**/documentation/sources/**",
-    "**/documentation/tools/**",
-    "**/documentation/README.md",
-    "**/documentation/index.html",
-    "**/documentation/mdn-page-index.json",
-];
+    "html/**",
+    "css/**",
+    "javascript/**",
+    "shared/**",
+    "sources/**",
+    "tools/**",
+    "README.md",
+    "index.html",
+    "mdn-page-index.json",
+].map(mirrorPath);
 
 export default defineConfig({
     base: "./",

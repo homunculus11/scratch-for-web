@@ -33,6 +33,13 @@
 .project-pages::-webkit-scrollbar {
     display: none;
 }
+.project-page-entry {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    margin-top: 4px;
+}
 .project-scroll-button {
     display: grid;
     flex: 0 0 28px;
@@ -65,7 +72,6 @@
     flex: 0 0 auto;
     max-width: 180px;
     min-width: 88px;
-    margin-top: 4px;
     padding: 7px 12px 8px;
     overflow: hidden;
     border: 1px solid transparent;
@@ -82,10 +88,67 @@
         color 120ms ease,
         border-color 120ms ease;
 }
+.project-page-pin {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 0;
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-left: 0;
+    border-bottom: 0;
+    border-radius: 0 8px 0 0;
+    background: #e8ebf0;
+    color: #697384;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        width 120ms ease,
+        background-color 120ms ease,
+        color 120ms ease,
+        opacity 120ms ease;
+}
+.project-page-pin svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+.project-page-entry:hover .project-page-pin,
+.project-page-entry:focus-within .project-page-pin {
+    width: 25px;
+    opacity: 1;
+    pointer-events: auto;
+}
+.project-page-entry:hover .project-page-tab,
+.project-page-entry:focus-within .project-page-tab {
+    border-top-right-radius: 0;
+}
+.project-page-entry[data-pinned="true"] .project-page-pin {
+    color: #3557a0;
+}
+.project-page-entry[data-active="true"] .project-page-pin {
+    background: white;
+}
+.project-page-pin:hover {
+    background: #eef0f4;
+    color: #303640;
+}
+.project-page-pin:focus-visible {
+    z-index: 2;
+    outline-offset: -2px;
+}
 .project-page-tab:hover {
     border-color: #dce1e8;
     background: #eef0f4;
     color: #303640;
+}
+.project-page-tab:focus {
+    outline: none;
 }
 .project-page-tab[aria-selected="true"] {
     background: white;
@@ -376,7 +439,14 @@
     .project-page-tab {
         min-width: 76px;
         max-width: 130px;
-        padding-inline: 9px;
+        padding: 7px 9px 8px;
+    }
+    .project-page-pin {
+        height: 32px;
+    }
+    .project-page-entry:hover .project-page-pin,
+    .project-page-entry:focus-within .project-page-pin {
+        width: 23px;
     }
     .project-pagebar > .text-button {
         margin: 0;

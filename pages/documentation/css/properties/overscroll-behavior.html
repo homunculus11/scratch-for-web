@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="The overscroll-behavior CSS property controls what happens when scrolling reaches the edge of a scroll container."
+        />
+        <title>overscroll-behavior — CSS reference</title>
+        <link rel="stylesheet" href="../../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../../index.html">Main Page</a>
+                    <a href="../../../../pages/learn.html">Learn</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
+                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
+                    </ul>
+                </nav>
+                <form class="docs-search" action="../../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search HTML and CSS"
+                        autocomplete="off"
+                    />
+                </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../../elements/index.html">element index</a>, the
+                        <a href="../../css/properties/index.html">property index</a>, or the
+                        <a href="../../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
+                <nav class="docs-toc" aria-label="CSS sections">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul>
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li
+                            ><a href="../../css/properties/index.html" aria-current="true"
+                                >Properties
+                                <span class="visually-hidden">(current section)</span></a
+                            ></li
+                        >
+                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li><a href="../../css/functions/index.html">Functions</a></li>
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> /
+                    <a href="../../css/properties/index.html">Properties</a> / overscroll-behavior
+                </nav>
+                <h1 class="docs-title"><code>overscroll-behavior</code></h1>
+                <p class="docs-meta"
+                    ><span class="badge badge-standard">standard</span>
+                    <span class="docs-meta-sep">·</span> CSS Overscroll Behavior</p
+                >
+                <p class="docs-lead">
+                    The <strong><code>overscroll-behavior</code></strong> CSS property controls what
+                    happens when scrolling reaches the edge of a scroll container.
+                </p>
+
+                <h2>Syntax</h2>
+                <pre
+                    class="doc-code"
+                ><code>overscroll-behavior: [ contain | none | auto ]{1,2};</code></pre>
+                <p class="doc-note">
+                    This is the value syntax, not a complete declaration. A page-level example
+                    follows.
+                </p>
+
+                <h2>Property information</h2>
+                <table class="doc-table docs-spec-table">
+                    <tbody>
+                        <tr
+                            ><th scope="row">Initial value</th><td><code>auto</code></td></tr
+                        >
+                        <tr><th scope="row">Inherited</th><td>No</td></tr>
+                        <tr
+                            ><th scope="row">Applies to</th
+                            ><td>Non-replaced block-level and inline-block elements</td></tr
+                        >
+                        <tr><th scope="row">Animation type</th><td>Discrete</td></tr>
+                        <tr
+                            ><th scope="row">Computed value</th
+                            ><td>overscroll-behavior-x; overscroll-behavior-y</td></tr
+                        >
+                        <tr><th scope="row">Percentages</th><td>Not allowed</td></tr>
+                        <tr><th scope="row">Media</th><td>Visual</td></tr>
+                        <tr><th scope="row">Order</th><td>Unique order</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>Example</h2>
+                <p class="docs-code-label">Illustrative rule</p
+                ><pre class="doc-code"><code>p {
+    overscroll-behavior: auto;
+}</code></pre>
+                <p class="doc-note">
+                    The declaration is adapted from the example in the local MDN page; the selector
+                    is illustrative.
+                </p>
+
+                <h2>More in Scroll behavior</h2>
+                <ul class="docs-related">
+                    <li
+                        ><a href="line-clamp.html"><code>line-clamp</code></a></li
+                    >
+                    <li
+                        ><a href="max-lines.html"><code>max-lines</code></a></li
+                    >
+                    <li
+                        ><a href="overscroll-behavior-block.html"
+                            ><code>overscroll-behavior-block</code></a
+                        ></li
+                    >
+                    <li
+                        ><a href="overscroll-behavior-inline.html"
+                            ><code>overscroll-behavior-inline</code></a
+                        ></li
+                    >
+                    <li
+                        ><a href="overscroll-behavior-x.html"
+                            ><code>overscroll-behavior-x</code></a
+                        ></li
+                    >
+                    <li
+                        ><a href="overscroll-behavior-y.html"
+                            ><code>overscroll-behavior-y</code></a
+                        ></li
+                    >
+                    <li
+                        ><a href="scroll-axis-lock.html"><code>scroll-axis-lock</code></a></li
+                    >
+                    <li
+                        ><a href="scroll-behavior.html"><code>scroll-behavior</code></a></li
+                    >
+                    <li
+                        ><a href="scroll-initial-target.html"
+                            ><code>scroll-initial-target</code></a
+                        ></li
+                    >
+                    <li
+                        ><a href="scroll-margin.html"><code>scroll-margin</code></a></li
+                    >
+                    <li
+                        ><a href="scroll-margin-bottom.html"
+                            ><code>scroll-margin-bottom</code></a
+                        ></li
+                    >
+                    <li
+                        ><a href="scroll-margin-left.html"><code>scroll-margin-left</code></a></li
+                    >
+                </ul>
+
+                <h2>Specification</h2>
+                <ul class="docs-spec-links">
+                    <li
+                        ><a
+                            href="https://drafts.csswg.org/css-overscroll/#overscroll-behavior-properties"
+                            >drafts.csswg.org/css-overscroll/#overscroll-behavior-properties</a
+                        ></li
+                    >
+                </ul>
+
+                <h2>Browser support</h2>
+                <table class="doc-table docs-compat-table">
+                    <caption>First supporting version, from browser-compat-data</caption>
+                    <thead>
+                        <tr><th scope="col">Browser</th><th scope="col">Version</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Chrome</th><td>144</td></tr>
+                        <tr><th scope="row">Edge</th><td>18</td></tr>
+                        <tr><th scope="row">Firefox</th><td>150</td></tr>
+                        <tr><th scope="row">Safari</th><td>16 (partial)</td></tr>
+                    </tbody>
+                </table>
+                <p class="docs-source-note">
+                    Property metadata comes from the pinned <code>mdn-data</code> snapshot;
+                    compatibility comes from <code>browser-compat-data</code>. The summary is
+                    adapted from MDN Web Docs by Mozilla Contributors (CC BY-SA 4.0). Examples
+                    written for this page are marked; others are adapted from the local MDN source.
+                    See <a href="../../css/specifications.html">CSS specifications and support</a>.
+                </p>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

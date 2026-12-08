@@ -58,6 +58,13 @@ export const codeWorkspace = (() => {
     let storageBlocked = false;
     let renameId: string | null = null;
     let deleted: { file: WorkspaceFile; index: number } | null = null;
+    let pageDeletionUndoPending = false;
+    // Keep page removals in a transient stack shared with Project history.
+    const pageDeletions: Array<{
+        files: Array<{ file: WorkspaceFile; index: number }>;
+        activeId: string | null;
+    }> = [];
+    let pageDeletionIndex = 0;
     let leaveOnTab = false;
     let saveTimer: ReturnType<typeof setTimeout> | undefined;
     const histories = new Map<string | null, FileHistory>();
@@ -65,6 +72,17 @@ export const codeWorkspace = (() => {
     const active = () =>
         state.files.find((file) => file.id === state.activeId);
     const id = () => crypto.randomUUID();
+    let pageOrderClock = Date.now();
+    const isPage = (file: WorkspaceFile) => /\.html?$/i.test(file.name);
+    function nextPageOrder() {
+        pageOrderClock = Math.max(Date.now(), pageOrderClock + 1);
+        return pageOrderClock;
+    }
+    function trackPageAccess(file: WorkspaceFile) {
+        if (!isPage(file)) return;
+        file.pinned ??= false;
+        file.lastAccessed = nextPageOrder();
+    }
     let savingStarted: number | null = null;
     let statusTimer: ReturnType<typeof setTimeout> | undefined;
     const rotationMs = 700;
@@ -129,6 +147,19 @@ export const codeWorkspace = (() => {
             )
                 throw new Error("Invalid workspace");
             state.files = saved.files;
+            state.files.forEach((file, index) => {
+                if (!isPage(file)) return;
+                file.pinned = file.pinned === true;
+                if (!Number.isFinite(file.lastAccessed))
+                    file.lastAccessed = index;
+                if (file.pinned && !Number.isFinite(file.pinnedAt))
+                    file.pinnedAt = file.lastAccessed;
+                pageOrderClock = Math.max(
+                    pageOrderClock,
+                    (file.lastAccessed ?? 0) + 1,
+                    file.pinnedAt ?? 0,
+                );
+            });
             if (
                 saved.folders !== undefined &&
                 (!Array.isArray(saved.folders) ||
@@ -145,6 +176,7 @@ export const codeWorkspace = (() => {
             )
                 ? saved.activeId
                 : (saved.files[0]?.id ?? null);
+            if (active()) trackPageAccess(active()!);
             const prefs = saved.settings ?? {};
             state.settings = {
                 fontSize: [14, 16, 18, 20].includes(prefs.fontSize)
@@ -617,6 +649,7 @@ export const codeWorkspace = (() => {
                 button.addEventListener("click", () => {
                     rememberPosition();
                     state.activeId = item.id;
+                    trackPageAccess(item);
                     selectedFolder = parent;
                     render();
                     save();
@@ -804,6 +837,7 @@ export const codeWorkspace = (() => {
         file.content = input.value;
         const history = histories.get(file.id)!;
         if (history.entries[history.index].content !== input.value) {
+            pageDeletions.splice(pageDeletionIndex);
             history.entries.splice(history.index + 1);
             history.entries.push({
                 content: input.value,
@@ -914,6 +948,21 @@ export const codeWorkspace = (() => {
         $("filename-input").select();
     }
 
+    $("filename-input").addEventListener("keydown", (event) => {
+        const input = $("filename-input");
+        if (
+            event.key !== "Tab" ||
+            event.shiftKey ||
+            !htmlPageOnly ||
+            input.value.trim() ||
+            input.placeholder !== "index.html"
+        )
+            return;
+        event.preventDefault();
+        input.value = input.placeholder;
+        input.select();
+    });
+
     $("new-file").addEventListener("click", () => openFilename());
     $("create-first-file").addEventListener("click", () => openFilename());
 
@@ -974,6 +1023,7 @@ export const codeWorkspace = (() => {
             const old = file.name;
             relocateLinks((path: string) => (path === old ? name : path));
             file.name = name;
+            trackPageAccess(file);
         } else {
             const file = { id: id(), name, content: "" };
             if (/\.html?$/i.test(name) && !initializePage(file)) {
@@ -981,6 +1031,7 @@ export const codeWorkspace = (() => {
                     "The styles path conflicts with an existing file or folder.";
                 return;
             }
+            trackPageAccess(file);
             state.files.push(file);
             state.activeId = file.id;
         }
@@ -1009,6 +1060,18 @@ export const codeWorkspace = (() => {
         const index = state.files.findIndex(
             (file) => file.id === state.activeId,
         );
+        const file = state.files[index];
+        if (!file) return;
+        if (isPage(file)) {
+            if (!api.deletePages([file.id])) return;
+            pageDeletionUndoPending = true;
+            deleted = null;
+            $("delete-dialog").close();
+            $("undo-delete").hidden = false;
+            (active() ? input : $("create-first-file")).focus();
+            return;
+        }
+        pageDeletionUndoPending = false;
         deleted = { file: state.files[index], index };
         state.files.splice(index, 1);
         state.activeId =
@@ -1020,6 +1083,13 @@ export const codeWorkspace = (() => {
         (active() ? input : $("create-first-file")).focus();
     });
     $("undo-delete").addEventListener("click", () => {
+        if (pageDeletionUndoPending) {
+            api.history(false);
+            pageDeletionUndoPending = false;
+            $("undo-delete").hidden = true;
+            input.focus();
+            return;
+        }
         if (!deleted) return;
         if (occupied(deleted.file.name)) {
             status(
@@ -1030,6 +1100,7 @@ export const codeWorkspace = (() => {
         rememberPosition();
         ensureFolders(parentOf(deleted.file.name));
         state.files.splice(deleted.index, 0, deleted.file);
+        trackPageAccess(deleted.file);
         state.activeId = deleted.file.id;
         deleted = null;
         $("undo-delete").hidden = true;
@@ -1056,6 +1127,8 @@ export const codeWorkspace = (() => {
         state.activeId = null;
         selectedFolder = "";
         deleted = null;
+        pageDeletions.length = 0;
+        pageDeletionIndex = 0;
         expanded.clear();
         histories.clear();
         positions.clear();
@@ -1184,6 +1257,7 @@ export const codeWorkspace = (() => {
                     name,
                     content: content.replace(/\r\n?/g, "\n"),
                 };
+                trackPageAccess(file);
                 state.files.push(file);
                 state.activeId = file.id;
                 imported++;
@@ -1343,6 +1417,30 @@ export const codeWorkspace = (() => {
             basename(name).replace(/\.html?$/i, "") + "-style.css",
         );
     }
+    // Resolve a page's local stylesheet links against its workspace path.
+    function referencesStyle(page: WorkspaceFile, styleName: string) {
+        const doc = new DOMParser().parseFromString(
+            page.content,
+            "text/html",
+        );
+        return [...doc.querySelectorAll<HTMLLinkElement>(
+            'link[rel~="stylesheet"][href]',
+        )].some((link) => {
+            try {
+                const resolved = new URL(
+                    link.getAttribute("href") || "",
+                    `https://workspace.invalid/${page.name}`,
+                );
+                return (
+                    resolved.origin === "https://workspace.invalid" &&
+                    decodeURIComponent(resolved.pathname.slice(1)) ===
+                        styleName
+                );
+            } catch {
+                return false;
+            }
+        });
+    }
     // Create a linked page stylesheet without overwriting existing
     // workspace entries.
     function initializePage(file: WorkspaceFile) {
@@ -1386,17 +1484,31 @@ export const codeWorkspace = (() => {
         historyState(fileId: string | null) {
             const history = histories.get(fileId);
             return {
-                undo: !!history && history.index > 0,
-                redo: !!history && history.index < history.entries.length - 1,
+                undo:
+                    pageDeletionIndex > 0 || (!!history && history.index > 0),
+                redo:
+                    pageDeletionIndex < pageDeletions.length ||
+                    (!!history && history.index < history.entries.length - 1),
             };
         },
         select(fileId: string) {
             if (!state.files.some((file) => file.id === fileId)) return;
             rememberPosition();
             state.activeId = fileId;
+            trackPageAccess(active()!);
             selectedFolder = parentOf(active()!.name);
             render();
             save();
+        },
+        togglePagePin(fileId: string) {
+            const file = state.files.find((item) => item.id === fileId);
+            if (storageBlocked || !file || !isPage(file)) return false;
+            file.pinned = !file.pinned;
+            if (file.pinned) file.pinnedAt = nextPageOrder();
+            else delete file.pinnedAt;
+            render();
+            save();
+            return true;
         },
         update(fileId: string, content: string, expected: string) {
             const file = state.files.find((item) => item.id === fileId);
@@ -1409,14 +1521,125 @@ export const codeWorkspace = (() => {
             return true;
         },
         history(redo = false) {
-            if (!storageBlocked) undo(redo);
+            if (storageBlocked) return;
+            // Restore page removals before falling back to file-content
+            // history so the Delete shortcut can reverse tab actions.
+            if (!redo && pageDeletionIndex > 0) {
+                const action = pageDeletions[--pageDeletionIndex];
+                if (
+                    action.files.every(
+                        ({ file }) => !occupied(file.name),
+                    )
+                ) {
+                    for (const item of action.files) {
+                        ensureFolders(parentOf(item.file.name));
+                        state.files.splice(
+                            Math.min(item.index, state.files.length),
+                            0,
+                            item.file,
+                        );
+                        trackPageAccess(item.file);
+                    }
+                    state.activeId = action.activeId;
+                    deleted = null;
+                    render();
+                    save();
+                } else {
+                    pageDeletionIndex++;
+                    status(
+                        "Rename conflicting files before restoring pages.",
+                    );
+                    return;
+                }
+                return;
+            }
+            if (redo && pageDeletionIndex < pageDeletions.length) {
+                const action = pageDeletions[pageDeletionIndex++];
+                const indexes = action.files
+                    .map(({ file }) =>
+                        state.files.findIndex((item) => item.id === file.id),
+                    )
+                    .filter((index) => index >= 0);
+                if (indexes.length) {
+                    const firstIndex = Math.min(...indexes);
+                    const ids = new Set(
+                        action.files.map(({ file }) => file.id),
+                    );
+                    state.files = state.files.filter(
+                        (file) => !ids.has(file.id),
+                    );
+                    state.activeId =
+                        state.files[
+                            Math.min(firstIndex, state.files.length - 1)
+                        ]?.id ?? null;
+                    render();
+                    save();
+                }
+                return;
+            }
+            undo(redo);
+        },
+        deletePages(fileIds: string[]) {
+            if (storageBlocked) return false;
+            const ids = new Set(fileIds);
+            const pages = state.files
+                .map((file, index) => ({ file, index }))
+                .filter(
+                    ({ file }) =>
+                        ids.has(file.id) && /\.html?$/i.test(file.name),
+                );
+            if (!pages.length) return false;
+            const deletedPageIds = new Set(
+                pages.map(({ file }) => file.id),
+            );
+            const styleNames = new Set(
+                pages.map(({ file }) => pageStyleName(file.name)),
+            );
+            const styles = state.files
+                .map((file, index) => ({ file, index }))
+                .filter(
+                    ({ file }) =>
+                        styleNames.has(file.name) &&
+                        !state.files.some(
+                            (page) =>
+                                isPage(page) &&
+                                !deletedPageIds.has(page.id) &&
+                                referencesStyle(page, file.name),
+                        ),
+                );
+            const files = [...pages, ...styles].sort(
+                (first, second) => first.index - second.index,
+            );
+            rememberPosition();
+            pageDeletions.splice(pageDeletionIndex);
+            pageDeletions.push({
+                files: files.map(({ file, index }) => ({
+                    file: { ...file },
+                    index,
+                })),
+                activeId: state.activeId,
+            });
+            pageDeletionIndex++;
+            const fileIdsToDelete = new Set(files.map(({ file }) => file.id));
+            const firstIndex = files[0].index;
+            state.files = state.files.filter(
+                (file) => !fileIdsToDelete.has(file.id),
+            );
+            state.activeId =
+                state.files[
+                    Math.min(firstIndex, state.files.length - 1)
+                ]?.id ?? null;
+            deleted = null;
+            render();
+            save();
+            return true;
         },
         pageStyleName,
         newPage() {
             selectedFolder = "";
             openFilename();
             htmlPageOnly = true;
-            $("filename-input").value = "page.html";
+            $("filename-input").placeholder = "index.html";
             $("filename-title").textContent = "New HTML page";
         },
         updatePage(
@@ -1476,25 +1699,6 @@ export const codeWorkspace = (() => {
                 name: cssName,
                 content: cssContent,
             };
-            render();
-            save();
-            return true;
-        },
-        createIndex() {
-            const existing = state.files.find(
-                (file) => file.name.toLowerCase() === "index.html",
-            );
-            if (existing) {
-                this.select(existing.id);
-                return true;
-            }
-            if (storageBlocked || occupied("index.html")) return false;
-            rememberPosition();
-            const file = { id: id(), name: "index.html", content: "" };
-            if (!initializePage(file)) return false;
-            state.files.push(file);
-            state.activeId = file.id;
-            selectedFolder = "";
             render();
             save();
             return true;

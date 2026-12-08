@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="What happens when content exceeds its box, and how scroll containers behave."
+        />
+        <title>Overflow and scrolling — CSS reference</title>
+        <link rel="stylesheet" href="../../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../../index.html">Main Page</a>
+                    <a href="../../../../pages/learn.html">Learn</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
+                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
+                    </ul>
+                </nav>
+                <form class="docs-search" action="../../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search HTML and CSS"
+                        autocomplete="off"
+                    />
+                </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../../elements/index.html">element index</a>, the
+                        <a href="../../css/properties/index.html">property index</a>, or the
+                        <a href="../../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
+                <nav class="docs-toc" aria-label="CSS sections">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul>
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li><a href="../../css/properties/index.html">Properties</a></li>
+                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li><a href="../../css/functions/index.html">Functions</a></li>
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li
+                            ><a href="../../css/concepts/index.html" aria-current="true"
+                                >Core concepts
+                                <span class="visually-hidden">(current section)</span></a
+                            ></li
+                        >
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> /
+                    <a href="../../css/concepts/index.html">Core concepts</a> / Overflow and
+                    scrolling
+                </nav>
+                <h1 class="docs-title">Overflow and scrolling</h1>
+                <p class="docs-lead"
+                    >What happens when content exceeds its box, and how scroll containers behave.</p
+                >
+                <h2>overflow values</h2>
+                <p>
+                    <code>overflow</code> controls what happens to content that does not fit.
+                    <code>visible</code> lets it paint outside the box; <code>hidden</code> clips it
+                    and still allows programmatic scrolling; <code>clip</code> clips it without
+                    creating a scroll container; <code>scroll</code> always shows a scrollbar;
+                    <code>auto</code> shows one only when needed.
+                </p>
+                <pre class="doc-code"><code>.table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+}</code></pre>
+                <p>
+                    <code>overflow-x</code> and <code>overflow-y</code> can differ, but a value
+                    other than <code>visible</code> or <code>clip</code> on one axis makes the other
+                    compute to <code>auto</code>. That is why setting only
+                    <code>overflow-x: auto</code> can introduce a vertical scrollbar.
+                </p>
+
+                <h2>Scroll containers</h2>
+                <p>
+                    A box with <code>overflow: auto</code>, <code>scroll</code>, or
+                    <code>hidden</code> becomes a scroll container. It establishes a block
+                    formatting context and becomes the reference for <code>scroll-padding</code>,
+                    scroll snap, and position <code>sticky</code> descendants. Its content can be
+                    scrolled with the keyboard only if it is focusable; add
+                    <code>tabindex="0"</code> to a scrollable region that contains no focusable
+                    children.
+                </p>
+
+                <h2>Scroll chaining and overscroll</h2>
+                <p>
+                    When a scroll container reaches its end, the scroll can chain to its ancestor.
+                    <code>overscroll-behavior: contain</code> stops that chain, which is useful for
+                    dialogs and side panels. <code>scrollbar-gutter: stable</code> reserves space
+                    for the scrollbar so content does not shift when it appears.
+                </p>
+                <pre class="doc-code"><code>.panel {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}</code></pre>
+                <nav class="docs-pager" aria-label="Concept pagination">
+                    <a href="positioning.html"
+                        ><span>Previous</span>Positioning, containing blocks, and stacking</a
+                    >
+                    <a href="sizing.html"
+                        ><span>Next</span>Intrinsic sizing and replaced elements</a
+                    >
+                </nav>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

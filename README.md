@@ -66,9 +66,9 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
 
 ## Visual website editor
 
-- Project and Code share the same browser workspace. Select an HTML
-  file, create a missing **index.html**, or use **+ New page**. Creating
-  HTML through either tab adds a sibling `styles/` folder and
+- Project and Code share the same browser workspace. Create HTML through
+  **+ New page** or Code; both tabs reflect file changes immediately.
+  Creating HTML through either tab adds a sibling `styles/` folder and
   `<page>-style.css`, linked from the HTML. Imports retain their
   original source; the first visual edit creates a page stylesheet if
   needed.
@@ -105,6 +105,23 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   visual actions, including while the canvas has focus. Text fields keep
   native editing shortcuts; dialogs and clean preview do not trigger
   visual history.
+- Focus a page tab and press **Delete** to remove that HTML page. The
+  next page becomes active; Ctrl/Cmd+Z restores the deleted page and
+  Ctrl+Y or Ctrl/Cmd+Shift+Z deletes it again. Backspace does not delete
+  pages. The tab focus ring is suppressed to keep the tab strip neutral.
+  Its generated stylesheet is removed with it unless another page uses
+  that stylesheet. Deleting an HTML file in Code uses the same action.
+  While hovering a page tab, hold Delete and press A to delete all HTML
+  pages as one undoable action.
+  Page-scroll arrows disappear when the strip reaches their direction's
+  end. **Preview website** sits at the far right of the Project/Code
+  toolbar and is hidden while Code is active.
+- Hover over a page tab to reveal its pin icon beside the label; the tab
+  widens only while the pin control is visible. Keyboard focus reveals it
+  as well. Pinning keeps that page at the front of the tab strip. Pinned
+  pages retain pin order; unpinned pages sort by
+  most recent access or creation. Pin state and recency persist in the
+  browser workspace.
 - Delete or Backspace removes the selected Project element and all its
   children. Clicking an element or focusing it in the canvas selects it.
   Undo restores the deleted subtree. Text fields retain normal editing;
@@ -372,6 +389,100 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-08 — Complete the suggested page filename with Tab
+
+- In the new HTML page dialog, Tab fills an empty filename field with its
+  `index.html` placeholder and selects the text. Other fields and filled
+  filenames keep normal Tab navigation.
+- Checks: `pnpm typecheck` and `pnpm build` passed.
+
+### 2026-12-08 — Keep page deletion synchronized across Project and Code
+
+- Project and Code now share one page-deletion path. Deleting an HTML
+  page also removes its generated stylesheet when it is not referenced by
+  another page; the grouped action is undoable and redoable from either
+  view. Deleting an HTML file in Code uses this same path.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+  Live browser interaction was not verified because the available
+  Playwright runtime has no installed Chromium executable.
+
+### 2026-12-08 — Use a filename placeholder for new pages
+
+- New HTML page dialogs now leave the filename field empty and show
+  `index.html` as a placeholder, so the user can enter the desired page
+  name directly.
+- Checks: `pnpm typecheck` and `pnpm build` passed.
+
+### 2026-12-08 — Remove the Create index.html option
+
+- Removed the Project view's dedicated **Create index.html** button and
+  its now-unused workspace action. The empty state directs users to
+  **+ New page** or Code import.
+- Checks: `pnpm typecheck` and `pnpm build` passed; a source search
+  found no remaining UI or workspace action references.
+
+### 2026-12-08 — Documentation: search index split, compact lookup, lean sources page
+
+- Moved the search index out of `search.html` into `search-index.json`,
+  referenced by a preload link that Vite emits as a hashed asset (the
+  built page points at `../../assets/search-index-*.json`). The page fell
+  from 168 KB to 20 KB, the index is fetched once and cached, and the
+  page shows a loading status plus a failure message. No Vite config
+  change was needed.
+- Made the overview A–Z lookup six columns on desktop, four at 900px and
+  below, and three on phones, and removed the decorative copyright year
+  from the page-skeleton example. Technical digits (element names,
+  attribute values, measurements, standards versions) were left alone.
+- On screens 900px wide and narrower the sidebar now starts with its
+  Elements and Topics groups collapsed, so the article begins at 472px
+  instead of 692px; widening the viewport restores the element list. The
+  groups are native `<details>` and still work without the script.
+- Replaced the Specifications page's local-mirror paths and “How these
+  pages are built” section with reader-facing status, compatibility, and
+  licensing sections. The maintenance detail moved to `.agents/AGENTS.md`.
+- Checks: Prettier, `tsc -p config/tsconfig.json`, and the Vite build
+  passed; the link checker found 0 broken of 15707 local links. The
+  scratch validator resolved all 725 search entries and anchors and found
+  no code block starting with source indentation (246 blocks). In the dev
+  preview, search returned 6 results for “srcset” from the fetched index,
+  the mobile sidebar measured 416px tall, and the built page referenced
+  the emitted JSON asset. Keyboard focus, screen-reader output, and the
+  1280px rendered layout were not verified.
+
+### 2026-12-08 — Documentation: task examples, element lookup, review follow-up
+
+- Expanded `pages/documentation/examples.html` from five patterns to 13,
+  grouped by task: page structure (complete page, navigation, breadcrumb,
+  article byline), links (table of contents, email and telephone), images
+  and media (responsive image, captioned video), tables, forms and
+  validation (labelled contact form, field with hint and range), and
+  interactive elements (disclosure list, confirmation dialog). The
+  in-page contents lists the groups, and every snippet keeps its
+  explanation, attribute notes, and element links.
+- Added an alphabetical element lookup to the overview: all 116 elements
+  in three to four compact columns, next to a two-pattern examples
+  excerpt and a short Topics list that links the full index. The
+  categorised element index and the attribute index are linked from the
+  lookup note.
+- Element pages now name the topic that explains them, so the Topics
+  pages are reachable from the entries they support rather than only from
+  the secondary list.
+- Labelled illustrative paths on the examples page and in the link
+  examples, and kept the existing note that a form's `action` does not
+  create server-side handling.
+- Checks: generator emitted 116 element pages, 20 topics, 40 global
+  attributes, 22 input types, 15 categories, and 13 examples; Prettier,
+  `tsc -p config/tsconfig.json`, and the Vite production build passed.
+  The link checker found 0 broken of 15706 local links; a new scratch
+  check resolved all 725 search-index targets and anchors and confirmed
+  that none of the 246 code blocks starts with source indentation. At
+  390px the element lookup renders in three columns and at 320px there is
+  no horizontal overflow while code blocks scroll inside their own box.
+  The Topics disclosure toggles and caps its list at 220px when open.
+  Keyboard focus rings could not be exercised because the preview tab
+  does not hold OS keyboard focus; the stylesheet rules were checked but
+  not seen rendered.
 
 ### 2026-12-08 — Documentation: reference-first structure and examples
 

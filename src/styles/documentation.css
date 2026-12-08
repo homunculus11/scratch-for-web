@@ -604,19 +604,46 @@ body.docs-page {
     line-height: 1.5;
 }
 
-/* Topics: grouped lists, deliberately plain and secondary. */
-.docs-topic-groups {
-    max-width: 100ch;
-    margin-top: 8px;
-    columns: 2;
-    column-gap: 32px;
+/* Overview: alphabetical element lookup, compact columns. */
+.docs-main .docs-element-lookup {
+    margin: 10px 0 0;
+    padding: 0;
+    columns: 6;
+    column-gap: 24px;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.84rem;
 }
 
-.docs-topic-groups h3 {
-    margin: 18px 0 4px;
-    break-after: avoid;
+.docs-element-lookup li {
+    margin: 0 0 3px;
+    break-inside: avoid;
 }
 
+.docs-element-lookup a {
+    color: #1f47a3;
+    text-decoration: none;
+}
+
+.docs-element-lookup a:hover {
+    text-decoration: underline;
+}
+
+/* Examples: group labels inside the in-page contents box. */
+.docs-example-toc-group {
+    margin: 12px 0 0;
+    color: #4b5261;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.docs-inline-toc .docs-example-toc-group + ol {
+    margin-top: 4px;
+}
+
+/* Topics: plain, secondary lists. */
 .docs-main .docs-topic-links {
     margin: 0;
     padding: 0;
@@ -806,7 +833,172 @@ body.docs-page {
     color: #4b5261;
 }
 
+/* Shared language menu: the same links on every Documentation page. */
+.docs-langs {
+    margin: 0;
+}
+
+.docs-langs ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-langs a {
+    display: block;
+    padding: 5px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 0 4px 4px 0;
+    color: #3a4150;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.docs-langs a:hover {
+    border-left-color: var(--line);
+    color: #252a34;
+    background: #f2f4f7;
+}
+
+.docs-langs a.docs-lang-current {
+    border-left-color: var(--accent);
+    color: #252a34;
+    font-weight: 600;
+    background: #f2f4f7;
+}
+
+/* CSS reference: counts, status badges, specification and support tables. */
+.docs-count {
+    margin-left: 6px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.docs-meta-sep {
+    color: var(--muted);
+}
+
+.badge-standard {
+    color: #3a4150;
+    background: #f2f4f7;
+}
+
+.badge-experimental {
+    border-color: #e2d2f2;
+    color: #5b2a86;
+    background: #faf5ff;
+}
+
+.badge-nonstandard {
+    border-color: #e5d8c2;
+    color: #6b4e16;
+    background: #fdfaf3;
+}
+
+.docs-code-label {
+    margin: 12px 0 4px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.docs-spec-table {
+    margin: 10px 0 4px;
+}
+
+.docs-spec-table th {
+    width: 11rem;
+    padding: 8px 18px 8px 0;
+    border-bottom: 1px solid #eef0f3;
+    color: #3a4150;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: none;
+    vertical-align: top;
+}
+
+.docs-spec-table td {
+    padding: 8px 0;
+    font-size: 0.9375rem;
+    vertical-align: top;
+}
+
+.docs-compat-table caption {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: left;
+}
+
+.docs-spec-links {
+    max-width: 100ch;
+    margin: 10px 0;
+    padding-left: 1.1rem;
+}
+
+.docs-spec-links li {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.docs-spec-links a {
+    font-size: 0.85rem;
+}
+
+.docs-source-note {
+    max-width: 92ch;
+    margin: 30px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.docs-source-note code {
+    font-size: 0.85em;
+}
+
+.doc-syntax {
+    color: #3a4150;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.doc-syntax code {
+    padding: 0;
+    background: none;
+    font-size: 0.78rem;
+}
+
+.docs-main .docs-property-lookup {
+    columns: 5;
+}
+
+.docs-example {
+    margin: 28px 0 36px;
+}
+
+.docs-example h3 {
+    margin-top: 0;
+}
+
+.docs-example > ul {
+    margin-top: 12px;
+}
+
 @media (max-width: 900px) {
+    .docs-main .docs-element-lookup {
+        columns: 4;
+    }
     .docs-shell {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
@@ -829,7 +1021,7 @@ body.docs-page {
     }
     /* The open guide list is contextual on guide pages; keep it scrollable so
        it cannot push the article an entire screen down on a phone. */
-    .docs-toc-group[open] > ul {
+    .docs-toc-topics[open] > ul {
         max-height: 220px;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -850,8 +1042,12 @@ body.docs-page {
         grid-template-columns: minmax(0, 1fr);
         gap: 2px;
     }
-    .docs-topic-groups {
-        columns: 1;
+    .docs-main .docs-element-lookup {
+        columns: 3;
+        font-size: 0.78rem;
+    }
+    .docs-main .docs-property-lookup {
+        columns: 3;
     }
     .doc-table .doc-kind {
         display: none;

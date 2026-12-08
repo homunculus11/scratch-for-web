@@ -7,8 +7,10 @@ keep their normal editing shortcuts. Dialogs do not trigger Project actions.
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl+Z` / `Cmd+Z` | Undo the last visual change. |
-| `Ctrl+Y` / `Cmd+Shift+Z` | Redo the last visual change. |
+| `Delete` on a page tab | Delete that HTML page. |
+| `Delete` + `A` while hovering over a page tab | Delete all HTML pages. |
+| `Ctrl+Z` / `Cmd+Z` | Restore the last deleted page or undo a visual change. |
+| `Ctrl+Y` / `Cmd+Shift+Z` | Re-delete the page or redo a visual change. |
 | `Delete` / `Backspace` | Delete the selected element and its descendants. |
 | `Ctrl+H` | Hide the selected element. |
 | `Ctrl+Alt+H` | Unhide hidden elements on the current page. |

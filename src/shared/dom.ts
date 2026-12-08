@@ -9,7 +9,6 @@ interface ShellElements {
     "project-pages": HTMLElement;
     "project-pages-left": HTMLButtonElement;
     "project-pages-right": HTMLButtonElement;
-    "project-create": HTMLButtonElement;
     "project-new-page": HTMLButtonElement;
     "project-undo": HTMLButtonElement;
     "project-redo": HTMLButtonElement;

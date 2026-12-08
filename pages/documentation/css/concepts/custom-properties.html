@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Author-defined values, substitution with var(), fallbacks, and @property registration."
+        />
+        <title>Custom properties — CSS reference</title>
+        <link rel="stylesheet" href="../../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../../index.html">Main Page</a>
+                    <a href="../../../../pages/learn.html">Learn</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
+                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
+                    </ul>
+                </nav>
+                <form class="docs-search" action="../../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search HTML and CSS"
+                        autocomplete="off"
+                    />
+                </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../../elements/index.html">element index</a>, the
+                        <a href="../../css/properties/index.html">property index</a>, or the
+                        <a href="../../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
+                <nav class="docs-toc" aria-label="CSS sections">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul>
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li><a href="../../css/properties/index.html">Properties</a></li>
+                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li><a href="../../css/functions/index.html">Functions</a></li>
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li
+                            ><a href="../../css/concepts/index.html" aria-current="true"
+                                >Core concepts
+                                <span class="visually-hidden">(current section)</span></a
+                            ></li
+                        >
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> /
+                    <a href="../../css/concepts/index.html">Core concepts</a> / Custom properties
+                </nav>
+                <h1 class="docs-title">Custom properties</h1>
+                <p class="docs-lead"
+                    >Author-defined values, substitution with var(), fallbacks, and @property
+                    registration.</p
+                >
+                <h2>Declaration and substitution</h2>
+                <p>
+                    A custom property name starts with two hyphens and can hold almost any token
+                    sequence. It inherits by default. <code>var()</code> substitutes the value where
+                    it is used, so the same custom property can stand in for a color, a length, or
+                    part of a shorthand.
+                </p>
+                <pre class="doc-code"><code>:root {
+    --surface: #ffffff;
+    --text: #1f2933;
+    --gap: 1rem;
+}
+
+.card {
+    background: var(--surface);
+    color: var(--text);
+    padding: var(--gap);
+}</code></pre>
+                <p>
+                    The fallback in <code>var(--name, fallback)</code> is used when the property is
+                    not defined or is invalid. It is not used when the substituted value is valid
+                    but the resulting declaration is invalid for the property.
+                </p>
+                <pre class="doc-code"><code>.panel {
+    border-color: var(--border, #d5dbe3);
+}</code></pre>
+
+                <h2>Scope and theming</h2>
+                <p>
+                    Custom properties participate in the cascade, so a value set on a closer
+                    ancestor overrides one set at the root. That makes them a natural mechanism for
+                    themes and component variants: set the variables on a container, and descendants
+                    pick them up.
+                </p>
+                <pre class="doc-code"><code>.theme-dark {
+    --surface: #111827;
+    --text: #f9fafb;
+}</code></pre>
+
+                <h2>Registration with @property</h2>
+                <p>
+                    <code>@property</code> gives a custom property a syntax, an initial value, and
+                    an inheritance rule. A registered property is parsed as its declared type, can
+                    be animated, and resets to its initial value when invalid. Without registration,
+                    an invalid value is simply invalid at computed-value time.
+                </p>
+                <pre class="doc-code"><code>@property --angle {
+    syntax: "&lt;angle&gt;";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.dial {
+    --angle: 45deg;
+    rotate: var(--angle);
+    transition: --angle 200ms ease;
+}</code></pre>
+                <p>
+                    Animating an unregistered custom property is discrete: it jumps between values.
+                    Registration is what makes a smooth transition possible.
+                </p>
+                <nav class="docs-pager" aria-label="Concept pagination">
+                    <a href="fonts.html"><span>Previous</span>Fonts and font loading</a>
+                    <a href="responsive-print.html"><span>Next</span>Responsive and print styles</a>
+                </nav>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

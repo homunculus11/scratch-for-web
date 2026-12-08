@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Font families, fallback stacks, variable fonts, and avoiding invisible or shifting text."
+        />
+        <title>Fonts and font loading — CSS reference</title>
+        <link rel="stylesheet" href="../../../../src/styles/shell.css" />
+        <link rel="stylesheet" href="../../../../src/styles/documentation.css" />
+    </head>
+    <body class="navbar-only docs-page">
+        <a class="skip-link" href="#main">Skip to documentation</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../../../../index.html">Main Page</a>
+                    <a href="../../../../pages/learn.html">Learn</a>
+                    <a href="../../../../pages/documentation.html" aria-current="page"
+                        >Documentation</a
+                    >
+                </div>
+                <button
+                    class="settings-button"
+                    type="button"
+                    aria-label="Settings (coming soon)"
+                    title="Settings (coming soon)"
+                    disabled
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9.5 3-.5 2a7 7 0 0 0-1.7 1L5.3 5.4 3 9.4 4.5 11a7 7 0 0 0 0 2L3 14.6l2.3 4 2-.6a7 7 0 0 0 1.7 1l.5 2h5l.5-2a7 7 0 0 0 1.7-1l2 .6 2.3-4-1.5-1.6a7 7 0 0 0 0-2L21 9.4l-2.3-4-2 .6A7 7 0 0 0 15 5l-.5-2Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="docs-shell">
+            <aside class="docs-sidebar" aria-label="Documentation contents">
+                <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
+                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
+                    </ul>
+                </nav>
+                <form class="docs-search" action="../../search.html" method="get" role="search">
+                    <label class="visually-hidden" for="docs-q"
+                        >Search the reference (needs JavaScript)</label
+                    >
+                    <input
+                        id="docs-q"
+                        type="search"
+                        name="q"
+                        placeholder="Search HTML and CSS"
+                        autocomplete="off"
+                    />
+                </form>
+                <noscript>
+                    <p class="docs-search-note">
+                        Search needs JavaScript. Browse the
+                        <a href="../../elements/index.html">element index</a>, the
+                        <a href="../../css/properties/index.html">property index</a>, or the
+                        <a href="../../examples.html">examples</a> instead.
+                    </p>
+                </noscript>
+                <nav class="docs-toc" aria-label="CSS sections">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul>
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li><a href="../../css/properties/index.html">Properties</a></li>
+                        <li><a href="../../css/selectors/index.html">Selectors</a></li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li><a href="../../css/functions/index.html">Functions</a></li>
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li
+                            ><a href="../../css/concepts/index.html" aria-current="true"
+                                >Core concepts
+                                <span class="visually-hidden">(current section)</span></a
+                            ></li
+                        >
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main id="main" class="docs-main" tabindex="-1">
+                <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../../documentation.html">Documentation</a> /
+                    <a href="../../css/index.html">CSS</a> /
+                    <a href="../../css/concepts/index.html">Core concepts</a> / Fonts and font
+                    loading
+                </nav>
+                <h1 class="docs-title">Fonts and font loading</h1>
+                <p class="docs-lead"
+                    >Font families, fallback stacks, variable fonts, and avoiding invisible or
+                    shifting text.</p
+                >
+                <h2>Family stacks</h2>
+                <p>
+                    <code>font-family</code> takes a list. The browser uses the first family that is
+                    available and can render the needed characters. Generic families such as
+                    <code>serif</code>, <code>sans-serif</code>, <code>monospace</code>, and
+                    <code>system-ui</code> let the platform choose. Always end with a generic family
+                    so text remains readable if a downloaded font fails.
+                </p>
+                <pre class="doc-code"><code>body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}</code></pre>
+
+                <h2>Loading fonts</h2>
+                <p>
+                    <code>@font-face</code> declares a family from a URL and descriptors such as
+                    <code>font-weight</code> and <code>unicode-range</code>.
+                    <code>font-display</code> controls what happens while the file loads:
+                    <code>swap</code> shows fallback text immediately, <code>optional</code> avoids
+                    layout shift by allowing the browser to skip the download on slow connections,
+                    and <code>block</code> hides text briefly.
+                </p>
+                <pre class="doc-code"><code>@font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+2000-206F;
+}</code></pre>
+                <p>
+                    <code>size-adjust</code>, <code>ascent-override</code>,
+                    <code>descent-override</code>, and <code>line-gap-override</code> adjust a
+                    fallback font's metrics so swapping to the real font shifts less. They do not
+                    make the fonts identical, but they reduce visible movement.
+                </p>
+
+                <h2>Variable fonts and features</h2>
+                <p>
+                    A variable font covers a range of weights or widths, selected with
+                    <code>font-weight</code> or <code>font-variation-settings</code>. Prefer the
+                    named property where one exists; <code>font-variation-settings</code> is a
+                    low-level override. <code>font-feature-settings</code> enables OpenType features
+                    such as tabular figures, though <code>font-variant-numeric</code>
+                    covers the common cases.
+                </p>
+                <nav class="docs-pager" aria-label="Concept pagination">
+                    <a href="transitions-animations.html"
+                        ><span>Previous</span>Transitions and animations</a
+                    >
+                    <a href="custom-properties.html"><span>Next</span>Custom properties</a>
+                </nav>
+            </main>
+        </div>
+        <footer class="site-footer docs-footer" aria-label="Footer">
+            <p class="docs-footer-note">
+                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                Documentation content on this site is published under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >Creative Commons Attribution-ShareAlike 4.0 International</a
+                >.
+            </p>
+        </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
+    </body>
+</html>

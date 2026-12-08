@@ -3,6 +3,9 @@ export interface WorkspaceFile {
     id: string;
     name: string;
     content: string;
+    pinned?: boolean;
+    pinnedAt?: number;
+    lastAccessed?: number;
 }
 
 export interface WorkspaceState {

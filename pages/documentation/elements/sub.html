@@ -4,10 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta
-            name="description"
-            content="Subscript text, for chemical formulas, indices, and footnote markers."
-        />
+        <meta name="description" content="Subscript text, for chemical formulas, indices, and footnote markers." />
         <title>&lt;sub&gt; — HTML reference</title>
         <link rel="stylesheet" href="../../../src/styles/shell.css" />
         <link rel="stylesheet" href="../../../src/styles/documentation.css" />
@@ -19,9 +16,7 @@
                 <div class="navbar-links">
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
-                    <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                    <a href="../../../pages/documentation.html" aria-current="page">Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -51,19 +46,22 @@
         </header>
         <div class="docs-shell">
             <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
+                <p class="docs-sidebar-title"><a href="../../documentation.html">HTML reference</a></p>
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li><a href="../../documentation.html" class="docs-lang-current" aria-current="true">HTML <span class="visually-hidden">(current language)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                    </ul>
+                </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
+                    <label class="visually-hidden" for="docs-q">Search the reference (needs JavaScript)</label>
                     <input
                         id="docs-q"
                         type="search"
                         name="q"
-                        placeholder="Search the reference"
+                        placeholder="Search HTML and CSS"
                         autocomplete="off"
                     />
                 </form>
@@ -71,37 +69,26 @@
                     <p class="docs-search-note">
                         Search needs JavaScript. Browse the
                         <a href="index.html">element index</a>, the
-                        <a href="../global-attributes/index.html">attribute index</a>, or the
+                        <a href="../css/properties/index.html">property index</a>, or the
                         <a href="../examples.html">examples</a> instead.
                     </p>
                 </noscript>
-                <nav class="docs-toc" aria-label="Sections">
-                    <details class="docs-toc-group" open>
+                <nav class="docs-toc" aria-label="HTML sections">
+                    <details class="docs-toc-group docs-toc-elements" open>
                         <summary class="docs-toc-title">Elements</summary>
                         <ul>
                             <li><a href="index.html">All elements</a></li>
-                            <li><a href="index.html#elements-root">Root and metadata</a></li>
-                            <li><a href="index.html#elements-sectioning">Sectioning</a></li>
-                            <li><a href="index.html#elements-grouping">Grouping</a></li>
-                            <li
-                                ><a
-                                    href="index.html#elements-text"
-                                    class="docs-toc-current-category"
-                                    >Text-level semantics
-                                    <span class="visually-hidden">(current category)</span></a
-                                ></li
-                            >
-                            <li><a href="index.html#elements-embedded">Embedded content</a></li>
-                            <li><a href="index.html#elements-scripting">Scripting</a></li>
-                            <li><a href="index.html#elements-edits">Edits</a></li>
-                            <li><a href="index.html#elements-tables">Tables</a></li>
-                            <li><a href="index.html#elements-forms">Forms</a></li>
-                            <li
-                                ><a href="index.html#elements-interactive"
-                                    >Interactive elements</a
-                                ></li
-                            >
-                            <li><a href="index.html#elements-foreign">Math and SVG</a></li>
+                        <li><a href="index.html#elements-root">Root and metadata</a></li>
+                        <li><a href="index.html#elements-sectioning">Sectioning</a></li>
+                        <li><a href="index.html#elements-grouping">Grouping</a></li>
+                        <li><a href="index.html#elements-text" class="docs-toc-current-category">Text-level semantics <span class="visually-hidden">(current category)</span></a></li>
+                        <li><a href="index.html#elements-embedded">Embedded content</a></li>
+                        <li><a href="index.html#elements-scripting">Scripting</a></li>
+                        <li><a href="index.html#elements-edits">Edits</a></li>
+                        <li><a href="index.html#elements-tables">Tables</a></li>
+                        <li><a href="index.html#elements-forms">Forms</a></li>
+                        <li><a href="index.html#elements-interactive">Interactive elements</a></li>
+                        <li><a href="index.html#elements-foreign">Math and SVG</a></li>
                         </ul>
                     </details>
                     <p class="docs-toc-title">Reference</p>
@@ -113,16 +100,12 @@
                         <li><a href="../obsolete/index.html">Obsolete elements</a></li>
                         <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
-                    <details class="docs-toc-group">
+                    <details class="docs-toc-group docs-toc-topics">
                         <summary class="docs-toc-title">Topics</summary>
                         <ul>
                             <li><a href="../guides/index.html">All topics</a></li>
                             <li><a href="../guides/getting-started.html">Getting started</a></li>
-                            <li
-                                ><a href="../guides/document-structure.html"
-                                    >Document structure</a
-                                ></li
-                            >
+                            <li><a href="../guides/document-structure.html">Document structure</a></li>
                             <li><a href="../guides/attributes.html">Attributes</a></li>
                             <li><a href="../guides/metadata.html">Metadata and head</a></li>
                             <li><a href="../guides/text-content.html">Text content</a></li>
@@ -130,40 +113,22 @@
                             <li><a href="../guides/images-and-media.html">Images and media</a></li>
                             <li><a href="../guides/tables.html">Tables</a></li>
                             <li><a href="../guides/forms.html">Forms</a></li>
-                            <li
-                                ><a href="../guides/semantic-structure.html"
-                                    >Semantic structure</a
-                                ></li
-                            >
+                            <li><a href="../guides/semantic-structure.html">Semantic structure</a></li>
                             <li><a href="../guides/accessibility.html">Accessibility</a></li>
-                            <li
-                                ><a href="../guides/interactive-elements.html"
-                                    >Interactive elements</a
-                                ></li
-                            >
+                            <li><a href="../guides/interactive-elements.html">Interactive elements</a></li>
                             <li><a href="../guides/scripting.html">Scripting</a></li>
                             <li><a href="../guides/web-components.html">Web components</a></li>
                             <li><a href="../guides/svg-and-mathml.html">SVG and MathML</a></li>
-                            <li
-                                ><a href="../guides/parsing-and-errors.html"
-                                    >Parsing and errors</a
-                                ></li
-                            >
+                            <li><a href="../guides/parsing-and-errors.html">Parsing and errors</a></li>
                             <li><a href="../guides/performance.html">Performance</a></li>
-                            <li
-                                ><a href="../guides/security-and-privacy.html"
-                                    >Security and privacy</a
-                                ></li
-                            >
-                            <li
-                                ><a href="../guides/standards-and-support.html"
-                                    >Standards and support</a
-                                ></li
-                            >
+                            <li><a href="../guides/security-and-privacy.html">Security and privacy</a></li>
+                            <li><a href="../guides/standards-and-support.html">Standards and support</a></li>
                             <li><a href="../guides/structured-data.html">Structured data</a></li>
                         </ul>
                     </details>
-                    <p class="docs-toc-title"> In Text-level semantics </p>
+                    <p class="docs-toc-title">
+                        In Text-level semantics
+                    </p>
                     <ul>
                         <li><a href="a.html">&lt;a&gt;</a></li>
                         <li><a href="abbr.html">&lt;abbr&gt;</a></li>
@@ -204,82 +169,60 @@
                 </nav>
                 <h1 class="docs-title docs-title-tag">&lt;sub&gt;</h1>
 
-                <p class="docs-meta"
-                    >Text-level semantics ·
-                    <a href="../global-attributes/index.html">global attributes apply</a></p
-                >
-                <p class="docs-lead"
-                    >Subscript text, for chemical formulas, indices, and footnote markers.</p
-                >
+                <p class="docs-meta">Text-level semantics · <a href="../global-attributes/index.html">global attributes apply</a> · <a href="../guides/text-content.html">Topic: Text content</a></p>
+                <p class="docs-lead">Subscript text, for chemical formulas, indices, and footnote markers.</p>
 
                 <h2>Syntax</h2>
                 <pre class="doc-code"><code>&lt;sub&gt;…&lt;/sub&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <p
-                    >This element has no specific attributes. The
-                    <a href="../global-attributes/index.html">global attributes</a> still apply.</p
-                >
+                        <p>This element has no specific attributes. The <a href="../global-attributes/index.html">global attributes</a> still apply.</p>
 
                 <h2>Example</h2>
-                <pre
-                    class="doc-code"
-                ><code>&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;</code></pre>
+                <pre class="doc-code"><code>&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;</code></pre>
 
                 <h2>Usage</h2>
                 <ul>
-                    <li
-                        >It changes appearance, not meaning: for a mathematical variable with an
-                        index, wrap the whole expression in <code>var</code> or use MathML.</li
-                    >
+<li>It changes appearance, not meaning: for a mathematical variable with an index, wrap the whole expression in <code>var</code> or use MathML.</li>
                 </ul>
 
                 <h2>Technical summary</h2>
                 <table class="doc-table doc-summary">
                     <tbody>
-                        <tr>
-                            <th scope="row">Content categories</th>
-                            <td>Flow content, phrasing content, palpable content.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted content</th>
-                            <td>Phrasing content.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Tag omission</th>
-                            <td>None, both the starting and ending tag are mandatory.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Implicit ARIA role</th>
-                            <td>subscript</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted parents</th>
-                            <td>Any element that accepts phrasing content.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted ARIA roles</th>
-                            <td>Any</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">DOM interface</th>
-                            <td>HTMLElement</td>
-                        </tr>
+                                <tr>
+                                    <th scope="row">Content categories</th>
+                                    <td>Flow content, phrasing content, palpable content.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Permitted content</th>
+                                    <td>Phrasing content.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Tag omission</th>
+                                    <td>None, both the starting and ending tag are mandatory.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Implicit ARIA role</th>
+                                    <td>subscript</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Permitted parents</th>
+                                    <td>Any element that accepts phrasing content.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Permitted ARIA roles</th>
+                                    <td>Any</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">DOM interface</th>
+                                    <td>HTMLElement</td>
+                                </tr>
                     </tbody>
                 </table>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
-                    <li><a href="a.html">&lt;a&gt;</a></li
-                    ><li><a href="abbr.html">&lt;abbr&gt;</a></li
-                    ><li><a href="b.html">&lt;b&gt;</a></li
-                    ><li><a href="bdi.html">&lt;bdi&gt;</a></li
-                    ><li><a href="bdo.html">&lt;bdo&gt;</a></li
-                    ><li><a href="br.html">&lt;br&gt;</a></li
-                    ><li><a href="cite.html">&lt;cite&gt;</a></li
-                    ><li><a href="code.html">&lt;code&gt;</a></li
-                    ><li><a href="data.html">&lt;data&gt;</a></li
-                    ><li><a href="dfn.html">&lt;dfn&gt;</a></li>
+<li><a href="a.html">&lt;a&gt;</a></li><li><a href="abbr.html">&lt;abbr&gt;</a></li><li><a href="b.html">&lt;b&gt;</a></li><li><a href="bdi.html">&lt;bdi&gt;</a></li><li><a href="bdo.html">&lt;bdo&gt;</a></li><li><a href="br.html">&lt;br&gt;</a></li><li><a href="cite.html">&lt;cite&gt;</a></li><li><a href="code.html">&lt;code&gt;</a></li><li><a href="data.html">&lt;data&gt;</a></li><li><a href="dfn.html">&lt;dfn&gt;</a></li>
                 </ul>
                 <p class="doc-sources">
                     <strong>Source and status:</strong> the normative definition is in the WHATWG
@@ -303,5 +246,33 @@
                 >.
             </p>
         </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
     </body>
 </html>

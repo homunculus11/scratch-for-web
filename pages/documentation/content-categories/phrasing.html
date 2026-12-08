@@ -55,6 +55,20 @@
                     ><a href="../../documentation.html">HTML reference</a></p
                 >
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                <nav class="docs-langs" aria-label="Languages">
+                    <p class="docs-toc-title">Languages</p>
+                    <ul>
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-lang-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current language)</span></a
+                            ></li
+                        >
+                        <li><a href="../css/index.html">CSS</a></li>
+                    </ul>
+                </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
                     <label class="visually-hidden" for="docs-q"
                         >Search the reference (needs JavaScript)</label
@@ -63,7 +77,7 @@
                         id="docs-q"
                         type="search"
                         name="q"
-                        placeholder="Search the reference"
+                        placeholder="Search HTML and CSS"
                         autocomplete="off"
                     />
                 </form>
@@ -71,12 +85,12 @@
                     <p class="docs-search-note">
                         Search needs JavaScript. Browse the
                         <a href="../elements/index.html">element index</a>, the
-                        <a href="../global-attributes/index.html">attribute index</a>, or the
+                        <a href="../css/properties/index.html">property index</a>, or the
                         <a href="../examples.html">examples</a> instead.
                     </p>
                 </noscript>
-                <nav class="docs-toc" aria-label="Sections">
-                    <details class="docs-toc-group" open>
+                <nav class="docs-toc" aria-label="HTML sections">
+                    <details class="docs-toc-group docs-toc-elements" open>
                         <summary class="docs-toc-title">Elements</summary>
                         <ul>
                             <li><a href="../elements/index.html">All elements</a></li>
@@ -134,7 +148,7 @@
                         <li><a href="../obsolete/index.html">Obsolete elements</a></li>
                         <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
-                    <details class="docs-toc-group">
+                    <details class="docs-toc-group docs-toc-topics">
                         <summary class="docs-toc-title">Topics</summary>
                         <ul>
                             <li><a href="../guides/index.html">All topics</a></li>
@@ -298,5 +312,33 @@
                 >.
             </p>
         </footer>
+        <script>
+            // On narrow screens, start with the sidebar groups collapsed so the
+            // article is not pushed down by the element and topic lists, and restore
+            // the element list when the viewport widens again. The groups are native
+            // details elements, so they still work without this script.
+            (function () {
+                var narrow = window.matchMedia("(max-width: 900px)");
+                function syncGroups() {
+                    var groups = document.querySelectorAll(".docs-toc-group");
+                    for (var i = 0; i < groups.length; i += 1) {
+                        if (narrow.matches) {
+                            groups[i].open = false;
+                        } else if (
+                            groups[i].classList.contains("docs-toc-elements")
+                        ) {
+                            groups[i].open = true;
+                        }
+                    }
+                }
+                syncGroups();
+                if (narrow.addEventListener) {
+                    narrow.addEventListener("change", syncGroups);
+                } else if (narrow.addListener) {
+                    narrow.addListener(syncGroups);
+                }
+                window.addEventListener("resize", syncGroups);
+            })();
+        </script>
     </body>
 </html>

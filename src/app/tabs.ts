@@ -11,6 +11,8 @@ function selectView(selectedTab: HTMLButtonElement) {
         document.getElementById(tab.getAttribute("aria-controls")!)!.hidden =
             !selected;
     }
+    document.getElementById("project-preview")!.hidden =
+        selectedTab.id !== "project-tab";
 }
 
 for (const tab of tabs) {

@@ -38,14 +38,12 @@ import { $ } from "../../shared/dom";
     const message = (text: string) => {
         $("project-status").textContent = text;
     };
-    // Show tab scroll controls only when the page strip overflows.
+    // Show each page scroll control only while more tabs remain that way.
     function updatePageScrollControls(revealActive = false) {
         const pages = $("project-pages");
         const previous = $("project-pages-left");
         const next = $("project-pages-right");
         const overflowing = pages.scrollWidth > pages.clientWidth + 1;
-        previous.hidden = !overflowing;
-        next.hidden = !overflowing;
         if (revealActive && overflowing) {
             const active = pages.querySelector<HTMLElement>(
                 '[role="tab"][aria-selected="true"]',
@@ -65,9 +63,15 @@ import { $ } from "../../shared/dom";
                 }
             }
         }
-        previous.disabled = pages.scrollLeft <= 0;
-        next.disabled =
-            pages.scrollLeft + pages.clientWidth >= pages.scrollWidth - 1;
+        if (pages.scrollWidth <= pages.clientWidth + 1) {
+            previous.hidden = true;
+            next.hidden = true;
+        } else {
+            previous.hidden = pages.scrollLeft <= 1;
+            next.hidden =
+                pages.scrollLeft + pages.clientWidth >=
+                pages.scrollWidth - 1;
+        }
     }
     $("project-pages-left").addEventListener("click", () => {
         const pages = $("project-pages");
@@ -151,9 +155,20 @@ import { $ } from "../../shared/dom";
     function refresh(force = false) {
         if (writing) return;
         const state = workspace.snapshot();
-        const htmlFiles = state.files.filter((file) =>
-            /\.html?$/i.test(file.name),
-        );
+        const htmlFiles = state.files
+            .filter((file) => /\.html?$/i.test(file.name))
+            .sort((first, second) => {
+                const firstPinned = first.pinned === true;
+                const secondPinned = second.pinned === true;
+                if (firstPinned !== secondPinned)
+                    return firstPinned ? -1 : 1;
+                if (firstPinned)
+                    return (first.pinnedAt ?? 0) - (second.pinnedAt ?? 0);
+                return (
+                    (second.lastAccessed ?? 0) -
+                    (first.lastAccessed ?? 0)
+                );
+            });
         const active = htmlFiles.find((file) => file.id === state.activeId);
         if (active) fileId = active.id;
         if (!htmlFiles.some((file) => file.id === fileId))
@@ -165,21 +180,61 @@ import { $ } from "../../shared/dom";
                 null;
         const pageTabs = $("project-pages");
         const previousScrollLeft = pageTabs.scrollLeft;
-        const focusedPageId = pageTabs.querySelector<HTMLButtonElement>(
-            '[role="tab"]:focus',
-        )?.dataset.fileId;
+        const focusedControl =
+            pageTabs.querySelector<HTMLElement>(":focus");
+        const focusedPageId = focusedControl?.dataset.fileId;
+        const focusedPin = focusedControl?.hasAttribute("data-page-pin");
         pageTabs.replaceChildren();
         for (const file of htmlFiles) {
+            const entry = document.createElement("div");
+            entry.className = "project-page-entry";
+            entry.setAttribute("role", "group");
+            entry.setAttribute("aria-label", file.name);
+            entry.dataset.pinned = String(file.pinned === true);
+            entry.dataset.active = String(file.id === fileId);
             const tab = document.createElement("button");
             tab.type = "button";
             tab.className = "project-page-tab";
             tab.dataset.fileId = file.id;
+            tab.dataset.pinned = String(file.pinned === true);
             tab.setAttribute("role", "tab");
             tab.setAttribute("aria-selected", String(file.id === fileId));
             tab.tabIndex = file.id === fileId ? 0 : -1;
             tab.textContent = file.name.split("/").pop() || file.name;
-            tab.title = file.name;
+            tab.title = file.pinned
+                ? file.name + " · Pinned"
+                : file.name;
             tab.setAttribute("aria-label", file.name);
+            const pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "project-page-pin";
+            pin.dataset.fileId = file.id;
+            pin.dataset.pagePin = "true";
+            pin.setAttribute("aria-pressed", String(file.pinned === true));
+            pin.setAttribute(
+                "aria-label",
+                (file.pinned ? "Unpin " : "Pin ") + file.name,
+            );
+            pin.title = (file.pinned ? "Unpin " : "Pin ") + file.name;
+            const icon = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "svg",
+            );
+            icon.setAttribute("viewBox", "0 0 24 24");
+            icon.setAttribute("aria-hidden", "true");
+            const iconPath = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "path",
+            );
+            iconPath.setAttribute(
+                "d",
+                "M16 3H8v4l-2 3v1h5v10l1-1 1 1V11h5v-1l-2-3V3z",
+            );
+            icon.append(iconPath);
+            pin.append(icon);
+            pin.addEventListener("click", () =>
+                workspace.togglePagePin(file.id),
+            );
             tab.addEventListener("click", () => {
                 if (fileId === file.id) return;
                 fileId = file.id;
@@ -188,6 +243,24 @@ import { $ } from "../../shared/dom";
                 refresh(true);
             });
             tab.addEventListener("keydown", (event) => {
+                if (
+                    event.key === "Delete" &&
+                    !event.repeat &&
+                    !event.ctrlKey &&
+                    !event.metaKey &&
+                    !event.altKey
+                ) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    workspace.deletePages([file.id]);
+                    requestAnimationFrame(() => {
+                        const activeTab = pageTabs.querySelector<HTMLElement>(
+                            '[role="tab"][aria-selected="true"]',
+                        );
+                        (activeTab || $("project-new-page")).focus();
+                    });
+                    return;
+                }
                 const tabs = [...pageTabs.querySelectorAll<HTMLButtonElement>(
                     '[role="tab"]',
                 )];
@@ -207,15 +280,13 @@ import { $ } from "../../shared/dom";
                 tabs[next].focus();
                 tabs[next].click();
             });
-            pageTabs.append(tab);
-            if (file.id === focusedPageId) tab.focus();
+            entry.append(tab, pin);
+            pageTabs.append(entry);
+            if (file.id === focusedPageId)
+                (focusedPin ? pin : tab).focus();
         }
         pageTabs.scrollLeft = previousScrollLeft;
         updatePageScrollControls(true);
-        $("project-create").hidden = state.files.some(
-            (file) => file.name.toLowerCase() === "index.html",
-        );
-        $("project-create").disabled = state.blocked;
         $("project-new-page").disabled = state.blocked;
         $("project-empty").hidden = !!fileId;
         $("project-layout").hidden = !fileId;
@@ -1085,8 +1156,8 @@ import { $ } from "../../shared/dom";
     }
     // Use the shared guarded HTML/CSS history for keyboard shortcuts.
     function changeHistory(redo: boolean) {
-        if (!fileId || workspace.snapshot().blocked) return;
-        workspace.select(fileId);
+        if (workspace.snapshot().blocked) return;
+        if (fileId) workspace.select(fileId);
         workspace.history(redo);
         refresh(true);
     }
@@ -1099,7 +1170,6 @@ import { $ } from "../../shared/dom";
             !(event.ctrlKey || event.metaKey) ||
             $("project-view").hidden ||
             preview ||
-            !fileId ||
             workspace.snapshot().blocked ||
             document.querySelector("dialog[open]")
         )
@@ -1116,8 +1186,10 @@ import { $ } from "../../shared/dom";
         )
             return;
 
+        const redo = key === "y" || event.shiftKey;
+        if (!workspace.historyState(fileId)[redo ? "redo" : "undo"]) return;
         event.preventDefault();
-        changeHistory(key === "y" || event.shiftKey);
+        changeHistory(redo);
     }
 
     // Remove the entire selected subtree through the shared undo history.
@@ -1244,6 +1316,76 @@ import { $ } from "../../shared/dom";
         });
     }
 
+    let heldDeletePageId: string | null = null;
+    function pageDeleteShortcut(event: KeyboardEvent) {
+        const target = event.target as Element | null;
+        const isEditing =
+            target?.nodeType === 1 &&
+            !!target.closest("input, textarea, select, [contenteditable]");
+        const pageTabs = $("project-pages");
+        if (
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.altKey ||
+            event.shiftKey ||
+            isEditing ||
+            $("project-view").hidden ||
+            preview ||
+            workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        )
+            return;
+
+        if (event.type === "keydown" && event.key === "Delete") {
+            const hovered = pageTabs.querySelector<HTMLButtonElement>(
+                ".project-page-entry:hover [role='tab']",
+            );
+            if (!hovered || event.repeat) return;
+            heldDeletePageId = hovered.dataset.fileId ?? null;
+            if (!heldDeletePageId) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return;
+        }
+
+        if (
+            event.type === "keydown" &&
+            event.key.toLowerCase() === "a" &&
+            heldDeletePageId
+        ) {
+            if (!pageTabs.querySelector(".project-page-entry:hover")) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            heldDeletePageId = null;
+            const pageIds = workspace
+                .snapshot()
+                .files.filter((file) => /\.html?$/i.test(file.name))
+                .map((file) => file.id);
+            if (workspace.deletePages(pageIds))
+                requestAnimationFrame(() => $("project-new-page").focus());
+            return;
+        }
+
+        if (event.type === "keyup" && event.key === "Delete") {
+            const pageId = heldDeletePageId;
+            heldDeletePageId = null;
+            if (!pageId) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            workspace.deletePages([pageId]);
+            requestAnimationFrame(() => {
+                const activeTab = pageTabs.querySelector<HTMLElement>(
+                    '[role="tab"][aria-selected="true"]',
+                );
+                (activeTab || $("project-new-page")).focus();
+            });
+        }
+    }
+
+    document.addEventListener("keydown", pageDeleteShortcut, true);
+    document.addEventListener("keyup", pageDeleteShortcut, true);
     document.addEventListener("keydown", historyShortcut);
     document.addEventListener("keydown", deleteShortcut);
     document.addEventListener("keydown", visibilityShortcut);
@@ -1333,12 +1475,6 @@ import { $ } from "../../shared/dom";
             );
         });
     $("project-new-page").addEventListener("click", () => workspace.newPage());
-    $("project-create").addEventListener("click", () => {
-        if (!workspace.createIndex())
-            message(
-                "Cannot create index.html: resolve a naming conflict or storage issue first.",
-            );
-    });
     $("project-preview").addEventListener("click", () => {
         preview = !preview;
         $("project-preview").textContent = preview
