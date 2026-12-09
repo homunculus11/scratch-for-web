@@ -13,10 +13,15 @@ interface ShellElements {
     "project-undo": HTMLButtonElement;
     "project-redo": HTMLButtonElement;
     "project-preview": HTMLButtonElement;
+    "project-properties-toggle": HTMLButtonElement;
     "project-empty": HTMLElement;
     "project-layout": HTMLElement;
     "project-frame": HTMLIFrameElement;
     "properties-section": HTMLElement;
+    "properties-close": HTMLButtonElement;
+    "properties-reopen": HTMLButtonElement;
+    "properties-drag-handle": HTMLButtonElement;
+    "properties-resize-handle": HTMLButtonElement;
     "project-properties": HTMLFormElement;
     "project-tag": HTMLElement;
     "project-text": HTMLTextAreaElement;

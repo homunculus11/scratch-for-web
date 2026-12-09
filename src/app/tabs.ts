@@ -13,6 +13,8 @@ function selectView(selectedTab: HTMLButtonElement) {
     }
     document.getElementById("project-preview")!.hidden =
         selectedTab.id !== "project-tab";
+    document.getElementById("project-properties-toggle")!.hidden =
+        selectedTab.id !== "project-tab";
 }
 
 for (const tab of tabs) {

@@ -73,6 +73,30 @@
                             >Code</button>
                     </div>
                     <button
+                        id="project-properties-toggle"
+                        class="icon-button"
+                        type="button"
+                        title="Element properties"
+                        aria-label="Element properties"
+                        aria-controls="properties-section"
+                        aria-expanded="false"
+                        aria-haspopup="dialog"
+                        disabled
+                        ><svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h3m4 0h9" />
+                            <circle cx="11" cy="6" r="2" />
+                            <circle cx="15" cy="12" r="2" />
+                            <circle cx="9" cy="18" r="2" /></svg></button>
+                    <button
                         id="project-preview"
                         class="primary-button"
                         aria-pressed="false"
@@ -136,30 +160,116 @@
                     </div>
                     <section
                         id="properties-section"
-                        hidden
                         class="builder-inspector"
-                        aria-label="Element properties"
-                        ><h2 class="pane-title">Properties</h2>
-                        <form id="project-properties" hidden
-                            ><h3 id="project-tag"></h3>
-                            <label for="project-text">Text (leaf elements)</label
-                            ><textarea id="project-text" rows="3"></textarea>
-                            <div id="project-link"
-                                ><label for="project-href">Link destination</label
-                                ><input id="project-href" type="text"
-                            /></div>
+                        role="dialog"
+                        aria-modal="false"
+                        aria-labelledby="properties-title"
+                        hidden
+                    >
+                        <header class="properties-drawer-header">
+                            <div>
+                                <h2 id="properties-title">Element properties</h2>
+                                <h3 id="project-tag"></h3>
+                            </div>
+                            <div class="properties-drawer-actions">
+                                <button
+                                    id="properties-drag-handle"
+                                    class="icon-button properties-drag-handle"
+                                    type="button"
+                                    aria-label="Drag properties panel; move to the right edge to hide"
+                                    title="Drag to the right edge to hide"
+                                ><svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="8" cy="6" r="1.5" />
+                                    <circle cx="16" cy="6" r="1.5" />
+                                    <circle cx="8" cy="12" r="1.5" />
+                                    <circle cx="16" cy="12" r="1.5" />
+                                    <circle cx="8" cy="18" r="1.5" />
+                                    <circle cx="16" cy="18" r="1.5" /></svg></button>
+                                <button
+                                    id="properties-close"
+                                    class="icon-button"
+                                    type="button"
+                                    aria-label="Close element properties"
+                                    title="Close properties"
+                                ><svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m6 6 12 12M18 6 6 18" /></svg></button>
+                            </div>
+                        </header>
+                        <form id="project-properties" hidden>
+                            <label for="project-text">Text (leaf elements)</label>
+                            <textarea id="project-text" rows="3"></textarea>
+                            <div id="project-link">
+                                <label for="project-href">Link destination</label>
+                                <input id="project-href" type="text" />
+                            </div>
                             <div id="property-fields" class="property-grid"></div>
-                            <label for="project-width">Width (CSS value, blank = auto)</label
-                            ><input id="project-width" type="text" placeholder="240px, 50%, auto" />
-                            <label for="project-height">Height (CSS value, blank = auto)</label
-                            ><input
+                            <label for="project-width">Width (CSS value, blank = auto)</label>
+                            <input
+                                id="project-width"
+                                type="text"
+                                placeholder="240px, 50%, auto"
+                            />
+                            <label for="project-height">Height (CSS value, blank = auto)</label>
+                            <input
                                 id="project-height"
                                 type="text"
                                 placeholder="240px, 50%, auto"
                             />
                             <p id="project-error" class="form-error" role="alert"></p>
                         </form>
+                        <button
+                            id="properties-resize-handle"
+                            class="properties-resize-handle"
+                            type="button"
+                            aria-label="Resize properties panel"
+                            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+                            title="Drag to resize or use arrow keys"
+                        ><svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 19 19 5M7 13v6h6M11 19h8v-8" /></svg></button>
                     </section>
+                    <button
+                        id="properties-reopen"
+                        class="properties-reopen"
+                        type="button"
+                        aria-label="Reopen element properties"
+                        title="Show element properties"
+                        hidden
+                    ><svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="m14 5-7 7 7 7" /></svg></button>
                     <p id="project-status" class="builder-status" role="status"></p>
                 </section>
                 <section

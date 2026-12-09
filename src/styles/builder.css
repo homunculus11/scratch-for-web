@@ -495,6 +495,45 @@
 .builder-inspector[hidden] {
     display: none;
 }
+.workspace {
+    position: relative;
+}
+#project-properties-toggle {
+    margin-left: auto;
+}
+.workspace-toolbar #project-preview {
+    margin-left: 4px;
+}
+.properties-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -2px 0 10px;
+}
+.properties-drawer-actions {
+    display: flex;
+    gap: 2px;
+}
+.properties-drag-handle {
+    cursor: grab;
+    touch-action: none;
+}
+.properties-drag-handle:active {
+    cursor: grabbing;
+}
+.properties-drawer-header h2 {
+    margin: 0;
+    color: #252a34;
+    font-size: 0.84rem;
+}
+.properties-drawer-header h3 {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-family: ui-monospace, monospace;
+    font-weight: 500;
+}
 .property-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -505,14 +544,14 @@
 }
 #property-fields details {
     border: 1px solid var(--line);
-    border-radius: 8px;
-    margin: 16px 0;
-    padding: 16px;
+    border-radius: 6px;
+    margin: 8px 0;
+    padding: 9px;
 }
 #property-fields summary {
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.76rem;
 }
 #project-properties > textarea,
 #project-properties > input,
@@ -534,4 +573,107 @@
 
 .draggable-row > button:first-child {
     cursor: grab;
+}
+
+/* Float selected-element properties over the canvas without resizing it. */
+#properties-section.builder-inspector {
+    position: absolute;
+    z-index: 20;
+    top: 108px;
+    right: 14px;
+    box-sizing: border-box;
+    width: min(320px, calc(100% - 28px));
+    max-width: calc(100% - 28px);
+    height: min(70vh, 620px, calc(100% - 122px));
+    max-height: calc(100% - 122px);
+    min-height: min(220px, calc(100% - 122px));
+    min-width: 0;
+    overflow: auto;
+    padding: 14px 14px 32px;
+    border: 1px solid #d8dde5;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 8px 26px rgb(31 42 58 / 20%);
+    font-size: 0.78rem;
+    touch-action: pan-y;
+}
+#properties-section.builder-inspector[hidden] {
+    display: none;
+}
+#project-properties {
+    display: grid;
+    gap: 6px;
+}
+#project-properties label {
+    margin: 8px 0 2px;
+    font-size: 0.7rem;
+}
+#project-properties input,
+#project-properties select,
+#project-properties textarea {
+    padding: 6px 7px;
+    font-size: 0.76rem;
+}
+#project-properties[hidden] {
+    display: none;
+}
+#property-fields {
+    min-width: 0;
+}
+#properties-resize-handle {
+    position: absolute;
+    left: 2px;
+    bottom: 2px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: #657080;
+    background: transparent;
+    cursor: nesw-resize;
+    touch-action: none;
+}
+#properties-resize-handle:hover {
+    color: #3156b8;
+    background: #f1f4f8;
+}
+.properties-reopen {
+    position: absolute;
+    z-index: 21;
+    top: 50%;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 58px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 1px solid #d4dae3;
+    border-right: 0;
+    border-radius: 7px 0 0 7px;
+    color: #586577;
+    background: white;
+    box-shadow: 0 3px 12px rgb(31 42 58 / 14%);
+    cursor: pointer;
+}
+.properties-reopen[hidden] {
+    display: none;
+}
+.properties-reopen:hover {
+    color: #3156b8;
+}
+@media (max-width: 600px) {
+    #properties-section.builder-inspector {
+        top: 104px;
+        right: 8px;
+        width: min(320px, calc(100% - 16px));
+        max-width: calc(100% - 16px);
+        height: min(70vh, 620px, calc(100% - 116px));
+        max-height: calc(100% - 116px);
+        min-height: min(180px, calc(100% - 116px));
+        padding: 12px 12px 30px;
+    }
 }

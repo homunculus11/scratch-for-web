@@ -27,6 +27,8 @@ import { $ } from "../../shared/dom";
         elements: HTMLElement[] = [],
         selected = -1;
     let preview = false,
+        propertiesOpen = false,
+        propertiesCollapsed = false,
         signature = "",
         dragged: DragPayload | null = null,
         queued = false,
@@ -309,7 +311,16 @@ import { $ } from "../../shared/dom";
         source = file?.content || "";
         if (!file) {
             model = null;
+            propertiesOpen = false;
+            propertiesCollapsed = false;
             $("properties-section").hidden = true;
+            $("project-properties").hidden = true;
+            $("properties-reopen").hidden = true;
+            $("project-properties-toggle").disabled = true;
+            $("project-properties-toggle").setAttribute(
+                "aria-expanded",
+                "false",
+            );
             frame.srcdoc = "";
             message("Choose or create an HTML file to begin.");
             return;
@@ -356,6 +367,8 @@ import { $ } from "../../shared/dom";
     // Update selection without writing editing markers into the source.
     function select(index: number) {
         selected = index;
+        propertiesOpen = index >= 0 && !preview;
+        propertiesCollapsed = false;
         inspector();
         decorate();
     }
@@ -363,8 +376,18 @@ import { $ } from "../../shared/dom";
     // preview.
     function inspector() {
         const el = elements[selected];
+        const toggle = $("project-properties-toggle");
+        if (!el || preview) {
+            propertiesOpen = false;
+            propertiesCollapsed = false;
+        }
+        const open = !!el && propertiesOpen && !preview;
+        toggle.disabled = !el || preview;
+        toggle.setAttribute("aria-expanded", String(open));
         $("project-properties").hidden = !el;
-        $("properties-section").hidden = !el || preview;
+        $("properties-section").hidden = !open;
+        $("properties-reopen").hidden =
+            !el || preview || !propertiesCollapsed;
         $("project-error").textContent = "";
         if (!el) return;
         renderPropertyFields(el);
@@ -1540,12 +1563,161 @@ import { $ } from "../../shared/dom";
     $("project-new-page").addEventListener("click", () => workspace.newPage());
     $("project-preview").addEventListener("click", () => {
         preview = !preview;
+        if (preview) {
+            propertiesOpen = false;
+            propertiesCollapsed = false;
+        }
         $("project-preview").textContent = preview
             ? "Back to editing"
             : "Preview website";
         $("project-preview").setAttribute("aria-pressed", String(preview));
         $("project-layout").classList.toggle("preview-only", preview);
         refresh(true);
+    });
+    $("project-properties-toggle").addEventListener("click", () => {
+        if (selected < 0 || preview) return;
+        propertiesOpen = !propertiesOpen;
+        propertiesCollapsed = false;
+        inspector();
+        if (propertiesOpen) $("project-text").focus();
+    });
+    $("properties-close").addEventListener("click", () => {
+        propertiesOpen = false;
+        propertiesCollapsed = false;
+        inspector();
+        $("project-properties-toggle").focus();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !propertiesOpen) return;
+        propertiesOpen = false;
+        propertiesCollapsed = false;
+        inspector();
+        $("project-properties-toggle").focus();
+    });
+    $("properties-reopen").addEventListener("click", () => {
+        propertiesCollapsed = false;
+        propertiesOpen = true;
+        inspector();
+        $("project-text").focus();
+    });
+    const drawer = $("properties-section");
+    const dragHandle = $("properties-drag-handle");
+    dragHandle.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        event.preventDefault();
+        const workspaceBounds = $("main-page").getBoundingClientRect();
+        const startX = event.clientX;
+        let moved = false;
+        const stop = () => {
+            document.removeEventListener("pointermove", move);
+            document.removeEventListener("pointerup", finish);
+            document.removeEventListener("pointercancel", finish);
+            drawer.style.transform = "";
+        };
+        const move = (moveEvent: PointerEvent) => {
+            const delta = moveEvent.clientX - startX;
+            if (Math.abs(delta) < 4) return;
+            moved = true;
+            drawer.style.transform = `translateX(${delta}px)`;
+            if (moveEvent.clientX < workspaceBounds.right - 8) return;
+            stop();
+            propertiesOpen = false;
+            propertiesCollapsed = true;
+            inspector();
+        };
+        const finish = () => {
+            stop();
+            if (moved) return;
+            propertiesOpen = false;
+            propertiesCollapsed = true;
+            inspector();
+        };
+        document.addEventListener("pointermove", move);
+        document.addEventListener("pointerup", finish, { once: true });
+        document.addEventListener("pointercancel", finish, { once: true });
+    });
+    dragHandle.addEventListener("click", (event) => {
+        if (event.detail !== 0) return;
+        propertiesOpen = false;
+        propertiesCollapsed = true;
+        inspector();
+    });
+    const resizeHandle = $("properties-resize-handle");
+    resizeHandle.addEventListener(
+        "pointerdown",
+        (event) => {
+            if (event.button !== 0 || !event.isPrimary) return;
+            event.preventDefault();
+            const startX = event.clientX;
+            const startY = event.clientY;
+            const startBounds = drawer.getBoundingClientRect();
+            const workspaceBounds = $("main-page").getBoundingClientRect();
+            const maxWidth = Math.max(160, workspaceBounds.width - 28);
+            const minWidth = Math.min(240, maxWidth);
+            const maxHeight = Math.max(
+                0,
+                workspaceBounds.bottom - startBounds.top - 14,
+            );
+            const minHeight = Math.min(220, maxHeight);
+            const move = (moveEvent: PointerEvent) => {
+                const width = Math.max(
+                    minWidth,
+                    Math.min(maxWidth, startBounds.width + startX - moveEvent.clientX),
+                );
+                const height = Math.max(
+                    minHeight,
+                    Math.min(maxHeight, startBounds.height + startY - moveEvent.clientY),
+                );
+                drawer.style.width = `${width}px`;
+                drawer.style.height = `${height}px`;
+            };
+            const stop = () => {
+                document.removeEventListener("pointermove", move);
+                document.removeEventListener("pointerup", stop);
+                document.removeEventListener("pointercancel", stop);
+            };
+            document.addEventListener("pointermove", move);
+            document.addEventListener("pointerup", stop, { once: true });
+            document.addEventListener("pointercancel", stop, { once: true });
+        },
+    );
+    resizeHandle.addEventListener("keydown", (event) => {
+        if (!event.key.startsWith("Arrow")) return;
+        const workspaceBounds = $("main-page").getBoundingClientRect();
+        const drawerBounds = drawer.getBoundingClientRect();
+        const step = event.shiftKey ? 32 : 8;
+        const maxWidth = Math.max(160, workspaceBounds.width - 28);
+        const maxHeight = Math.max(
+            0,
+            workspaceBounds.bottom - drawerBounds.top - 14,
+        );
+        const width = Math.max(
+            Math.min(240, maxWidth),
+            Math.min(
+                maxWidth,
+                drawerBounds.width +
+                    (event.key === "ArrowLeft"
+                        ? step
+                        : event.key === "ArrowRight"
+                          ? -step
+                          : 0),
+            ),
+        );
+        const height = Math.max(
+            Math.min(220, maxHeight),
+            Math.min(
+                maxHeight,
+                drawerBounds.height +
+                    (event.key === "ArrowUp"
+                        ? step
+                        : event.key === "ArrowDown"
+                          ? -step
+                          : 0),
+            ),
+        );
+        drawer.style.width = `${width}px`;
+        drawer.style.height = `${height}px`;
+        event.preventDefault();
     });
     const propertiesForm = $("project-properties");
     propertiesForm.addEventListener("change", () =>
