@@ -47,23 +47,23 @@
             </nav>
         </header>
         <div class="docs-shell">
+            <aside class="docs-tool-rail" aria-label="Tools">
+                <p class="docs-toc-title">Tools</p>
+                <ul class="docs-tools">
+                    <li><a href="../../../documentation.html">HTML</a></li>
+                    <li
+                        ><a
+                            href="../../css/index.html"
+                            class="docs-tool-current"
+                            aria-current="true"
+                            >CSS <span class="visually-hidden">(current tool)</span></a
+                        ></li
+                    >
+                </ul>
+            </aside>
             <aside class="docs-sidebar" aria-label="Documentation contents">
                 <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
                 <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
-                <nav class="docs-langs" aria-label="Languages">
-                    <p class="docs-toc-title">Languages</p>
-                    <ul>
-                        <li><a href="../../../documentation.html">HTML</a></li>
-                        <li
-                            ><a
-                                href="../../css/index.html"
-                                class="docs-lang-current"
-                                aria-current="true"
-                                >CSS <span class="visually-hidden">(current language)</span></a
-                            ></li
-                        >
-                    </ul>
-                </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
                     <label class="visually-hidden" for="docs-q"
                         >Search the reference (needs JavaScript)</label
@@ -84,27 +84,79 @@
                         <a href="../../examples.html">examples</a> instead.
                     </p>
                 </noscript>
-                <nav class="docs-toc" aria-label="CSS sections">
-                    <details class="docs-toc-group docs-toc-css" open>
-                        <summary class="docs-toc-title">Contents</summary>
-                        <ul>
-                            <li><a href="../../css/index.html">Overview</a></li>
-                            <li><a href="../../css/properties/index.html">Properties</a></li>
-                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                            <li><a href="../../css/functions/index.html">Functions</a></li>
-                            <li
-                                ><a href="../../css/values/index.html" aria-current="true"
-                                    >Values and data types
-                                    <span class="visually-hidden">(current section)</span></a
-                                ></li
-                            >
-                            <li><a href="../../css/units/index.html">Units</a></li>
-                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                            <li><a href="../../css/examples.html">Examples</a></li>
-                            <li><a href="../../css/specifications.html">Specifications</a></li>
-                        </ul>
-                    </details>
+                <!-- prettier-ignore -->
+                <nav class="docs-toc" aria-label="CSS contents">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul class="docs-toc-list">
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Properties</summary>
+                                <ul>
+                                    <li><a href="../../css/properties/index.html">All properties</a></li>
+                            <li><a href="../../css/properties/index.html#cat-box">Box model, sizing, and overflow</a></li>
+                            <li><a href="../../css/properties/index.html#cat-display">Display and formatting contexts</a></li>
+                            <li><a href="../../css/properties/index.html#cat-flex-grid">Flexbox and grid</a></li>
+                            <li><a href="../../css/properties/index.html#cat-position">Positioning and stacking</a></li>
+                            <li><a href="../../css/properties/index.html#cat-edges">Borders, outlines, and masks</a></li>
+                            <li><a href="../../css/properties/index.html#cat-color">Colors, backgrounds, and gradients</a></li>
+                            <li><a href="../../css/properties/index.html#cat-text">Typography and text</a></li>
+                            <li><a href="../../css/properties/index.html#cat-media">Images, replaced elements, and media</a></li>
+                            <li><a href="../../css/properties/index.html#cat-motion">Transforms, transitions, and animations</a></li>
+                            <li><a href="../../css/properties/index.html#cat-tables-lists">Tables, lists, and generated content</a></li>
+                            <li><a href="../../css/properties/index.html#cat-scroll">Scroll behavior</a></li>
+                            <li><a href="../../css/properties/index.html#cat-contain">Containment, columns, and performance</a></li>
+                            <li><a href="../../css/properties/index.html#cat-ui">User interface and interaction</a></li>
+                            <li><a href="../../css/properties/index.html#cat-logical">Logical properties</a></li>
+                            <li><a href="../../css/properties/index.html#cat-paged">Paged media</a></li>
+                            <li><a href="../../css/properties/index.html#cat-custom">Cascade and custom properties</a></li>
+                            <li><a href="../../css/properties/index.html#cat-vendor">Vendor and non-standard properties</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Selectors</summary>
+                                <ul>
+                                    <li><a href="../../css/selectors/index.html">All selectors</a></li>
+                            <li><a href="../../css/selectors/index.html#group-basic-selectors">Basic selectors</a></li>
+                            <li><a href="../../css/selectors/index.html#group-combinators-and-selector-lists">Combinators and selector lists</a></li>
+                            <li><a href="../../css/selectors/index.html#group-pseudo-classes">Pseudo-classes</a></li>
+                            <li><a href="../../css/selectors/index.html#group-pseudo-elements">Pseudo-elements</a></li>
+                            <li><a href="../../css/selectors/index.html#group-scoped-paged-and-experimental">Scoped, paged, and experimental</a></li>
+                            <li><a href="../../css/selectors/index.html#group-vendor-extensions">Vendor extensions</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Functions</summary>
+                                <ul>
+                                    <li><a href="../../css/functions/index.html">All functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-math-and-comparison">Math and comparison</a></li>
+                            <li><a href="../../css/functions/index.html#group-color">Color</a></li>
+                            <li><a href="../../css/functions/index.html#group-transform">Transform</a></li>
+                            <li><a href="../../css/functions/index.html#group-gradient-and-image">Gradient and image</a></li>
+                            <li><a href="../../css/functions/index.html#group-filter">Filter</a></li>
+                            <li><a href="../../css/functions/index.html#group-easing-and-timing">Easing and timing</a></li>
+                            <li><a href="../../css/functions/index.html#group-shapes">Shapes</a></li>
+                            <li><a href="../../css/functions/index.html#group-counters-and-generated-content">Counters and generated content</a></li>
+                            <li><a href="../../css/functions/index.html#group-grid-and-layout-functions">Grid and layout functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-scroll-timelines">Scroll timelines</a></li>
+                            <li><a href="../../css/functions/index.html#group-container-and-anchor-functions">Container and anchor functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-attribute-and-url-functions">Attribute and URL functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-environment-and-custom-properties">Environment and custom properties</a></li>
+                            <li><a href="../../css/functions/index.html#group-other">Other</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="../../css/values/index.html" aria-current="true">Values and data types <span class="visually-hidden">(current section)</span></a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
@@ -198,52 +250,87 @@
                     </tbody>
                 </table>
                 <p class="docs-source-note">
-                    Value type metadata comes from the pinned <code>mdn-data</code> snapshot;
-                    compatibility comes from <code>browser-compat-data</code>. The summary is
-                    adapted from MDN Web Docs by Mozilla Contributors (CC BY-SA 4.0). Examples
-                    written for this page are marked; others are adapted from the local MDN source.
+                    <strong>Source:</strong> the value type summary is adapted from the local MDN
+                    snapshot by Mozilla Contributors, used under
+                    <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>,
+                    shortened and with links removed. Structural metadata comes from the pinned
+                    <code>mdn-data</code> snapshot (CC0) and compatibility from
+                    <code>browser-compat-data</code> (CC0). This page has no example from the
+                    snapshot. W3C specifications are separate documents with their own reuse terms.
                     See <a href="../../css/specifications.html">CSS specifications and support</a>.
                 </p>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                Documentation content on this site is published under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                    >Creative Commons Attribution-ShareAlike 4.0 International</a
-                >.
+                MDN prose is adapted from Mozilla Contributors and used under
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
+                entry links its source article and notes the changes. MDN code samples are CC0 if
+                added on or after 20 August 2010 and MIT if older. Text written for this site is
+                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                W3C specifications are separate works under the W3C Software and Document License.
             </p>
         </footer>
         <script>
-            // On narrow screens, start with the sidebar groups collapsed so the
-            // article is not pushed down by the element and topic lists, and restore
-            // the element list when the viewport widens again. The groups are native
-            // details elements, so they still work without this script.
+            // The sidebar uses native details elements, so it works without this
+            // script. On narrow screens keep only the path to the current page open,
+            // so the menu stays short. On wide screens open the main sections and the
+            // current path, and keep the other groups closed. Then bring the current
+            // link into view inside the sidebar without moving the article.
             (function () {
                 var narrow = window.matchMedia("(max-width: 900px)");
-                function syncGroups() {
-                    var groups = document.querySelectorAll(".docs-toc-group");
-                    for (var i = 0; i < groups.length; i += 1) {
-                        if (narrow.matches) {
-                            groups[i].open = false;
-                        } else if (
-                            groups[i].classList.contains("docs-toc-elements") ||
-                            groups[i].classList.contains("docs-toc-css") ||
-                            groups[i].classList.contains("docs-toc-siblings")
-                        ) {
-                            groups[i].open = true;
-                        }
+                var sidebar = document.querySelector(".docs-sidebar");
+                if (!sidebar) return;
+                function currentLink() {
+                    return sidebar.querySelector(
+                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                    );
+                }
+                function syncDisclosures() {
+                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
+                    for (var i = 0; i < nodes.length; i += 1) {
+                        var holdsCurrent = Boolean(
+                            nodes[i].querySelector(
+                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                            ),
+                        );
+                        // Phones: keep every section closed so the menu stays
+                        // short; one tap opens a section. Wider screens: open the
+                        // main sections and the path to the current page.
+                        nodes[i].open = narrow.matches
+                            ? false
+                            : nodes[i].hasAttribute("data-open-wide") ||
+                              holdsCurrent;
+                    }
+                    var link = currentLink();
+                    if (!link) return;
+                    // Keep the group holding the current link in view too, so the
+                    // menu shows where the page sits, not just one bare link.
+                    var box = sidebar.getBoundingClientRect();
+                    var linkTop = link.getBoundingClientRect().top - box.top;
+                    var group = link.closest("details.docs-toc-group");
+                    var summary = group ? group.querySelector("summary") : null;
+                    var groupTop = summary
+                        ? summary.getBoundingClientRect().top - box.top
+                        : linkTop;
+                    // Show the group heading and the current link together when
+                    // the group fits; otherwise keep the link in view.
+                    var wanted = Math.max(
+                        groupTop - 12,
+                        linkTop - (box.height - 48),
+                    );
+                    if (wanted < 0) wanted = 0;
+                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
+                        sidebar.scrollTop = wanted;
                     }
                 }
-                syncGroups();
+                syncDisclosures();
                 if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncGroups);
+                    narrow.addEventListener("change", syncDisclosures);
                 } else if (narrow.addListener) {
-                    narrow.addListener(syncGroups);
+                    narrow.addListener(syncDisclosures);
                 }
-                window.addEventListener("resize", syncGroups);
+                window.addEventListener("resize", syncDisclosures);
             })();
         </script>
     </body>

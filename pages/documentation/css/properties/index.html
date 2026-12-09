@@ -6,7 +6,7 @@
         <meta name="color-scheme" content="light" />
         <meta
             name="description"
-            content="All 673 CSS properties in the reference, grouped by category, with syntax and status."
+            content="Every CSS property in the reference, grouped by category, with syntax and status."
         />
         <title>CSS properties — CSS reference</title>
         <link rel="stylesheet" href="../../../../src/styles/shell.css" />
@@ -50,23 +50,23 @@
             </nav>
         </header>
         <div class="docs-shell">
+            <aside class="docs-tool-rail" aria-label="Tools">
+                <p class="docs-toc-title">Tools</p>
+                <ul class="docs-tools">
+                    <li><a href="../../../documentation.html">HTML</a></li>
+                    <li
+                        ><a
+                            href="../../css/index.html"
+                            class="docs-tool-current"
+                            aria-current="true"
+                            >CSS <span class="visually-hidden">(current tool)</span></a
+                        ></li
+                    >
+                </ul>
+            </aside>
             <aside class="docs-sidebar" aria-label="Documentation contents">
                 <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
                 <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
-                <nav class="docs-langs" aria-label="Languages">
-                    <p class="docs-toc-title">Languages</p>
-                    <ul>
-                        <li><a href="../../../documentation.html">HTML</a></li>
-                        <li
-                            ><a
-                                href="../../css/index.html"
-                                class="docs-lang-current"
-                                aria-current="true"
-                                >CSS <span class="visually-hidden">(current language)</span></a
-                            ></li
-                        >
-                    </ul>
-                </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
                     <label class="visually-hidden" for="docs-q"
                         >Search the reference (needs JavaScript)</label
@@ -87,26 +87,854 @@
                         <a href="../../examples.html">examples</a> instead.
                     </p>
                 </noscript>
-                <nav class="docs-toc" aria-label="CSS sections">
-                    <details class="docs-toc-group docs-toc-css" open>
-                        <summary class="docs-toc-title">Contents</summary>
-                        <ul>
-                            <li><a href="../../css/index.html">Overview</a></li>
-                            <li
-                                ><a href="../../css/properties/index.html" aria-current="page"
-                                    >Properties</a
-                                ></li
-                            >
-                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                            <li><a href="../../css/functions/index.html">Functions</a></li>
-                            <li><a href="../../css/values/index.html">Values and data types</a></li>
-                            <li><a href="../../css/units/index.html">Units</a></li>
-                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                            <li><a href="../../css/examples.html">Examples</a></li>
-                            <li><a href="../../css/specifications.html">Specifications</a></li>
-                        </ul>
-                    </details>
+                <!-- prettier-ignore -->
+                <nav class="docs-toc" aria-label="CSS contents">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul class="docs-toc-list">
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Properties</summary>
+                                <ul>
+                                    <li><a href="../../css/properties/index.html" aria-current="page">All properties</a></li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Box model, sizing, and overflow</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/aspect-ratio.html"><code>aspect-ratio</code></a></li>
+                                    <li><a href="../../css/properties/box-sizing.html"><code>box-sizing</code></a></li>
+                                    <li><a href="../../css/properties/contain-intrinsic-block-size.html"><code>contain-intrinsic-block-size</code></a></li>
+                                    <li><a href="../../css/properties/contain-intrinsic-height.html"><code>contain-intrinsic-height</code></a></li>
+                                    <li><a href="../../css/properties/contain-intrinsic-inline-size.html"><code>contain-intrinsic-inline-size</code></a></li>
+                                    <li><a href="../../css/properties/contain-intrinsic-size.html"><code>contain-intrinsic-size</code></a></li>
+                                    <li><a href="../../css/properties/contain-intrinsic-width.html"><code>contain-intrinsic-width</code></a></li>
+                                    <li><a href="../../css/properties/frame-sizing.html"><code>frame-sizing</code></a></li>
+                                    <li><a href="../../css/properties/height.html"><code>height</code></a></li>
+                                    <li><a href="../../css/properties/margin.html"><code>margin</code></a></li>
+                                    <li><a href="../../css/properties/margin-bottom.html"><code>margin-bottom</code></a></li>
+                                    <li><a href="../../css/properties/margin-left.html"><code>margin-left</code></a></li>
+                                    <li><a href="../../css/properties/margin-right.html"><code>margin-right</code></a></li>
+                                    <li><a href="../../css/properties/margin-top.html"><code>margin-top</code></a></li>
+                                    <li><a href="../../css/properties/margin-trim.html"><code>margin-trim</code></a></li>
+                                    <li><a href="../../css/properties/max-height.html"><code>max-height</code></a></li>
+                                    <li><a href="../../css/properties/max-width.html"><code>max-width</code></a></li>
+                                    <li><a href="../../css/properties/min-height.html"><code>min-height</code></a></li>
+                                    <li><a href="../../css/properties/min-width.html"><code>min-width</code></a></li>
+                                    <li><a href="../../css/properties/object-fit.html"><code>object-fit</code></a></li>
+                                    <li><a href="../../css/properties/object-position.html"><code>object-position</code></a></li>
+                                    <li><a href="../../css/properties/overflow.html"><code>overflow</code></a></li>
+                                    <li><a href="../../css/properties/overflow-anchor.html"><code>overflow-anchor</code></a></li>
+                                    <li><a href="../../css/properties/overflow-clip-box.html"><code>overflow-clip-box</code></a></li>
+                                    <li><a href="../../css/properties/overflow-clip-margin.html"><code>overflow-clip-margin</code></a></li>
+                                    <li><a href="../../css/properties/overflow-x.html"><code>overflow-x</code></a></li>
+                                    <li><a href="../../css/properties/overflow-y.html"><code>overflow-y</code></a></li>
+                                    <li><a href="../../css/properties/padding.html"><code>padding</code></a></li>
+                                    <li><a href="../../css/properties/padding-bottom.html"><code>padding-bottom</code></a></li>
+                                    <li><a href="../../css/properties/padding-left.html"><code>padding-left</code></a></li>
+                                    <li><a href="../../css/properties/padding-right.html"><code>padding-right</code></a></li>
+                                    <li><a href="../../css/properties/padding-top.html"><code>padding-top</code></a></li>
+                                    <li><a href="../../css/properties/width.html"><code>width</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Display and formatting contexts</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/baseline-shift.html"><code>baseline-shift</code></a></li>
+                                    <li><a href="../../css/properties/baseline-source.html"><code>baseline-source</code></a></li>
+                                    <li><a href="../../css/properties/display.html"><code>display</code></a></li>
+                                    <li><a href="../../css/properties/reading-flow.html"><code>reading-flow</code></a></li>
+                                    <li><a href="../../css/properties/reading-order.html"><code>reading-order</code></a></li>
+                                    <li><a href="../../css/properties/visibility.html"><code>visibility</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Flexbox and grid</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/align-content.html"><code>align-content</code></a></li>
+                                    <li><a href="../../css/properties/align-items.html"><code>align-items</code></a></li>
+                                    <li><a href="../../css/properties/align-self.html"><code>align-self</code></a></li>
+                                    <li><a href="../../css/properties/align-tracks.html"><code>align-tracks</code></a></li>
+                                    <li><a href="../../css/properties/alignment-baseline.html"><code>alignment-baseline</code></a></li>
+                                    <li><a href="../../css/properties/column-gap.html"><code>column-gap</code></a></li>
+                                    <li><a href="../../css/properties/flex.html"><code>flex</code></a></li>
+                                    <li><a href="../../css/properties/flex-basis.html"><code>flex-basis</code></a></li>
+                                    <li><a href="../../css/properties/flex-direction.html"><code>flex-direction</code></a></li>
+                                    <li><a href="../../css/properties/flex-flow.html"><code>flex-flow</code></a></li>
+                                    <li><a href="../../css/properties/flex-grow.html"><code>flex-grow</code></a></li>
+                                    <li><a href="../../css/properties/flex-line-count.html"><code>flex-line-count</code></a></li>
+                                    <li><a href="../../css/properties/flex-shrink.html"><code>flex-shrink</code></a></li>
+                                    <li><a href="../../css/properties/flex-wrap.html"><code>flex-wrap</code></a></li>
+                                    <li><a href="../../css/properties/gap.html"><code>gap</code></a></li>
+                                    <li><a href="../../css/properties/grid.html"><code>grid</code></a></li>
+                                    <li><a href="../../css/properties/grid-area.html"><code>grid-area</code></a></li>
+                                    <li><a href="../../css/properties/grid-auto-columns.html"><code>grid-auto-columns</code></a></li>
+                                    <li><a href="../../css/properties/grid-auto-flow.html"><code>grid-auto-flow</code></a></li>
+                                    <li><a href="../../css/properties/grid-auto-rows.html"><code>grid-auto-rows</code></a></li>
+                                    <li><a href="../../css/properties/grid-column.html"><code>grid-column</code></a></li>
+                                    <li><a href="../../css/properties/grid-column-end.html"><code>grid-column-end</code></a></li>
+                                    <li><a href="../../css/properties/grid-column-gap.html"><code>grid-column-gap</code></a></li>
+                                    <li><a href="../../css/properties/grid-column-start.html"><code>grid-column-start</code></a></li>
+                                    <li><a href="../../css/properties/grid-gap.html"><code>grid-gap</code></a></li>
+                                    <li><a href="../../css/properties/grid-row.html"><code>grid-row</code></a></li>
+                                    <li><a href="../../css/properties/grid-row-end.html"><code>grid-row-end</code></a></li>
+                                    <li><a href="../../css/properties/grid-row-gap.html"><code>grid-row-gap</code></a></li>
+                                    <li><a href="../../css/properties/grid-row-start.html"><code>grid-row-start</code></a></li>
+                                    <li><a href="../../css/properties/grid-template.html"><code>grid-template</code></a></li>
+                                    <li><a href="../../css/properties/grid-template-areas.html"><code>grid-template-areas</code></a></li>
+                                    <li><a href="../../css/properties/grid-template-columns.html"><code>grid-template-columns</code></a></li>
+                                    <li><a href="../../css/properties/grid-template-rows.html"><code>grid-template-rows</code></a></li>
+                                    <li><a href="../../css/properties/justify-content.html"><code>justify-content</code></a></li>
+                                    <li><a href="../../css/properties/justify-items.html"><code>justify-items</code></a></li>
+                                    <li><a href="../../css/properties/justify-self.html"><code>justify-self</code></a></li>
+                                    <li><a href="../../css/properties/justify-tracks.html"><code>justify-tracks</code></a></li>
+                                    <li><a href="../../css/properties/masonry-auto-flow.html"><code>masonry-auto-flow</code></a></li>
+                                    <li><a href="../../css/properties/order.html"><code>order</code></a></li>
+                                    <li><a href="../../css/properties/place-content.html"><code>place-content</code></a></li>
+                                    <li><a href="../../css/properties/place-items.html"><code>place-items</code></a></li>
+                                    <li><a href="../../css/properties/place-self.html"><code>place-self</code></a></li>
+                                    <li><a href="../../css/properties/row-gap.html"><code>row-gap</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Positioning and stacking</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/anchor-name.html"><code>anchor-name</code></a></li>
+                                    <li><a href="../../css/properties/anchor-scope.html"><code>anchor-scope</code></a></li>
+                                    <li><a href="../../css/properties/bottom.html"><code>bottom</code></a></li>
+                                    <li><a href="../../css/properties/clear.html"><code>clear</code></a></li>
+                                    <li><a href="../../css/properties/float.html"><code>float</code></a></li>
+                                    <li><a href="../../css/properties/inset.html"><code>inset</code></a></li>
+                                    <li><a href="../../css/properties/isolation.html"><code>isolation</code></a></li>
+                                    <li><a href="../../css/properties/left.html"><code>left</code></a></li>
+                                    <li><a href="../../css/properties/mix-blend-mode.html"><code>mix-blend-mode</code></a></li>
+                                    <li><a href="../../css/properties/overlay.html"><code>overlay</code></a></li>
+                                    <li><a href="../../css/properties/position.html"><code>position</code></a></li>
+                                    <li><a href="../../css/properties/position-anchor.html"><code>position-anchor</code></a></li>
+                                    <li><a href="../../css/properties/position-area.html"><code>position-area</code></a></li>
+                                    <li><a href="../../css/properties/position-try.html"><code>position-try</code></a></li>
+                                    <li><a href="../../css/properties/position-try-fallbacks.html"><code>position-try-fallbacks</code></a></li>
+                                    <li><a href="../../css/properties/position-try-order.html"><code>position-try-order</code></a></li>
+                                    <li><a href="../../css/properties/position-visibility.html"><code>position-visibility</code></a></li>
+                                    <li><a href="../../css/properties/right.html"><code>right</code></a></li>
+                                    <li><a href="../../css/properties/top.html"><code>top</code></a></li>
+                                    <li><a href="../../css/properties/z-index.html"><code>z-index</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Borders, outlines, and masks</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/border.html"><code>border</code></a></li>
+                                    <li><a href="../../css/properties/border-bottom.html"><code>border-bottom</code></a></li>
+                                    <li><a href="../../css/properties/border-bottom-style.html"><code>border-bottom-style</code></a></li>
+                                    <li><a href="../../css/properties/border-bottom-width.html"><code>border-bottom-width</code></a></li>
+                                    <li><a href="../../css/properties/border-collapse.html"><code>border-collapse</code></a></li>
+                                    <li><a href="../../css/properties/border-image.html"><code>border-image</code></a></li>
+                                    <li><a href="../../css/properties/border-image-outset.html"><code>border-image-outset</code></a></li>
+                                    <li><a href="../../css/properties/border-image-repeat.html"><code>border-image-repeat</code></a></li>
+                                    <li><a href="../../css/properties/border-image-slice.html"><code>border-image-slice</code></a></li>
+                                    <li><a href="../../css/properties/border-image-source.html"><code>border-image-source</code></a></li>
+                                    <li><a href="../../css/properties/border-image-width.html"><code>border-image-width</code></a></li>
+                                    <li><a href="../../css/properties/border-left.html"><code>border-left</code></a></li>
+                                    <li><a href="../../css/properties/border-left-style.html"><code>border-left-style</code></a></li>
+                                    <li><a href="../../css/properties/border-left-width.html"><code>border-left-width</code></a></li>
+                                    <li><a href="../../css/properties/border-right.html"><code>border-right</code></a></li>
+                                    <li><a href="../../css/properties/border-right-style.html"><code>border-right-style</code></a></li>
+                                    <li><a href="../../css/properties/border-right-width.html"><code>border-right-width</code></a></li>
+                                    <li><a href="../../css/properties/border-shape.html"><code>border-shape</code></a></li>
+                                    <li><a href="../../css/properties/border-spacing.html"><code>border-spacing</code></a></li>
+                                    <li><a href="../../css/properties/border-style.html"><code>border-style</code></a></li>
+                                    <li><a href="../../css/properties/border-top.html"><code>border-top</code></a></li>
+                                    <li><a href="../../css/properties/border-top-style.html"><code>border-top-style</code></a></li>
+                                    <li><a href="../../css/properties/border-top-width.html"><code>border-top-width</code></a></li>
+                                    <li><a href="../../css/properties/border-width.html"><code>border-width</code></a></li>
+                                    <li><a href="../../css/properties/box-shadow.html"><code>box-shadow</code></a></li>
+                                    <li><a href="../../css/properties/clip.html"><code>clip</code></a></li>
+                                    <li><a href="../../css/properties/corner-block-end-shape.html"><code>corner-block-end-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-block-start-shape.html"><code>corner-block-start-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-bottom-left-shape.html"><code>corner-bottom-left-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-bottom-right-shape.html"><code>corner-bottom-right-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-bottom-shape.html"><code>corner-bottom-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-end-end-shape.html"><code>corner-end-end-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-end-start-shape.html"><code>corner-end-start-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-inline-end-shape.html"><code>corner-inline-end-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-inline-start-shape.html"><code>corner-inline-start-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-left-shape.html"><code>corner-left-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-right-shape.html"><code>corner-right-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-shape.html"><code>corner-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-start-end-shape.html"><code>corner-start-end-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-start-start-shape.html"><code>corner-start-start-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-top-left-shape.html"><code>corner-top-left-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-top-right-shape.html"><code>corner-top-right-shape</code></a></li>
+                                    <li><a href="../../css/properties/corner-top-shape.html"><code>corner-top-shape</code></a></li>
+                                    <li><a href="../../css/properties/mask.html"><code>mask</code></a></li>
+                                    <li><a href="../../css/properties/mask-border.html"><code>mask-border</code></a></li>
+                                    <li><a href="../../css/properties/mask-border-mode.html"><code>mask-border-mode</code></a></li>
+                                    <li><a href="../../css/properties/mask-border-outset.html"><code>mask-border-outset</code></a></li>
+                                    <li><a href="../../css/properties/mask-border-repeat.html"><code>mask-border-repeat</code></a></li>
+                                    <li><a href="../../css/properties/mask-border-slice.html"><code>mask-border-slice</code></a></li>
+                                    <li><a href="../../css/properties/mask-border-source.html"><code>mask-border-source</code></a></li>
+                                    <li><a href="../../css/properties/mask-border-width.html"><code>mask-border-width</code></a></li>
+                                    <li><a href="../../css/properties/mask-clip.html"><code>mask-clip</code></a></li>
+                                    <li><a href="../../css/properties/mask-composite.html"><code>mask-composite</code></a></li>
+                                    <li><a href="../../css/properties/mask-image.html"><code>mask-image</code></a></li>
+                                    <li><a href="../../css/properties/mask-mode.html"><code>mask-mode</code></a></li>
+                                    <li><a href="../../css/properties/mask-origin.html"><code>mask-origin</code></a></li>
+                                    <li><a href="../../css/properties/mask-position.html"><code>mask-position</code></a></li>
+                                    <li><a href="../../css/properties/mask-repeat.html"><code>mask-repeat</code></a></li>
+                                    <li><a href="../../css/properties/mask-size.html"><code>mask-size</code></a></li>
+                                    <li><a href="../../css/properties/mask-type.html"><code>mask-type</code></a></li>
+                                    <li><a href="../../css/properties/outline.html"><code>outline</code></a></li>
+                                    <li><a href="../../css/properties/outline-offset.html"><code>outline-offset</code></a></li>
+                                    <li><a href="../../css/properties/outline-style.html"><code>outline-style</code></a></li>
+                                    <li><a href="../../css/properties/outline-width.html"><code>outline-width</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Colors, backgrounds, and gradients</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/accent-color.html"><code>accent-color</code></a></li>
+                                    <li><a href="../../css/properties/background.html"><code>background</code></a></li>
+                                    <li><a href="../../css/properties/background-attachment.html"><code>background-attachment</code></a></li>
+                                    <li><a href="../../css/properties/background-blend-mode.html"><code>background-blend-mode</code></a></li>
+                                    <li><a href="../../css/properties/background-clip.html"><code>background-clip</code></a></li>
+                                    <li><a href="../../css/properties/background-color.html"><code>background-color</code></a></li>
+                                    <li><a href="../../css/properties/background-image.html"><code>background-image</code></a></li>
+                                    <li><a href="../../css/properties/background-origin.html"><code>background-origin</code></a></li>
+                                    <li><a href="../../css/properties/background-position.html"><code>background-position</code></a></li>
+                                    <li><a href="../../css/properties/background-position-x.html"><code>background-position-x</code></a></li>
+                                    <li><a href="../../css/properties/background-position-y.html"><code>background-position-y</code></a></li>
+                                    <li><a href="../../css/properties/background-repeat.html"><code>background-repeat</code></a></li>
+                                    <li><a href="../../css/properties/background-size.html"><code>background-size</code></a></li>
+                                    <li><a href="../../css/properties/border-bottom-color.html"><code>border-bottom-color</code></a></li>
+                                    <li><a href="../../css/properties/border-bottom-left-radius.html"><code>border-bottom-left-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-bottom-right-radius.html"><code>border-bottom-right-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-color.html"><code>border-color</code></a></li>
+                                    <li><a href="../../css/properties/border-left-color.html"><code>border-left-color</code></a></li>
+                                    <li><a href="../../css/properties/border-radius.html"><code>border-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-right-color.html"><code>border-right-color</code></a></li>
+                                    <li><a href="../../css/properties/border-top-color.html"><code>border-top-color</code></a></li>
+                                    <li><a href="../../css/properties/border-top-left-radius.html"><code>border-top-left-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-top-right-radius.html"><code>border-top-right-radius</code></a></li>
+                                    <li><a href="../../css/properties/caret-color.html"><code>caret-color</code></a></li>
+                                    <li><a href="../../css/properties/color.html"><code>color</code></a></li>
+                                    <li><a href="../../css/properties/color-scheme.html"><code>color-scheme</code></a></li>
+                                    <li><a href="../../css/properties/column-rule-color.html"><code>column-rule-color</code></a></li>
+                                    <li><a href="../../css/properties/dynamic-range-limit.html"><code>dynamic-range-limit</code></a></li>
+                                    <li><a href="../../css/properties/flood-color.html"><code>flood-color</code></a></li>
+                                    <li><a href="../../css/properties/forced-color-adjust.html"><code>forced-color-adjust</code></a></li>
+                                    <li><a href="../../css/properties/lighting-color.html"><code>lighting-color</code></a></li>
+                                    <li><a href="../../css/properties/opacity.html"><code>opacity</code></a></li>
+                                    <li><a href="../../css/properties/outline-color.html"><code>outline-color</code></a></li>
+                                    <li><a href="../../css/properties/print-color-adjust.html"><code>print-color-adjust</code></a></li>
+                                    <li><a href="../../css/properties/stop-color.html"><code>stop-color</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-color.html"><code>text-decoration-color</code></a></li>
+                                    <li><a href="../../css/properties/text-emphasis-color.html"><code>text-emphasis-color</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Typography and text</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/direction.html"><code>direction</code></a></li>
+                                    <li><a href="../../css/properties/font.html"><code>font</code></a></li>
+                                    <li><a href="../../css/properties/font-family.html"><code>font-family</code></a></li>
+                                    <li><a href="../../css/properties/font-feature-settings.html"><code>font-feature-settings</code></a></li>
+                                    <li><a href="../../css/properties/font-kerning.html"><code>font-kerning</code></a></li>
+                                    <li><a href="../../css/properties/font-language-override.html"><code>font-language-override</code></a></li>
+                                    <li><a href="../../css/properties/font-optical-sizing.html"><code>font-optical-sizing</code></a></li>
+                                    <li><a href="../../css/properties/font-palette.html"><code>font-palette</code></a></li>
+                                    <li><a href="../../css/properties/font-size.html"><code>font-size</code></a></li>
+                                    <li><a href="../../css/properties/font-size-adjust.html"><code>font-size-adjust</code></a></li>
+                                    <li><a href="../../css/properties/font-smooth.html"><code>font-smooth</code></a></li>
+                                    <li><a href="../../css/properties/font-stretch.html"><code>font-stretch</code></a></li>
+                                    <li><a href="../../css/properties/font-style.html"><code>font-style</code></a></li>
+                                    <li><a href="../../css/properties/font-synthesis.html"><code>font-synthesis</code></a></li>
+                                    <li><a href="../../css/properties/font-synthesis-position.html"><code>font-synthesis-position</code></a></li>
+                                    <li><a href="../../css/properties/font-synthesis-small-caps.html"><code>font-synthesis-small-caps</code></a></li>
+                                    <li><a href="../../css/properties/font-synthesis-style.html"><code>font-synthesis-style</code></a></li>
+                                    <li><a href="../../css/properties/font-synthesis-weight.html"><code>font-synthesis-weight</code></a></li>
+                                    <li><a href="../../css/properties/font-variant.html"><code>font-variant</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-alternates.html"><code>font-variant-alternates</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-caps.html"><code>font-variant-caps</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-east-asian.html"><code>font-variant-east-asian</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-emoji.html"><code>font-variant-emoji</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-ligatures.html"><code>font-variant-ligatures</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-numeric.html"><code>font-variant-numeric</code></a></li>
+                                    <li><a href="../../css/properties/font-variant-position.html"><code>font-variant-position</code></a></li>
+                                    <li><a href="../../css/properties/font-variation-settings.html"><code>font-variation-settings</code></a></li>
+                                    <li><a href="../../css/properties/font-weight.html"><code>font-weight</code></a></li>
+                                    <li><a href="../../css/properties/font-width.html"><code>font-width</code></a></li>
+                                    <li><a href="../../css/properties/hanging-punctuation.html"><code>hanging-punctuation</code></a></li>
+                                    <li><a href="../../css/properties/hyphenate-character.html"><code>hyphenate-character</code></a></li>
+                                    <li><a href="../../css/properties/hyphenate-limit-chars.html"><code>hyphenate-limit-chars</code></a></li>
+                                    <li><a href="../../css/properties/hyphens.html"><code>hyphens</code></a></li>
+                                    <li><a href="../../css/properties/initial-letter.html"><code>initial-letter</code></a></li>
+                                    <li><a href="../../css/properties/initial-letter-align.html"><code>initial-letter-align</code></a></li>
+                                    <li><a href="../../css/properties/letter-spacing.html"><code>letter-spacing</code></a></li>
+                                    <li><a href="../../css/properties/line-break.html"><code>line-break</code></a></li>
+                                    <li><a href="../../css/properties/line-height.html"><code>line-height</code></a></li>
+                                    <li><a href="../../css/properties/line-height-step.html"><code>line-height-step</code></a></li>
+                                    <li><a href="../../css/properties/overflow-wrap.html"><code>overflow-wrap</code></a></li>
+                                    <li><a href="../../css/properties/quotes.html"><code>quotes</code></a></li>
+                                    <li><a href="../../css/properties/ruby-align.html"><code>ruby-align</code></a></li>
+                                    <li><a href="../../css/properties/ruby-merge.html"><code>ruby-merge</code></a></li>
+                                    <li><a href="../../css/properties/ruby-overhang.html"><code>ruby-overhang</code></a></li>
+                                    <li><a href="../../css/properties/ruby-position.html"><code>ruby-position</code></a></li>
+                                    <li><a href="../../css/properties/tab-size.html"><code>tab-size</code></a></li>
+                                    <li><a href="../../css/properties/text-align.html"><code>text-align</code></a></li>
+                                    <li><a href="../../css/properties/text-align-last.html"><code>text-align-last</code></a></li>
+                                    <li><a href="../../css/properties/text-anchor.html"><code>text-anchor</code></a></li>
+                                    <li><a href="../../css/properties/text-autospace.html"><code>text-autospace</code></a></li>
+                                    <li><a href="../../css/properties/text-box.html"><code>text-box</code></a></li>
+                                    <li><a href="../../css/properties/text-box-edge.html"><code>text-box-edge</code></a></li>
+                                    <li><a href="../../css/properties/text-box-trim.html"><code>text-box-trim</code></a></li>
+                                    <li><a href="../../css/properties/text-combine-upright.html"><code>text-combine-upright</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration.html"><code>text-decoration</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-inset.html"><code>text-decoration-inset</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-line.html"><code>text-decoration-line</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-skip.html"><code>text-decoration-skip</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-skip-ink.html"><code>text-decoration-skip-ink</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-style.html"><code>text-decoration-style</code></a></li>
+                                    <li><a href="../../css/properties/text-decoration-thickness.html"><code>text-decoration-thickness</code></a></li>
+                                    <li><a href="../../css/properties/text-emphasis.html"><code>text-emphasis</code></a></li>
+                                    <li><a href="../../css/properties/text-emphasis-position.html"><code>text-emphasis-position</code></a></li>
+                                    <li><a href="../../css/properties/text-emphasis-style.html"><code>text-emphasis-style</code></a></li>
+                                    <li><a href="../../css/properties/text-fit.html"><code>text-fit</code></a></li>
+                                    <li><a href="../../css/properties/text-indent.html"><code>text-indent</code></a></li>
+                                    <li><a href="../../css/properties/text-justify.html"><code>text-justify</code></a></li>
+                                    <li><a href="../../css/properties/text-orientation.html"><code>text-orientation</code></a></li>
+                                    <li><a href="../../css/properties/text-overflow.html"><code>text-overflow</code></a></li>
+                                    <li><a href="../../css/properties/text-rendering.html"><code>text-rendering</code></a></li>
+                                    <li><a href="../../css/properties/text-shadow.html"><code>text-shadow</code></a></li>
+                                    <li><a href="../../css/properties/text-size-adjust.html"><code>text-size-adjust</code></a></li>
+                                    <li><a href="../../css/properties/text-spacing-trim.html"><code>text-spacing-trim</code></a></li>
+                                    <li><a href="../../css/properties/text-transform.html"><code>text-transform</code></a></li>
+                                    <li><a href="../../css/properties/text-underline-offset.html"><code>text-underline-offset</code></a></li>
+                                    <li><a href="../../css/properties/text-underline-position.html"><code>text-underline-position</code></a></li>
+                                    <li><a href="../../css/properties/text-wrap.html"><code>text-wrap</code></a></li>
+                                    <li><a href="../../css/properties/text-wrap-mode.html"><code>text-wrap-mode</code></a></li>
+                                    <li><a href="../../css/properties/text-wrap-style.html"><code>text-wrap-style</code></a></li>
+                                    <li><a href="../../css/properties/unicode-bidi.html"><code>unicode-bidi</code></a></li>
+                                    <li><a href="../../css/properties/vertical-align.html"><code>vertical-align</code></a></li>
+                                    <li><a href="../../css/properties/white-space.html"><code>white-space</code></a></li>
+                                    <li><a href="../../css/properties/white-space-collapse.html"><code>white-space-collapse</code></a></li>
+                                    <li><a href="../../css/properties/word-break.html"><code>word-break</code></a></li>
+                                    <li><a href="../../css/properties/word-spacing.html"><code>word-spacing</code></a></li>
+                                    <li><a href="../../css/properties/word-wrap.html"><code>word-wrap</code></a></li>
+                                    <li><a href="../../css/properties/writing-mode.html"><code>writing-mode</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Images, replaced elements, and media</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/backdrop-filter.html"><code>backdrop-filter</code></a></li>
+                                    <li><a href="../../css/properties/clip-path.html"><code>clip-path</code></a></li>
+                                    <li><a href="../../css/properties/clip-rule.html"><code>clip-rule</code></a></li>
+                                    <li><a href="../../css/properties/color-interpolation.html"><code>color-interpolation</code></a></li>
+                                    <li><a href="../../css/properties/color-interpolation-filters.html"><code>color-interpolation-filters</code></a></li>
+                                    <li><a href="../../css/properties/cx.html"><code>cx</code></a></li>
+                                    <li><a href="../../css/properties/cy.html"><code>cy</code></a></li>
+                                    <li><a href="../../css/properties/d.html"><code>d</code></a></li>
+                                    <li><a href="../../css/properties/dominant-baseline.html"><code>dominant-baseline</code></a></li>
+                                    <li><a href="../../css/properties/fill.html"><code>fill</code></a></li>
+                                    <li><a href="../../css/properties/fill-opacity.html"><code>fill-opacity</code></a></li>
+                                    <li><a href="../../css/properties/fill-rule.html"><code>fill-rule</code></a></li>
+                                    <li><a href="../../css/properties/filter.html"><code>filter</code></a></li>
+                                    <li><a href="../../css/properties/flood-opacity.html"><code>flood-opacity</code></a></li>
+                                    <li><a href="../../css/properties/image-orientation.html"><code>image-orientation</code></a></li>
+                                    <li><a href="../../css/properties/image-rendering.html"><code>image-rendering</code></a></li>
+                                    <li><a href="../../css/properties/image-resolution.html"><code>image-resolution</code></a></li>
+                                    <li><a href="../../css/properties/marker.html"><code>marker</code></a></li>
+                                    <li><a href="../../css/properties/marker-end.html"><code>marker-end</code></a></li>
+                                    <li><a href="../../css/properties/marker-mid.html"><code>marker-mid</code></a></li>
+                                    <li><a href="../../css/properties/marker-start.html"><code>marker-start</code></a></li>
+                                    <li><a href="../../css/properties/math-depth.html"><code>math-depth</code></a></li>
+                                    <li><a href="../../css/properties/math-shift.html"><code>math-shift</code></a></li>
+                                    <li><a href="../../css/properties/math-style.html"><code>math-style</code></a></li>
+                                    <li><a href="../../css/properties/object-view-box.html"><code>object-view-box</code></a></li>
+                                    <li><a href="../../css/properties/paint-order.html"><code>paint-order</code></a></li>
+                                    <li><a href="../../css/properties/path-length.html"><code>path-length</code></a></li>
+                                    <li><a href="../../css/properties/r.html"><code>r</code></a></li>
+                                    <li><a href="../../css/properties/rx.html"><code>rx</code></a></li>
+                                    <li><a href="../../css/properties/ry.html"><code>ry</code></a></li>
+                                    <li><a href="../../css/properties/shape-image-threshold.html"><code>shape-image-threshold</code></a></li>
+                                    <li><a href="../../css/properties/shape-margin.html"><code>shape-margin</code></a></li>
+                                    <li><a href="../../css/properties/shape-outside.html"><code>shape-outside</code></a></li>
+                                    <li><a href="../../css/properties/shape-rendering.html"><code>shape-rendering</code></a></li>
+                                    <li><a href="../../css/properties/stop-opacity.html"><code>stop-opacity</code></a></li>
+                                    <li><a href="../../css/properties/stroke.html"><code>stroke</code></a></li>
+                                    <li><a href="../../css/properties/stroke-color.html"><code>stroke-color</code></a></li>
+                                    <li><a href="../../css/properties/stroke-dasharray.html"><code>stroke-dasharray</code></a></li>
+                                    <li><a href="../../css/properties/stroke-dashoffset.html"><code>stroke-dashoffset</code></a></li>
+                                    <li><a href="../../css/properties/stroke-linecap.html"><code>stroke-linecap</code></a></li>
+                                    <li><a href="../../css/properties/stroke-linejoin.html"><code>stroke-linejoin</code></a></li>
+                                    <li><a href="../../css/properties/stroke-miterlimit.html"><code>stroke-miterlimit</code></a></li>
+                                    <li><a href="../../css/properties/stroke-opacity.html"><code>stroke-opacity</code></a></li>
+                                    <li><a href="../../css/properties/stroke-width.html"><code>stroke-width</code></a></li>
+                                    <li><a href="../../css/properties/vector-effect.html"><code>vector-effect</code></a></li>
+                                    <li><a href="../../css/properties/x.html"><code>x</code></a></li>
+                                    <li><a href="../../css/properties/y.html"><code>y</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Transforms, transitions, and animations</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/animation.html"><code>animation</code></a></li>
+                                    <li><a href="../../css/properties/animation-composition.html"><code>animation-composition</code></a></li>
+                                    <li><a href="../../css/properties/animation-delay.html"><code>animation-delay</code></a></li>
+                                    <li><a href="../../css/properties/animation-direction.html"><code>animation-direction</code></a></li>
+                                    <li><a href="../../css/properties/animation-duration.html"><code>animation-duration</code></a></li>
+                                    <li><a href="../../css/properties/animation-fill-mode.html"><code>animation-fill-mode</code></a></li>
+                                    <li><a href="../../css/properties/animation-iteration-count.html"><code>animation-iteration-count</code></a></li>
+                                    <li><a href="../../css/properties/animation-name.html"><code>animation-name</code></a></li>
+                                    <li><a href="../../css/properties/animation-play-state.html"><code>animation-play-state</code></a></li>
+                                    <li><a href="../../css/properties/animation-range.html"><code>animation-range</code></a></li>
+                                    <li><a href="../../css/properties/animation-range-end.html"><code>animation-range-end</code></a></li>
+                                    <li><a href="../../css/properties/animation-range-start.html"><code>animation-range-start</code></a></li>
+                                    <li><a href="../../css/properties/animation-timeline.html"><code>animation-timeline</code></a></li>
+                                    <li><a href="../../css/properties/animation-timing-function.html"><code>animation-timing-function</code></a></li>
+                                    <li><a href="../../css/properties/animation-trigger.html"><code>animation-trigger</code></a></li>
+                                    <li><a href="../../css/properties/backface-visibility.html"><code>backface-visibility</code></a></li>
+                                    <li><a href="../../css/properties/offset.html"><code>offset</code></a></li>
+                                    <li><a href="../../css/properties/offset-anchor.html"><code>offset-anchor</code></a></li>
+                                    <li><a href="../../css/properties/offset-distance.html"><code>offset-distance</code></a></li>
+                                    <li><a href="../../css/properties/offset-path.html"><code>offset-path</code></a></li>
+                                    <li><a href="../../css/properties/offset-position.html"><code>offset-position</code></a></li>
+                                    <li><a href="../../css/properties/offset-rotate.html"><code>offset-rotate</code></a></li>
+                                    <li><a href="../../css/properties/perspective.html"><code>perspective</code></a></li>
+                                    <li><a href="../../css/properties/perspective-origin.html"><code>perspective-origin</code></a></li>
+                                    <li><a href="../../css/properties/rotate.html"><code>rotate</code></a></li>
+                                    <li><a href="../../css/properties/scale.html"><code>scale</code></a></li>
+                                    <li><a href="../../css/properties/scroll-timeline.html"><code>scroll-timeline</code></a></li>
+                                    <li><a href="../../css/properties/scroll-timeline-axis.html"><code>scroll-timeline-axis</code></a></li>
+                                    <li><a href="../../css/properties/scroll-timeline-name.html"><code>scroll-timeline-name</code></a></li>
+                                    <li><a href="../../css/properties/timeline-scope.html"><code>timeline-scope</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger.html"><code>timeline-trigger</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-activation-range.html"><code>timeline-trigger-activation-range</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-activation-range-end.html"><code>timeline-trigger-activation-range-end</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-activation-range-start.html"><code>timeline-trigger-activation-range-start</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-active-range.html"><code>timeline-trigger-active-range</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-active-range-end.html"><code>timeline-trigger-active-range-end</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-active-range-start.html"><code>timeline-trigger-active-range-start</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-name.html"><code>timeline-trigger-name</code></a></li>
+                                    <li><a href="../../css/properties/timeline-trigger-source.html"><code>timeline-trigger-source</code></a></li>
+                                    <li><a href="../../css/properties/transform.html"><code>transform</code></a></li>
+                                    <li><a href="../../css/properties/transform-box.html"><code>transform-box</code></a></li>
+                                    <li><a href="../../css/properties/transform-origin.html"><code>transform-origin</code></a></li>
+                                    <li><a href="../../css/properties/transform-style.html"><code>transform-style</code></a></li>
+                                    <li><a href="../../css/properties/transition.html"><code>transition</code></a></li>
+                                    <li><a href="../../css/properties/transition-behavior.html"><code>transition-behavior</code></a></li>
+                                    <li><a href="../../css/properties/transition-delay.html"><code>transition-delay</code></a></li>
+                                    <li><a href="../../css/properties/transition-duration.html"><code>transition-duration</code></a></li>
+                                    <li><a href="../../css/properties/transition-property.html"><code>transition-property</code></a></li>
+                                    <li><a href="../../css/properties/transition-timing-function.html"><code>transition-timing-function</code></a></li>
+                                    <li><a href="../../css/properties/translate.html"><code>translate</code></a></li>
+                                    <li><a href="../../css/properties/trigger-scope.html"><code>trigger-scope</code></a></li>
+                                    <li><a href="../../css/properties/view-timeline.html"><code>view-timeline</code></a></li>
+                                    <li><a href="../../css/properties/view-timeline-axis.html"><code>view-timeline-axis</code></a></li>
+                                    <li><a href="../../css/properties/view-timeline-inset.html"><code>view-timeline-inset</code></a></li>
+                                    <li><a href="../../css/properties/view-timeline-name.html"><code>view-timeline-name</code></a></li>
+                                    <li><a href="../../css/properties/view-transition-class.html"><code>view-transition-class</code></a></li>
+                                    <li><a href="../../css/properties/view-transition-name.html"><code>view-transition-name</code></a></li>
+                                    <li><a href="../../css/properties/view-transition-scope.html"><code>view-transition-scope</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Tables, lists, and generated content</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/caption-side.html"><code>caption-side</code></a></li>
+                                    <li><a href="../../css/properties/content.html"><code>content</code></a></li>
+                                    <li><a href="../../css/properties/content-visibility.html"><code>content-visibility</code></a></li>
+                                    <li><a href="../../css/properties/counter-increment.html"><code>counter-increment</code></a></li>
+                                    <li><a href="../../css/properties/counter-reset.html"><code>counter-reset</code></a></li>
+                                    <li><a href="../../css/properties/counter-set.html"><code>counter-set</code></a></li>
+                                    <li><a href="../../css/properties/empty-cells.html"><code>empty-cells</code></a></li>
+                                    <li><a href="../../css/properties/list-style.html"><code>list-style</code></a></li>
+                                    <li><a href="../../css/properties/list-style-image.html"><code>list-style-image</code></a></li>
+                                    <li><a href="../../css/properties/list-style-position.html"><code>list-style-position</code></a></li>
+                                    <li><a href="../../css/properties/list-style-type.html"><code>list-style-type</code></a></li>
+                                    <li><a href="../../css/properties/table-layout.html"><code>table-layout</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Scroll behavior</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/line-clamp.html"><code>line-clamp</code></a></li>
+                                    <li><a href="../../css/properties/max-lines.html"><code>max-lines</code></a></li>
+                                    <li><a href="../../css/properties/overscroll-behavior.html"><code>overscroll-behavior</code></a></li>
+                                    <li><a href="../../css/properties/overscroll-behavior-block.html"><code>overscroll-behavior-block</code></a></li>
+                                    <li><a href="../../css/properties/overscroll-behavior-inline.html"><code>overscroll-behavior-inline</code></a></li>
+                                    <li><a href="../../css/properties/overscroll-behavior-x.html"><code>overscroll-behavior-x</code></a></li>
+                                    <li><a href="../../css/properties/overscroll-behavior-y.html"><code>overscroll-behavior-y</code></a></li>
+                                    <li><a href="../../css/properties/scroll-axis-lock.html"><code>scroll-axis-lock</code></a></li>
+                                    <li><a href="../../css/properties/scroll-behavior.html"><code>scroll-behavior</code></a></li>
+                                    <li><a href="../../css/properties/scroll-initial-target.html"><code>scroll-initial-target</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin.html"><code>scroll-margin</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-bottom.html"><code>scroll-margin-bottom</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-left.html"><code>scroll-margin-left</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-right.html"><code>scroll-margin-right</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-top.html"><code>scroll-margin-top</code></a></li>
+                                    <li><a href="../../css/properties/scroll-marker-group.html"><code>scroll-marker-group</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding.html"><code>scroll-padding</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-bottom.html"><code>scroll-padding-bottom</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-left.html"><code>scroll-padding-left</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-right.html"><code>scroll-padding-right</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-top.html"><code>scroll-padding-top</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-align.html"><code>scroll-snap-align</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-coordinate.html"><code>scroll-snap-coordinate</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-destination.html"><code>scroll-snap-destination</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-points-x.html"><code>scroll-snap-points-x</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-points-y.html"><code>scroll-snap-points-y</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-stop.html"><code>scroll-snap-stop</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-type.html"><code>scroll-snap-type</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-type-x.html"><code>scroll-snap-type-x</code></a></li>
+                                    <li><a href="../../css/properties/scroll-snap-type-y.html"><code>scroll-snap-type-y</code></a></li>
+                                    <li><a href="../../css/properties/scroll-target-group.html"><code>scroll-target-group</code></a></li>
+                                    <li><a href="../../css/properties/scrollbar-color.html"><code>scrollbar-color</code></a></li>
+                                    <li><a href="../../css/properties/scrollbar-gutter.html"><code>scrollbar-gutter</code></a></li>
+                                    <li><a href="../../css/properties/scrollbar-width.html"><code>scrollbar-width</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Containment, columns, and performance</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/box-decoration-break.html"><code>box-decoration-break</code></a></li>
+                                    <li><a href="../../css/properties/column-count.html"><code>column-count</code></a></li>
+                                    <li><a href="../../css/properties/column-fill.html"><code>column-fill</code></a></li>
+                                    <li><a href="../../css/properties/column-height.html"><code>column-height</code></a></li>
+                                    <li><a href="../../css/properties/column-rule.html"><code>column-rule</code></a></li>
+                                    <li><a href="../../css/properties/column-rule-style.html"><code>column-rule-style</code></a></li>
+                                    <li><a href="../../css/properties/column-rule-width.html"><code>column-rule-width</code></a></li>
+                                    <li><a href="../../css/properties/column-span.html"><code>column-span</code></a></li>
+                                    <li><a href="../../css/properties/column-width.html"><code>column-width</code></a></li>
+                                    <li><a href="../../css/properties/column-wrap.html"><code>column-wrap</code></a></li>
+                                    <li><a href="../../css/properties/columns.html"><code>columns</code></a></li>
+                                    <li><a href="../../css/properties/contain.html"><code>contain</code></a></li>
+                                    <li><a href="../../css/properties/container.html"><code>container</code></a></li>
+                                    <li><a href="../../css/properties/container-name.html"><code>container-name</code></a></li>
+                                    <li><a href="../../css/properties/container-type.html"><code>container-type</code></a></li>
+                                    <li><a href="../../css/properties/will-change.html"><code>will-change</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">User interface and interaction</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/appearance.html"><code>appearance</code></a></li>
+                                    <li><a href="../../css/properties/caret.html"><code>caret</code></a></li>
+                                    <li><a href="../../css/properties/caret-animation.html"><code>caret-animation</code></a></li>
+                                    <li><a href="../../css/properties/caret-shape.html"><code>caret-shape</code></a></li>
+                                    <li><a href="../../css/properties/cursor.html"><code>cursor</code></a></li>
+                                    <li><a href="../../css/properties/field-sizing.html"><code>field-sizing</code></a></li>
+                                    <li><a href="../../css/properties/ime-mode.html"><code>ime-mode</code></a></li>
+                                    <li><a href="../../css/properties/interactivity.html"><code>interactivity</code></a></li>
+                                    <li><a href="../../css/properties/interest-delay.html"><code>interest-delay</code></a></li>
+                                    <li><a href="../../css/properties/interest-delay-end.html"><code>interest-delay-end</code></a></li>
+                                    <li><a href="../../css/properties/interest-delay-start.html"><code>interest-delay-start</code></a></li>
+                                    <li><a href="../../css/properties/interpolate-size.html"><code>interpolate-size</code></a></li>
+                                    <li><a href="../../css/properties/link-parameters.html"><code>link-parameters</code></a></li>
+                                    <li><a href="../../css/properties/pointer-events.html"><code>pointer-events</code></a></li>
+                                    <li><a href="../../css/properties/resize.html"><code>resize</code></a></li>
+                                    <li><a href="../../css/properties/speak-as.html"><code>speak-as</code></a></li>
+                                    <li><a href="../../css/properties/touch-action.html"><code>touch-action</code></a></li>
+                                    <li><a href="../../css/properties/user-select.html"><code>user-select</code></a></li>
+                                    <li><a href="../../css/properties/window-drag.html"><code>window-drag</code></a></li>
+                                    <li><a href="../../css/properties/zoom.html"><code>zoom</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Logical properties</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/block-size.html"><code>block-size</code></a></li>
+                                    <li><a href="../../css/properties/border-block.html"><code>border-block</code></a></li>
+                                    <li><a href="../../css/properties/border-block-color.html"><code>border-block-color</code></a></li>
+                                    <li><a href="../../css/properties/border-block-end.html"><code>border-block-end</code></a></li>
+                                    <li><a href="../../css/properties/border-block-end-color.html"><code>border-block-end-color</code></a></li>
+                                    <li><a href="../../css/properties/border-block-end-style.html"><code>border-block-end-style</code></a></li>
+                                    <li><a href="../../css/properties/border-block-end-width.html"><code>border-block-end-width</code></a></li>
+                                    <li><a href="../../css/properties/border-block-start.html"><code>border-block-start</code></a></li>
+                                    <li><a href="../../css/properties/border-block-start-color.html"><code>border-block-start-color</code></a></li>
+                                    <li><a href="../../css/properties/border-block-start-style.html"><code>border-block-start-style</code></a></li>
+                                    <li><a href="../../css/properties/border-block-start-width.html"><code>border-block-start-width</code></a></li>
+                                    <li><a href="../../css/properties/border-block-style.html"><code>border-block-style</code></a></li>
+                                    <li><a href="../../css/properties/border-block-width.html"><code>border-block-width</code></a></li>
+                                    <li><a href="../../css/properties/border-end-end-radius.html"><code>border-end-end-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-end-start-radius.html"><code>border-end-start-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-inline.html"><code>border-inline</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-color.html"><code>border-inline-color</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-end.html"><code>border-inline-end</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-end-color.html"><code>border-inline-end-color</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-end-style.html"><code>border-inline-end-style</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-end-width.html"><code>border-inline-end-width</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-start.html"><code>border-inline-start</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-start-color.html"><code>border-inline-start-color</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-start-style.html"><code>border-inline-start-style</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-start-width.html"><code>border-inline-start-width</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-style.html"><code>border-inline-style</code></a></li>
+                                    <li><a href="../../css/properties/border-inline-width.html"><code>border-inline-width</code></a></li>
+                                    <li><a href="../../css/properties/border-start-end-radius.html"><code>border-start-end-radius</code></a></li>
+                                    <li><a href="../../css/properties/border-start-start-radius.html"><code>border-start-start-radius</code></a></li>
+                                    <li><a href="../../css/properties/inline-size.html"><code>inline-size</code></a></li>
+                                    <li><a href="../../css/properties/inset-block.html"><code>inset-block</code></a></li>
+                                    <li><a href="../../css/properties/inset-block-end.html"><code>inset-block-end</code></a></li>
+                                    <li><a href="../../css/properties/inset-block-start.html"><code>inset-block-start</code></a></li>
+                                    <li><a href="../../css/properties/inset-inline.html"><code>inset-inline</code></a></li>
+                                    <li><a href="../../css/properties/inset-inline-end.html"><code>inset-inline-end</code></a></li>
+                                    <li><a href="../../css/properties/inset-inline-start.html"><code>inset-inline-start</code></a></li>
+                                    <li><a href="../../css/properties/margin-block.html"><code>margin-block</code></a></li>
+                                    <li><a href="../../css/properties/margin-block-end.html"><code>margin-block-end</code></a></li>
+                                    <li><a href="../../css/properties/margin-block-start.html"><code>margin-block-start</code></a></li>
+                                    <li><a href="../../css/properties/margin-inline.html"><code>margin-inline</code></a></li>
+                                    <li><a href="../../css/properties/margin-inline-end.html"><code>margin-inline-end</code></a></li>
+                                    <li><a href="../../css/properties/margin-inline-start.html"><code>margin-inline-start</code></a></li>
+                                    <li><a href="../../css/properties/max-block-size.html"><code>max-block-size</code></a></li>
+                                    <li><a href="../../css/properties/max-inline-size.html"><code>max-inline-size</code></a></li>
+                                    <li><a href="../../css/properties/min-block-size.html"><code>min-block-size</code></a></li>
+                                    <li><a href="../../css/properties/min-inline-size.html"><code>min-inline-size</code></a></li>
+                                    <li><a href="../../css/properties/overflow-block.html"><code>overflow-block</code></a></li>
+                                    <li><a href="../../css/properties/overflow-inline.html"><code>overflow-inline</code></a></li>
+                                    <li><a href="../../css/properties/padding-block.html"><code>padding-block</code></a></li>
+                                    <li><a href="../../css/properties/padding-block-end.html"><code>padding-block-end</code></a></li>
+                                    <li><a href="../../css/properties/padding-block-start.html"><code>padding-block-start</code></a></li>
+                                    <li><a href="../../css/properties/padding-inline.html"><code>padding-inline</code></a></li>
+                                    <li><a href="../../css/properties/padding-inline-end.html"><code>padding-inline-end</code></a></li>
+                                    <li><a href="../../css/properties/padding-inline-start.html"><code>padding-inline-start</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-block.html"><code>scroll-margin-block</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-block-end.html"><code>scroll-margin-block-end</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-block-start.html"><code>scroll-margin-block-start</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-inline.html"><code>scroll-margin-inline</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-inline-end.html"><code>scroll-margin-inline-end</code></a></li>
+                                    <li><a href="../../css/properties/scroll-margin-inline-start.html"><code>scroll-margin-inline-start</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-block.html"><code>scroll-padding-block</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-block-end.html"><code>scroll-padding-block-end</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-block-start.html"><code>scroll-padding-block-start</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-inline.html"><code>scroll-padding-inline</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-inline-end.html"><code>scroll-padding-inline-end</code></a></li>
+                                    <li><a href="../../css/properties/scroll-padding-inline-start.html"><code>scroll-padding-inline-start</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Paged media</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/break-after.html"><code>break-after</code></a></li>
+                                    <li><a href="../../css/properties/break-before.html"><code>break-before</code></a></li>
+                                    <li><a href="../../css/properties/break-inside.html"><code>break-inside</code></a></li>
+                                    <li><a href="../../css/properties/orphans.html"><code>orphans</code></a></li>
+                                    <li><a href="../../css/properties/page.html"><code>page</code></a></li>
+                                    <li><a href="../../css/properties/page-break-after.html"><code>page-break-after</code></a></li>
+                                    <li><a href="../../css/properties/page-break-before.html"><code>page-break-before</code></a></li>
+                                    <li><a href="../../css/properties/page-break-inside.html"><code>page-break-inside</code></a></li>
+                                    <li><a href="../../css/properties/widows.html"><code>widows</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Cascade and custom properties</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/custom-property.html"><code>--*</code></a></li>
+                                    <li><a href="../../css/properties/all.html"><code>all</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Vendor and non-standard properties</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/moz-appearance.html"><code>-moz-appearance</code></a></li>
+                                    <li><a href="../../css/properties/moz-binding.html"><code>-moz-binding</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-bottom-colors.html"><code>-moz-border-bottom-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-left-colors.html"><code>-moz-border-left-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-right-colors.html"><code>-moz-border-right-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-top-colors.html"><code>-moz-border-top-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-context-properties.html"><code>-moz-context-properties</code></a></li>
+                                    <li><a href="../../css/properties/moz-float-edge.html"><code>-moz-float-edge</code></a></li>
+                                    <li><a href="../../css/properties/moz-force-broken-image-icon.html"><code>-moz-force-broken-image-icon</code></a></li>
+                                    <li><a href="../../css/properties/moz-orient.html"><code>-moz-orient</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius.html"><code>-moz-outline-radius</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-bottomleft.html"><code>-moz-outline-radius-bottomleft</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-bottomright.html"><code>-moz-outline-radius-bottomright</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-topleft.html"><code>-moz-outline-radius-topleft</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-topright.html"><code>-moz-outline-radius-topright</code></a></li>
+                                    <li><a href="../../css/properties/moz-stack-sizing.html"><code>-moz-stack-sizing</code></a></li>
+                                    <li><a href="../../css/properties/moz-text-blink.html"><code>-moz-text-blink</code></a></li>
+                                    <li><a href="../../css/properties/moz-user-focus.html"><code>-moz-user-focus</code></a></li>
+                                    <li><a href="../../css/properties/moz-user-input.html"><code>-moz-user-input</code></a></li>
+                                    <li><a href="../../css/properties/moz-user-modify.html"><code>-moz-user-modify</code></a></li>
+                                    <li><a href="../../css/properties/moz-window-dragging.html"><code>-moz-window-dragging</code></a></li>
+                                    <li><a href="../../css/properties/moz-window-shadow.html"><code>-moz-window-shadow</code></a></li>
+                                    <li><a href="../../css/properties/ms-accelerator.html"><code>-ms-accelerator</code></a></li>
+                                    <li><a href="../../css/properties/ms-block-progression.html"><code>-ms-block-progression</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-chaining.html"><code>-ms-content-zoom-chaining</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-limit.html"><code>-ms-content-zoom-limit</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-limit-max.html"><code>-ms-content-zoom-limit-max</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-limit-min.html"><code>-ms-content-zoom-limit-min</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-snap.html"><code>-ms-content-zoom-snap</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-snap-points.html"><code>-ms-content-zoom-snap-points</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-snap-type.html"><code>-ms-content-zoom-snap-type</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zooming.html"><code>-ms-content-zooming</code></a></li>
+                                    <li><a href="../../css/properties/ms-filter.html"><code>-ms-filter</code></a></li>
+                                    <li><a href="../../css/properties/ms-flow-from.html"><code>-ms-flow-from</code></a></li>
+                                    <li><a href="../../css/properties/ms-flow-into.html"><code>-ms-flow-into</code></a></li>
+                                    <li><a href="../../css/properties/ms-grid-columns.html"><code>-ms-grid-columns</code></a></li>
+                                    <li><a href="../../css/properties/ms-grid-rows.html"><code>-ms-grid-rows</code></a></li>
+                                    <li><a href="../../css/properties/ms-high-contrast-adjust.html"><code>-ms-high-contrast-adjust</code></a></li>
+                                    <li><a href="../../css/properties/ms-hyphenate-limit-chars.html"><code>-ms-hyphenate-limit-chars</code></a></li>
+                                    <li><a href="../../css/properties/ms-hyphenate-limit-lines.html"><code>-ms-hyphenate-limit-lines</code></a></li>
+                                    <li><a href="../../css/properties/ms-hyphenate-limit-zone.html"><code>-ms-hyphenate-limit-zone</code></a></li>
+                                    <li><a href="../../css/properties/ms-ime-align.html"><code>-ms-ime-align</code></a></li>
+                                    <li><a href="../../css/properties/ms-overflow-style.html"><code>-ms-overflow-style</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-chaining.html"><code>-ms-scroll-chaining</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit.html"><code>-ms-scroll-limit</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-x-max.html"><code>-ms-scroll-limit-x-max</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-x-min.html"><code>-ms-scroll-limit-x-min</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-y-max.html"><code>-ms-scroll-limit-y-max</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-y-min.html"><code>-ms-scroll-limit-y-min</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-rails.html"><code>-ms-scroll-rails</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-points-x.html"><code>-ms-scroll-snap-points-x</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-points-y.html"><code>-ms-scroll-snap-points-y</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-type.html"><code>-ms-scroll-snap-type</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-x.html"><code>-ms-scroll-snap-x</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-y.html"><code>-ms-scroll-snap-y</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-translation.html"><code>-ms-scroll-translation</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-3dlight-color.html"><code>-ms-scrollbar-3dlight-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-arrow-color.html"><code>-ms-scrollbar-arrow-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-base-color.html"><code>-ms-scrollbar-base-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-darkshadow-color.html"><code>-ms-scrollbar-darkshadow-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-face-color.html"><code>-ms-scrollbar-face-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-highlight-color.html"><code>-ms-scrollbar-highlight-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-shadow-color.html"><code>-ms-scrollbar-shadow-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-track-color.html"><code>-ms-scrollbar-track-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-text-autospace.html"><code>-ms-text-autospace</code></a></li>
+                                    <li><a href="../../css/properties/ms-touch-select.html"><code>-ms-touch-select</code></a></li>
+                                    <li><a href="../../css/properties/ms-user-select.html"><code>-ms-user-select</code></a></li>
+                                    <li><a href="../../css/properties/ms-wrap-flow.html"><code>-ms-wrap-flow</code></a></li>
+                                    <li><a href="../../css/properties/ms-wrap-margin.html"><code>-ms-wrap-margin</code></a></li>
+                                    <li><a href="../../css/properties/ms-wrap-through.html"><code>-ms-wrap-through</code></a></li>
+                                    <li><a href="../../css/properties/webkit-appearance.html"><code>-webkit-appearance</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after.html"><code>-webkit-border-after</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after-color.html"><code>-webkit-border-after-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after-style.html"><code>-webkit-border-after-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after-width.html"><code>-webkit-border-after-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before.html"><code>-webkit-border-before</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before-color.html"><code>-webkit-border-before-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before-style.html"><code>-webkit-border-before-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before-width.html"><code>-webkit-border-before-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end.html"><code>-webkit-border-end</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end-color.html"><code>-webkit-border-end-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end-style.html"><code>-webkit-border-end-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end-width.html"><code>-webkit-border-end-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start.html"><code>-webkit-border-start</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start-color.html"><code>-webkit-border-start-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start-style.html"><code>-webkit-border-start-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start-width.html"><code>-webkit-border-start-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-box-reflect.html"><code>-webkit-box-reflect</code></a></li>
+                                    <li><a href="../../css/properties/webkit-line-clamp.html"><code>-webkit-line-clamp</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask.html"><code>-webkit-mask</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-attachment.html"><code>-webkit-mask-attachment</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-clip.html"><code>-webkit-mask-clip</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-composite.html"><code>-webkit-mask-composite</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-image.html"><code>-webkit-mask-image</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-origin.html"><code>-webkit-mask-origin</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-position.html"><code>-webkit-mask-position</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-position-x.html"><code>-webkit-mask-position-x</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-position-y.html"><code>-webkit-mask-position-y</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-repeat.html"><code>-webkit-mask-repeat</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-repeat-x.html"><code>-webkit-mask-repeat-x</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-repeat-y.html"><code>-webkit-mask-repeat-y</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-size.html"><code>-webkit-mask-size</code></a></li>
+                                    <li><a href="../../css/properties/webkit-overflow-scrolling.html"><code>-webkit-overflow-scrolling</code></a></li>
+                                    <li><a href="../../css/properties/webkit-tap-highlight-color.html"><code>-webkit-tap-highlight-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-fill-color.html"><code>-webkit-text-fill-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-stroke.html"><code>-webkit-text-stroke</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-stroke-color.html"><code>-webkit-text-stroke-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-stroke-width.html"><code>-webkit-text-stroke-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-touch-callout.html"><code>-webkit-touch-callout</code></a></li>
+                                    <li><a href="../../css/properties/webkit-user-modify.html"><code>-webkit-user-modify</code></a></li>
+                                    <li><a href="../../css/properties/webkit-user-select.html"><code>-webkit-user-select</code></a></li>
+                                    <li><a href="../../css/properties/box-align.html"><code>box-align</code></a></li>
+                                    <li><a href="../../css/properties/box-direction.html"><code>box-direction</code></a></li>
+                                    <li><a href="../../css/properties/box-flex.html"><code>box-flex</code></a></li>
+                                    <li><a href="../../css/properties/box-flex-group.html"><code>box-flex-group</code></a></li>
+                                    <li><a href="../../css/properties/box-lines.html"><code>box-lines</code></a></li>
+                                    <li><a href="../../css/properties/box-ordinal-group.html"><code>box-ordinal-group</code></a></li>
+                                    <li><a href="../../css/properties/box-orient.html"><code>box-orient</code></a></li>
+                                    <li><a href="../../css/properties/box-pack.html"><code>box-pack</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Selectors</summary>
+                                <ul>
+                                    <li><a href="../../css/selectors/index.html">All selectors</a></li>
+                            <li><a href="../../css/selectors/index.html#group-basic-selectors">Basic selectors</a></li>
+                            <li><a href="../../css/selectors/index.html#group-combinators-and-selector-lists">Combinators and selector lists</a></li>
+                            <li><a href="../../css/selectors/index.html#group-pseudo-classes">Pseudo-classes</a></li>
+                            <li><a href="../../css/selectors/index.html#group-pseudo-elements">Pseudo-elements</a></li>
+                            <li><a href="../../css/selectors/index.html#group-scoped-paged-and-experimental">Scoped, paged, and experimental</a></li>
+                            <li><a href="../../css/selectors/index.html#group-vendor-extensions">Vendor extensions</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Functions</summary>
+                                <ul>
+                                    <li><a href="../../css/functions/index.html">All functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-math-and-comparison">Math and comparison</a></li>
+                            <li><a href="../../css/functions/index.html#group-color">Color</a></li>
+                            <li><a href="../../css/functions/index.html#group-transform">Transform</a></li>
+                            <li><a href="../../css/functions/index.html#group-gradient-and-image">Gradient and image</a></li>
+                            <li><a href="../../css/functions/index.html#group-filter">Filter</a></li>
+                            <li><a href="../../css/functions/index.html#group-easing-and-timing">Easing and timing</a></li>
+                            <li><a href="../../css/functions/index.html#group-shapes">Shapes</a></li>
+                            <li><a href="../../css/functions/index.html#group-counters-and-generated-content">Counters and generated content</a></li>
+                            <li><a href="../../css/functions/index.html#group-grid-and-layout-functions">Grid and layout functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-scroll-timelines">Scroll timelines</a></li>
+                            <li><a href="../../css/functions/index.html#group-container-and-anchor-functions">Container and anchor functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-attribute-and-url-functions">Attribute and URL functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-environment-and-custom-properties">Environment and custom properties</a></li>
+                            <li><a href="../../css/functions/index.html#group-other">Other</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
@@ -116,9 +944,9 @@
                 </nav>
                 <h1 class="docs-title">CSS properties</h1>
                 <p class="docs-lead">
-                    Every property recorded in the pinned metadata snapshot, 673 in total. The
-                    categories are for browsing; a property appears once, and the A–Z list below is
-                    the complete inventory.
+                    Every property recorded in the pinned metadata snapshot. The categories are for
+                    browsing; a property appears once, and the A–Z list below is the complete
+                    inventory.
                 </p>
                 <p class="docs-meta">
                     Non-standard, experimental, and obsolete properties are included and labelled.
@@ -145,11 +973,10 @@
                     <li><a href="#cat-vendor">Vendor and non-standard properties</a></li>
                 </ul>
 
-                <section id="cat-box">
-                    <h2>Box model, sizing, and overflow <span class="docs-count">33</span></h2>
+                <details class="docs-cat" id="cat-box" open>
+                    <summary class="docs-cat-title">Box model, sizing, and overflow</summary>
                     <p class="doc-note"
-                        >Widths, heights, margins, padding, borders, aspect ratios, and how overflow
-                        is handled.</p
+                        >Widths, heights, margins, padding, borders, aspect ratios, and overflow.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -477,12 +1304,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-display">
-                    <h2>Display and formatting contexts <span class="docs-count">6</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-display" open>
+                    <summary class="docs-cat-title">Display and formatting contexts</summary>
                     <p class="doc-note"
-                        >The display property, visibility, and the values that create block, inline,
-                        and internal layout boxes.</p
+                        >The display property and the formatting contexts its values create.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -546,11 +1372,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-flex-grid">
-                    <h2>Flexbox and grid <span class="docs-count">43</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-flex-grid" open>
+                    <summary class="docs-cat-title">Flexbox and grid</summary>
                     <p class="doc-note"
-                        >Flex and grid containers and items, gaps, alignment, and grid placement.</p
+                        >Flex and grid containers and items, gaps, alignment, and placement.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -970,12 +1796,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-position">
-                    <h2>Positioning and stacking <span class="docs-count">20</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-position" open>
+                    <summary class="docs-cat-title">Positioning and stacking</summary>
                     <p class="doc-note"
-                        >Offsets, containing blocks, stacking order, anchor positioning, and
-                        blending.</p
+                        >Offsets, containing blocks, stacking, anchor positioning, and blending.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -1182,12 +2007,10 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-edges">
-                    <h2>Borders, outlines, and masks <span class="docs-count">64</span></h2>
-                    <p class="doc-note"
-                        >Border and outline rendering, radii, border images, and masks.</p
-                    >
+                </details>
+                <details class="docs-cat" id="cat-edges" open>
+                    <summary class="docs-cat-title">Borders, outlines, and masks</summary>
+                    <p class="doc-note">Borders, outlines, radii, border images, and masks.</p>
                     <table class="doc-table docs-property-table">
                         <thead>
                             <tr><th scope="col">Property</th><th scope="col">Syntax</th></tr>
@@ -1761,9 +2584,9 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-color">
-                    <h2>Colors, backgrounds, and gradients <span class="docs-count">37</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-color" open>
+                    <summary class="docs-cat-title">Colors, backgrounds, and gradients</summary>
                     <p class="doc-note"
                         >Color values, background layers, gradients, and color adjustment.</p
                     >
@@ -2085,12 +2908,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-text">
-                    <h2>Typography and text <span class="docs-count">87</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-text" open>
+                    <summary class="docs-cat-title">Typography and text</summary>
                     <p class="doc-note"
-                        >Font selection, sizing, spacing, decoration, writing modes, and text
-                        layout.</p
+                        >Fonts, text layout, spacing, decoration, and writing modes.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -2994,11 +3816,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-media">
-                    <h2>Images, replaced elements, and media <span class="docs-count">47</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-media" open>
+                    <summary class="docs-cat-title">Images, replaced elements, and media</summary>
                     <p class="doc-note"
-                        >Images, object fitting, shapes, and SVG presentation properties.</p
+                        >Images, objects, shapes, SVG presentation, and replaced content.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -3395,14 +4217,13 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-motion">
-                    <h2
-                        >Transforms, transitions, and animations
-                        <span class="docs-count">58</span></h2
+                </details>
+                <details class="docs-cat" id="cat-motion" open>
+                    <summary class="docs-cat-title"
+                        >Transforms, transitions, and animations</summary
                     >
                     <p class="doc-note"
-                        >Transforms, motion paths, transitions, keyframes, and view transitions.</p
+                        >Transforms, transitions, animations, and view transitions.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -4007,12 +4828,10 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-tables-lists">
-                    <h2>Tables, lists, and generated content <span class="docs-count">12</span></h2>
-                    <p class="doc-note"
-                        >Table layout, list markers, counters, and generated content.</p
-                    >
+                </details>
+                <details class="docs-cat" id="cat-tables-lists" open>
+                    <summary class="docs-cat-title">Tables, lists, and generated content</summary>
+                    <p class="doc-note">Tables, list markers, counters, and generated content.</p>
                     <table class="doc-table docs-property-table">
                         <thead>
                             <tr><th scope="col">Property</th><th scope="col">Syntax</th></tr>
@@ -4129,11 +4948,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-scroll">
-                    <h2>Scroll behavior <span class="docs-count">34</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-scroll" open>
+                    <summary class="docs-cat-title">Scroll behavior</summary>
                     <p class="doc-note"
-                        >Scroll containers, snap points, scrollbars, and overscroll behavior.</p
+                        >Scroll containers, snap points, scrollbars, and overscroll.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -4445,15 +5264,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-contain">
-                    <h2
-                        >Containment, columns, and performance
-                        <span class="docs-count">16</span></h2
-                    >
+                </details>
+                <details class="docs-cat" id="cat-contain" open>
+                    <summary class="docs-cat-title">Containment, columns, and performance</summary>
                     <p class="doc-note"
-                        >Containment, content visibility, will-change, multi-column layout, and
-                        fragmentation.</p
+                        >Containment, content visibility, columns, and fragmentation.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -4596,12 +5411,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-ui">
-                    <h2>User interface and interaction <span class="docs-count">20</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-ui" open>
+                    <summary class="docs-cat-title">User interface and interaction</summary>
                     <p class="doc-note"
-                        >Cursors, form control appearance, caret and selection colors, and pointer
-                        events.</p
+                        >Cursors, form control appearance, carets, and pointer behaviour.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -4794,13 +5608,10 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-logical">
-                    <h2>Logical properties <span class="docs-count">66</span></h2>
-                    <p class="doc-note"
-                        >Flow-relative properties that follow writing mode instead of physical
-                        sides.</p
-                    >
+                </details>
+                <details class="docs-cat" id="cat-logical" open>
+                    <summary class="docs-cat-title">Logical properties</summary>
+                    <p class="doc-note">Flow-relative properties that follow the writing mode.</p>
                     <table class="doc-table docs-property-table">
                         <thead>
                             <tr><th scope="col">Property</th><th scope="col">Syntax</th></tr>
@@ -5354,13 +6165,10 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-paged">
-                    <h2>Paged media <span class="docs-count">9</span></h2>
-                    <p class="doc-note"
-                        >Page boxes, breaks, and properties that apply when content is printed or
-                        paginated.</p
-                    >
+                </details>
+                <details class="docs-cat" id="cat-paged" open>
+                    <summary class="docs-cat-title">Paged media</summary>
+                    <p class="doc-note">Page boxes, breaks, and properties used when printing.</p>
                     <table class="doc-table docs-property-table">
                         <thead>
                             <tr><th scope="col">Property</th><th scope="col">Syntax</th></tr>
@@ -5456,12 +6264,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-custom">
-                    <h2>Cascade and custom properties <span class="docs-count">2</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-custom" open>
+                    <summary class="docs-cat-title">Cascade and custom properties</summary>
                     <p class="doc-note"
-                        >Custom property registration, the all shorthand, and cascade-related
-                        properties.</p
+                        >Custom property registration and cascade-related properties.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -5486,12 +6293,11 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
-                <section id="cat-vendor">
-                    <h2>Vendor and non-standard properties <span class="docs-count">119</span></h2>
+                </details>
+                <details class="docs-cat" id="cat-vendor" open>
+                    <summary class="docs-cat-title">Vendor and non-standard properties</summary>
                     <p class="doc-note"
-                        >Prefixed and non-standard properties kept for compatibility. These are not
-                        part of the interoperable core of CSS.</p
+                        >Prefixed and non-standard properties kept for compatibility.</p
                     >
                     <table class="doc-table docs-property-table">
                         <thead>
@@ -6734,7 +7540,7 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
                 <h2 id="all">All properties A–Z</h2>
                 <p class="doc-note">
@@ -9134,42 +9940,74 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                Documentation content on this site is published under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                    >Creative Commons Attribution-ShareAlike 4.0 International</a
-                >.
+                MDN prose is adapted from Mozilla Contributors and used under
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
+                entry links its source article and notes the changes. MDN code samples are CC0 if
+                added on or after 20 August 2010 and MIT if older. Text written for this site is
+                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                W3C specifications are separate works under the W3C Software and Document License.
             </p>
         </footer>
         <script>
-            // On narrow screens, start with the sidebar groups collapsed so the
-            // article is not pushed down by the element and topic lists, and restore
-            // the element list when the viewport widens again. The groups are native
-            // details elements, so they still work without this script.
+            // The sidebar uses native details elements, so it works without this
+            // script. On narrow screens keep only the path to the current page open,
+            // so the menu stays short. On wide screens open the main sections and the
+            // current path, and keep the other groups closed. Then bring the current
+            // link into view inside the sidebar without moving the article.
             (function () {
                 var narrow = window.matchMedia("(max-width: 900px)");
-                function syncGroups() {
-                    var groups = document.querySelectorAll(".docs-toc-group");
-                    for (var i = 0; i < groups.length; i += 1) {
-                        if (narrow.matches) {
-                            groups[i].open = false;
-                        } else if (
-                            groups[i].classList.contains("docs-toc-elements") ||
-                            groups[i].classList.contains("docs-toc-css") ||
-                            groups[i].classList.contains("docs-toc-siblings")
-                        ) {
-                            groups[i].open = true;
-                        }
+                var sidebar = document.querySelector(".docs-sidebar");
+                if (!sidebar) return;
+                function currentLink() {
+                    return sidebar.querySelector(
+                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                    );
+                }
+                function syncDisclosures() {
+                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
+                    for (var i = 0; i < nodes.length; i += 1) {
+                        var holdsCurrent = Boolean(
+                            nodes[i].querySelector(
+                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                            ),
+                        );
+                        // Phones: keep every section closed so the menu stays
+                        // short; one tap opens a section. Wider screens: open the
+                        // main sections and the path to the current page.
+                        nodes[i].open = narrow.matches
+                            ? false
+                            : nodes[i].hasAttribute("data-open-wide") ||
+                              holdsCurrent;
+                    }
+                    var link = currentLink();
+                    if (!link) return;
+                    // Keep the group holding the current link in view too, so the
+                    // menu shows where the page sits, not just one bare link.
+                    var box = sidebar.getBoundingClientRect();
+                    var linkTop = link.getBoundingClientRect().top - box.top;
+                    var group = link.closest("details.docs-toc-group");
+                    var summary = group ? group.querySelector("summary") : null;
+                    var groupTop = summary
+                        ? summary.getBoundingClientRect().top - box.top
+                        : linkTop;
+                    // Show the group heading and the current link together when
+                    // the group fits; otherwise keep the link in view.
+                    var wanted = Math.max(
+                        groupTop - 12,
+                        linkTop - (box.height - 48),
+                    );
+                    if (wanted < 0) wanted = 0;
+                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
+                        sidebar.scrollTop = wanted;
                     }
                 }
-                syncGroups();
+                syncDisclosures();
                 if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncGroups);
+                    narrow.addEventListener("change", syncDisclosures);
                 } else if (narrow.addListener) {
-                    narrow.addListener(syncGroups);
+                    narrow.addListener(syncDisclosures);
                 }
-                window.addEventListener("resize", syncGroups);
+                window.addEventListener("resize", syncDisclosures);
             })();
         </script>
     </body>

@@ -50,25 +50,25 @@
             </nav>
         </header>
         <div class="docs-shell">
+            <aside class="docs-tool-rail" aria-label="Tools">
+                <p class="docs-toc-title">Tools</p>
+                <ul class="docs-tools">
+                    <li
+                        ><a
+                            href="../../documentation.html"
+                            class="docs-tool-current"
+                            aria-current="true"
+                            >HTML <span class="visually-hidden">(current tool)</span></a
+                        ></li
+                    >
+                    <li><a href="../css/index.html">CSS</a></li>
+                </ul>
+            </aside>
             <aside class="docs-sidebar" aria-label="Documentation contents">
                 <p class="docs-sidebar-title"
                     ><a href="../../documentation.html">HTML reference</a></p
                 >
                 <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <nav class="docs-langs" aria-label="Languages">
-                    <p class="docs-toc-title">Languages</p>
-                    <ul>
-                        <li
-                            ><a
-                                href="../../documentation.html"
-                                class="docs-lang-current"
-                                aria-current="true"
-                                >HTML <span class="visually-hidden">(current language)</span></a
-                            ></li
-                        >
-                        <li><a href="../css/index.html">CSS</a></li>
-                    </ul>
-                </nav>
                 <form class="docs-search" action="../search.html" method="get" role="search">
                     <label class="visually-hidden" for="docs-q"
                         >Search the reference (needs JavaScript)</label
@@ -89,115 +89,253 @@
                         <a href="../examples.html">examples</a> instead.
                     </p>
                 </noscript>
-                <nav class="docs-toc" aria-label="HTML sections">
-                    <details class="docs-toc-group docs-toc-elements" open>
-                        <summary class="docs-toc-title">Elements</summary>
-                        <ul>
-                            <li><a href="../elements/index.html">All elements</a></li>
-                            <li
-                                ><a href="../elements/index.html#elements-root"
-                                    >Root and metadata</a
-                                ></li
-                            >
-                            <li
-                                ><a href="../elements/index.html#elements-sectioning"
-                                    >Sectioning</a
-                                ></li
-                            >
-                            <li><a href="../elements/index.html#elements-grouping">Grouping</a></li>
-                            <li
-                                ><a href="../elements/index.html#elements-text"
-                                    >Text-level semantics</a
-                                ></li
-                            >
-                            <li
-                                ><a href="../elements/index.html#elements-embedded"
-                                    >Embedded content</a
-                                ></li
-                            >
-                            <li
-                                ><a href="../elements/index.html#elements-scripting"
-                                    >Scripting</a
-                                ></li
-                            >
-                            <li><a href="../elements/index.html#elements-edits">Edits</a></li>
-                            <li><a href="../elements/index.html#elements-tables">Tables</a></li>
-                            <li><a href="../elements/index.html#elements-forms">Forms</a></li>
-                            <li
-                                ><a href="../elements/index.html#elements-interactive"
-                                    >Interactive elements</a
-                                ></li
-                            >
-                            <li
-                                ><a href="../elements/index.html#elements-foreign"
-                                    >Math and SVG</a
-                                ></li
-                            >
-                        </ul>
-                    </details>
-                    <p class="docs-toc-title">Reference</p>
-                    <ul>
-                        <li><a href="../global-attributes/index.html">Global attributes</a></li>
-                        <li><a href="../content-categories/index.html">Content categories</a></li>
-                        <li
-                            ><a href="../input-types/index.html" aria-current="page"
-                                >Input types</a
-                            ></li
-                        >
-                        <li><a href="../examples.html">Examples</a></li>
-                        <li><a href="../obsolete/index.html">Obsolete elements</a></li>
-                        <li><a href="../specifications.html">Specifications</a></li>
+                <!-- prettier-ignore -->
+                <nav class="docs-toc" aria-label="HTML contents">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul class="docs-toc-list">
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Elements</summary>
+                                <ul>
+                                    <li><a href="../elements/index.html">All elements</a></li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Root and metadata</summary>
+                                    <ul>
+                                    <li><a href="../elements/html.html">&lt;html&gt;</a></li>
+                                    <li><a href="../elements/head.html">&lt;head&gt;</a></li>
+                                    <li><a href="../elements/title.html">&lt;title&gt;</a></li>
+                                    <li><a href="../elements/base.html">&lt;base&gt;</a></li>
+                                    <li><a href="../elements/link.html">&lt;link&gt;</a></li>
+                                    <li><a href="../elements/meta.html">&lt;meta&gt;</a></li>
+                                    <li><a href="../elements/style.html">&lt;style&gt;</a></li>
+                                    <li><a href="../elements/body.html">&lt;body&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Sectioning</summary>
+                                    <ul>
+                                    <li><a href="../elements/address.html">&lt;address&gt;</a></li>
+                                    <li><a href="../elements/article.html">&lt;article&gt;</a></li>
+                                    <li><a href="../elements/aside.html">&lt;aside&gt;</a></li>
+                                    <li><a href="../elements/footer.html">&lt;footer&gt;</a></li>
+                                    <li><a href="../elements/header.html">&lt;header&gt;</a></li>
+                                    <li><a href="../elements/hgroup.html">&lt;hgroup&gt;</a></li>
+                                    <li><a href="../elements/main.html">&lt;main&gt;</a></li>
+                                    <li><a href="../elements/nav.html">&lt;nav&gt;</a></li>
+                                    <li><a href="../elements/search.html">&lt;search&gt;</a></li>
+                                    <li><a href="../elements/section.html">&lt;section&gt;</a></li>
+                                    <li><a href="../elements/h1.html">&lt;h1&gt;</a></li>
+                                    <li><a href="../elements/h2.html">&lt;h2&gt;</a></li>
+                                    <li><a href="../elements/h3.html">&lt;h3&gt;</a></li>
+                                    <li><a href="../elements/h4.html">&lt;h4&gt;</a></li>
+                                    <li><a href="../elements/h5.html">&lt;h5&gt;</a></li>
+                                    <li><a href="../elements/h6.html">&lt;h6&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Grouping</summary>
+                                    <ul>
+                                    <li><a href="../elements/blockquote.html">&lt;blockquote&gt;</a></li>
+                                    <li><a href="../elements/div.html">&lt;div&gt;</a></li>
+                                    <li><a href="../elements/dl.html">&lt;dl&gt;</a></li>
+                                    <li><a href="../elements/dt.html">&lt;dt&gt;</a></li>
+                                    <li><a href="../elements/dd.html">&lt;dd&gt;</a></li>
+                                    <li><a href="../elements/figure.html">&lt;figure&gt;</a></li>
+                                    <li><a href="../elements/figcaption.html">&lt;figcaption&gt;</a></li>
+                                    <li><a href="../elements/hr.html">&lt;hr&gt;</a></li>
+                                    <li><a href="../elements/li.html">&lt;li&gt;</a></li>
+                                    <li><a href="../elements/menu.html">&lt;menu&gt;</a></li>
+                                    <li><a href="../elements/ol.html">&lt;ol&gt;</a></li>
+                                    <li><a href="../elements/p.html">&lt;p&gt;</a></li>
+                                    <li><a href="../elements/pre.html">&lt;pre&gt;</a></li>
+                                    <li><a href="../elements/ul.html">&lt;ul&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Text-level semantics</summary>
+                                    <ul>
+                                    <li><a href="../elements/a.html">&lt;a&gt;</a></li>
+                                    <li><a href="../elements/abbr.html">&lt;abbr&gt;</a></li>
+                                    <li><a href="../elements/b.html">&lt;b&gt;</a></li>
+                                    <li><a href="../elements/bdi.html">&lt;bdi&gt;</a></li>
+                                    <li><a href="../elements/bdo.html">&lt;bdo&gt;</a></li>
+                                    <li><a href="../elements/br.html">&lt;br&gt;</a></li>
+                                    <li><a href="../elements/cite.html">&lt;cite&gt;</a></li>
+                                    <li><a href="../elements/code.html">&lt;code&gt;</a></li>
+                                    <li><a href="../elements/data.html">&lt;data&gt;</a></li>
+                                    <li><a href="../elements/dfn.html">&lt;dfn&gt;</a></li>
+                                    <li><a href="../elements/em.html">&lt;em&gt;</a></li>
+                                    <li><a href="../elements/i.html">&lt;i&gt;</a></li>
+                                    <li><a href="../elements/kbd.html">&lt;kbd&gt;</a></li>
+                                    <li><a href="../elements/mark.html">&lt;mark&gt;</a></li>
+                                    <li><a href="../elements/q.html">&lt;q&gt;</a></li>
+                                    <li><a href="../elements/ruby.html">&lt;ruby&gt;</a></li>
+                                    <li><a href="../elements/rt.html">&lt;rt&gt;</a></li>
+                                    <li><a href="../elements/rp.html">&lt;rp&gt;</a></li>
+                                    <li><a href="../elements/s.html">&lt;s&gt;</a></li>
+                                    <li><a href="../elements/samp.html">&lt;samp&gt;</a></li>
+                                    <li><a href="../elements/small.html">&lt;small&gt;</a></li>
+                                    <li><a href="../elements/span.html">&lt;span&gt;</a></li>
+                                    <li><a href="../elements/strong.html">&lt;strong&gt;</a></li>
+                                    <li><a href="../elements/sub.html">&lt;sub&gt;</a></li>
+                                    <li><a href="../elements/sup.html">&lt;sup&gt;</a></li>
+                                    <li><a href="../elements/time.html">&lt;time&gt;</a></li>
+                                    <li><a href="../elements/u.html">&lt;u&gt;</a></li>
+                                    <li><a href="../elements/var.html">&lt;var&gt;</a></li>
+                                    <li><a href="../elements/wbr.html">&lt;wbr&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Embedded content</summary>
+                                    <ul>
+                                    <li><a href="../elements/area.html">&lt;area&gt;</a></li>
+                                    <li><a href="../elements/audio.html">&lt;audio&gt;</a></li>
+                                    <li><a href="../elements/canvas.html">&lt;canvas&gt;</a></li>
+                                    <li><a href="../elements/embed.html">&lt;embed&gt;</a></li>
+                                    <li><a href="../elements/fencedframe.html">&lt;fencedframe&gt;</a></li>
+                                    <li><a href="../elements/iframe.html">&lt;iframe&gt;</a></li>
+                                    <li><a href="../elements/img.html">&lt;img&gt;</a></li>
+                                    <li><a href="../elements/map.html">&lt;map&gt;</a></li>
+                                    <li><a href="../elements/object.html">&lt;object&gt;</a></li>
+                                    <li><a href="../elements/param.html">&lt;param&gt;</a></li>
+                                    <li><a href="../elements/picture.html">&lt;picture&gt;</a></li>
+                                    <li><a href="../elements/source.html">&lt;source&gt;</a></li>
+                                    <li><a href="../elements/track.html">&lt;track&gt;</a></li>
+                                    <li><a href="../elements/video.html">&lt;video&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Scripting</summary>
+                                    <ul>
+                                    <li><a href="../elements/script.html">&lt;script&gt;</a></li>
+                                    <li><a href="../elements/noscript.html">&lt;noscript&gt;</a></li>
+                                    <li><a href="../elements/template.html">&lt;template&gt;</a></li>
+                                    <li><a href="../elements/slot.html">&lt;slot&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Edits</summary>
+                                    <ul>
+                                    <li><a href="../elements/del.html">&lt;del&gt;</a></li>
+                                    <li><a href="../elements/ins.html">&lt;ins&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Tables</summary>
+                                    <ul>
+                                    <li><a href="../elements/caption.html">&lt;caption&gt;</a></li>
+                                    <li><a href="../elements/colgroup.html">&lt;colgroup&gt;</a></li>
+                                    <li><a href="../elements/col.html">&lt;col&gt;</a></li>
+                                    <li><a href="../elements/table.html">&lt;table&gt;</a></li>
+                                    <li><a href="../elements/thead.html">&lt;thead&gt;</a></li>
+                                    <li><a href="../elements/tbody.html">&lt;tbody&gt;</a></li>
+                                    <li><a href="../elements/tfoot.html">&lt;tfoot&gt;</a></li>
+                                    <li><a href="../elements/tr.html">&lt;tr&gt;</a></li>
+                                    <li><a href="../elements/th.html">&lt;th&gt;</a></li>
+                                    <li><a href="../elements/td.html">&lt;td&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Forms</summary>
+                                    <ul>
+                                    <li><a href="../elements/form.html">&lt;form&gt;</a></li>
+                                    <li><a href="../elements/label.html">&lt;label&gt;</a></li>
+                                    <li><a href="../elements/input.html">&lt;input&gt;</a></li>
+                                    <li><a href="../elements/button.html">&lt;button&gt;</a></li>
+                                    <li><a href="../elements/select.html">&lt;select&gt;</a></li>
+                                    <li><a href="../elements/option.html">&lt;option&gt;</a></li>
+                                    <li><a href="../elements/optgroup.html">&lt;optgroup&gt;</a></li>
+                                    <li><a href="../elements/datalist.html">&lt;datalist&gt;</a></li>
+                                    <li><a href="../elements/textarea.html">&lt;textarea&gt;</a></li>
+                                    <li><a href="../elements/output.html">&lt;output&gt;</a></li>
+                                    <li><a href="../elements/progress.html">&lt;progress&gt;</a></li>
+                                    <li><a href="../elements/meter.html">&lt;meter&gt;</a></li>
+                                    <li><a href="../elements/fieldset.html">&lt;fieldset&gt;</a></li>
+                                    <li><a href="../elements/legend.html">&lt;legend&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Interactive elements</summary>
+                                    <ul>
+                                    <li><a href="../elements/details.html">&lt;details&gt;</a></li>
+                                    <li><a href="../elements/summary.html">&lt;summary&gt;</a></li>
+                                    <li><a href="../elements/dialog.html">&lt;dialog&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group">
+                                    <summary class="docs-toc-group-title">Math and SVG</summary>
+                                    <ul>
+                                    <li><a href="../elements/math.html">&lt;math&gt;</a></li>
+                                    <li><a href="../elements/svg.html">&lt;svg&gt;</a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Reference</summary>
+                                <ul>
+                                <li><a href="../global-attributes/index.html">Global attributes</a></li>
+                                <li><a href="../input-types/index.html" aria-current="page">Input types</a></li>
+                                <li><a href="../content-categories/index.html">Content categories</a></li>
+                                <li><a href="../obsolete/index.html">Obsolete elements</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section docs-toc-topics">
+                                <summary class="docs-toc-title">Topics</summary>
+                                <ul>
+                                    <li><a href="../guides/index.html">All topics</a></li>
+                                    <li><a href="../guides/getting-started.html">Getting started</a></li>
+                                    <li><a href="../guides/document-structure.html">Document structure</a></li>
+                                    <li><a href="../guides/attributes.html">Attributes</a></li>
+                                    <li><a href="../guides/metadata.html">Metadata and head</a></li>
+                                    <li><a href="../guides/text-content.html">Text content</a></li>
+                                    <li><a href="../guides/links.html">Links</a></li>
+                                    <li><a href="../guides/images-and-media.html">Images and media</a></li>
+                                    <li><a href="../guides/tables.html">Tables</a></li>
+                                    <li><a href="../guides/forms.html">Forms</a></li>
+                                    <li><a href="../guides/semantic-structure.html">Semantic structure</a></li>
+                                    <li><a href="../guides/accessibility.html">Accessibility</a></li>
+                                    <li><a href="../guides/interactive-elements.html">Interactive elements</a></li>
+                                    <li><a href="../guides/scripting.html">Scripting</a></li>
+                                    <li><a href="../guides/web-components.html">Web components</a></li>
+                                    <li><a href="../guides/svg-and-mathml.html">SVG and MathML</a></li>
+                                    <li><a href="../guides/parsing-and-errors.html">Parsing and errors</a></li>
+                                    <li><a href="../guides/performance.html">Performance</a></li>
+                                    <li><a href="../guides/security-and-privacy.html">Security and privacy</a></li>
+                                    <li><a href="../guides/standards-and-support.html">Standards and support</a></li>
+                                    <li><a href="../guides/structured-data.html">Structured data</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                                <li><a href="../examples.html">Examples</a></li>
+                                <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
-                    <details class="docs-toc-group docs-toc-topics">
-                        <summary class="docs-toc-title">Topics</summary>
-                        <ul>
-                            <li><a href="../guides/index.html">All topics</a></li>
-                            <li><a href="../guides/getting-started.html">Getting started</a></li>
-                            <li
-                                ><a href="../guides/document-structure.html"
-                                    >Document structure</a
-                                ></li
-                            >
-                            <li><a href="../guides/attributes.html">Attributes</a></li>
-                            <li><a href="../guides/metadata.html">Metadata and head</a></li>
-                            <li><a href="../guides/text-content.html">Text content</a></li>
-                            <li><a href="../guides/links.html">Links</a></li>
-                            <li><a href="../guides/images-and-media.html">Images and media</a></li>
-                            <li><a href="../guides/tables.html">Tables</a></li>
-                            <li><a href="../guides/forms.html">Forms</a></li>
-                            <li
-                                ><a href="../guides/semantic-structure.html"
-                                    >Semantic structure</a
-                                ></li
-                            >
-                            <li><a href="../guides/accessibility.html">Accessibility</a></li>
-                            <li
-                                ><a href="../guides/interactive-elements.html"
-                                    >Interactive elements</a
-                                ></li
-                            >
-                            <li><a href="../guides/scripting.html">Scripting</a></li>
-                            <li><a href="../guides/web-components.html">Web components</a></li>
-                            <li><a href="../guides/svg-and-mathml.html">SVG and MathML</a></li>
-                            <li
-                                ><a href="../guides/parsing-and-errors.html"
-                                    >Parsing and errors</a
-                                ></li
-                            >
-                            <li><a href="../guides/performance.html">Performance</a></li>
-                            <li
-                                ><a href="../guides/security-and-privacy.html"
-                                    >Security and privacy</a
-                                ></li
-                            >
-                            <li
-                                ><a href="../guides/standards-and-support.html"
-                                    >Standards and support</a
-                                ></li
-                            >
-                            <li><a href="../guides/structured-data.html">Structured data</a></li>
-                        </ul>
-                    </details>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
@@ -257,46 +395,89 @@
                     <a href="url.html"><span>Previous</span>type="url"</a>
                     <a href="password.html"><span>Next</span>type="password"</a>
                 </nav>
-            </main>
+                <p class="doc-sources"
+                    ><strong>Source:</strong> the input type text is adapted from the MDN article
+                    <a
+                        href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email"
+                        >Web/HTML/Reference/Elements/input/email</a
+                    >
+                    by Mozilla Contributors, used under
+                    <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and
+                    shortened. MDN code samples have their own terms; see the
+                    <a href="../specifications.html">specifications page</a>.</p
+                ></main
+            >
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                Documentation content on this site is published under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                    >Creative Commons Attribution-ShareAlike 4.0 International</a
-                >.
+                MDN prose is adapted from Mozilla Contributors and used under
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
+                entry links its source article and notes the changes. MDN code samples are CC0 if
+                added on or after 20 August 2010 and MIT if older. Text written for this site is
+                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                W3C specifications are separate works under the W3C Software and Document License.
             </p>
         </footer>
         <script>
-            // On narrow screens, start with the sidebar groups collapsed so the
-            // article is not pushed down by the element and topic lists, and restore
-            // the element list when the viewport widens again. The groups are native
-            // details elements, so they still work without this script.
+            // The sidebar uses native details elements, so it works without this
+            // script. On narrow screens keep only the path to the current page open,
+            // so the menu stays short. On wide screens open the main sections and the
+            // current path, and keep the other groups closed. Then bring the current
+            // link into view inside the sidebar without moving the article.
             (function () {
                 var narrow = window.matchMedia("(max-width: 900px)");
-                function syncGroups() {
-                    var groups = document.querySelectorAll(".docs-toc-group");
-                    for (var i = 0; i < groups.length; i += 1) {
-                        if (narrow.matches) {
-                            groups[i].open = false;
-                        } else if (
-                            groups[i].classList.contains("docs-toc-elements") ||
-                            groups[i].classList.contains("docs-toc-css") ||
-                            groups[i].classList.contains("docs-toc-siblings")
-                        ) {
-                            groups[i].open = true;
-                        }
+                var sidebar = document.querySelector(".docs-sidebar");
+                if (!sidebar) return;
+                function currentLink() {
+                    return sidebar.querySelector(
+                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                    );
+                }
+                function syncDisclosures() {
+                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
+                    for (var i = 0; i < nodes.length; i += 1) {
+                        var holdsCurrent = Boolean(
+                            nodes[i].querySelector(
+                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                            ),
+                        );
+                        // Phones: keep every section closed so the menu stays
+                        // short; one tap opens a section. Wider screens: open the
+                        // main sections and the path to the current page.
+                        nodes[i].open = narrow.matches
+                            ? false
+                            : nodes[i].hasAttribute("data-open-wide") ||
+                              holdsCurrent;
+                    }
+                    var link = currentLink();
+                    if (!link) return;
+                    // Keep the group holding the current link in view too, so the
+                    // menu shows where the page sits, not just one bare link.
+                    var box = sidebar.getBoundingClientRect();
+                    var linkTop = link.getBoundingClientRect().top - box.top;
+                    var group = link.closest("details.docs-toc-group");
+                    var summary = group ? group.querySelector("summary") : null;
+                    var groupTop = summary
+                        ? summary.getBoundingClientRect().top - box.top
+                        : linkTop;
+                    // Show the group heading and the current link together when
+                    // the group fits; otherwise keep the link in view.
+                    var wanted = Math.max(
+                        groupTop - 12,
+                        linkTop - (box.height - 48),
+                    );
+                    if (wanted < 0) wanted = 0;
+                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
+                        sidebar.scrollTop = wanted;
                     }
                 }
-                syncGroups();
+                syncDisclosures();
                 if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncGroups);
+                    narrow.addEventListener("change", syncDisclosures);
                 } else if (narrow.addListener) {
-                    narrow.addListener(syncGroups);
+                    narrow.addListener(syncDisclosures);
                 }
-                window.addEventListener("resize", syncGroups);
+                window.addEventListener("resize", syncDisclosures);
             })();
         </script>
     </body>

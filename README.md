@@ -59,7 +59,7 @@ Project is the default view with a visual HTML builder. Code contains a
 working file list and text editor. Click the tabs or use Left/Right,
 Home, and End while a tab is focused. Switching views retains their DOM
 and only exposes the selected panel. The navbar links to Main Page (the workspace), Learn, and Documentation,
-with a disabled global settings icon on the right. Learn and Documentation
+with global settings on the right. Learn and Documentation
 live in pages/ and contain only the navbar. Standard links
 support browser Back/Forward. Saved files and preferences persist on
 return; temporary UI and undo history can reset when the workspace reloads. The footer is blank.
@@ -77,13 +77,17 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   the root. Select an element on the canvas; click blank space to
   deselect. Cyclic nesting is rejected. Dragging uses document flow, not
   absolute positioning.
-- Selected-element **Properties** appear below the canvas; scroll down
-  to edit text, class names, global HTML attributes, link-specific
+- Selected-element **Properties** open in a floating right-side drawer;
+  edit text, class names, global HTML attributes, link-specific
   attributes, layout, spacing, sizing, typography, backgrounds, and
   borders. Expand each group as needed. Advanced fields support
   additional attributes as JSON and browser-supported CSS declarations;
   not every CSS property has a dedicated widget. Event handlers remain
   editable in Code, and never run in preview.
+- The navbar Settings dialog controls whether Advanced Properties are
+  shown and whether advanced CSS length units appear in dropdowns. These
+  preferences persist with the browser workspace. Rebuilding property
+  controls preserves the drawer's scroll position.
 - Each property has a subtle gray information button: hover, focus, or
   tap it for an explanation; Escape dismisses the helper. Fixed-choice
   attributes and selected CSS keyword properties use dropdowns with a
@@ -389,6 +393,139 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-09 — Three-column Documentation layout and attribution fixes
+
+- Split the sidebar into a narrow Tools rail (HTML, CSS) and a Contents
+  column. Wide screens use three columns: 96px Tools, 240px Contents, then
+  the article. Below 900px the rail becomes one horizontal row above
+  Contents, so both menus stay reachable by keyboard and touch. The layered
+  Contents navigation is unchanged.
+- The CSS All properties index now renders each category as a native
+  `<details>` with a plain summary heading. The marker is removed with CSS,
+  the heading is still clickable and keyboard-operable, and each category
+  opens with a short description of what it covers.
+- “More in …” property links no longer look like chips: the code background
+  and blue are removed, and the accent appears only on focus or hover.
+- Attribution is per entry. Each CSS page and each HTML element, global
+  attribute, input type, or content category page links the exact MDN article, names Mozilla Contributors, cites CC BY-SA 2.5 (the
+  snapshot's prose licence, not 4.0), and says how the text changed. Examples
+  are labelled as written for this reference or adapted from MDN. Reused
+  samples are described as CC0 after 20 August 2010 and MIT before that, with
+  a note that the snapshot has no date, so individual samples are not
+  verified. W3C specifications are described as separate documents under the
+  W3C Software and Document License.
+- The shared footer and both specifications pages now separate MDN prose,
+  MDN code samples, W3C documents, and this site's CC BY-SA 4.0 content.
+- Checks: Prettier, `tsc -p config/tsconfig.json`, and the Vite build pass.
+  1266 pages, 163636 local links, and 37639 fragment targets resolve with 0
+  broken; 1772 search entries and 1692 code blocks pass. In the preview the
+  three columns measure 96/240/801px at 1280px with no horizontal overflow.
+  At 390px the Tools rail is 86px tall and horizontal, the article starts at
+  609px on the properties index and 465px on the `<a>` page; at 320px the page
+  width is 305px. Category summaries toggle on click and have no marker.
+  Keyboard Enter/Space could not be tested because the preview window does
+  not hold OS focus. Some units link a broader MDN page (for example `deg`
+  links `Values/length`) because the snapshot has no unit-specific article.
+
+### 2026-12-09 — Resize properties drawer from any edge
+
+- Removed the visible resize icon. Drag any drawer edge or corner to adjust
+  its size; the pointer indicates the resize direction on hover.
+- Kept the drawer inside the workspace and removed extra bottom padding that
+  was reserved for the old resize control.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-09 — Hide horizontal drawer scrollbar
+
+- The properties drawer now scrolls vertically and clips horizontal overflow,
+  keeping its resize width controls as the only way to change panel width.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-09 — Stabilize properties drawer resizing
+
+- Kept the drawer's initial vertical position fixed while resizing and
+  anchored top-edge resizing to that position.
+- Pointer capture, pointer-ID filtering, and animation-frame updates stop
+  resize work cleanly on release or cancellation and reduce layout churn.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-09 — Reduce properties spacing
+
+- Reduced grid gaps and label margins between property controls. The hidden
+  help icon no longer occupies a 26px-tall row, keeping labels close to their
+  fields while the icon stays aligned at the right.
+- Renamed “Text (leaf elements)” to “Text”.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-09 — Simplify the properties drawer
+
+- Kept class, identity/accessibility basics, common layout and text styles,
+  link/text values, and dimensions in the main view.
+- Moved the remaining HTML attributes, CSS properties, and custom declarations
+  under an “Advanced Properties” disclosure. Its open state survives edits.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-09 — Delayed property help icons
+
+- Property information icons now sit at the right edge of their labels and
+  appear after a 200 ms hover delay. Keyboard focus reveals them immediately.
+- The help tooltip opens from the info button, not from hovering the label.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+
+### 2026-12-09 — Layered Documentation sidebar with a Tools menu
+
+- Replaced the Languages group with a Tools group that lists HTML and CSS.
+  A `tools` array in the generator renders it, so a new tool is one array
+  entry plus one contents builder, not new markup. The active tool keeps
+  `aria-current="true"` and the visually hidden "(current tool)" note.
+- Reworked Contents into nested disclosures. HTML is Elements (categories,
+  then element links), Reference (global attributes, input types, content
+  categories, obsolete elements), Topics, then Examples and Specifications.
+  CSS is Overview, Properties, Selectors, At-rules, Functions, Values and
+  data types, Units, Core concepts, Examples, and Specifications. Properties,
+  Selectors, and Functions are sections whose groups open on demand.
+- Entry pages list links only for the group that holds the current page; the
+  other groups link to their section of the grouped index. Index pages let
+  every group expand, so the full list is one tap away without putting 673
+  property links on every page.
+- The current page keeps `aria-current="page"` (or `aria-current="true"` for
+  a section leaf such as an at-rule). Its disclosures open, and the sidebar is
+  scrolled so the group heading and the current link are both visible. Below
+  900px every disclosure starts closed so the menu stays short; the sections
+  are one tap away and work without the script.
+- Removed the decorative counts from the CSS index headings and leads, and
+  replaced the overview inventory-count sentence with plain prose. The first
+  rule now says five declarations, and the overview title is "Overview — CSS
+  reference" instead of repeating the name.
+- Updated the stylesheet comment that still called the page an HTML reference.
+  The renamed menu styles use `.docs-tools`; the old `.docs-lang*` rules and
+  `.docs-count` rule are gone.
+- Checks: Prettier, `tsc -p config/tsconfig.json`, and the Vite build passed.
+  1266 pages, 163606 local links, and 37639 fragment targets resolved with 0
+  broken; 1772 search entries with no bad targets; 1692 code blocks with none
+  starting indented. In the preview, Tools marks CSS, the property page opens
+  its color group and shows both the group name and the current link, and the
+  HTML `<a>` page marks its category and element. At 390px the sidebar is
+  277px with the article at 619px and no horizontal overflow; at 320px the
+  page width is 305px with code scrolling inside its blocks; the HTML `<a>`
+  page starts its article at 475px. Enter toggles a focused group, and focus
+  stays on the summary. Focus rings could not be seen because the preview
+  window does not hold OS focus.
+
+### 2026-12-09 — Overlay properties drawer for Project elements
+
+- Made the right-side properties drawer narrower, more compact, and smaller
+  in type and spacing. Its corner grip resizes it by pointer or arrow keys.
+  Drag the dotted grip to the workspace's right edge to collapse it to a
+  reopen tab. Selecting an element opens the drawer; its icon, close button,
+  and Escape key control visibility.
+- The drawer overlays the canvas without changing the preview iframe's
+  size or page layout.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed;
+  the local server returned HTTP 200. Interactive browser layout was not
+  visually exercised. Prettier was unavailable in the workspace, so its
+  check could not run.
 
 ### 2026-12-08 — Documentation: CSS reference and shared language menu
 
@@ -1243,3 +1380,17 @@ work presented as completed work.
 - Recorded historical W3C download gaps and offline-rendering
   limitations instead of treating the collection as an exhaustive mirror
   of every linked resource.
+
+### 2026-12-09 — Property defaults and spacing controls
+
+- Property controls show values from the selected element's rendered CSS,
+  with sensible CSS defaults when a rendered value is unavailable.
+- Margin and padding expose compact top, right, bottom, and left rows;
+  each side accepts a CSS value such as 12px, 1rem, or 5%. Length fields
+  pair a numeric input with a unit selector; unchanged defaults are not
+  written back as new overrides.
+- Restored the delayed fade-and-scale motion on property help icons and
+  removed the obsolete “CSS value, blank = auto” helper labels.
+- Validation: `pnpm typecheck`, `pnpm build`, and `git diff --check`.
+  The production build reported two pre-existing HTML parse warnings in
+  documentation inline scripts containing `<` comparisons.

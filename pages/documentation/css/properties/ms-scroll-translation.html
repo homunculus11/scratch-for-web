@@ -50,23 +50,23 @@
             </nav>
         </header>
         <div class="docs-shell">
+            <aside class="docs-tool-rail" aria-label="Tools">
+                <p class="docs-toc-title">Tools</p>
+                <ul class="docs-tools">
+                    <li><a href="../../../documentation.html">HTML</a></li>
+                    <li
+                        ><a
+                            href="../../css/index.html"
+                            class="docs-tool-current"
+                            aria-current="true"
+                            >CSS <span class="visually-hidden">(current tool)</span></a
+                        ></li
+                    >
+                </ul>
+            </aside>
             <aside class="docs-sidebar" aria-label="Documentation contents">
                 <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
                 <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
-                <nav class="docs-langs" aria-label="Languages">
-                    <p class="docs-toc-title">Languages</p>
-                    <ul>
-                        <li><a href="../../../documentation.html">HTML</a></li>
-                        <li
-                            ><a
-                                href="../../css/index.html"
-                                class="docs-lang-current"
-                                aria-current="true"
-                                >CSS <span class="visually-hidden">(current language)</span></a
-                            ></li
-                        >
-                    </ul>
-                </nav>
                 <form class="docs-search" action="../../search.html" method="get" role="search">
                     <label class="visually-hidden" for="docs-q"
                         >Search the reference (needs JavaScript)</label
@@ -87,27 +87,204 @@
                         <a href="../../examples.html">examples</a> instead.
                     </p>
                 </noscript>
-                <nav class="docs-toc" aria-label="CSS sections">
-                    <details class="docs-toc-group docs-toc-css" open>
-                        <summary class="docs-toc-title">Contents</summary>
-                        <ul>
-                            <li><a href="../../css/index.html">Overview</a></li>
-                            <li
-                                ><a href="../../css/properties/index.html" aria-current="true"
-                                    >Properties
-                                    <span class="visually-hidden">(current section)</span></a
-                                ></li
-                            >
-                            <li><a href="../../css/selectors/index.html">Selectors</a></li>
-                            <li><a href="../../css/at-rules/index.html">At-rules</a></li>
-                            <li><a href="../../css/functions/index.html">Functions</a></li>
-                            <li><a href="../../css/values/index.html">Values and data types</a></li>
-                            <li><a href="../../css/units/index.html">Units</a></li>
-                            <li><a href="../../css/concepts/index.html">Core concepts</a></li>
-                            <li><a href="../../css/examples.html">Examples</a></li>
-                            <li><a href="../../css/specifications.html">Specifications</a></li>
-                        </ul>
-                    </details>
+                <!-- prettier-ignore -->
+                <nav class="docs-toc" aria-label="CSS contents">
+                    <p class="docs-toc-title">Contents</p>
+                    <ul class="docs-toc-list">
+                        <li><a href="../../css/index.html">Overview</a></li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Properties</summary>
+                                <ul>
+                                    <li><a href="../../css/properties/index.html">All properties</a></li>
+                            <li><a href="../../css/properties/index.html#cat-box">Box model, sizing, and overflow</a></li>
+                            <li><a href="../../css/properties/index.html#cat-display">Display and formatting contexts</a></li>
+                            <li><a href="../../css/properties/index.html#cat-flex-grid">Flexbox and grid</a></li>
+                            <li><a href="../../css/properties/index.html#cat-position">Positioning and stacking</a></li>
+                            <li><a href="../../css/properties/index.html#cat-edges">Borders, outlines, and masks</a></li>
+                            <li><a href="../../css/properties/index.html#cat-color">Colors, backgrounds, and gradients</a></li>
+                            <li><a href="../../css/properties/index.html#cat-text">Typography and text</a></li>
+                            <li><a href="../../css/properties/index.html#cat-media">Images, replaced elements, and media</a></li>
+                            <li><a href="../../css/properties/index.html#cat-motion">Transforms, transitions, and animations</a></li>
+                            <li><a href="../../css/properties/index.html#cat-tables-lists">Tables, lists, and generated content</a></li>
+                            <li><a href="../../css/properties/index.html#cat-scroll">Scroll behavior</a></li>
+                            <li><a href="../../css/properties/index.html#cat-contain">Containment, columns, and performance</a></li>
+                            <li><a href="../../css/properties/index.html#cat-ui">User interface and interaction</a></li>
+                            <li><a href="../../css/properties/index.html#cat-logical">Logical properties</a></li>
+                            <li><a href="../../css/properties/index.html#cat-paged">Paged media</a></li>
+                            <li><a href="../../css/properties/index.html#cat-custom">Cascade and custom properties</a></li>
+                            <li class="docs-toc-sub">
+                                <details class="docs-toc-node docs-toc-group" open>
+                                    <summary class="docs-toc-group-title">Vendor and non-standard properties</summary>
+                                    <ul>
+                                    <li><a href="../../css/properties/moz-appearance.html"><code>-moz-appearance</code></a></li>
+                                    <li><a href="../../css/properties/moz-binding.html"><code>-moz-binding</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-bottom-colors.html"><code>-moz-border-bottom-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-left-colors.html"><code>-moz-border-left-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-right-colors.html"><code>-moz-border-right-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-border-top-colors.html"><code>-moz-border-top-colors</code></a></li>
+                                    <li><a href="../../css/properties/moz-context-properties.html"><code>-moz-context-properties</code></a></li>
+                                    <li><a href="../../css/properties/moz-float-edge.html"><code>-moz-float-edge</code></a></li>
+                                    <li><a href="../../css/properties/moz-force-broken-image-icon.html"><code>-moz-force-broken-image-icon</code></a></li>
+                                    <li><a href="../../css/properties/moz-orient.html"><code>-moz-orient</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius.html"><code>-moz-outline-radius</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-bottomleft.html"><code>-moz-outline-radius-bottomleft</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-bottomright.html"><code>-moz-outline-radius-bottomright</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-topleft.html"><code>-moz-outline-radius-topleft</code></a></li>
+                                    <li><a href="../../css/properties/moz-outline-radius-topright.html"><code>-moz-outline-radius-topright</code></a></li>
+                                    <li><a href="../../css/properties/moz-stack-sizing.html"><code>-moz-stack-sizing</code></a></li>
+                                    <li><a href="../../css/properties/moz-text-blink.html"><code>-moz-text-blink</code></a></li>
+                                    <li><a href="../../css/properties/moz-user-focus.html"><code>-moz-user-focus</code></a></li>
+                                    <li><a href="../../css/properties/moz-user-input.html"><code>-moz-user-input</code></a></li>
+                                    <li><a href="../../css/properties/moz-user-modify.html"><code>-moz-user-modify</code></a></li>
+                                    <li><a href="../../css/properties/moz-window-dragging.html"><code>-moz-window-dragging</code></a></li>
+                                    <li><a href="../../css/properties/moz-window-shadow.html"><code>-moz-window-shadow</code></a></li>
+                                    <li><a href="../../css/properties/ms-accelerator.html"><code>-ms-accelerator</code></a></li>
+                                    <li><a href="../../css/properties/ms-block-progression.html"><code>-ms-block-progression</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-chaining.html"><code>-ms-content-zoom-chaining</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-limit.html"><code>-ms-content-zoom-limit</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-limit-max.html"><code>-ms-content-zoom-limit-max</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-limit-min.html"><code>-ms-content-zoom-limit-min</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-snap.html"><code>-ms-content-zoom-snap</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-snap-points.html"><code>-ms-content-zoom-snap-points</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zoom-snap-type.html"><code>-ms-content-zoom-snap-type</code></a></li>
+                                    <li><a href="../../css/properties/ms-content-zooming.html"><code>-ms-content-zooming</code></a></li>
+                                    <li><a href="../../css/properties/ms-filter.html"><code>-ms-filter</code></a></li>
+                                    <li><a href="../../css/properties/ms-flow-from.html"><code>-ms-flow-from</code></a></li>
+                                    <li><a href="../../css/properties/ms-flow-into.html"><code>-ms-flow-into</code></a></li>
+                                    <li><a href="../../css/properties/ms-grid-columns.html"><code>-ms-grid-columns</code></a></li>
+                                    <li><a href="../../css/properties/ms-grid-rows.html"><code>-ms-grid-rows</code></a></li>
+                                    <li><a href="../../css/properties/ms-high-contrast-adjust.html"><code>-ms-high-contrast-adjust</code></a></li>
+                                    <li><a href="../../css/properties/ms-hyphenate-limit-chars.html"><code>-ms-hyphenate-limit-chars</code></a></li>
+                                    <li><a href="../../css/properties/ms-hyphenate-limit-lines.html"><code>-ms-hyphenate-limit-lines</code></a></li>
+                                    <li><a href="../../css/properties/ms-hyphenate-limit-zone.html"><code>-ms-hyphenate-limit-zone</code></a></li>
+                                    <li><a href="../../css/properties/ms-ime-align.html"><code>-ms-ime-align</code></a></li>
+                                    <li><a href="../../css/properties/ms-overflow-style.html"><code>-ms-overflow-style</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-chaining.html"><code>-ms-scroll-chaining</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit.html"><code>-ms-scroll-limit</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-x-max.html"><code>-ms-scroll-limit-x-max</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-x-min.html"><code>-ms-scroll-limit-x-min</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-y-max.html"><code>-ms-scroll-limit-y-max</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-limit-y-min.html"><code>-ms-scroll-limit-y-min</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-rails.html"><code>-ms-scroll-rails</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-points-x.html"><code>-ms-scroll-snap-points-x</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-points-y.html"><code>-ms-scroll-snap-points-y</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-type.html"><code>-ms-scroll-snap-type</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-x.html"><code>-ms-scroll-snap-x</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-snap-y.html"><code>-ms-scroll-snap-y</code></a></li>
+                                    <li><a href="../../css/properties/ms-scroll-translation.html" aria-current="page"><code>-ms-scroll-translation</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-3dlight-color.html"><code>-ms-scrollbar-3dlight-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-arrow-color.html"><code>-ms-scrollbar-arrow-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-base-color.html"><code>-ms-scrollbar-base-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-darkshadow-color.html"><code>-ms-scrollbar-darkshadow-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-face-color.html"><code>-ms-scrollbar-face-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-highlight-color.html"><code>-ms-scrollbar-highlight-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-shadow-color.html"><code>-ms-scrollbar-shadow-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-scrollbar-track-color.html"><code>-ms-scrollbar-track-color</code></a></li>
+                                    <li><a href="../../css/properties/ms-text-autospace.html"><code>-ms-text-autospace</code></a></li>
+                                    <li><a href="../../css/properties/ms-touch-select.html"><code>-ms-touch-select</code></a></li>
+                                    <li><a href="../../css/properties/ms-user-select.html"><code>-ms-user-select</code></a></li>
+                                    <li><a href="../../css/properties/ms-wrap-flow.html"><code>-ms-wrap-flow</code></a></li>
+                                    <li><a href="../../css/properties/ms-wrap-margin.html"><code>-ms-wrap-margin</code></a></li>
+                                    <li><a href="../../css/properties/ms-wrap-through.html"><code>-ms-wrap-through</code></a></li>
+                                    <li><a href="../../css/properties/webkit-appearance.html"><code>-webkit-appearance</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after.html"><code>-webkit-border-after</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after-color.html"><code>-webkit-border-after-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after-style.html"><code>-webkit-border-after-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-after-width.html"><code>-webkit-border-after-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before.html"><code>-webkit-border-before</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before-color.html"><code>-webkit-border-before-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before-style.html"><code>-webkit-border-before-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-before-width.html"><code>-webkit-border-before-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end.html"><code>-webkit-border-end</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end-color.html"><code>-webkit-border-end-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end-style.html"><code>-webkit-border-end-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-end-width.html"><code>-webkit-border-end-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start.html"><code>-webkit-border-start</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start-color.html"><code>-webkit-border-start-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start-style.html"><code>-webkit-border-start-style</code></a></li>
+                                    <li><a href="../../css/properties/webkit-border-start-width.html"><code>-webkit-border-start-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-box-reflect.html"><code>-webkit-box-reflect</code></a></li>
+                                    <li><a href="../../css/properties/webkit-line-clamp.html"><code>-webkit-line-clamp</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask.html"><code>-webkit-mask</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-attachment.html"><code>-webkit-mask-attachment</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-clip.html"><code>-webkit-mask-clip</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-composite.html"><code>-webkit-mask-composite</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-image.html"><code>-webkit-mask-image</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-origin.html"><code>-webkit-mask-origin</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-position.html"><code>-webkit-mask-position</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-position-x.html"><code>-webkit-mask-position-x</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-position-y.html"><code>-webkit-mask-position-y</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-repeat.html"><code>-webkit-mask-repeat</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-repeat-x.html"><code>-webkit-mask-repeat-x</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-repeat-y.html"><code>-webkit-mask-repeat-y</code></a></li>
+                                    <li><a href="../../css/properties/webkit-mask-size.html"><code>-webkit-mask-size</code></a></li>
+                                    <li><a href="../../css/properties/webkit-overflow-scrolling.html"><code>-webkit-overflow-scrolling</code></a></li>
+                                    <li><a href="../../css/properties/webkit-tap-highlight-color.html"><code>-webkit-tap-highlight-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-fill-color.html"><code>-webkit-text-fill-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-stroke.html"><code>-webkit-text-stroke</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-stroke-color.html"><code>-webkit-text-stroke-color</code></a></li>
+                                    <li><a href="../../css/properties/webkit-text-stroke-width.html"><code>-webkit-text-stroke-width</code></a></li>
+                                    <li><a href="../../css/properties/webkit-touch-callout.html"><code>-webkit-touch-callout</code></a></li>
+                                    <li><a href="../../css/properties/webkit-user-modify.html"><code>-webkit-user-modify</code></a></li>
+                                    <li><a href="../../css/properties/webkit-user-select.html"><code>-webkit-user-select</code></a></li>
+                                    <li><a href="../../css/properties/box-align.html"><code>box-align</code></a></li>
+                                    <li><a href="../../css/properties/box-direction.html"><code>box-direction</code></a></li>
+                                    <li><a href="../../css/properties/box-flex.html"><code>box-flex</code></a></li>
+                                    <li><a href="../../css/properties/box-flex-group.html"><code>box-flex-group</code></a></li>
+                                    <li><a href="../../css/properties/box-lines.html"><code>box-lines</code></a></li>
+                                    <li><a href="../../css/properties/box-ordinal-group.html"><code>box-ordinal-group</code></a></li>
+                                    <li><a href="../../css/properties/box-orient.html"><code>box-orient</code></a></li>
+                                    <li><a href="../../css/properties/box-pack.html"><code>box-pack</code></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Selectors</summary>
+                                <ul>
+                                    <li><a href="../../css/selectors/index.html">All selectors</a></li>
+                            <li><a href="../../css/selectors/index.html#group-basic-selectors">Basic selectors</a></li>
+                            <li><a href="../../css/selectors/index.html#group-combinators-and-selector-lists">Combinators and selector lists</a></li>
+                            <li><a href="../../css/selectors/index.html#group-pseudo-classes">Pseudo-classes</a></li>
+                            <li><a href="../../css/selectors/index.html#group-pseudo-elements">Pseudo-elements</a></li>
+                            <li><a href="../../css/selectors/index.html#group-scoped-paged-and-experimental">Scoped, paged, and experimental</a></li>
+                            <li><a href="../../css/selectors/index.html#group-vendor-extensions">Vendor extensions</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="../../css/at-rules/index.html">At-rules</a></li>
+                        <li>
+                            <details class="docs-toc-node docs-toc-section" data-open-wide open>
+                                <summary class="docs-toc-title">Functions</summary>
+                                <ul>
+                                    <li><a href="../../css/functions/index.html">All functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-math-and-comparison">Math and comparison</a></li>
+                            <li><a href="../../css/functions/index.html#group-color">Color</a></li>
+                            <li><a href="../../css/functions/index.html#group-transform">Transform</a></li>
+                            <li><a href="../../css/functions/index.html#group-gradient-and-image">Gradient and image</a></li>
+                            <li><a href="../../css/functions/index.html#group-filter">Filter</a></li>
+                            <li><a href="../../css/functions/index.html#group-easing-and-timing">Easing and timing</a></li>
+                            <li><a href="../../css/functions/index.html#group-shapes">Shapes</a></li>
+                            <li><a href="../../css/functions/index.html#group-counters-and-generated-content">Counters and generated content</a></li>
+                            <li><a href="../../css/functions/index.html#group-grid-and-layout-functions">Grid and layout functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-scroll-timelines">Scroll timelines</a></li>
+                            <li><a href="../../css/functions/index.html#group-container-and-anchor-functions">Container and anchor functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-attribute-and-url-functions">Attribute and URL functions</a></li>
+                            <li><a href="../../css/functions/index.html#group-environment-and-custom-properties">Environment and custom properties</a></li>
+                            <li><a href="../../css/functions/index.html#group-other">Other</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="../../css/values/index.html">Values and data types</a></li>
+                        <li><a href="../../css/units/index.html">Units</a></li>
+                        <li><a href="../../css/concepts/index.html">Core concepts</a></li>
+                        <li><a href="../../css/examples.html">Examples</a></li>
+                        <li><a href="../../css/specifications.html">Specifications</a></li>
+                    </ul>
                 </nav>
             </aside>
             <main id="main" class="docs-main" tabindex="-1">
@@ -154,7 +331,7 @@
                 </table>
 
                 <h2>Example</h2>
-                <p class="docs-code-label">Illustrative rule</p
+                <p class="docs-code-label">Illustrative declaration</p
                 ><pre class="doc-code"><code>-ms-scroll-translation: none;</code></pre>
                 <p class="doc-note">
                     The local snapshot has no example for this property. This declaration uses a
@@ -227,52 +404,87 @@
                     for this feature. Absence of data is not evidence of lack of support.</p
                 >
                 <p class="docs-source-note">
-                    Property metadata comes from the pinned <code>mdn-data</code> snapshot;
-                    compatibility comes from <code>browser-compat-data</code>. The summary is
-                    adapted from MDN Web Docs by Mozilla Contributors (CC BY-SA 4.0). Examples
-                    written for this page are marked; others are adapted from the local MDN source.
+                    <strong>Source:</strong> the property summary is adapted from the local MDN
+                    snapshot by Mozilla Contributors, used under
+                    <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>,
+                    shortened and with links removed. Structural metadata comes from the pinned
+                    <code>mdn-data</code> snapshot (CC0) and compatibility from
+                    <code>browser-compat-data</code> (CC0). This page has no example from the
+                    snapshot. W3C specifications are separate documents with their own reuse terms.
                     See <a href="../../css/specifications.html">CSS specifications and support</a>.
                 </p>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                Content adapted from MDN Web Docs by Mozilla Contributors, licensed under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                Documentation content on this site is published under
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                    >Creative Commons Attribution-ShareAlike 4.0 International</a
-                >.
+                MDN prose is adapted from Mozilla Contributors and used under
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
+                entry links its source article and notes the changes. MDN code samples are CC0 if
+                added on or after 20 August 2010 and MIT if older. Text written for this site is
+                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                W3C specifications are separate works under the W3C Software and Document License.
             </p>
         </footer>
         <script>
-            // On narrow screens, start with the sidebar groups collapsed so the
-            // article is not pushed down by the element and topic lists, and restore
-            // the element list when the viewport widens again. The groups are native
-            // details elements, so they still work without this script.
+            // The sidebar uses native details elements, so it works without this
+            // script. On narrow screens keep only the path to the current page open,
+            // so the menu stays short. On wide screens open the main sections and the
+            // current path, and keep the other groups closed. Then bring the current
+            // link into view inside the sidebar without moving the article.
             (function () {
                 var narrow = window.matchMedia("(max-width: 900px)");
-                function syncGroups() {
-                    var groups = document.querySelectorAll(".docs-toc-group");
-                    for (var i = 0; i < groups.length; i += 1) {
-                        if (narrow.matches) {
-                            groups[i].open = false;
-                        } else if (
-                            groups[i].classList.contains("docs-toc-elements") ||
-                            groups[i].classList.contains("docs-toc-css") ||
-                            groups[i].classList.contains("docs-toc-siblings")
-                        ) {
-                            groups[i].open = true;
-                        }
+                var sidebar = document.querySelector(".docs-sidebar");
+                if (!sidebar) return;
+                function currentLink() {
+                    return sidebar.querySelector(
+                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                    );
+                }
+                function syncDisclosures() {
+                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
+                    for (var i = 0; i < nodes.length; i += 1) {
+                        var holdsCurrent = Boolean(
+                            nodes[i].querySelector(
+                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
+                            ),
+                        );
+                        // Phones: keep every section closed so the menu stays
+                        // short; one tap opens a section. Wider screens: open the
+                        // main sections and the path to the current page.
+                        nodes[i].open = narrow.matches
+                            ? false
+                            : nodes[i].hasAttribute("data-open-wide") ||
+                              holdsCurrent;
+                    }
+                    var link = currentLink();
+                    if (!link) return;
+                    // Keep the group holding the current link in view too, so the
+                    // menu shows where the page sits, not just one bare link.
+                    var box = sidebar.getBoundingClientRect();
+                    var linkTop = link.getBoundingClientRect().top - box.top;
+                    var group = link.closest("details.docs-toc-group");
+                    var summary = group ? group.querySelector("summary") : null;
+                    var groupTop = summary
+                        ? summary.getBoundingClientRect().top - box.top
+                        : linkTop;
+                    // Show the group heading and the current link together when
+                    // the group fits; otherwise keep the link in view.
+                    var wanted = Math.max(
+                        groupTop - 12,
+                        linkTop - (box.height - 48),
+                    );
+                    if (wanted < 0) wanted = 0;
+                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
+                        sidebar.scrollTop = wanted;
                     }
                 }
-                syncGroups();
+                syncDisclosures();
                 if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncGroups);
+                    narrow.addEventListener("change", syncDisclosures);
                 } else if (narrow.addListener) {
-                    narrow.addListener(syncGroups);
+                    narrow.addListener(syncDisclosures);
                 }
-                window.addEventListener("resize", syncGroups);
+                window.addEventListener("resize", syncDisclosures);
             })();
         </script>
     </body>
