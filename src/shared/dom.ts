@@ -28,8 +28,6 @@ interface ShellElements {
     "project-link": HTMLElement;
     "project-href": HTMLInputElement;
     "property-fields": HTMLElement;
-    "project-width": HTMLInputElement;
-    "project-height": HTMLInputElement;
     "project-error": HTMLElement;
     "project-up": HTMLButtonElement;
     "project-down": HTMLButtonElement;

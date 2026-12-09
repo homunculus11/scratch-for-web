@@ -324,11 +324,11 @@ export const propertyHelp = (() => {
                     ? r.bottom + 6
                     : Math.max(8, r.top - h - 6)) + "px";
         };
-        wrap.addEventListener("mouseenter", show);
         wrap.addEventListener("mouseleave", () => {
             hideTimer = setTimeout(close, 120);
         });
         tip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+        button.addEventListener("mouseenter", show);
         button.addEventListener("focus", show);
         button.addEventListener("blur", close);
         button.addEventListener("click", show);

@@ -537,10 +537,44 @@
 .property-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
+    gap: 4px;
 }
 #property-fields {
     display: block;
+}
+#property-fields h4 {
+    margin: 7px 0 3px;
+    color: #566171;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.property-input-with-unit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+}
+.property-input-with-unit input {
+    min-width: 0;
+}
+.property-input-with-unit .property-unit {
+    width: auto;
+    min-width: 68px;
+}
+#property-fields > h4:first-child {
+    margin-top: 2px;
+}
+#property-fields .advanced-properties {
+    margin: 12px 0 4px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+}
+#property-fields .advanced-properties > summary {
+    color: #394556;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+#property-fields .advanced-properties-content {
+    padding-top: 4px;
 }
 #property-fields details {
     border: 1px solid var(--line);
@@ -603,10 +637,10 @@
 }
 #project-properties {
     display: grid;
-    gap: 6px;
+    gap: 3px;
 }
 #project-properties label {
-    margin: 8px 0 2px;
+    margin: 2px 0 0;
     font-size: 0.7rem;
 }
 #project-properties input,

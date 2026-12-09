@@ -9,7 +9,7 @@ import { $ } from "../../shared/dom";
 
 (() => {
     const workspace = codeWorkspace;
-    for (const key of ["text", "href", "width", "height"]) {
+    for (const key of ["text", "href"]) {
         const control = $("project-" + key);
         propertyHelp.attach(
             document.querySelector<HTMLLabelElement>(
@@ -25,7 +25,8 @@ import { $ } from "../../shared/dom";
         source = "",
         model: Document | null = null,
         elements: HTMLElement[] = [],
-        selected = -1;
+        selected = -1,
+        advancedPropertiesOpen = false;
     let preview = false,
         propertiesOpen = false,
         propertiesCollapsed = false,
@@ -397,8 +398,6 @@ import { $ } from "../../shared/dom";
             el.children.length > 0 || voids.has(el.tagName);
         $("project-link").hidden = el.tagName !== "A";
         $("project-href").value = el.getAttribute("href") || "";
-        for (const size of ["width", "height"] as const)
-            $(`project-${size}`).value = styleFor(el)[size];
     }
     // Assign a unique tag-based class when the element has none.
     function ensureClass(el: HTMLElement) {
@@ -471,12 +470,108 @@ import { $ } from "../../shared/dom";
         "target rel download hreflang type referrerpolicy ping".split(" ");
     const styleGroups = {
         "Layout & spacing":
-            "display position top right bottom left z-index margin padding gap flex-direction flex-wrap justify-content align-items align-content align-self flex-grow flex-shrink flex-basis order grid-template-columns grid-template-rows grid-column grid-row",
+            "display position top right bottom left z-index gap flex-direction flex-wrap justify-content align-items align-content align-self flex-grow flex-shrink flex-basis order grid-template-columns grid-template-rows grid-column grid-row",
         Dimensions: "min-height max-height min-width max-width aspect-ratio",
         Text: "color font-family font-size font-weight font-style line-height letter-spacing word-spacing text-align text-decoration text-transform text-indent white-space word-break",
         Appearance:
             "background-color background-image background-size background-position border border-radius box-shadow opacity cursor visibility",
     };
+    const lengthUnits = [
+        "",
+        "px",
+        "%",
+        "em",
+        "rem",
+        "vw",
+        "vh",
+        "vmin",
+        "vmax",
+        "ch",
+        "ex",
+        "cm",
+        "mm",
+        "in",
+        "pt",
+        "pc",
+        "auto",
+        "normal",
+        "min-content",
+        "max-content",
+        "fit-content",
+        "inherit",
+        "initial",
+        "unset",
+        "custom",
+    ];
+    const lengthProperties = new Set(
+        "width height min-width max-width min-height max-height top right bottom left margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left gap row-gap column-gap font-size line-height letter-spacing word-spacing text-indent border-radius".split(
+            " ",
+        ),
+    );
+    const cssDefaults: Record<string, string> = {
+        display: "block",
+        position: "static",
+        top: "auto",
+        right: "auto",
+        bottom: "auto",
+        left: "auto",
+        "z-index": "auto",
+        color: "rgb(0, 0, 0)",
+        "font-family": "Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "normal",
+        "text-align": "start",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-size": "auto",
+        "background-position": "0% 0%",
+        border: "none",
+        "border-radius": "0px",
+        opacity: "1",
+        visibility: "visible",
+        cursor: "auto",
+        gap: "normal",
+        width: "auto",
+        height: "auto",
+        "min-width": "auto",
+        "max-width": "none",
+        "min-height": "auto",
+        "max-height": "none",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+    };
+    // Read the selected node's exact rendered values for useful defaults.
+    function computedStyleFor(el: HTMLElement) {
+        const index = elements.indexOf(el);
+        const rendered = frame.contentDocument?.querySelector<HTMLElement>(
+            '[data-workspace-element="' + index + '"]',
+        );
+        return rendered
+            ? frame.contentWindow?.getComputedStyle(rendered) || null
+            : null;
+    }
+    // Separate numeric CSS lengths from their selected unit.
+    function splitLength(value: string) {
+        const match = value.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(.*)$/);
+        if (!match)
+            return {
+                amount: "",
+                unit: lengthUnits.includes(value) ? value : "custom",
+            };
+        const unit = match[2] || "";
+        return {
+            amount: match[1],
+            unit: lengthUnits.includes(unit) ? unit : "custom",
+        };
+    }
     // Create a labeled field, retaining existing values outside known
     // keyword lists.
     function propertyInput(
@@ -520,6 +615,62 @@ import { $ } from "../../shared/dom";
         input.value = value;
         input.dataset.propertyType = type;
         input.dataset.propertyKey! = key;
+        input.dataset.initialValue = value;
+        if (type === "style" && lengthProperties.has(key) && !options) {
+            const parsed = splitLength(value);
+            input.value = parsed.unit === "custom" ? value : parsed.amount;
+            const unit = document.createElement("select");
+            unit.className = "property-unit";
+            unit.setAttribute("aria-label", label + " unit");
+            for (const optionValue of lengthUnits) {
+                const option = document.createElement("option");
+                option.value = optionValue;
+                option.textContent = optionValue || "unitless";
+                unit.append(option);
+            }
+            unit.value = parsed.unit;
+            unit.dataset.initialUnit = parsed.unit;
+            let selectedUnit = parsed.unit;
+            input.dataset.initialAmount = input.value;
+            input.dataset.initialUnit = parsed.unit;
+            input.dataset.unitControl = "true";
+            input.disabled = [
+                "auto",
+                "normal",
+                "min-content",
+                "max-content",
+                "fit-content",
+                "inherit",
+                "initial",
+                "unset",
+            ].includes(unit.value);
+            unit.addEventListener("change", () => {
+                if (selectedUnit === "custom" && unit.value !== "custom")
+                    input.value = "";
+                input.disabled =
+                    unit.value !== "custom" &&
+                    [
+                        "auto",
+                        "normal",
+                        "min-content",
+                        "max-content",
+                        "fit-content",
+                        "inherit",
+                        "initial",
+                        "unset",
+                    ].includes(unit.value);
+                if (input.disabled) input.value = "";
+                else if (unit.value === "custom") input.focus();
+                selectedUnit = unit.value;
+            });
+            const control = document.createElement("div");
+            control.className = "property-input-with-unit";
+            control.append(input, unit);
+            wrapper.append(caption, control);
+            parent.append(wrapper);
+            propertyHelp.attach(caption, input, key);
+            return;
+        }
         wrapper.append(caption, input);
         parent.append(wrapper);
         propertyHelp.attach(caption, input, key);
@@ -532,30 +683,96 @@ import { $ } from "../../shared/dom";
         propertyHelp.close();
         const root = $("property-fields");
         root.replaceChildren();
-        const group = (title: string) => {
-            const details = document.createElement("details");
-            details.open = title === "HTML attributes";
-            const summary = document.createElement("summary");
-            summary.textContent = title;
-            details.append(summary);
+        const section = (parent: HTMLElement, title: string) => {
+            const heading = document.createElement("h4");
+            heading.textContent = title;
             const fields = document.createElement("div");
             fields.className = "property-grid";
-            details.append(fields);
-            root.append(details);
+            parent.append(heading, fields);
             return fields;
         };
-        const attrs = group("HTML attributes");
+        const common = section(root, "Common properties");
         propertyInput(
-            attrs,
+            common,
             "Class names",
             el.className || el.localName + (elements.indexOf(el) + 1),
             "class",
             "class",
         );
+        const commonAttributes = ["id", "title", "role", "aria-label"];
+        for (const name of commonAttributes)
+            propertyInput(
+                common,
+                name,
+                el.getAttribute(name) ?? "",
+                "attribute",
+                name,
+            );
+        const style = styleFor(el),
+            computed = computedStyleFor(el);
+        const commonStyles = [
+            "display",
+            "width",
+            "height",
+            "gap",
+            "color",
+            "font-size",
+            "background-color",
+            "border",
+            "border-radius",
+        ];
         for (const name of [
-            ...attributeNames,
-            ...(el.tagName === "A" ? linkNames : []),
+            "margin-top",
+            "margin-right",
+            "margin-bottom",
+            "margin-left",
+            "padding-top",
+            "padding-right",
+            "padding-bottom",
+            "padding-left",
         ])
+            propertyInput(
+                common,
+                name.replace(/^(margin|padding)-/, (_, box: string) =>
+                    box[0].toUpperCase() + box.slice(1) + " ",
+                ),
+                style.getPropertyValue(name) ||
+                    computed?.getPropertyValue(name) ||
+                    cssDefaults[name],
+                "style",
+                name,
+            );
+        for (const name of commonStyles)
+            propertyInput(
+                common,
+                name,
+                style.getPropertyValue(name) ||
+                    computed?.getPropertyValue(name) ||
+                    cssDefaults[name] ||
+                    "",
+                "style",
+                name,
+            );
+
+        const advanced = document.createElement("details");
+        advanced.className = "advanced-properties";
+        const advancedSummary = document.createElement("summary");
+        advancedSummary.textContent = "Advanced Properties";
+        advanced.append(advancedSummary);
+        const advancedContent = document.createElement("div");
+        advancedContent.className = "advanced-properties-content";
+        root.append(advanced);
+        advanced.open = advancedPropertiesOpen;
+        advanced.addEventListener("toggle", () => {
+            advancedPropertiesOpen = advanced.open;
+        });
+
+        const attrs = section(advancedContent, "HTML attributes");
+        const advancedAttributes = [
+            ...attributeNames.filter((name) => !commonAttributes.includes(name)),
+            ...(el.tagName === "A" ? linkNames : []),
+        ];
+        for (const name of advancedAttributes)
             propertyInput(
                 attrs,
                 name,
@@ -572,19 +789,24 @@ import { $ } from "../../shared/dom";
                 "attribute",
                 name,
             );
-        const style = styleFor(el);
         for (const [title, names] of Object.entries(styleGroups)) {
-            const fields = group(title);
-            for (const name of names.split(" "))
+            const fields = section(advancedContent, title);
+            for (const name of names
+                .split(" ")
+                .filter((property) => !commonStyles.includes(property))) {
                 propertyInput(
                     fields,
                     name,
-                    style.getPropertyValue(name),
+                    style.getPropertyValue(name) ||
+                        computed?.getPropertyValue(name) ||
+                        cssDefaults[name] ||
+                        "",
                     "style",
                     name,
                 );
+            }
         }
-        const extra = group("Advanced attributes & CSS");
+        const extra = section(advancedContent, "Additional attributes & CSS");
         const attrLabel = document.createElement("label");
         attrLabel.textContent =
             "Additional attributes (JSON; empty string adds a boolean attribute)";
@@ -620,6 +842,16 @@ import { $ } from "../../shared/dom";
         const knownCSS = new Set([
             "width",
             "height",
+            "margin",
+            "padding",
+            "margin-top",
+            "margin-right",
+            "margin-bottom",
+            "margin-left",
+            "padding-top",
+            "padding-right",
+            "padding-bottom",
+            "padding-left",
             ...Object.values(styleGroups).join(" ").split(" "),
         ]);
         cssInput.value = [...style]
@@ -638,6 +870,7 @@ import { $ } from "../../shared/dom";
         cssField.append(cssLabel, cssInput);
         extra.append(cssField);
         propertyHelp.attach(cssLabel, cssInput, "extra-css");
+        advanced.append(advancedContent);
     }
     // Validate form values before applying attributes and linked class
     // styles.
@@ -664,13 +897,59 @@ import { $ } from "../../shared/dom";
         }
         const oldStyle = styleFor(el),
             style = document.createElement("span").style;
-        style.cssText = $("extra-css").value;
+        style.cssText = oldStyle.cssText;
+        const knownCSS = new Set([
+            "width",
+            "height",
+            "margin",
+            "padding",
+            ...Object.values(styleGroups).join(" ").split(" "),
+            ...[...lengthProperties],
+        ]);
+        for (const key of [...style])
+            if (!knownCSS.has(key)) style.removeProperty(key);
+        const extraStyle = document.createElement("span").style;
+        extraStyle.cssText = $("extra-css").value;
+        for (const key of [...extraStyle])
+            style.setProperty(
+                key,
+                extraStyle.getPropertyValue(key),
+                extraStyle.getPropertyPriority(key),
+            );
         for (const input of $(
             "property-fields",
         ).querySelectorAll<PropertyControl>("input, select")) {
+            if (input.dataset.propertyType !== "style") continue;
             const key = input.dataset.propertyKey!,
-                value = input.value.trim();
-            if (input.dataset.propertyType === "style") {
+                unit = input.dataset.unitControl
+                    ? input.parentElement?.querySelector<HTMLSelectElement>(
+                          ".property-unit",
+                      )
+                    : null,
+                unchanged = input.dataset.unitControl
+                    ? input.value === input.dataset.initialAmount &&
+                      unit?.value === input.dataset.initialUnit
+                    : input.value.trim() === input.dataset.initialValue;
+            if (unchanged) continue;
+            const value = unit
+                ? unit.value === "custom"
+                    ? input.value.trim()
+                    : [
+                          "auto",
+                          "normal",
+                          "min-content",
+                          "max-content",
+                          "fit-content",
+                          "inherit",
+                          "initial",
+                          "unset",
+                      ].includes(unit.value)
+                      ? unit.value
+                      : input.value.trim()
+                        ? input.value.trim() + unit.value
+                        : ""
+                : input.value.trim();
+            {
                 if (
                     value &&
                     !CSS.supports(key, value.replace(/\s*!important\s*$/, ""))
@@ -687,6 +966,7 @@ import { $ } from "../../shared/dom";
                             ? "important"
                             : oldStyle.getPropertyPriority(key),
                     );
+                else style.removeProperty(key);
             }
         }
         const classes = $("property-fields")
@@ -731,14 +1011,6 @@ import { $ } from "../../shared/dom";
         }
         for (const [key, value] of Object.entries(attrs))
             el.setAttribute(key, value);
-        for (const size of ["width", "height"] as const) {
-            const value = $(`project-${size}`).value.trim();
-            if (value)
-                style.setProperty(
-                    size,
-                    /^\d+(\.\d+)?$/.test(value) ? value + "px" : value,
-                );
-        }
         el.removeAttribute("style");
         writeStyle(el, style);
         return true;
@@ -1513,6 +1785,8 @@ import { $ } from "../../shared/dom";
             },
             true,
         );
+        if (selected >= 0 && elements[selected])
+            renderPropertyFields(elements[selected]);
         if (!preview) {
             doc.querySelectorAll<HTMLElement>(
                 "[data-workspace-element]",
@@ -1769,20 +2043,6 @@ import { $ } from "../../shared/dom";
         event.preventDefault();
         const el = elements[selected];
         if (!el || workspace.snapshot().blocked) return;
-        for (const size of ["width", "height"] as const) {
-            const value = $(`project-${size}`).value.trim();
-            if (
-                value &&
-                !CSS.supports(
-                    size,
-                    /^\d+(\.\d+)?$/.test(value) ? value + "px" : value,
-                )
-            ) {
-                $("project-error").textContent =
-                    "Enter a valid " + size + ", such as 240px, 50%, or auto.";
-                return;
-            }
-        }
         const href = $("project-href").value.trim();
         if (el.tagName === "A" && !safeLink(href)) {
             $("project-error").textContent =
@@ -1794,23 +2054,6 @@ import { $ } from "../../shared/dom";
             if (!el.children.length && !voids.has(el.tagName))
                 el.textContent = $("project-text").value;
             if (el.tagName === "A") el.setAttribute("href", href || "#");
-            const width = $("project-width").value.trim(),
-                height = $("project-height").value.trim();
-            if (
-                /^\d+(\.\d+)?(px)?$/.test(width) ||
-                /^\d+(\.\d+)?(px)?$/.test(height)
-            ) {
-                const style = styleFor(el);
-                const previousWidth = style.width,
-                    previousHeight = style.height;
-                setSize(el, parseFloat(width) || 0, parseFloat(height) || 0);
-                const sized = styleFor(el);
-                if (!/^\d+(\.\d+)?(px)?$/.test(width))
-                    sized.width = previousWidth;
-                if (!/^\d+(\.\d+)?(px)?$/.test(height))
-                    sized.height = previousHeight;
-                writeStyle(el, sized);
-            }
         });
     });
     window.addEventListener("workspace-change", schedule);

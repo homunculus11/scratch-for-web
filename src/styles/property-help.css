@@ -2,13 +2,14 @@
 
 /* Quiet, keyboard-accessible explanations beside property labels. */
 .property-label {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    margin: 12px 0 6px;
+    margin: 2px 0 0;
 }
 .property-label label {
+    max-width: calc(100% - 28px);
     margin: 0;
 }
 #project-properties > .property-label {
@@ -23,8 +24,13 @@
     width: 100%;
 }
 .property-help {
+    position: absolute;
+    top: 50%;
+    right: 0;
     display: inline-flex;
-    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    transform: translateY(-50%);
 }
 .property-help-button {
     display: inline-flex;
@@ -38,6 +44,31 @@
     background: transparent;
     color: #858b93;
     cursor: help;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.82);
+    transition:
+        opacity 160ms ease 200ms,
+        transform 160ms ease 200ms;
+}
+.property-label:hover .property-help,
+.property-help:focus-within {
+    width: 26px;
+}
+.property-label:hover .property-help-button,
+.property-help:focus-within .property-help-button {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    transition:
+        opacity 160ms ease 200ms,
+        transform 160ms ease 200ms;
+}
+.property-help-button:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    transition: none;
 }
 .property-help-button:hover,
 .property-help-button:focus-visible {

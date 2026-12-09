@@ -211,45 +211,15 @@
                             </div>
                         </header>
                         <form id="project-properties" hidden>
-                            <label for="project-text">Text (leaf elements)</label>
+                            <label for="project-text">Text</label>
                             <textarea id="project-text" rows="3"></textarea>
                             <div id="project-link">
                                 <label for="project-href">Link destination</label>
                                 <input id="project-href" type="text" />
                             </div>
                             <div id="property-fields" class="property-grid"></div>
-                            <label for="project-width">Width (CSS value, blank = auto)</label>
-                            <input
-                                id="project-width"
-                                type="text"
-                                placeholder="240px, 50%, auto"
-                            />
-                            <label for="project-height">Height (CSS value, blank = auto)</label>
-                            <input
-                                id="project-height"
-                                type="text"
-                                placeholder="240px, 50%, auto"
-                            />
                             <p id="project-error" class="form-error" role="alert"></p>
                         </form>
-                        <button
-                            id="properties-resize-handle"
-                            class="properties-resize-handle"
-                            type="button"
-                            aria-label="Resize properties panel"
-                            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
-                            title="Drag to resize or use arrow keys"
-                        ><svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M5 19 19 5M7 13v6h6M11 19h8v-8" /></svg></button>
                     </section>
                     <button
                         id="properties-reopen"
