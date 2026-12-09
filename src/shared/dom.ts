@@ -79,9 +79,12 @@ interface ShellElements {
     "confirm-clear": HTMLButtonElement;
     "settings-dialog": HTMLDialogElement;
     "settings-title": HTMLElement;
+    "navbar-settings": HTMLButtonElement;
     "font-size": HTMLSelectElement;
     "indent-size": HTMLSelectElement;
     "show-line-numbers": HTMLInputElement;
+    "show-advanced-properties": HTMLInputElement;
+    "show-advanced-units": HTMLInputElement;
     "folder-menu": HTMLElement;
     "menu-new-file": HTMLButtonElement;
     "menu-new-folder": HTMLButtonElement;

@@ -11,7 +11,13 @@ import { $ } from "../../shared/dom";
 export const codeWorkspace = (() => {
     const STORAGE_KEY = "web-scratch.editor.v1";
     const input = $("code-input");
-    const defaults = { fontSize: 14, indentSize: 2, lineNumbers: true };
+    const defaults = {
+        fontSize: 14,
+        indentSize: 2,
+        lineNumbers: true,
+        advancedProperties: true,
+        advancedUnits: false,
+    };
     let state: WorkspaceState = {
         files: [],
         folders: [],
@@ -189,6 +195,14 @@ export const codeWorkspace = (() => {
                     typeof prefs.lineNumbers === "boolean"
                         ? prefs.lineNumbers
                         : true,
+                advancedProperties:
+                    typeof prefs.advancedProperties === "boolean"
+                        ? prefs.advancedProperties
+                        : true,
+                advancedUnits:
+                    typeof prefs.advancedUnits === "boolean"
+                        ? prefs.advancedUnits
+                        : false,
             };
         }
     } catch {
@@ -268,6 +282,9 @@ export const codeWorkspace = (() => {
         $("font-size").value = String(state.settings.fontSize);
         $("indent-size").value = String(state.settings.indentSize);
         $("show-line-numbers").checked = state.settings.lineNumbers;
+        $("show-advanced-properties").checked =
+            state.settings.advancedProperties;
+        $("show-advanced-units").checked = state.settings.advancedUnits;
     }
 
     // Refresh active-file UI while retaining per-file editor position.
@@ -1277,6 +1294,9 @@ export const codeWorkspace = (() => {
     $("editor-settings").addEventListener("click", () =>
         $("settings-dialog").showModal(),
     );
+    $("navbar-settings").addEventListener("click", () =>
+        $("settings-dialog").showModal(),
+    );
     document
         .querySelectorAll("[data-close-dialog]")
         .forEach((button) =>
@@ -1284,15 +1304,25 @@ export const codeWorkspace = (() => {
                 button.closest("dialog")!.close(),
             ),
         );
-    for (const name of ["font-size", "indent-size", "show-line-numbers"]) {
+    for (const name of [
+        "font-size",
+        "indent-size",
+        "show-line-numbers",
+        "show-advanced-properties",
+        "show-advanced-units",
+    ]) {
         $(name).addEventListener("change", () => {
             state.settings = {
+                ...state.settings,
                 fontSize: Number($("font-size").value),
                 indentSize: Number($("indent-size").value),
                 lineNumbers: $("show-line-numbers").checked,
+                advancedProperties: $("show-advanced-properties").checked,
+                advancedUnits: $("show-advanced-units").checked,
             };
             applySettings();
             save();
+            window.dispatchEvent(new Event("property-settings-change"));
         });
     }
 
@@ -1478,6 +1508,7 @@ export const codeWorkspace = (() => {
         snapshot: () => ({
             files: state.files.map((file) => ({ ...file })),
             activeId: state.activeId,
+            settings: { ...state.settings },
             indentSize: state.settings.indentSize,
             blocked: storageBlocked,
         }),

@@ -16,6 +16,8 @@ export interface WorkspaceState {
         fontSize: number;
         indentSize: number;
         lineNumbers: boolean;
+        advancedProperties: boolean;
+        advancedUnits: boolean;
     };
 }
 

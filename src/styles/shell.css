@@ -115,7 +115,12 @@ button {
     border-radius: 8px;
     color: var(--muted);
     background: white;
-    cursor: not-allowed;
+    cursor: pointer;
+}
+.settings-button:hover {
+    color: #254fae;
+    background: #eaf0f8;
+    border-color: #cad6eb;
 }
 
 @media (max-width: 420px) {

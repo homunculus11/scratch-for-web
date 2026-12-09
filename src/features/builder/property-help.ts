@@ -76,8 +76,24 @@ export const propertyHelp = (() => {
         "z-index":
             "Stacking order inside a stacking context. Larger numbers usually paint above smaller ones; parent stacking contexts still constrain the result.",
         margin: "Space outside the border. One to four values set all sides or top/right/bottom/left. Example: 8px 16px. Margins can collapse in block layout.",
+        "margin-top":
+            "Space above the border. Enter 12px, 1rem, or another CSS length.",
+        "margin-right":
+            "Space to the right. Enter 12px, 1rem, or another CSS length.",
+        "margin-bottom":
+            "Space below the border. Enter 12px, 1rem, or another CSS length.",
+        "margin-left":
+            "Space to the left. Enter 12px, 1rem, or another CSS length.",
         padding:
             "Space between content and border. One to four values set all sides or top/right/bottom/left. Example: 12px 20px.",
+        "padding-top":
+            "Inner space above. Enter a length such as 12px or 1rem.",
+        "padding-right":
+            "Inner space on the right. Enter a length such as 12px or 1rem.",
+        "padding-bottom":
+            "Inner space below. Enter a length such as 12px or 1rem.",
+        "padding-left":
+            "Inner space on the left. Enter a length such as 12px or 1rem.",
         gap: "Spacing between flex or grid items. One value sets both axes; two values set row and column gaps. Example: 12px 24px.",
         "flex-direction":
             "Direction of the main axis in a flex container: row, column, or their reversed versions. Requires display: flex or inline-flex.",

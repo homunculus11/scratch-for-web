@@ -21,11 +21,11 @@
                     <a href="pages/documentation.html">Documentation</a>
                 </div>
                 <button
+                    id="navbar-settings"
                     class="settings-button"
                     type="button"
-                    aria-label="Settings (coming soon)"
-                    title="Settings (coming soon)"
-                    disabled
+                    aria-label="Settings"
+                    title="Settings"
                 >
                     <svg
                         viewBox="0 0 24 24"
@@ -440,7 +440,7 @@
         </dialog>
         <dialog id="settings-dialog" aria-labelledby="settings-title">
             <div class="dialog-heading"
-                ><h2 id="settings-title">Editor settings</h2
+                ><h2 id="settings-title">Settings</h2
                 ><button class="icon-button" aria-label="Close editor settings" data-close-dialog
                     >×</button
                 ></div
@@ -460,6 +460,12 @@
             >
             <label class="checkbox-label"
                 ><input id="show-line-numbers" type="checkbox" checked /> Show line numbers</label
+            >
+            <label class="checkbox-label"
+                ><input id="show-advanced-properties" type="checkbox" checked /> Show Advanced Properties</label
+            >
+            <label class="checkbox-label"
+                ><input id="show-advanced-units" type="checkbox" /> Show advanced CSS units</label
             >
  <p class="small-note">Applies to this editor. Preferences are saved in this browser.</p>
         </dialog>

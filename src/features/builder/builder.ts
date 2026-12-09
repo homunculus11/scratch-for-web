@@ -503,6 +503,22 @@ import { $ } from "../../shared/dom";
         "unset",
         "custom",
     ];
+    const commonLengthUnits = [
+        "px",
+        "%",
+        "em",
+        "rem",
+    ];
+    const advancedLengthUnits = [
+        ...commonLengthUnits,
+        "vw",
+        "vh",
+        "vmin",
+        "vmax",
+        "ch",
+        "ex",
+        "custom",
+    ];
     const lengthProperties = new Set(
         "width height min-width max-width min-height max-height top right bottom left margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left gap row-gap column-gap font-size line-height letter-spacing word-spacing text-indent border-radius".split(
             " ",
@@ -622,7 +638,13 @@ import { $ } from "../../shared/dom";
             const unit = document.createElement("select");
             unit.className = "property-unit";
             unit.setAttribute("aria-label", label + " unit");
-            for (const optionValue of lengthUnits) {
+            const units = workspace.snapshot().settings.advancedUnits
+                ? advancedLengthUnits
+                : commonLengthUnits;
+            const availableUnits = units.includes(parsed.unit)
+                ? units
+                : [...units, parsed.unit];
+            for (const optionValue of availableUnits) {
                 const option = document.createElement("option");
                 option.value = optionValue;
                 option.textContent = optionValue || "unitless";
@@ -676,12 +698,120 @@ import { $ } from "../../shared/dom";
         propertyHelp.attach(caption, input, key);
     }
 
+    // Keep the box-model side controls compact while retaining direct
+    // CSS values and independent units on each side.
+    function spacingFields(
+        parent: HTMLElement,
+        box: "margin" | "padding",
+        style: CSSStyleDeclaration,
+        computed: CSSStyleDeclaration | null,
+    ) {
+        const block = document.createElement("section");
+        block.className = "property-spacing-block";
+        const heading = document.createElement("h4");
+        heading.textContent = box[0].toUpperCase() + box.slice(1);
+        const group = document.createElement("div");
+        group.className = "property-spacing-grid";
+        block.append(heading, group);
+        parent.append(block);
+        for (const side of ["top", "right", "bottom", "left"]) {
+            const key = box + "-" + side;
+            const wrapper = document.createElement("div");
+            wrapper.className = "property-field";
+            const caption = document.createElement("label");
+            const shortSide = side[0].toUpperCase();
+            caption.textContent = shortSide;
+            caption.title = box + " " + side;
+            caption.setAttribute("aria-label", box + " " + side);
+            const input = document.createElement("input");
+            const parsed = splitLength(
+                style.getPropertyValue(key) ||
+                    computed?.getPropertyValue(key) ||
+                    cssDefaults[key] ||
+                    "",
+            );
+            const value =
+                style.getPropertyValue(key) ||
+                computed?.getPropertyValue(key) ||
+                cssDefaults[key] ||
+                "";
+            const unit = document.createElement("select");
+            unit.className = "property-unit";
+            unit.setAttribute("aria-label", box + " " + side + " unit");
+            const units = workspace.snapshot().settings.advancedUnits
+                ? advancedLengthUnits
+                : commonLengthUnits;
+            const availableUnits = units.includes(parsed.unit)
+                ? units
+                : [...units, parsed.unit];
+            for (const unitValue of availableUnits) {
+                const option = document.createElement("option");
+                option.value = unitValue;
+                option.textContent = unitValue || "unitless";
+                unit.append(option);
+            }
+            unit.value = parsed.unit;
+            input.type = "text";
+            input.value = parsed.unit === "custom" ? value : parsed.amount;
+            input.title = box + " " + side;
+            input.setAttribute("aria-label", box + " " + side);
+            input.dataset.propertyType = "style";
+            input.dataset.propertyKey = key;
+            input.dataset.initialAmount = input.value;
+            input.dataset.initialUnit = parsed.unit;
+            input.dataset.unitControl = "true";
+            unit.dataset.initialUnit = parsed.unit;
+            let selectedUnit = parsed.unit;
+            input.disabled = [
+                "auto",
+                "normal",
+                "min-content",
+                "max-content",
+                "fit-content",
+                "inherit",
+                "initial",
+                "unset",
+            ].includes(parsed.unit);
+            unit.addEventListener("change", () => {
+                if (
+                    selectedUnit === "custom" ||
+                    unit.value === "custom"
+                )
+                    input.value = "";
+                input.disabled = [
+                    "auto",
+                    "normal",
+                    "min-content",
+                    "max-content",
+                    "fit-content",
+                    "inherit",
+                    "initial",
+                    "unset",
+                ].includes(unit.value);
+                if (input.disabled) input.value = "";
+                else if (unit.value === "custom") input.focus();
+                selectedUnit = unit.value;
+            });
+            const controls = document.createElement("div");
+            controls.className = "property-spacing-control";
+            controls.append(input, unit);
+            wrapper.append(caption, controls);
+            group.append(wrapper);
+            propertyHelp.attach(caption, input, key);
+            wrapper
+                .querySelector<HTMLButtonElement>(".property-help-button")
+                ?.setAttribute("aria-label", "Help for " + box + " " + side);
+        }
+    }
+
     // Rebuild grouped attribute and CSS controls for the selected
     // element.
 
     function renderPropertyFields(el: HTMLElement) {
         propertyHelp.close();
         const root = $("property-fields");
+        const drawer = $("properties-section");
+        const scrollTop = drawer.scrollTop;
         root.replaceChildren();
         const section = (parent: HTMLElement, title: string) => {
             const heading = document.createElement("h4");
@@ -721,27 +851,8 @@ import { $ } from "../../shared/dom";
             "border",
             "border-radius",
         ];
-        for (const name of [
-            "margin-top",
-            "margin-right",
-            "margin-bottom",
-            "margin-left",
-            "padding-top",
-            "padding-right",
-            "padding-bottom",
-            "padding-left",
-        ])
-            propertyInput(
-                common,
-                name.replace(/^(margin|padding)-/, (_, box: string) =>
-                    box[0].toUpperCase() + box.slice(1) + " ",
-                ),
-                style.getPropertyValue(name) ||
-                    computed?.getPropertyValue(name) ||
-                    cssDefaults[name],
-                "style",
-                name,
-            );
+        spacingFields(common, "margin", style, computed);
+        spacingFields(common, "padding", style, computed);
         for (const name of commonStyles)
             propertyInput(
                 common,
@@ -754,6 +865,12 @@ import { $ } from "../../shared/dom";
                 name,
             );
 
+        if (!workspace.snapshot().settings.advancedProperties) {
+            requestAnimationFrame(() => {
+                drawer.scrollTop = scrollTop;
+            });
+            return;
+        }
         const advanced = document.createElement("details");
         advanced.className = "advanced-properties";
         const advancedSummary = document.createElement("summary");
@@ -871,6 +988,9 @@ import { $ } from "../../shared/dom";
         extra.append(cssField);
         propertyHelp.attach(cssLabel, cssInput, "extra-css");
         advanced.append(advancedContent);
+        requestAnimationFrame(() => {
+            drawer.scrollTop = scrollTop;
+        });
     }
     // Validate form values before applying attributes and linked class
     // styles.
@@ -2057,6 +2177,10 @@ import { $ } from "../../shared/dom";
         });
     });
     window.addEventListener("workspace-change", schedule);
+    window.addEventListener("property-settings-change", () => {
+        const element = elements[selected];
+        if (element) renderPropertyFields(element);
+    });
     new MutationObserver(() => {
         if (!$("project-view").hidden) refresh(true);
     }).observe($("project-view"), {
