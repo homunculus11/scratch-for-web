@@ -1642,82 +1642,124 @@ import { $ } from "../../shared/dom";
         propertiesCollapsed = true;
         inspector();
     });
-    const resizeHandle = $("properties-resize-handle");
-    resizeHandle.addEventListener(
-        "pointerdown",
-        (event) => {
-            if (event.button !== 0 || !event.isPrimary) return;
-            event.preventDefault();
-            const startX = event.clientX;
-            const startY = event.clientY;
-            const startBounds = drawer.getBoundingClientRect();
-            const workspaceBounds = $("main-page").getBoundingClientRect();
-            const maxWidth = Math.max(160, workspaceBounds.width - 28);
-            const minWidth = Math.min(240, maxWidth);
-            const maxHeight = Math.max(
-                0,
-                workspaceBounds.bottom - startBounds.top - 14,
-            );
-            const minHeight = Math.min(220, maxHeight);
-            const move = (moveEvent: PointerEvent) => {
-                const width = Math.max(
-                    minWidth,
-                    Math.min(maxWidth, startBounds.width + startX - moveEvent.clientX),
-                );
-                const height = Math.max(
-                    minHeight,
-                    Math.min(maxHeight, startBounds.height + startY - moveEvent.clientY),
-                );
-                drawer.style.width = `${width}px`;
-                drawer.style.height = `${height}px`;
-            };
-            const stop = () => {
-                document.removeEventListener("pointermove", move);
-                document.removeEventListener("pointerup", stop);
-                document.removeEventListener("pointercancel", stop);
-            };
-            document.addEventListener("pointermove", move);
-            document.addEventListener("pointerup", stop, { once: true });
-            document.addEventListener("pointercancel", stop, { once: true });
-        },
-    );
-    resizeHandle.addEventListener("keydown", (event) => {
-        if (!event.key.startsWith("Arrow")) return;
-        const workspaceBounds = $("main-page").getBoundingClientRect();
-        const drawerBounds = drawer.getBoundingClientRect();
-        const step = event.shiftKey ? 32 : 8;
-        const maxWidth = Math.max(160, workspaceBounds.width - 28);
-        const maxHeight = Math.max(
-            0,
-            workspaceBounds.bottom - drawerBounds.top - 14,
-        );
-        const width = Math.max(
-            Math.min(240, maxWidth),
-            Math.min(
-                maxWidth,
-                drawerBounds.width +
-                    (event.key === "ArrowLeft"
-                        ? step
-                        : event.key === "ArrowRight"
-                          ? -step
-                          : 0),
-            ),
-        );
-        const height = Math.max(
-            Math.min(220, maxHeight),
-            Math.min(
-                maxHeight,
-                drawerBounds.height +
-                    (event.key === "ArrowUp"
-                        ? step
-                        : event.key === "ArrowDown"
-                          ? -step
-                          : 0),
-            ),
-        );
-        drawer.style.width = `${width}px`;
-        drawer.style.height = `${height}px`;
+    const resizeDirection = (event: PointerEvent) => {
+        const bounds = drawer.getBoundingClientRect();
+        const nearLeft = event.clientX - bounds.left <= 8;
+        const nearRight = bounds.right - event.clientX <= 8;
+        const nearTop = event.clientY - bounds.top <= 8;
+        const nearBottom = bounds.bottom - event.clientY <= 8;
+        const horizontal = nearLeft ? "w" : nearRight ? "e" : "";
+        const vertical = nearTop ? "n" : nearBottom ? "s" : "";
+        return vertical + horizontal;
+    };
+    const resizeCursors: Record<string, string> = {
+        n: "ns-resize",
+        e: "ew-resize",
+        s: "ns-resize",
+        w: "ew-resize",
+        ne: "nesw-resize",
+        nw: "nwse-resize",
+        se: "nwse-resize",
+        sw: "nesw-resize",
+    };
+    drawer.style.removeProperty("top");
+    let resizing = false;
+    drawer.addEventListener("pointermove", (event) => {
+        if (resizing) return;
+        drawer.style.cursor = resizeCursors[resizeDirection(event)] || "";
+    });
+    drawer.addEventListener("pointerleave", () => {
+        drawer.style.cursor = "";
+    });
+    drawer.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        const direction = resizeDirection(event);
+        if (!direction) return;
         event.preventDefault();
+        resizing = true;
+        drawer.style.cursor = resizeCursors[direction];
+        const pointerId = event.pointerId;
+        const startX = event.clientX;
+        const startY = event.clientY;
+        const startBounds = drawer.getBoundingClientRect();
+        const workspaceBounds = drawer.parentElement!.getBoundingClientRect();
+        const startLeft = startBounds.left - workspaceBounds.left;
+        const startTop = startBounds.top - workspaceBounds.top;
+        const startRight = startLeft + startBounds.width;
+        const startHeight = startBounds.height;
+        const minWidth = Math.min(240, workspaceBounds.width - 16);
+        const minHeight = Math.min(180, workspaceBounds.height - 16);
+        const maxHeight = Math.max(
+            minHeight,
+            workspaceBounds.height - startTop - 8,
+        );
+        const clamp = (value: number, min: number, max: number) =>
+            Math.max(min, Math.min(max, value));
+        let pendingMove: PointerEvent | null = null;
+        let frame = 0;
+        let active = true;
+        const applySize = (moveEvent: PointerEvent) => {
+            const deltaX = moveEvent.clientX - startX;
+            const deltaY = moveEvent.clientY - startY;
+            let left = startLeft;
+            let right = startRight;
+            let height = startHeight;
+            if (direction.includes("w"))
+                left = clamp(startLeft + deltaX, 8, startRight - minWidth);
+            if (direction.includes("e"))
+                right = clamp(
+                    startRight + deltaX,
+                    startLeft + minWidth,
+                    workspaceBounds.width - 8,
+                );
+            if (direction.includes("n")) {
+                height = clamp(
+                    startHeight - deltaY,
+                    minHeight,
+                    maxHeight,
+                );
+            } else if (direction.includes("s")) {
+                height = clamp(
+                    startHeight + deltaY,
+                    minHeight,
+                    maxHeight,
+                );
+            }
+            drawer.style.width = `${right - left}px`;
+            drawer.style.height = `${height}px`;
+            drawer.style.right = `${workspaceBounds.width - right}px`;
+        };
+        const move = (moveEvent: PointerEvent) => {
+            if (!active || moveEvent.pointerId !== pointerId) return;
+            pendingMove = moveEvent;
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                if (active && pendingMove) applySize(pendingMove);
+                pendingMove = null;
+            });
+        };
+        const stop = (stopEvent: PointerEvent) => {
+            if (!active || stopEvent.pointerId !== pointerId) return;
+            if (stopEvent.type === "pointerup") applySize(stopEvent);
+            active = false;
+            resizing = false;
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            pendingMove = null;
+            document.removeEventListener("pointermove", move);
+            document.removeEventListener("pointerup", stop);
+            document.removeEventListener("pointercancel", stop);
+            drawer.removeEventListener("lostpointercapture", lostCapture);
+            if (drawer.hasPointerCapture(pointerId))
+                drawer.releasePointerCapture(pointerId);
+        };
+        const lostCapture = (lostEvent: PointerEvent) => stop(lostEvent);
+        drawer.setPointerCapture(pointerId);
+        document.addEventListener("pointermove", move);
+        document.addEventListener("pointerup", stop);
+        document.addEventListener("pointercancel", stop);
+        drawer.addEventListener("lostpointercapture", lostCapture);
     });
     const propertiesForm = $("project-properties");
     propertiesForm.addEventListener("change", () =>
