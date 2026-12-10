@@ -769,16 +769,15 @@ import { $ } from "../../shared/dom";
             dragHandle.textContent = "Color picker";
             dragHandle.setAttribute("aria-label", "Move color picker");
             dragHandle.title = "Drag to move the color picker";
-            const close = document.createElement("button");
-            close.type = "button";
-            close.className = "property-color-close";
-            close.textContent = "Done";
             const initialHsl = rgbToHsl(initialColor);
             let selectedHue = initialHsl.hue,
                 selectedSaturation = initialHsl.saturation,
                 selectedLightness = initialHsl.lightness;
             hue.value = String(selectedHue);
-            const updateColor = (syncTextField = true) => {
+            const updateColor = (
+                syncTextField = true,
+                applyToPage = true,
+            ) => {
                 const hex = hslToHex(
                     selectedHue,
                     selectedSaturation,
@@ -846,9 +845,11 @@ import { $ } from "../../shared/dom";
                           ", " +
                           parseInt(hex.slice(5, 7), 16) +
                           ", " + alpha + ")";
+                if (applyToPage)
+                    input.dispatchEvent(
+                        new Event("change", { bubbles: true }),
+                    );
             };
-            const commitColor = () =>
-                input.dispatchEvent(new Event("change", { bubbles: true }));
             const updateFromPlane = (event: PointerEvent) => {
                 const rect = plane.getBoundingClientRect();
                 selectedSaturation = Math.max(
@@ -1036,12 +1037,6 @@ import { $ } from "../../shared/dom";
                 selectedLightness = Math.max(0, Math.min(1, selectedLightness));
                 updateColor();
             });
-            close.addEventListener("click", () => {
-                popup.hidden = true;
-                pickerButton.setAttribute("aria-expanded", "false");
-                popup.remove();
-                commitColor();
-            });
             popup.addEventListener("keydown", (event) => {
                 if (event.key !== "Escape") return;
                 popup.hidden = true;
@@ -1062,7 +1057,14 @@ import { $ } from "../../shared/dom";
             const controls = document.createElement("div");
             controls.className = "property-color-controls";
             controls.append(format, channels, channelLabels, presets);
-            popup.append(dragHandle, plane, hue, opacity, controls, valueOutput, close);
+            popup.append(
+                dragHandle,
+                plane,
+                hue,
+                opacity,
+                controls,
+                valueOutput,
+            );
             pickerButton.style.setProperty("--property-color", initialColor);
             input.addEventListener("input", () => {
                 const normalized = colorHex(input.value.trim());
@@ -1081,7 +1083,7 @@ import { $ } from "../../shared/dom";
                         "--picker-hue",
                         "hsl(" + selectedHue + " 100% 50%)",
                     );
-                    updateColor(false);
+                    updateColor(false, false);
                 }
             });
             const control = document.createElement("div");
@@ -1093,7 +1095,7 @@ import { $ } from "../../shared/dom";
                 "--picker-y",
                 (1 - selectedLightness) * 100 + "%",
             );
-            updateColor(false);
+            updateColor(false, false);
             wrapper.append(caption, control);
             parent.append(wrapper);
             propertyHelp.attach(caption, input, key);
@@ -2758,6 +2760,14 @@ import { $ } from "../../shared/dom";
         drawer.addEventListener("lostpointercapture", lostCapture);
     });
     const propertiesForm = $("project-properties");
+    let propertyInputTimer = 0;
+    propertiesForm.addEventListener("input", () => {
+        window.clearTimeout(propertyInputTimer);
+        propertyInputTimer = window.setTimeout(
+            () => propertiesForm.requestSubmit(),
+            140,
+        );
+    });
     propertiesForm.addEventListener("change", () =>
         propertiesForm.requestSubmit(),
     );
