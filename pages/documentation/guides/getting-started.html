@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -347,17 +345,14 @@
                 <p class="docs-lead"
                     >HTML is the layer that gives a web page its structure and its meaning. This
                     guide explains what the language does, how a browser turns a file of markup into
-                    a page, and how to read the rest of this reference.</p
-                >
+                    a page, and how to read the rest of this reference.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
                         <li><a href="#what-html-is">What HTML is</a></li>
                         <li
                             ><a href="#how-a-page-is-built"
-                                >How a browser turns markup into a page</a
-                            ></li
-                        >
+                                >How a browser turns markup into a page</a></li>
                         <li><a href="#first-document">Your first document</a></li>
                         <li><a href="#writing-and-checking">Writing and checking markup</a></li>
                         <li><a href="#using-this-reference">How this reference is organised</a></li>
@@ -376,8 +371,7 @@
                     </p>
                     <p
                         >Three consequences follow, and they explain most of the advice in this
-                        reference:</p
-                    >
+                        reference:</p>
                     <ul>
                         <li>
                             <strong>Markup carries meaning.</strong> A <code>&lt;h2&gt;</code> is
@@ -542,27 +536,22 @@
                     <ol>
                         <li
                             ><a href="document-structure.html">Document structure</a> — the skeleton
-                            every page shares.</li
-                        >
+                            every page shares.</li>
                         <li
                             ><a href="text-content.html">Text content</a> — headings, paragraphs,
-                            lists, and inline meaning.</li
-                        >
+                            lists, and inline meaning.</li>
                         <li
                             ><a href="links.html">Links</a> and
                             <a href="images-and-media.html">images and media</a> — the two things
-                            that make a document a web page.</li
-                        >
+                            that make a document a web page.</li>
                         <li
                             ><a href="semantic-structure.html">Semantic structure</a> and
                             <a href="accessibility.html">accessibility</a> — why the element you
-                            choose matters.</li
-                        >
+                            choose matters.</li>
                         <li
                             ><a href="forms.html">Forms</a>, <a href="tables.html">tables</a>, and
                             <a href="scripting.html">scripting</a> — the interactive half of the
-                            language.</li
-                        >
+                            language.</li>
                     </ol>
                     <p>
                         Readers who already write HTML can start with
@@ -579,95 +568,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
-    </body>
-</html>
-           var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

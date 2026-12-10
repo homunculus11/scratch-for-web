@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -347,302 +345,204 @@
                 <p class="docs-lead"
                     >The type attribute on <code>&lt;input&gt;</code> selects the control, the
                     keyboard, and the validation applied to the value. An unknown type falls back to
-                    <code>text</code>.</p
-                >
+                    <code>text</code>.</p>
                 <p class="docs-meta">22 types</p>
-                <table class="doc-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Type</th>
-                            <th scope="col">Control and behaviour</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr id="type-text">
-                            <td class="doc-attr-name"
-                                ><a href="text.html"><code>text</code></a></td
-                            >
-                            <td
-                                >input elements of type text create basic single-line text
-                                fields.</td
-                            >
-                        </tr>
-                        <tr id="type-search">
-                            <td class="doc-attr-name"
-                                ><a href="search.html"><code>search</code></a></td
-                            >
-                            <td
-                                >input elements of type search are text fields designed for the user
-                                to enter search queries into.</td
-                            >
-                        </tr>
-                        <tr id="type-tel">
-                            <td class="doc-attr-name"
-                                ><a href="tel.html"><code>tel</code></a></td
-                            >
-                            <td
-                                >input elements of type tel are used to let the user enter and edit
-                                a telephone number.</td
-                            >
-                        </tr>
-                        <tr id="type-url">
-                            <td class="doc-attr-name"
-                                ><a href="url.html"><code>url</code></a></td
-                            >
-                            <td
-                                >input elements of type url are used to let the user enter and edit
-                                a URL.</td
-                            >
-                        </tr>
-                        <tr id="type-email">
-                            <td class="doc-attr-name"
-                                ><a href="email.html"><code>email</code></a></td
-                            >
-                            <td
-                                >input elements of type email are used to let the user enter and
-                                edit an email address, or, if the multiple attribute is specified, a
-                                list of email addresses.</td
-                            >
-                        </tr>
-                        <tr id="type-password">
-                            <td class="doc-attr-name"
-                                ><a href="password.html"><code>password</code></a></td
-                            >
-                            <td
-                                >elements of type password provide a way for the user to securely
-                                enter a password.</td
-                            >
-                        </tr>
-                        <tr id="type-date">
-                            <td class="doc-attr-name"
-                                ><a href="date.html"><code>date</code></a></td
-                            >
-                            <td
-                                >input elements of type=&quot;date&quot; create input fields that
-                                let the user enter a date.</td
-                            >
-                        </tr>
-                        <tr id="type-month">
-                            <td class="doc-attr-name"
-                                ><a href="month.html"><code>month</code></a></td
-                            >
-                            <td
-                                >input elements of type month create input fields that let the user
-                                enter a month and year allowing a month and year to be easily
-                                entered.</td
-                            >
-                        </tr>
-                        <tr id="type-week">
-                            <td class="doc-attr-name"
-                                ><a href="week.html"><code>week</code></a></td
-                            >
-                            <td
-                                >input elements of type week create input fields allowing easy entry
-                                of a year plus the ISO 8601 week number during that year (i.e., week
-                                1 to 52 or 53).</td
-                            >
-                        </tr>
-                        <tr id="type-time">
-                            <td class="doc-attr-name"
-                                ><a href="time.html"><code>time</code></a></td
-                            >
-                            <td
-                                >input elements of type time create input fields designed to let the
-                                user easily enter a time (hours and minutes, and optionally
-                                seconds).</td
-                            >
-                        </tr>
-                        <tr id="type-datetime-local">
-                            <td class="doc-attr-name"
-                                ><a href="datetime-local.html"><code>datetime-local</code></a></td
-                            >
-                            <td
-                                >input elements of type datetime-local create input controls that
-                                let the user easily enter both a date and a time, including the
-                                year, month, and day as well as the time in hours and minutes.</td
-                            >
-                        </tr>
-                        <tr id="type-number">
-                            <td class="doc-attr-name"
-                                ><a href="number.html"><code>number</code></a></td
-                            >
-                            <td
-                                >input elements of type number are used to let the user enter a
-                                number.</td
-                            >
-                        </tr>
-                        <tr id="type-range">
-                            <td class="doc-attr-name"
-                                ><a href="range.html"><code>range</code></a></td
-                            >
-                            <td
-                                >input elements of type range let the user specify a numeric value
-                                which must be no less than a given value, and no more than another
-                                given value.</td
-                            >
-                        </tr>
-                        <tr id="type-color">
-                            <td class="doc-attr-name"
-                                ><a href="color.html"><code>color</code></a></td
-                            >
-                            <td
-                                >input elements of type color provide a user interface element that
-                                lets a user specify a color, either by using a visual color picker
-                                interface or by entering the color into a text field in a CSS color
-                                value format.</td
-                            >
-                        </tr>
-                        <tr id="type-checkbox">
-                            <td class="doc-attr-name"
-                                ><a href="checkbox.html"><code>checkbox</code></a></td
-                            >
-                            <td
-                                >input elements of type checkbox are rendered by default as boxes
-                                that are checked (ticked) when activated, like you might see in an
-                                official government paper form.</td
-                            >
-                        </tr>
-                        <tr id="type-radio">
-                            <td class="doc-attr-name"
-                                ><a href="radio.html"><code>radio</code></a></td
-                            >
-                            <td
-                                >input elements of type radio are generally used in radio groups
-                                —collections of radio buttons describing a set of related
-                                options.</td
-                            >
-                        </tr>
-                        <tr id="type-file">
-                            <td class="doc-attr-name"
-                                ><a href="file.html"><code>file</code></a></td
-                            >
-                            <td
-                                >input elements with type=&quot;file&quot; let the user choose one
-                                or more files from their device storage.</td
-                            >
-                        </tr>
-                        <tr id="type-submit">
-                            <td class="doc-attr-name"
-                                ><a href="submit.html"><code>submit</code></a></td
-                            >
-                            <td>input elements of type submit are rendered as buttons.</td>
-                        </tr>
-                        <tr id="type-image">
-                            <td class="doc-attr-name"
-                                ><a href="image.html"><code>image</code></a></td
-                            >
-                            <td
-                                >input elements of type image are used to create graphical submit
-                                buttons, i.e., submit buttons that take the form of an image rather
-                                than text.</td
-                            >
-                        </tr>
-                        <tr id="type-reset">
-                            <td class="doc-attr-name"
-                                ><a href="reset.html"><code>reset</code></a></td
-                            >
-                            <td
-                                >input elements of type reset are rendered as buttons, with a
-                                default Element/click event event handler that resets all inputs in
-                                the form to their initial values.</td
-                            >
-                        </tr>
-                        <tr id="type-button">
-                            <td class="doc-attr-name"
-                                ><a href="button.html"><code>button</code></a></td
-                            >
-                            <td
-                                >input elements of type button are rendered as push buttons, which
-                                can be programmed to control custom functionality anywhere on a
-                                webpage as required when assigned an event handler function
-                                (typically for the…</td
-                            >
-                        </tr>
-                        <tr id="type-hidden">
-                            <td class="doc-attr-name"
-                                ><a href="hidden.html"><code>hidden</code></a></td
-                            >
-                            <td
-                                >input elements of type hidden allow web developers to include data
-                                in a form that is not visually accessible to users when a form is
-                                submitted.</td
-                            >
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Type</th>
+                                <th scope="col">Control and behaviour</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="type-text">
+                                <td class="doc-attr-name"
+                                    ><a href="text.html"><code>text</code></a></td>
+                                <td
+                                    >input elements of type text create basic single-line text
+                                    fields.</td>
+                            </tr>
+                            <tr id="type-search">
+                                <td class="doc-attr-name"
+                                    ><a href="search.html"><code>search</code></a></td>
+                                <td
+                                    >input elements of type search are text fields designed for the
+                                    user to enter search queries into.</td>
+                            </tr>
+                            <tr id="type-tel">
+                                <td class="doc-attr-name"
+                                    ><a href="tel.html"><code>tel</code></a></td>
+                                <td
+                                    >input elements of type tel are used to let the user enter and
+                                    edit a telephone number.</td>
+                            </tr>
+                            <tr id="type-url">
+                                <td class="doc-attr-name"
+                                    ><a href="url.html"><code>url</code></a></td>
+                                <td
+                                    >input elements of type url are used to let the user enter and
+                                    edit a URL.</td>
+                            </tr>
+                            <tr id="type-email">
+                                <td class="doc-attr-name"
+                                    ><a href="email.html"><code>email</code></a></td>
+                                <td
+                                    >input elements of type email are used to let the user enter and
+                                    edit an email address, or, if the multiple attribute is
+                                    specified, a list of email addresses.</td>
+                            </tr>
+                            <tr id="type-password">
+                                <td class="doc-attr-name"
+                                    ><a href="password.html"><code>password</code></a></td>
+                                <td
+                                    >elements of type password provide a way for the user to
+                                    securely enter a password.</td>
+                            </tr>
+                            <tr id="type-date">
+                                <td class="doc-attr-name"
+                                    ><a href="date.html"><code>date</code></a></td>
+                                <td
+                                    >input elements of type=&quot;date&quot; create input fields
+                                    that let the user enter a date.</td>
+                            </tr>
+                            <tr id="type-month">
+                                <td class="doc-attr-name"
+                                    ><a href="month.html"><code>month</code></a></td>
+                                <td
+                                    >input elements of type month create input fields that let the
+                                    user enter a month and year allowing a month and year to be
+                                    easily entered.</td>
+                            </tr>
+                            <tr id="type-week">
+                                <td class="doc-attr-name"
+                                    ><a href="week.html"><code>week</code></a></td>
+                                <td
+                                    >input elements of type week create input fields allowing easy
+                                    entry of a year plus the ISO 8601 week number during that year
+                                    (i.e., week 1 to 52 or 53).</td>
+                            </tr>
+                            <tr id="type-time">
+                                <td class="doc-attr-name"
+                                    ><a href="time.html"><code>time</code></a></td>
+                                <td
+                                    >input elements of type time create input fields designed to let
+                                    the user easily enter a time (hours and minutes, and optionally
+                                    seconds).</td>
+                            </tr>
+                            <tr id="type-datetime-local">
+                                <td class="doc-attr-name"
+                                    ><a href="datetime-local.html"
+                                        ><code>datetime-local</code></a></td>
+                                <td
+                                    >input elements of type datetime-local create input controls
+                                    that let the user easily enter both a date and a time, including
+                                    the year, month, and day as well as the time in hours and
+                                    minutes.</td>
+                            </tr>
+                            <tr id="type-number">
+                                <td class="doc-attr-name"
+                                    ><a href="number.html"><code>number</code></a></td>
+                                <td
+                                    >input elements of type number are used to let the user enter a
+                                    number.</td>
+                            </tr>
+                            <tr id="type-range">
+                                <td class="doc-attr-name"
+                                    ><a href="range.html"><code>range</code></a></td>
+                                <td
+                                    >input elements of type range let the user specify a numeric
+                                    value which must be no less than a given value, and no more than
+                                    another given value.</td>
+                            </tr>
+                            <tr id="type-color">
+                                <td class="doc-attr-name"
+                                    ><a href="color.html"><code>color</code></a></td>
+                                <td
+                                    >input elements of type color provide a user interface element
+                                    that lets a user specify a color, either by using a visual color
+                                    picker interface or by entering the color into a text field in a
+                                    CSS color value format.</td>
+                            </tr>
+                            <tr id="type-checkbox">
+                                <td class="doc-attr-name"
+                                    ><a href="checkbox.html"><code>checkbox</code></a></td>
+                                <td
+                                    >input elements of type checkbox are rendered by default as
+                                    boxes that are checked (ticked) when activated, like you might
+                                    see in an official government paper form.</td>
+                            </tr>
+                            <tr id="type-radio">
+                                <td class="doc-attr-name"
+                                    ><a href="radio.html"><code>radio</code></a></td>
+                                <td
+                                    >input elements of type radio are generally used in radio groups
+                                    —collections of radio buttons describing a set of related
+                                    options.</td>
+                            </tr>
+                            <tr id="type-file">
+                                <td class="doc-attr-name"
+                                    ><a href="file.html"><code>file</code></a></td>
+                                <td
+                                    >input elements with type=&quot;file&quot; let the user choose
+                                    one or more files from their device storage.</td>
+                            </tr>
+                            <tr id="type-submit">
+                                <td class="doc-attr-name"
+                                    ><a href="submit.html"><code>submit</code></a></td>
+                                <td>input elements of type submit are rendered as buttons.</td>
+                            </tr>
+                            <tr id="type-image">
+                                <td class="doc-attr-name"
+                                    ><a href="image.html"><code>image</code></a></td>
+                                <td
+                                    >input elements of type image are used to create graphical
+                                    submit buttons, i.e., submit buttons that take the form of an
+                                    image rather than text.</td>
+                            </tr>
+                            <tr id="type-reset">
+                                <td class="doc-attr-name"
+                                    ><a href="reset.html"><code>reset</code></a></td>
+                                <td
+                                    >input elements of type reset are rendered as buttons, with a
+                                    default Element/click event event handler that resets all inputs
+                                    in the form to their initial values.</td>
+                            </tr>
+                            <tr id="type-button">
+                                <td class="doc-attr-name"
+                                    ><a href="button.html"><code>button</code></a></td>
+                                <td
+                                    >input elements of type button are rendered as push buttons,
+                                    which can be programmed to control custom functionality anywhere
+                                    on a webpage as required when assigned an event handler function
+                                    (typically for the…</td>
+                            </tr>
+                            <tr id="type-hidden">
+                                <td class="doc-attr-name"
+                                    ><a href="hidden.html"><code>hidden</code></a></td>
+                                <td
+                                    >input elements of type hidden allow web developers to include
+                                    data in a form that is not visually accessible to users when a
+                                    form is submitted.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

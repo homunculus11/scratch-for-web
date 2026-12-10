@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -347,232 +345,207 @@
                 <p class="doc-badges"><span class="badge badge-void">void</span></p>
                 <p class="docs-meta"
                     >Forms · <a href="../global-attributes/index.html">global attributes apply</a> ·
-                    <a href="../guides/forms.html">Topic: Forms</a></p
-                >
+                    <a href="../guides/forms.html">Topic: Forms</a></p>
                 <p class="docs-lead"
                     >A single-line form control whose type decides everything: text, email, number,
-                    checkbox, radio, file, date, colour, and more.</p
-                >
+                    checkbox, radio, file, date, colour, and more.</p>
 
                 <h2>Syntax</h2>
                 <pre class="doc-code"><code>&lt;input type=&quot;…&quot; /&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <table class="doc-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Attribute</th>
-                            <th scope="col">Description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr id="attr-alpha">
-                            <td class="doc-attr-name"><code>alpha</code></td>
-                            <td
-                                >Valid for the color input type only, the alpha attribute provides
-                                the end user with the ability to set the opacity of the color being
-                                selected.</td
-                            >
-                        </tr>
-                        <tr id="attr-alt">
-                            <td class="doc-attr-name"><code>alt</code></td>
-                            <td
-                                >Valid for the image button only, the alt attribute provides
-                                alternative text for the image, displaying the value of the
-                                attribute if the image src is missing or otherwise fails to
-                                load.</td
-                            >
-                        </tr>
-                        <tr id="attr-autocapitalize">
-                            <td class="doc-attr-name"><code>autocapitalize</code></td>
-                            <td
-                                >Controls whether inputted text is automatically capitalized and, if
-                                so, in what manner.</td
-                            >
-                        </tr>
-                        <tr id="attr-autofocus">
-                            <td class="doc-attr-name"><code>autofocus</code></td>
-                            <td
-                                >A Boolean attribute which, if present, indicates that the input
-                                should automatically have focus when the page has finished loading
-                                (or when the dialog containing the element has been displayed).</td
-                            >
-                        </tr>
-                        <tr id="attr-checked">
-                            <td class="doc-attr-name"><code>checked</code></td>
-                            <td
-                                >Valid for both radio and checkbox types, checked is a Boolean
-                                attribute.</td
-                            >
-                        </tr>
-                        <tr id="attr-colorspace">
-                            <td class="doc-attr-name"><code>colorspace</code></td>
-                            <td
-                                >Valid for the color input type only, the colorspace attribute
-                                specifies the color space that is used by the type=&quot;color&quot;
-                                input.</td
-                            >
-                        </tr>
-                        <tr id="attr-formaction">
-                            <td class="doc-attr-name"><code>formaction</code></td>
-                            <td>Valid for the image and submit input types only.</td>
-                        </tr>
-                        <tr id="attr-formenctype">
-                            <td class="doc-attr-name"><code>formenctype</code></td>
-                            <td>Valid for the image and submit input types only.</td>
-                        </tr>
-                        <tr id="attr-formmethod">
-                            <td class="doc-attr-name"><code>formmethod</code></td>
-                            <td>Valid for the image and submit input types only.</td>
-                        </tr>
-                        <tr id="attr-formnovalidate">
-                            <td class="doc-attr-name"><code>formnovalidate</code></td>
-                            <td>Valid for the image and submit input types only.</td>
-                        </tr>
-                        <tr id="attr-formtarget">
-                            <td class="doc-attr-name"><code>formtarget</code></td>
-                            <td>Valid for the image and submit input types only.</td>
-                        </tr>
-                        <tr id="attr-height">
-                            <td class="doc-attr-name"><code>height</code></td>
-                            <td
-                                >Valid for the image input button only, the height is the height of
-                                the image file to display to represent the graphical submit
-                                button.</td
-                            >
-                        </tr>
-                        <tr id="attr-id">
-                            <td class="doc-attr-name"><code>id</code></td>
-                            <td
-                                >Global attribute valid for all elements, including all the input
-                                types, it defines a unique identifier (ID) which must be unique in
-                                the whole document.</td
-                            >
-                        </tr>
-                        <tr id="attr-inputmode">
-                            <td class="doc-attr-name"><code>inputmode</code></td>
-                            <td
-                                >Global value valid for all elements, it provides a hint to browsers
-                                as to the type of virtual keyboard configuration to use when editing
-                                this element or its contents.</td
-                            >
-                        </tr>
-                        <tr id="attr-list">
-                            <td class="doc-attr-name"><code>list</code></td>
-                            <td
-                                >The value given to the list attribute should be the Element.id of a
-                                datalist element located in the same document.</td
-                            >
-                        </tr>
-                        <tr id="attr-name">
-                            <td class="doc-attr-name"><code>name</code></td>
-                            <td>A string specifying a name for the input control.</td>
-                        </tr>
-                        <tr id="attr-popovertarget">
-                            <td class="doc-attr-name"><code>popovertarget</code></td>
-                            <td
-                                >Turns an element into a popover control button; takes the ID of the
-                                popover element to control as its value.</td
-                            >
-                        </tr>
-                        <tr id="attr-popovertargetaction">
-                            <td class="doc-attr-name"><code>popovertargetaction</code></td>
-                            <td
-                                >Specifies the action to be performed on a popover element being
-                                controlled by a control.</td
-                            >
-                        </tr>
-                        <tr id="attr-src">
-                            <td class="doc-attr-name"
-                                ><code>src</code
-                                ><span class="badge badge-void">non-standard</span></td
-                            >
-                            <td
-                                >Valid for the image input button only, the src is string specifying
-                                the URL of the image file to display to represent the graphical
-                                submit button.</td
-                            >
-                        </tr>
-                        <tr id="attr-tabindex">
-                            <td class="doc-attr-name"><code>tabindex</code></td>
-                            <td
-                                >Global attribute valid for all elements, including all the input
-                                types, an integer attribute indicating if the element can take input
-                                focus (is focusable), if it should participate to sequential
-                                keyboard navigation.</td
-                            >
-                        </tr>
-                        <tr id="attr-title">
-                            <td class="doc-attr-name"><code>title</code></td>
-                            <td
-                                >Global attribute valid for all elements, including all input types,
-                                containing a text representing advisory information related to the
-                                element it belongs to.</td
-                            >
-                        </tr>
-                        <tr id="attr-type">
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td>A string specifying the type of control to render.</td>
-                        </tr>
-                        <tr id="attr-value">
-                            <td class="doc-attr-name"><code>value</code></td>
-                            <td>The input control's value.</td>
-                        </tr>
-                        <tr id="attr-webkitdirectory">
-                            <td class="doc-attr-name"><code>webkitdirectory</code></td>
-                            <td
-                                >The Boolean webkitdirectory attribute, if present, indicates that
-                                only directories should be available to be selected by the user in
-                                the file picker interface.</td
-                            >
-                        </tr>
-                        <tr id="attr-width">
-                            <td class="doc-attr-name"
-                                ><code>width</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td
-                                >Valid for the image input button only, the width is the width of
-                                the image file to display to represent the graphical submit
-                                button.</td
-                            >
-                        </tr>
-                        <tr id="attr-incremental">
-                            <td class="doc-attr-name"
-                                ><code>incremental</code
-                                ><span class="badge badge-void">non-standard</span></td
-                            >
-                            <td
-                                >The Boolean attribute incremental is a WebKit and Blink extension
-                                (so supported by Safari, Opera, Chrome, etc.) which, if present,
-                                tells the user agent to process the input as a live search.</td
-                            >
-                        </tr>
-                        <tr id="attr-orient">
-                            <td class="doc-attr-name"
-                                ><code>orient</code
-                                ><span class="badge badge-void">non-standard</span></td
-                            >
-                            <td
-                                >Similar to the -moz-orient non-standard CSS property impacting the
-                                and elements, the orient attribute defines the orientation of the
-                                range slider.</td
-                            >
-                        </tr>
-                        <tr id="attr-results">
-                            <td class="doc-attr-name"
-                                ><code>results</code
-                                ><span class="badge badge-void">non-standard</span></td
-                            >
-                            <td
-                                >The results attribute—supported only by Safari—is a numeric value
-                                that lets you override the maximum number of entries to be displayed
-                                in the element's natively-provided drop-down menu of previous search
-                                queries.</td
-                            >
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Attribute</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="attr-alpha">
+                                <td class="doc-attr-name"><code>alpha</code></td>
+                                <td
+                                    >Valid for the color input type only, the alpha attribute
+                                    provides the end user with the ability to set the opacity of the
+                                    color being selected.</td>
+                            </tr>
+                            <tr id="attr-alt">
+                                <td class="doc-attr-name"><code>alt</code></td>
+                                <td
+                                    >Valid for the image button only, the alt attribute provides
+                                    alternative text for the image, displaying the value of the
+                                    attribute if the image src is missing or otherwise fails to
+                                    load.</td>
+                            </tr>
+                            <tr id="attr-autocapitalize">
+                                <td class="doc-attr-name"><code>autocapitalize</code></td>
+                                <td
+                                    >Controls whether inputted text is automatically capitalized
+                                    and, if so, in what manner.</td>
+                            </tr>
+                            <tr id="attr-autofocus">
+                                <td class="doc-attr-name"><code>autofocus</code></td>
+                                <td
+                                    >A Boolean attribute which, if present, indicates that the input
+                                    should automatically have focus when the page has finished
+                                    loading (or when the dialog containing the element has been
+                                    displayed).</td>
+                            </tr>
+                            <tr id="attr-checked">
+                                <td class="doc-attr-name"><code>checked</code></td>
+                                <td
+                                    >Valid for both radio and checkbox types, checked is a Boolean
+                                    attribute.</td>
+                            </tr>
+                            <tr id="attr-colorspace">
+                                <td class="doc-attr-name"><code>colorspace</code></td>
+                                <td
+                                    >Valid for the color input type only, the colorspace attribute
+                                    specifies the color space that is used by the
+                                    type=&quot;color&quot; input.</td>
+                            </tr>
+                            <tr id="attr-formaction">
+                                <td class="doc-attr-name"><code>formaction</code></td>
+                                <td>Valid for the image and submit input types only.</td>
+                            </tr>
+                            <tr id="attr-formenctype">
+                                <td class="doc-attr-name"><code>formenctype</code></td>
+                                <td>Valid for the image and submit input types only.</td>
+                            </tr>
+                            <tr id="attr-formmethod">
+                                <td class="doc-attr-name"><code>formmethod</code></td>
+                                <td>Valid for the image and submit input types only.</td>
+                            </tr>
+                            <tr id="attr-formnovalidate">
+                                <td class="doc-attr-name"><code>formnovalidate</code></td>
+                                <td>Valid for the image and submit input types only.</td>
+                            </tr>
+                            <tr id="attr-formtarget">
+                                <td class="doc-attr-name"><code>formtarget</code></td>
+                                <td>Valid for the image and submit input types only.</td>
+                            </tr>
+                            <tr id="attr-height">
+                                <td class="doc-attr-name"><code>height</code></td>
+                                <td
+                                    >Valid for the image input button only, the height is the height
+                                    of the image file to display to represent the graphical submit
+                                    button.</td>
+                            </tr>
+                            <tr id="attr-id">
+                                <td class="doc-attr-name"><code>id</code></td>
+                                <td
+                                    >Global attribute valid for all elements, including all the
+                                    input types, it defines a unique identifier (ID) which must be
+                                    unique in the whole document.</td>
+                            </tr>
+                            <tr id="attr-inputmode">
+                                <td class="doc-attr-name"><code>inputmode</code></td>
+                                <td
+                                    >Global value valid for all elements, it provides a hint to
+                                    browsers as to the type of virtual keyboard configuration to use
+                                    when editing this element or its contents.</td>
+                            </tr>
+                            <tr id="attr-list">
+                                <td class="doc-attr-name"><code>list</code></td>
+                                <td
+                                    >The value given to the list attribute should be the Element.id
+                                    of a datalist element located in the same document.</td>
+                            </tr>
+                            <tr id="attr-name">
+                                <td class="doc-attr-name"><code>name</code></td>
+                                <td>A string specifying a name for the input control.</td>
+                            </tr>
+                            <tr id="attr-popovertarget">
+                                <td class="doc-attr-name"><code>popovertarget</code></td>
+                                <td
+                                    >Turns an element into a popover control button; takes the ID of
+                                    the popover element to control as its value.</td>
+                            </tr>
+                            <tr id="attr-popovertargetaction">
+                                <td class="doc-attr-name"><code>popovertargetaction</code></td>
+                                <td
+                                    >Specifies the action to be performed on a popover element being
+                                    controlled by a control.</td>
+                            </tr>
+                            <tr id="attr-src">
+                                <td class="doc-attr-name"
+                                    ><code>src</code><span class="badge badge-void">non-standard</span></td>
+                                <td
+                                    >Valid for the image input button only, the src is string
+                                    specifying the URL of the image file to display to represent the
+                                    graphical submit button.</td>
+                            </tr>
+                            <tr id="attr-tabindex">
+                                <td class="doc-attr-name"><code>tabindex</code></td>
+                                <td
+                                    >Global attribute valid for all elements, including all the
+                                    input types, an integer attribute indicating if the element can
+                                    take input focus (is focusable), if it should participate to
+                                    sequential keyboard navigation.</td>
+                            </tr>
+                            <tr id="attr-title">
+                                <td class="doc-attr-name"><code>title</code></td>
+                                <td
+                                    >Global attribute valid for all elements, including all input
+                                    types, containing a text representing advisory information
+                                    related to the element it belongs to.</td>
+                            </tr>
+                            <tr id="attr-type">
+                                <td class="doc-attr-name"><code>type</code></td>
+                                <td>A string specifying the type of control to render.</td>
+                            </tr>
+                            <tr id="attr-value">
+                                <td class="doc-attr-name"><code>value</code></td>
+                                <td>The input control's value.</td>
+                            </tr>
+                            <tr id="attr-webkitdirectory">
+                                <td class="doc-attr-name"><code>webkitdirectory</code></td>
+                                <td
+                                    >The Boolean webkitdirectory attribute, if present, indicates
+                                    that only directories should be available to be selected by the
+                                    user in the file picker interface.</td>
+                            </tr>
+                            <tr id="attr-width">
+                                <td class="doc-attr-name"
+                                    ><code>width</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td
+                                    >Valid for the image input button only, the width is the width
+                                    of the image file to display to represent the graphical submit
+                                    button.</td>
+                            </tr>
+                            <tr id="attr-incremental">
+                                <td class="doc-attr-name"
+                                    ><code>incremental</code><span class="badge badge-void">non-standard</span></td>
+                                <td
+                                    >The Boolean attribute incremental is a WebKit and Blink
+                                    extension (so supported by Safari, Opera, Chrome, etc.) which,
+                                    if present, tells the user agent to process the input as a live
+                                    search.</td>
+                            </tr>
+                            <tr id="attr-orient">
+                                <td class="doc-attr-name"
+                                    ><code>orient</code><span class="badge badge-void">non-standard</span></td>
+                                <td
+                                    >Similar to the -moz-orient non-standard CSS property impacting
+                                    the and elements, the orient attribute defines the orientation
+                                    of the range slider.</td>
+                            </tr>
+                            <tr id="attr-results">
+                                <td class="doc-attr-name"
+                                    ><code>results</code><span class="badge badge-void">non-standard</span></td>
+                                <td
+                                    >The results attribute—supported only by Safari—is a numeric
+                                    value that lets you override the maximum number of entries to be
+                                    displayed in the element's natively-provided drop-down menu of
+                                    previous search queries.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Examples</h2>
                 <h3>A text field with a label</h3>
@@ -583,8 +556,7 @@
                 <p
                     ><code>type="text"</code> is the default and the fallback for unknown types. The
                     <code>for</code> value must match the input's <code>id</code>; clicking the
-                    label then focuses the field.</p
-                >
+                    label then focuses the field.</p>
 
                 <h3>A number with limits</h3>
                 <pre class="doc-code"><code>&lt;label for=&quot;seats&quot;&gt;Seats&lt;/label&gt;
@@ -592,8 +564,7 @@
                 <p
                     ><code>min</code>, <code>max</code>, and <code>step</code> define the permitted
                     values and drive the spinner buttons and validation; they do not round a typed
-                    value for you.</p
-                >
+                    value for you.</p>
 
                 <h3>A checkbox group</h3>
                 <pre class="doc-code"><code>&lt;fieldset&gt;
@@ -606,94 +577,86 @@
                 <p
                     >Checkboxes that share a <code>name</code> submit every checked value, so the
                     server receives a list. A group needs a <code>fieldset</code> and
-                    <code>legend</code> to have a shared label.</p
-                >
+                    <code>legend</code> to have a shared label.</p>
 
                 <h2>Usage</h2>
                 <ul>
                     <li
                         >The type changes the keyboard, validation, and value format. Missing or
-                        unknown types fall back to <code>text</code>.</li
-                    >
+                        unknown types fall back to <code>text</code>.</li>
                 </ul>
 
                 <h2>Technical summary</h2>
-                <table class="doc-table doc-summary">
-                    <tbody>
-                        <tr>
-                            <th scope="row">Content categories</th>
-                            <td
-                                >Flow content, listed, submittable, resettable, form-associated
-                                element, phrasing content. If the type is not hidden, then labelable
-                                element, palpable content.</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted content</th>
-                            <td>None; it is a void element.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Tag omission</th>
-                            <td>Must have a start tag and must not have an end tag.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Implicit ARIA role</th>
-                            <td
-                                >type=button: button type=checkbox: checkbox type=email with no list
-                                attribute: textbox with list attribute: combobox type=image: button
-                                type=number: spinbutton type=radio: radio type=range: slider
-                                type=reset: button type=search with no list attribute: searchbox
-                                with list attribute: combobox type=submit: button type=tel with no
-                                list attribute: textbox with list attribute: combobox type=text with
-                                no list attribute: textbox with list attribute: combobox type=url
-                                with no list attribute: textbox with list attribute: combobox
-                                type=color date datetime-local file hidden month password time week:
-                                no corresponding role</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted parents</th>
-                            <td>Any element that accepts phrasing content.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted ARIA roles</th>
-                            <td
-                                >type=button: checkbox, combobox, link, menuitem, menuitemcheckbox,
-                                menuitemradio, option, radio, switch, tab type=checkbox: button when
-                                used with aria-pressed, menuitemcheckbox, option, switch type=image:
-                                link, menuitem, menuitemcheckbox, menuitemradio, radio, switch
-                                type=radio: menuitemradio type=text with no list attribute:
-                                combobox, searchbox, spinbutton type=color date datetime-local email
-                                file hidden month number password range reset search submit tel url
-                                week or text with list attribute: no role permitted</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">DOM interface</th>
-                            <td>HTMLInputElement</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table doc-summary">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Content categories</th>
+                                <td
+                                    >Flow content, listed, submittable, resettable, form-associated
+                                    element, phrasing content. If the type is not hidden, then
+                                    labelable element, palpable content.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted content</th>
+                                <td>None; it is a void element.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tag omission</th>
+                                <td>Must have a start tag and must not have an end tag.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Implicit ARIA role</th>
+                                <td
+                                    >type=button: button type=checkbox: checkbox type=email with no
+                                    list attribute: textbox with list attribute: combobox
+                                    type=image: button type=number: spinbutton type=radio: radio
+                                    type=range: slider type=reset: button type=search with no list
+                                    attribute: searchbox with list attribute: combobox type=submit:
+                                    button type=tel with no list attribute: textbox with list
+                                    attribute: combobox type=text with no list attribute: textbox
+                                    with list attribute: combobox type=url with no list attribute:
+                                    textbox with list attribute: combobox type=color date
+                                    datetime-local file hidden month password time week: no
+                                    corresponding role</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted parents</th>
+                                <td>Any element that accepts phrasing content.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted ARIA roles</th>
+                                <td
+                                    >type=button: checkbox, combobox, link, menuitem,
+                                    menuitemcheckbox, menuitemradio, option, radio, switch, tab
+                                    type=checkbox: button when used with aria-pressed,
+                                    menuitemcheckbox, option, switch type=image: link, menuitem,
+                                    menuitemcheckbox, menuitemradio, radio, switch type=radio:
+                                    menuitemradio type=text with no list attribute: combobox,
+                                    searchbox, spinbutton type=color date datetime-local email file
+                                    hidden month number password range reset search submit tel url
+                                    week or text with list attribute: no role permitted</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">DOM interface</th>
+                                <td>HTMLInputElement</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
-                    <li><a href="form.html">&lt;form&gt;</a></li
-                    ><li><a href="label.html">&lt;label&gt;</a></li
-                    ><li><a href="button.html">&lt;button&gt;</a></li
-                    ><li><a href="select.html">&lt;select&gt;</a></li
-                    ><li><a href="option.html">&lt;option&gt;</a></li
-                    ><li><a href="optgroup.html">&lt;optgroup&gt;</a></li
-                    ><li><a href="datalist.html">&lt;datalist&gt;</a></li
-                    ><li><a href="textarea.html">&lt;textarea&gt;</a></li
-                    ><li><a href="output.html">&lt;output&gt;</a></li
-                    ><li><a href="progress.html">&lt;progress&gt;</a></li>
+                    <li><a href="form.html">&lt;form&gt;</a></li><li><a href="label.html">&lt;label&gt;</a></li><li><a href="button.html">&lt;button&gt;</a></li><li><a href="select.html">&lt;select&gt;</a></li><li><a href="option.html">&lt;option&gt;</a></li><li><a href="optgroup.html">&lt;optgroup&gt;</a></li><li><a href="datalist.html">&lt;datalist&gt;</a></li><li><a href="textarea.html">&lt;textarea&gt;</a></li><li><a href="output.html">&lt;output&gt;</a></li><li><a href="progress.html">&lt;progress&gt;</a></li>
                 </ul>
                 <p class="doc-sources">
                     <strong>Source and status:</strong> the normative definition is in the WHATWG
                     HTML Living Standard. This synopsis is adapted from the MDN article
                     <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input"
-                        >Web/HTML/Element/input</a
-                    >
+                        >Web/HTML/Element/input</a>
                     by Mozilla Contributors, used under
                     <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and
                     shortened. Browser support varies by feature — see
@@ -707,75 +670,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

@@ -20,8 +20,7 @@
                     <a href="../../../../index.html">Main Page</a>
                     <a href="../../../../pages/learn.html">Learn</a>
                     <a href="../../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,45 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li><a href="../../../documentation.html">HTML</a></li>
-                    <li
-                        ><a
-                            href="../../css/index.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >CSS <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"><a href="../../css/index.html">CSS reference</a></p>
-                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
-                <form class="docs-search" action="../../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../../elements/index.html">element index</a>, the
-                        <a href="../../css/properties/index.html">property index</a>, or the
-                        <a href="../../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="CSS contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li><a href="../../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../../css/index.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../../search.html">Search</a></li><li><a href="../../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../css/index.html">CSS reference</a></p>
+                    <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                    <form class="docs-search" action="../../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../../elements/index.html">element index</a>, the
+                            <a href="../../css/properties/index.html">property index</a>, or the
+                            <a href="../../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="CSS contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li><a href="../../css/index.html">Overview</a></li>
@@ -200,7 +200,7 @@
                         <li><a href="../../css/specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../../documentation.html">Documentation</a> /
@@ -211,8 +211,7 @@
                 <h1 class="docs-title"><code>contain-intrinsic-height</code></h1>
                 <p class="docs-meta"
                     ><span class="badge badge-standard">standard</span>
-                    <span class="docs-meta-sep">·</span> CSS Box Sizing</p
-                >
+                    <span class="docs-meta-sep">·</span> CSS Box Sizing</p>
                 <p class="docs-lead">
                     The <strong><code>contain-intrinsic-height</code></strong> CSS property sets the
                     height of an element that a browser can use for layout when the element is
@@ -229,30 +228,30 @@
                 </p>
 
                 <h2>Property information</h2>
-                <table class="doc-table docs-spec-table">
-                    <tbody>
-                        <tr
-                            ><th scope="row">Initial value</th><td><code>none</code></td></tr
-                        >
-                        <tr><th scope="row">Inherited</th><td>No</td></tr>
-                        <tr
-                            ><th scope="row">Applies to</th
-                            ><td>Elements For Which Size Containment Can Apply</td></tr
-                        >
-                        <tr><th scope="row">Animation type</th><td>By computed value type</td></tr>
-                        <tr
-                            ><th scope="row">Computed value</th
-                            ><td>As Specified With Length Values Computed</td></tr
-                        >
-                        <tr><th scope="row">Percentages</th><td>Not allowed</td></tr>
-                        <tr><th scope="row">Media</th><td>Not recorded</td></tr>
-                        <tr><th scope="row">Order</th><td>Per grammar</td></tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table docs-spec-table">
+                        <tbody>
+                            <tr
+                                ><th scope="row">Initial value</th><td><code>none</code></td></tr>
+                            <tr><th scope="row">Inherited</th><td>No</td></tr>
+                            <tr
+                                ><th scope="row">Applies to</th><td>Elements For Which Size Containment Can Apply</td></tr>
+                            <tr
+                                ><th scope="row">Animation type</th><td>By computed value type</td></tr>
+                            <tr
+                                ><th scope="row">Computed value</th><td>As Specified With Length Values Computed</td></tr>
+                            <tr><th scope="row">Percentages</th><td>Not allowed</td></tr>
+                            <tr><th scope="row">Media</th><td>Not recorded</td></tr>
+                            <tr><th scope="row">Order</th><td>Per grammar</td></tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Example</h2>
-                <p class="docs-code-label">Example adapted from MDN</p
-                ><pre class="doc-code"><code>#contained_element {
+                <p class="docs-code-label">Example adapted from MDN</p><pre class="doc-code"><code>#contained_element {
   border: 2px solid green;
   width: 151px;
   content-visibility: auto;
@@ -272,49 +271,33 @@
                 <h2>More in Box model, sizing, and overflow</h2>
                 <ul class="docs-related">
                     <li
-                        ><a href="aspect-ratio.html"><code>aspect-ratio</code></a></li
-                    >
+                        ><a href="aspect-ratio.html"><code>aspect-ratio</code></a></li>
                     <li
-                        ><a href="box-sizing.html"><code>box-sizing</code></a></li
-                    >
+                        ><a href="box-sizing.html"><code>box-sizing</code></a></li>
                     <li
                         ><a href="contain-intrinsic-block-size.html"
-                            ><code>contain-intrinsic-block-size</code></a
-                        ></li
-                    >
+                            ><code>contain-intrinsic-block-size</code></a></li>
                     <li
                         ><a href="contain-intrinsic-inline-size.html"
-                            ><code>contain-intrinsic-inline-size</code></a
-                        ></li
-                    >
+                            ><code>contain-intrinsic-inline-size</code></a></li>
                     <li
                         ><a href="contain-intrinsic-size.html"
-                            ><code>contain-intrinsic-size</code></a
-                        ></li
-                    >
+                            ><code>contain-intrinsic-size</code></a></li>
                     <li
                         ><a href="contain-intrinsic-width.html"
-                            ><code>contain-intrinsic-width</code></a
-                        ></li
-                    >
+                            ><code>contain-intrinsic-width</code></a></li>
                     <li
-                        ><a href="frame-sizing.html"><code>frame-sizing</code></a></li
-                    >
+                        ><a href="frame-sizing.html"><code>frame-sizing</code></a></li>
                     <li
-                        ><a href="height.html"><code>height</code></a></li
-                    >
+                        ><a href="height.html"><code>height</code></a></li>
                     <li
-                        ><a href="margin.html"><code>margin</code></a></li
-                    >
+                        ><a href="margin.html"><code>margin</code></a></li>
                     <li
-                        ><a href="margin-bottom.html"><code>margin-bottom</code></a></li
-                    >
+                        ><a href="margin-bottom.html"><code>margin-bottom</code></a></li>
                     <li
-                        ><a href="margin-left.html"><code>margin-left</code></a></li
-                    >
+                        ><a href="margin-left.html"><code>margin-left</code></a></li>
                     <li
-                        ><a href="margin-right.html"><code>margin-right</code></a></li
-                    >
+                        ><a href="margin-right.html"><code>margin-right</code></a></li>
                 </ul>
 
                 <h2>Specification</h2>
@@ -322,29 +305,31 @@
                     <li
                         ><a
                             href="https://drafts.csswg.org/css-sizing-4/#propdef-contain-intrinsic-height"
-                            >drafts.csswg.org/css-sizing-4/#propdef-contain-intrinsic-height</a
-                        ></li
-                    >
+                            >drafts.csswg.org/css-sizing-4/#propdef-contain-intrinsic-height</a></li>
                 </ul>
 
                 <h2>Browser support</h2>
-                <table class="doc-table docs-compat-table">
-                    <caption>First supporting version, from browser-compat-data</caption>
-                    <thead>
-                        <tr><th scope="col">Browser</th><th scope="col">Version</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><th scope="row">Chrome</th><td>95</td></tr>
-                        <tr><th scope="row">Firefox</th><td>107</td></tr>
-                        <tr><th scope="row">Safari</th><td>17</td></tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table docs-compat-table">
+                        <caption>First supporting version, from browser-compat-data</caption>
+                        <thead>
+                            <tr><th scope="col">Browser</th><th scope="col">Version</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Chrome</th><td>95</td></tr>
+                            <tr><th scope="row">Firefox</th><td>107</td></tr>
+                            <tr><th scope="row">Safari</th><td>17</td></tr>
+                        </tbody>
+                    </table></div>
                 <p class="docs-source-note">
                     <strong>Source:</strong> the property summary is adapted from the MDN article
                     <a
                         href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain-intrinsic-height"
-                        >Web/CSS/Reference/Properties/contain-intrinsic-height</a
-                    >
+                        >Web/CSS/Reference/Properties/contain-intrinsic-height</a>
                     by Mozilla Contributors, used under
                     <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>,
                     shortened and with links removed. Structural metadata comes from the pinned
@@ -353,8 +338,7 @@
                     samples in the MDN article
                     <a
                         href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain-intrinsic-height"
-                        >Web/CSS/Reference/Properties/contain-intrinsic-height</a
-                    >. MDN code samples are CC0 when added on or after 20 August 2010, and MIT when
+                        >Web/CSS/Reference/Properties/contain-intrinsic-height</a>. MDN code samples are CC0 when added on or after 20 August 2010, and MIT when
                     older; the snapshot records no date, so the exact licence of this sample is not
                     verified. W3C specifications are separate documents with their own reuse terms.
                     See <a href="../../css/specifications.html">CSS specifications and support</a>.
@@ -363,75 +347,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

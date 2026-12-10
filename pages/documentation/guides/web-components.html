@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -347,8 +345,7 @@
                 <p class="docs-lead"
                     >Custom elements, shadow DOM, templates, and slots let HTML grow new elements.
                     This guide explains the four specifications, how they fit together, and where
-                    the accessibility and styling pitfalls are.</p
-                >
+                    the accessibility and styling pitfalls are.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -363,40 +360,34 @@
 
                 <section id="four-parts">
                     <h2>The four specifications</h2>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Specification</th>
-                                <th scope="col">What it adds</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td>Custom elements</td
-                                ><td
-                                    >Registers a class under a hyphenated tag name and gives it
-                                    lifecycle callbacks.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Shadow DOM</td
-                                ><td
-                                    >Attaches a private subtree with its own styles and IDs.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Templates</td
-                                ><td>Declares inert markup to clone as a shadow tree.</td></tr
-                            >
-                            <tr
-                                ><td>Slots</td
-                                ><td
-                                    >Projects light-DOM children into named places in the shadow
-                                    tree.</td
-                                ></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Specification</th>
+                                    <th scope="col">What it adds</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td>Custom elements</td><td
+                                        >Registers a class under a hyphenated tag name and gives it
+                                        lifecycle callbacks.</td></tr>
+                                <tr
+                                    ><td>Shadow DOM</td><td
+                                        >Attaches a private subtree with its own styles and IDs.</td></tr>
+                                <tr
+                                    ><td>Templates</td><td>Declares inert markup to clone as a shadow tree.</td></tr>
+                                <tr
+                                    ><td>Slots</td><td
+                                        >Projects light-DOM children into named places in the shadow
+                                        tree.</td></tr>
+                            </tbody>
+                        </table></div>
                     <p>
                         None of them requires a framework. Together they allow an element such as
                         <code>&lt;user-card&gt;</code> to be used like any other HTML element.
@@ -425,24 +416,19 @@
                     <ul>
                         <li
                             >The tag name must contain a hyphen, so it cannot collide with future
-                            HTML elements.</li
-                        >
+                            HTML elements.</li>
                         <li
                             ><code>connectedCallback</code> runs when the element is inserted;
-                            <code>disconnectedCallback</code> when removed.</li
-                        >
+                            <code>disconnectedCallback</code> when removed.</li>
                         <li
                             ><code>attributeChangedCallback</code> fires only for attributes listed
-                            in <code>observedAttributes</code>.</li
-                        >
+                            in <code>observedAttributes</code>.</li>
                         <li
                             >The constructor must not read attributes or children; the element may
-                            be upgraded before its content exists.</li
-                        >
+                            be upgraded before its content exists.</li>
                         <li
                             >Autonomous custom elements extend <code>HTMLElement</code>; customised
-                            built-ins extend an existing element and use <code>is="..."</code>.</li
-                        >
+                            built-ins extend an existing element and use <code>is="..."</code>.</li>
                     </ul>
                 </section>
 
@@ -483,24 +469,19 @@
                         <li
                             >Styles inside the shadow root do not leak out, and page styles do not
                             leak in — except inherited properties like <code>color</code> and
-                            <code>font</code>.</li
-                        >
+                            <code>font</code>.</li>
                         <li
                             ><code>:host</code> styles the custom element itself;
-                            <code>::slotted()</code> styles projected children.</li
-                        >
+                            <code>::slotted()</code> styles projected children.</li>
                         <li
                             >CSS custom properties cross the boundary, which is the supported way to
-                            theme a component.</li
-                        >
+                            theme a component.</li>
                         <li
                             ><code>part</code> and <code>::part()</code> expose selected internals;
-                            <code>exportparts</code> forwards them through nested components.</li
-                        >
+                            <code>exportparts</code> forwards them through nested components.</li>
                         <li
                             >Light DOM children stay in the document; the shadow tree replaces their
-                            rendering unless a slot projects them.</li
-                        >
+                            rendering unless a slot projects them.</li>
                     </ul>
                 </section>
 
@@ -539,28 +520,22 @@
                     <ul>
                         <li
                             ><code>:host</code>, <code>:host(.active)</code>, and
-                            <code>:host-context()</code> style the host from inside.</li
-                        >
+                            <code>:host-context()</code> style the host from inside.</li>
                         <li
                             >Attributes on the host are visible to
-                            <code>:host([disabled])</code>.</li
-                        >
+                            <code>:host([disabled])</code>.</li>
                         <li
                             >CSS custom properties are the supported theming API across the
-                            boundary.</li
-                        >
+                            boundary.</li>
                         <li
                             ><code>part="icon"</code> plus <code>::part(icon)</code> exposes
-                            specific internals.</li
-                        >
+                            specific internals.</li>
                         <li
                             >Slotted content keeps the page's styles, because it belongs to the
-                            light DOM.</li
-                        >
+                            light DOM.</li>
                         <li
                             >Loading a component as a module keeps dependencies explicit and avoids
-                            globals.</li
-                        >
+                            globals.</li>
                     </ul>
                 </section>
 
@@ -573,21 +548,16 @@
                     <ul>
                         <li
                             >They are not a routing or state-management solution; pair them with
-                            whatever the app already uses.</li
-                        >
+                            whatever the app already uses.</li>
                         <li
                             >Server rendering needs care: shadow DOM is built in the browser unless
-                            you add declarative shadow DOM.</li
-                        >
+                            you add declarative shadow DOM.</li>
                         <li
                             >Declarative shadow DOM (<code
-                                >&lt;template shadowrootmode="open"&gt;</code
-                            >) lets the server send a rendered shadow tree.</li
-                        >
+                                >&lt;template shadowrootmode="open"&gt;</code>) lets the server send a rendered shadow tree.</li>
                         <li
                             >Custom elements upgrade asynchronously; content may be visible before
-                            the definition loads, so style the undefined state.</li
-                        >
+                            the definition loads, so style the undefined state.</li>
                     </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
@@ -598,75 +568,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

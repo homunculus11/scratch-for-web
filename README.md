@@ -60,7 +60,7 @@ working file list and text editor. Click the tabs or use Left/Right,
 Home, and End while a tab is focused. Switching views retains their DOM
 and only exposes the selected panel. The navbar links to Main Page (the workspace), Learn, and Documentation,
 with global settings on the right. Learn and Documentation
-live in pages/ and contain only the navbar. Standard links
+live in pages/. Learn contains only the navbar; Documentation contains the HTML and CSS reference. Standard links
 support browser Back/Forward. Saved files and preferences persist on
 return; temporary UI and undo history can reset when the workspace reloads. The footer is blank.
 
@@ -86,8 +86,11 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   editable in Code, and never run in preview.
 - Common margin and padding controls show Top, Right, Bottom, and Left
   inline with a static unit suffix (px by default); typing a CSS length
-  such as `1rem` or `5%` remains supported. Text and border colors pair an
-  editable CSS color field with a native color picker. Border width and
+  such as `1rem` or `5%` remains supported. Text, background, and border
+  colors pair an editable CSS color field with a custom in-page picker. It
+  has a square color plane, hue and opacity controls, HEX/RGB/HSL values,
+  and preset swatches; edits save and update the canvas automatically. The
+  picker can be moved within the viewport. Border width and
   color are separate controls; choosing a positive width makes a border
   solid if no visible border style was set.
 - The navbar Settings dialog controls whether Advanced Properties are
@@ -232,6 +235,43 @@ unsaved work and reload before continuing.
 The editor is a lightweight text editor, not a compiler or full IDE:
 syntax highlighting, completion, code execution, and server storage are
 not implemented yet. Project provides an isolated HTML/CSS preview.
+
+## Documentation reference
+
+The public reference starts at pages/documentation.html, with HTML and
+CSS guides, examples, search, and individual entries. Tools and Contents
+are independent native menus. Phones collapse both; tablets show a compact
+contents column; desktops show separate Tools and Contents columns.
+The shared module adds On this page navigation and the slash search shortcut.
+Tables scroll within the article, including with JavaScript disabled.
+
+Maintenance instructions are in [pages/README.md](pages/README.md) and
+[src/features/documentation/README.md](src/features/documentation/README.md).
+The tracked HTML is authoritative; historical private generators must be
+followed by python tools/update-docs-shell.py and a reviewed diff.
+
+[Licenses and attribution](pages/documentation/licenses.html) distinguishes
+MDN prose, original documentation, examples, reference data, and standards.
+Existing documentation licenses are preserved; no application-source
+license is introduced. Historical code-sample provenance remains
+individually unverified. The ignored upstream mirror remains local-only.
+
+### 2026-12-10 — codex-03 documentation review
+
+- Reworked the shared responsive layout and separated Tools and Contents
+  into native disclosures. Added learning entry points, in-page navigation,
+  static table scroll regions, and print styling.
+- Replaced repeated sidebar scripts with one typed module. Removed duplicate
+  JavaScript after the closing HTML tags in two guides.
+- Added public license guidance, corrected the blanket W3C license claim,
+  and retained per-article source and modification notices.
+- Added a structural checker and a legacy-shell migration tool.
+- Validation: 1,267 pages and 1,772 search targets checked with no broken
+  local links or fragments. Chrome exercised eight representative pages at
+  320, 390, 768, 1024, and 1440 pixels with no horizontal page overflow.
+  Independent menus, Escape, search shortcut, search navigation, and native
+  no-script menus passed. Typecheck and production build passed. Physical
+  iPad/Safari and screen-reader testing are not covered by these checks.
 
 ## Project map
 
@@ -445,6 +485,27 @@ work presented as completed work.
   Browser interaction, touch behavior, and visual positioning have not been
   verified. The build output continues to contain two upstream documentation
   HTML parse warnings caused by literal `<` comparisons in scripts.
+
+### 2026-12-10 — Expanded color chooser and overlay positioning
+
+- Added HEX, RGB, and HSL value modes with editable channels, ten preset
+  swatches, alpha-aware display, and a native-style hue/opacity track. Color
+  changes update the field and swatch as the picker is used; **Done** saves
+  the selected value. The popup is placed above or below the swatch in a
+  fixed overlay so the scrollable properties drawer does not clip it.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+  Browser inspection verified the popup fits at the tested narrow viewport,
+  RGB mode updates the value, Done saves it, and the test color was restored.
+  Touch interaction and viewport sizes beyond the tested browser were not
+  verified. The build retains two upstream documentation HTML parse warnings.
+
+### 2026-12-10 — Live Project property editing
+
+- Text entered in the Project inspector now saves directly to the selected
+  HTML element and refreshes the preview and Code workspace after a short
+  pause. Invalid or unfinished additional-attribute JSON no longer blocks
+  unrelated edits or removes existing custom attributes.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
 
 ### 2026-12-09 — Three-column Documentation layout and attribution fixes
 

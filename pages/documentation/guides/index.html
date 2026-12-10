@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -356,28 +354,24 @@
                         ><a href="getting-started.html">Getting started with HTML</a> — HTML is the
                         layer that gives a web page its structure and its meaning. This guide
                         explains what the language does, how a browser turns a file of markup into a
-                        page, and how to read the rest of this reference.</li
-                    >
+                        page, and how to read the rest of this reference.</li>
                     <li
                         ><a href="document-structure.html">Document structure</a> — Every HTML
                         document is a tree with one root, a head of metadata, and a body of content.
                         This guide covers the doctype, element and attribute syntax, character
                         references, whitespace, content models, and the parsing rules that decide
-                        what your markup really means.</li
-                    >
+                        what your markup really means.</li>
                     <li
                         ><a href="attributes.html">Attributes in depth</a> — Attributes configure an
                         element: they set its identity, its state, its data, and its behaviour. This
                         guide covers attribute syntax, the global attributes every element accepts,
-                        and the families of attributes that recur across the language.</li
-                    >
+                        and the families of attributes that recur across the language.</li>
                     <li
                         ><a href="metadata.html">Metadata and the document head</a> — The head
                         describes the document: its encoding, title, viewport, styles, scripts,
                         icons, canonical address, and preview data. This guide covers each element
                         that belongs there and the metadata conventions browsers, search engines,
-                        and social platforms read.</li
-                    >
+                        and social platforms read.</li>
                 </ul>
 
                 <h2>Content</h2>
@@ -387,33 +381,28 @@
                         a page is text, and HTML has a rich vocabulary for describing it: headings,
                         paragraphs, lists, quotations, code, and inline elements that mark emphasis,
                         definitions, abbreviations, times, and edits. This guide covers the choices
-                        and when each one is the right one.</li
-                    >
+                        and when each one is the right one.</li>
                     <li
                         ><a href="links.html">Links and navigation</a> — The anchor is the element
                         that made the web a web. This guide covers URL forms, how relative
                         references resolve, link text and accessibility, new-tab behaviour,
-                        downloads, image maps, and the navigation structures built from links.</li
-                    >
+                        downloads, image maps, and the navigation structures built from links.</li>
                     <li
                         ><a href="images-and-media.html">Images and media</a> — Images, video, and
                         audio are the heaviest things most pages load, and the elements that embed
                         them carry the details that make them fast, accessible, and adaptable. This
                         guide covers alt text, responsive images, modern formats, audio and video,
-                        captions, and embedded documents.</li
-                    >
+                        captions, and embedded documents.</li>
                     <li
                         ><a href="tables.html">Tables</a> — A table is for data with two or more
                         dimensions, not for page layout. This guide covers the full table anatomy,
                         header cells and scope, column groups, captions, accessibility, and the
-                        responsive techniques that keep wide tables usable.</li
-                    >
+                        responsive techniques that keep wide tables usable.</li>
                     <li
                         ><a href="svg-and-mathml.html">SVG and MathML in HTML</a> — HTML is not the
                         only markup in an HTML document. Inline SVG and MathML share the same tree
                         and can be styled, scripted, and made accessible alongside the rest of the
-                        page. This guide covers both foreign content models.</li
-                    >
+                        page. This guide covers both foreign content models.</li>
                 </ul>
 
                 <h2>Forms and interaction</h2>
@@ -423,41 +412,35 @@
                         to a server. This guide covers the form element, labelling, every family of
                         control, constraint validation, autofill, submission encodings, and the
                         accessibility rules that keep a form usable by keyboard and screen
-                        reader.</li
-                    >
+                        reader.</li>
                     <li
                         ><a href="semantic-structure.html">Semantic structure and landmarks</a> — A
                         page is easier to navigate when its regions are named by elements rather
                         than by class names. This guide covers the landmark elements, sectioning
                         content, heading structure, the div-and-span fallback, and the page patterns
-                        that use them.</li
-                    >
+                        that use them.</li>
                     <li
                         ><a href="accessibility.html">Accessibility</a> — Accessible HTML is mostly
                         correct HTML: real elements, real labels, real headings, and a keyboard path
                         through everything. This guide covers names and roles, alt text and labels,
-                        focus, landmarks, live regions, ARIA, and how to test.</li
-                    >
+                        focus, landmarks, live regions, ARIA, and how to test.</li>
                     <li
                         ><a href="interactive-elements.html">Interactive elements</a> — Several HTML
                         elements implement interaction natively: details, dialog, popover, datalist,
                         progress, and meter. Using them is less code and more accessible than
                         rebuilding the widget. This guide covers each one and the patterns they
-                        replace.</li
-                    >
+                        replace.</li>
                     <li
                         ><a href="scripting.html">Scripting and the DOM</a> — HTML is a declarative
                         language with a programmable surface. This guide covers the script element,
                         classic scripts versus modules, defer and async, progressive enhancement,
                         the DOM operations you need every day, and when to use the template
-                        element.</li
-                    >
+                        element.</li>
                     <li
                         ><a href="web-components.html">Web components</a> — Custom elements, shadow
                         DOM, templates, and slots let HTML grow new elements. This guide explains
                         the four specifications, how they fit together, and where the accessibility
-                        and styling pitfalls are.</li
-                    >
+                        and styling pitfalls are.</li>
                 </ul>
 
                 <h2>Platform and delivery</h2>
@@ -467,110 +450,43 @@
                         parsers are specified down to the last error case, which is why the same
                         broken markup looks the same in every browser. This guide covers the
                         tokenizer, tree construction, foster parenting, quirks mode, and the
-                        differences between HTML and XHTML syntax.</li
-                    >
+                        differences between HTML and XHTML syntax.</li>
                     <li
                         ><a href="performance.html">Performance in the markup</a> — Most performance
                         work happens in HTML: which resources load, when they load, how much space
                         they reserve, and whether they block rendering. This guide covers the
                         loading attributes, resource hints, image and font strategy, frames, and the
-                        metrics that measure the result.</li
-                    >
+                        metrics that measure the result.</li>
                     <li
                         ><a href="security-and-privacy.html">Security and privacy in markup</a> —
                         HTML has a security surface: it decides what a document may load, where data
                         may be sent, and what embedded content may do. This guide covers injection,
                         escaping, sandboxing, Content Security Policy, referrer policy, permissions,
-                        and the privacy cost of embeds.</li
-                    >
+                        and the privacy cost of embeds.</li>
                     <li
                         ><a href="structured-data.html"
-                            >Structured data and machine-readable markup</a
-                        >
+                            >Structured data and machine-readable markup</a>
                         — Search engines, feed readers, and social platforms read more than text.
                         This guide covers microdata, JSON-LD, schema.org types, link preview
-                        metadata, and the limits of what markup can promise.</li
-                    >
+                        metadata, and the limits of what markup can promise.</li>
                     <li
                         ><a href="standards-and-support.html">Standards and browser support</a> —
                         HTML is a living standard, not a numbered edition. This guide explains who
                         writes it, how features move from proposal to baseline, what deprecation
-                        means, and how to check support without guessing.</li
-                    >
+                        means, and how to check support without guessing.</li>
                 </ul>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

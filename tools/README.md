@@ -13,3 +13,14 @@ built dist/index.html, direct HTML files in dist/pages/, and dist/assets/
 files, with directory listings
 blocked. It does not transpile TypeScript. Run pnpm build again after
 source changes. pnpm preview is the equivalent Vite preview command.
+
+## Documentation maintenance
+
+python tools/check-documentation.py checks all pages, local links and
+fragments, search targets, duplicate IDs, headings, and separate menus.
+It exits unsuccessfully on errors.
+
+python tools/update-docs-shell.py migrates legacy generated pages to the
+shared module, native menus, table scroll regions, and attribution footer.
+It preserves article content. Review its diff after using an old generator;
+the tracked HTML remains authoritative.

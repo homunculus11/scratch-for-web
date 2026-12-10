@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,96 +346,79 @@
                 <p class="docs-meta"
                     >Root and metadata ·
                     <a href="../global-attributes/index.html">global attributes apply</a> ·
-                    <a href="../guides/semantic-structure.html">Topic: Semantic structure</a></p
-                >
+                    <a href="../guides/semantic-structure.html">Topic: Semantic structure</a></p>
                 <p class="docs-lead"
-                    >Holds everything the reader sees: the document's flow content.</p
-                >
+                    >Holds everything the reader sees: the document's flow content.</p>
 
                 <h2>Syntax</h2>
                 <pre class="doc-code"><code>&lt;body&gt;…&lt;/body&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <table class="doc-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Attribute</th>
-                            <th scope="col">Description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr id="attr-alink">
-                            <td class="doc-attr-name"
-                                ><code>alink</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Color of text for hyperlinks when selected.</td>
-                        </tr>
-                        <tr id="attr-background">
-                            <td class="doc-attr-name"
-                                ><code>background</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>URI of an image to use as a background.</td>
-                        </tr>
-                        <tr id="attr-bgcolor">
-                            <td class="doc-attr-name"
-                                ><code>bgcolor</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Background color for the document.</td>
-                        </tr>
-                        <tr id="attr-bottommargin">
-                            <td class="doc-attr-name"
-                                ><code>bottommargin</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Ignored.</td>
-                        </tr>
-                        <tr id="attr-leftmargin">
-                            <td class="doc-attr-name"
-                                ><code>leftmargin</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>The margin of the left and right of the body.</td>
-                        </tr>
-                        <tr id="attr-link">
-                            <td class="doc-attr-name"
-                                ><code>link</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Color of text for unvisited hypertext links.</td>
-                        </tr>
-                        <tr id="attr-rightmargin">
-                            <td class="doc-attr-name"
-                                ><code>rightmargin</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Ignored.</td>
-                        </tr>
-                        <tr id="attr-text">
-                            <td class="doc-attr-name"
-                                ><code>text</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Foreground color of text.</td>
-                        </tr>
-                        <tr id="attr-topmargin">
-                            <td class="doc-attr-name"
-                                ><code>topmargin</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>The margin of the top and bottom of the body.</td>
-                        </tr>
-                        <tr id="attr-vlink">
-                            <td class="doc-attr-name"
-                                ><code>vlink</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Color of text for visited hypertext links.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Attribute</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="attr-alink">
+                                <td class="doc-attr-name"
+                                    ><code>alink</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Color of text for hyperlinks when selected.</td>
+                            </tr>
+                            <tr id="attr-background">
+                                <td class="doc-attr-name"
+                                    ><code>background</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>URI of an image to use as a background.</td>
+                            </tr>
+                            <tr id="attr-bgcolor">
+                                <td class="doc-attr-name"
+                                    ><code>bgcolor</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Background color for the document.</td>
+                            </tr>
+                            <tr id="attr-bottommargin">
+                                <td class="doc-attr-name"
+                                    ><code>bottommargin</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Ignored.</td>
+                            </tr>
+                            <tr id="attr-leftmargin">
+                                <td class="doc-attr-name"
+                                    ><code>leftmargin</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>The margin of the left and right of the body.</td>
+                            </tr>
+                            <tr id="attr-link">
+                                <td class="doc-attr-name"
+                                    ><code>link</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Color of text for unvisited hypertext links.</td>
+                            </tr>
+                            <tr id="attr-rightmargin">
+                                <td class="doc-attr-name"
+                                    ><code>rightmargin</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Ignored.</td>
+                            </tr>
+                            <tr id="attr-text">
+                                <td class="doc-attr-name"
+                                    ><code>text</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Foreground color of text.</td>
+                            </tr>
+                            <tr id="attr-topmargin">
+                                <td class="doc-attr-name"
+                                    ><code>topmargin</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>The margin of the top and bottom of the body.</td>
+                            </tr>
+                            <tr id="attr-vlink">
+                                <td class="doc-attr-name"
+                                    ><code>vlink</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Color of text for visited hypertext links.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Example</h2>
                 <pre class="doc-code"><code>&lt;body&gt;
@@ -449,70 +430,66 @@
                 <ul>
                     <li
                         >Event handler attributes such as <code>onload</code> are allowed here;
-                        modern code registers listeners in script instead.</li
-                    >
+                        modern code registers listeners in script instead.</li>
                 </ul>
 
                 <h2>Technical summary</h2>
-                <table class="doc-table doc-summary">
-                    <tbody>
-                        <tr>
-                            <th scope="row">Content categories</th>
-                            <td>None.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted content</th>
-                            <td>Flow content.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Tag omission</th>
-                            <td
-                                >The start tag may be omitted if the element is empty, or if the
-                                first thing inside it is not ASCII whitespace or a comment, except
-                                if the first thing inside it is a meta, noscript, link, script,
-                                style, or template element. The end tag may be omitted if the &amp;
-                                x3C;body&gt; element is not immediately followed by a comment.</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Implicit ARIA role</th>
-                            <td>generic</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted parents</th>
-                            <td>It must be the second element of an html element.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted ARIA roles</th>
-                            <td>No role permitted</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">DOM interface</th>
-                            <td
-                                >HTMLBodyElement The &amp; x3C;body&gt; element exposes the
-                                HTMLBodyElement interface. You can access the &amp; x3C;body&gt;
-                                element through the document.body property.</td
-                            >
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table doc-summary">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Content categories</th>
+                                <td>None.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted content</th>
+                                <td>Flow content.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tag omission</th>
+                                <td
+                                    >The start tag may be omitted if the element is empty, or if the
+                                    first thing inside it is not ASCII whitespace or a comment,
+                                    except if the first thing inside it is a meta, noscript, link,
+                                    script, style, or template element. The end tag may be omitted
+                                    if the &amp; x3C;body&gt; element is not immediately followed by
+                                    a comment.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Implicit ARIA role</th>
+                                <td>generic</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted parents</th>
+                                <td>It must be the second element of an html element.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted ARIA roles</th>
+                                <td>No role permitted</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">DOM interface</th>
+                                <td
+                                    >HTMLBodyElement The &amp; x3C;body&gt; element exposes the
+                                    HTMLBodyElement interface. You can access the &amp; x3C;body&gt;
+                                    element through the document.body property.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
-                    <li><a href="html.html">&lt;html&gt;</a></li
-                    ><li><a href="head.html">&lt;head&gt;</a></li
-                    ><li><a href="title.html">&lt;title&gt;</a></li
-                    ><li><a href="base.html">&lt;base&gt;</a></li
-                    ><li><a href="link.html">&lt;link&gt;</a></li
-                    ><li><a href="meta.html">&lt;meta&gt;</a></li
-                    ><li><a href="style.html">&lt;style&gt;</a></li>
+                    <li><a href="html.html">&lt;html&gt;</a></li><li><a href="head.html">&lt;head&gt;</a></li><li><a href="title.html">&lt;title&gt;</a></li><li><a href="base.html">&lt;base&gt;</a></li><li><a href="link.html">&lt;link&gt;</a></li><li><a href="meta.html">&lt;meta&gt;</a></li><li><a href="style.html">&lt;style&gt;</a></li>
                 </ul>
                 <p class="doc-sources">
                     <strong>Source and status:</strong> the normative definition is in the WHATWG
                     HTML Living Standard. This synopsis is adapted from the MDN article
                     <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body"
-                        >Web/HTML/Element/body</a
-                    >
+                        >Web/HTML/Element/body</a>
                     by Mozilla Contributors, used under
                     <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and
                     shortened. Browser support varies by feature — see
@@ -526,75 +503,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

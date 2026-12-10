@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -347,8 +345,7 @@
                 <p class="docs-lead"
                     >Search engines, feed readers, and social platforms read more than text. This
                     guide covers microdata, JSON-LD, schema.org types, link preview metadata, and
-                    the limits of what markup can promise.</p
-                >
+                    the limits of what markup can promise.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -419,83 +416,63 @@
                         <li>Use absolute URLs for images, authors, and canonical links.</li>
                         <li
                             >Keep the JSON in sync with the visible page; mismatches can disqualify
-                            rich results.</li
-                        >
+                            rich results.</li>
                         <li>One block per entity, or an <code>@graph</code> array of entities.</li>
                         <li
                             >Nest related entities (<code>author</code>, <code>publisher</code>)
-                            rather than duplicating them.</li
-                        >
+                            rather than duplicating them.</li>
                     </ul>
                 </section>
 
                 <section id="schema-types">
                     <h2>Common schema.org types</h2>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Page kind</th>
-                                <th scope="col">Type</th>
-                                <th scope="col">Key properties</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td>Article, blog post</td
-                                ><td><code>Article</code>, <code>BlogPosting</code></td
-                                ><td
-                                    ><code>headline</code>, <code>datePublished</code>,
-                                    <code>author</code>, <code>image</code></td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Product</td><td><code>Product</code></td
-                                ><td
-                                    ><code>name</code>, <code>offers</code>,
-                                    <code>aggregateRating</code>, <code>image</code></td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Recipe</td><td><code>Recipe</code></td
-                                ><td
-                                    ><code>ingredients</code>, <code>cookTime</code>,
-                                    <code>recipeYield</code>, <code>nutrition</code></td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Local business</td><td><code>LocalBusiness</code></td
-                                ><td
-                                    ><code>address</code>, <code>openingHours</code>,
-                                    <code>telephone</code></td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Event</td><td><code>Event</code></td
-                                ><td
-                                    ><code>startDate</code>, <code>location</code>,
-                                    <code>offers</code></td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Documentation</td><td><code>TechArticle</code></td
-                                ><td><code>headline</code>, <code>proficiencyLevel</code></td></tr
-                            >
-                            <tr
-                                ><td>Breadcrumb</td><td><code>BreadcrumbList</code></td
-                                ><td
-                                    ><code>itemListElement</code> with <code>position</code>,
-                                    <code>name</code>, <code>item</code></td
-                                ></tr
-                            >
-                            <tr
-                                ><td>FAQ</td><td><code>FAQPage</code></td
-                                ><td
-                                    ><code>mainEntity</code> with <code>Question</code> and
-                                    <code>acceptedAnswer</code></td
-                                ></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Page kind</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Key properties</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td>Article, blog post</td><td><code>Article</code>, <code>BlogPosting</code></td><td
+                                        ><code>headline</code>, <code>datePublished</code>,
+                                        <code>author</code>, <code>image</code></td></tr>
+                                <tr
+                                    ><td>Product</td><td><code>Product</code></td><td
+                                        ><code>name</code>, <code>offers</code>,
+                                        <code>aggregateRating</code>, <code>image</code></td></tr>
+                                <tr
+                                    ><td>Recipe</td><td><code>Recipe</code></td><td
+                                        ><code>ingredients</code>, <code>cookTime</code>,
+                                        <code>recipeYield</code>, <code>nutrition</code></td></tr>
+                                <tr
+                                    ><td>Local business</td><td><code>LocalBusiness</code></td><td
+                                        ><code>address</code>, <code>openingHours</code>,
+                                        <code>telephone</code></td></tr>
+                                <tr
+                                    ><td>Event</td><td><code>Event</code></td><td
+                                        ><code>startDate</code>, <code>location</code>,
+                                        <code>offers</code></td></tr>
+                                <tr
+                                    ><td>Documentation</td><td><code>TechArticle</code></td><td
+                                        ><code>headline</code>, <code>proficiencyLevel</code></td></tr>
+                                <tr
+                                    ><td>Breadcrumb</td><td><code>BreadcrumbList</code></td><td
+                                        ><code>itemListElement</code> with <code>position</code>,
+                                        <code>name</code>, <code>item</code></td></tr>
+                                <tr
+                                    ><td>FAQ</td><td><code>FAQPage</code></td><td
+                                        ><code>mainEntity</code> with <code>Question</code> and
+                                        <code>acceptedAnswer</code></td></tr>
+                            </tbody>
+                        </table></div>
                 </section>
 
                 <section id="metadata-practice">
@@ -503,25 +480,20 @@
                     <ul>
                         <li
                             ><code>title</code> and <code>meta name="description"</code> remain the
-                            most-read metadata.</li
-                        >
+                            most-read metadata.</li>
                         <li
                             >Open Graph supplies link previews for social platforms; Twitter cards
-                            have their own names.</li
-                        >
+                            have their own names.</li>
                         <li
                             ><code>link rel="canonical"</code> tells crawlers which URL represents
-                            the content.</li
-                        >
+                            the content.</li>
                         <li><code>hreflang</code> links name language and regional alternates.</li>
                         <li
                             ><code>robots.txt</code> and sitemaps are separate files; markup cannot
-                            substitute for them.</li
-                        >
+                            substitute for them.</li>
                         <li
                             >Use the platform's own validator before trusting a rich result to
-                            appear.</li
-                        >
+                            appear.</li>
                     </ul>
                 </section>
 
@@ -530,102 +502,36 @@
                     <ul>
                         <li
                             >Rich results are opt-in: a search engine decides whether to show
-                            them.</li
-                        >
+                            them.</li>
                         <li>Never mark up content that is not visible to users.</li>
                         <li
                             >Fabricated ratings and reviews violate the terms of every major
-                            platform.</li
-                        >
+                            platform.</li>
                         <li
                             >Structured data is not a ranking shortcut and is not a substitute for
-                            clear headings and prose.</li
-                        >
+                            clear headings and prose.</li>
                         <li
                             >Keep it generated from the same source as the page, so it cannot
-                            drift.</li
-                        >
+                            drift.</li>
                     </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="standards-and-support.html"
-                        ><span>Previous topic</span>Standards and browser support</a
-                    >
+                        ><span>Previous topic</span>Standards and browser support</a>
                     <span></span>
                 </nav>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

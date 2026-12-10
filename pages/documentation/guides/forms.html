@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,8 +346,7 @@
                     >Forms are how a document sends data back to a server. This guide covers the
                     form element, labelling, every family of control, constraint validation,
                     autofill, submission encodings, and the accessibility rules that keep a form
-                    usable by keyboard and screen reader.</p
-                >
+                    usable by keyboard and screen reader.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -376,32 +373,26 @@
                     <ul>
                         <li
                             ><code>action</code> — where to send the data. An empty or missing value
-                            submits to the current URL.</li
-                        >
+                            submits to the current URL.</li>
                         <li
                             ><code>method</code> — <code>get</code> puts the data in the query
                             string; <code>post</code> sends it in the body. Use
                             <code>post</code> for anything that changes state or carries personal
-                            data.</li
-                        >
+                            data.</li>
                         <li
                             ><code>enctype</code> —
                             <code>application/x-www-form-urlencoded</code> by default,
                             <code>multipart/form-data</code> for file uploads,
-                            <code>text/plain</code> for debugging only.</li
-                        >
+                            <code>text/plain</code> for debugging only.</li>
                         <li
                             ><code>novalidate</code> — let the server do the checking; the browser
-                            skips constraint validation.</li
-                        >
+                            skips constraint validation.</li>
                         <li
                             ><code>autocomplete</code> — on the form, controls whether the browser
-                            may autofill the whole form.</li
-                        >
+                            may autofill the whole form.</li>
                         <li
                             ><code>target</code>, <code>rel</code> — where and how the response
-                            opens.</li
-                        >
+                            opens.</li>
                     </ul>
                     <p>
                         Controls do not have to be descendants of the form: the
@@ -419,21 +410,16 @@
                     <ul>
                         <li
                             ><strong>Wrapping</strong> —
-                            <code>&lt;label&gt;Email &lt;input name="email"&gt;&lt;/label&gt;</code
-                            >.</li
-                        >
+                            <code>&lt;label&gt;Email &lt;input name="email"&gt;&lt;/label&gt;</code>.</li>
                         <li
                             ><strong><code>for</code> plus <code>id</code></strong> — separates
-                            label and control, which CSS layout often needs.</li
-                        >
+                            label and control, which CSS layout often needs.</li>
                         <li
                             ><strong><code>aria-label</code></strong> — names a control with no
-                            visible label; use only when the design genuinely has none.</li
-                        >
+                            visible label; use only when the design genuinely has none.</li>
                         <li
                             ><strong><code>aria-labelledby</code></strong> — borrows the text of
-                            another element, such as a heading.</li
-                        >
+                            another element, such as a heading.</li>
                     </ul>
                     <p>
                         Placeholders are not labels: they disappear on input, have low contrast, and
@@ -448,55 +434,43 @@
 
                 <section id="controls">
                     <h2>The controls</h2>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Element</th>
-                                <th scope="col">Use for</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td><code>input</code></td
-                                ><td
-                                    >Single-line fields, checkboxes, radios, files, dates, and more;
-                                    the <code>type</code> chooses.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>textarea</code></td
-                                ><td>Multi-line free text.</td></tr
-                            >
-                            <tr
-                                ><td
-                                    ><code>select</code>, <code>option</code>,
-                                    <code>optgroup</code></td
-                                ><td>One or more choices from a list.</td></tr
-                            >
-                            <tr
-                                ><td><code>datalist</code></td
-                                ><td
-                                    >Suggestions for a text field that still accepts free input.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>button</code></td
-                                ><td>Submit, reset, or a scripted action.</td></tr
-                            >
-                            <tr
-                                ><td><code>output</code></td
-                                ><td>The result of a calculation.</td></tr
-                            >
-                            <tr
-                                ><td><code>progress</code></td
-                                ><td>Progress of a task.</td></tr
-                            >
-                            <tr
-                                ><td><code>meter</code></td
-                                ><td>A scalar measurement within a known range.</td></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Use for</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td><code>input</code></td><td
+                                        >Single-line fields, checkboxes, radios, files, dates, and
+                                        more; the <code>type</code> chooses.</td></tr>
+                                <tr
+                                    ><td><code>textarea</code></td><td>Multi-line free text.</td></tr>
+                                <tr
+                                    ><td
+                                        ><code>select</code>, <code>option</code>,
+                                        <code>optgroup</code></td><td>One or more choices from a list.</td></tr>
+                                <tr
+                                    ><td><code>datalist</code></td><td
+                                        >Suggestions for a text field that still accepts free
+                                        input.</td></tr>
+                                <tr
+                                    ><td><code>button</code></td><td>Submit, reset, or a scripted action.</td></tr>
+                                <tr
+                                    ><td><code>output</code></td><td>The result of a calculation.</td></tr>
+                                <tr
+                                    ><td><code>progress</code></td><td>Progress of a task.</td></tr>
+                                <tr
+                                    ><td><code>meter</code></td><td>A scalar measurement within a known range.</td></tr>
+                            </tbody>
+                        </table></div>
                     <p>
                         There are 22 <code>input</code> types; each has its own page in the
                         <a href="../input-types/index.html">input types reference</a>. Prefer a
@@ -515,25 +489,20 @@
                     <ul>
                         <li
                             >A checkbox with no <code>value</code> sends <code>on</code> when
-                            checked, and nothing when unchecked.</li
-                        >
+                            checked, and nothing when unchecked.</li>
                         <li
                             >Radio buttons in one group share a <code>name</code>; the checked one's
-                            value is sent.</li
-                        >
+                            value is sent.</li>
                         <li
                             >A submit button's name and value are included only when that button
-                            submitted the form.</li
-                        >
+                            submitted the form.</li>
                         <li
                             ><code>disabled</code> controls are not submitted and are not focusable.
-                            <code>readonly</code> controls are submitted but not editable.</li
-                        >
+                            <code>readonly</code> controls are submitted but not editable.</li>
                         <li>A <code>select multiple</code> sends one pair per selected option.</li>
                         <li
                             >Fields inside a <code>datalist</code> are suggestions, not submitted
-                            values.</li
-                        >
+                            values.</li>
                     </ul>
                     <pre class="doc-code"><code>&lt;label&gt;
                         &lt;input type="checkbox" name="topics" value="html" checked /&gt;
@@ -551,46 +520,37 @@
                         The browser can enforce simple constraints before submission, with no
                         script:
                     </p>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Attribute</th>
-                                <th scope="col">Constraint</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td><code>required</code></td
-                                ><td>The field must not be empty.</td></tr
-                            >
-                            <tr
-                                ><td><code>minlength</code>, <code>maxlength</code></td
-                                ><td>Text length bounds.</td></tr
-                            >
-                            <tr
-                                ><td><code>min</code>, <code>max</code>, <code>step</code></td
-                                ><td>Numeric and date bounds, and valid increments.</td></tr
-                            >
-                            <tr
-                                ><td><code>pattern</code></td
-                                ><td
-                                    >A regular expression the whole value must match; always
-                                    describe the rule in text too.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>type</code></td
-                                ><td
-                                    ><code>email</code>, <code>url</code>, and the date types apply
-                                    built-in syntax checks.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>accept</code></td
-                                ><td>Limits the file types a file input offers.</td></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Attribute</th>
+                                    <th scope="col">Constraint</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td><code>required</code></td><td>The field must not be empty.</td></tr>
+                                <tr
+                                    ><td><code>minlength</code>, <code>maxlength</code></td><td>Text length bounds.</td></tr>
+                                <tr
+                                    ><td><code>min</code>, <code>max</code>, <code>step</code></td><td>Numeric and date bounds, and valid increments.</td></tr>
+                                <tr
+                                    ><td><code>pattern</code></td><td
+                                        >A regular expression the whole value must match; always
+                                        describe the rule in text too.</td></tr>
+                                <tr
+                                    ><td><code>type</code></td><td
+                                        ><code>email</code>, <code>url</code>, and the date types
+                                        apply built-in syntax checks.</td></tr>
+                                <tr
+                                    ><td><code>accept</code></td><td>Limits the file types a file input offers.</td></tr>
+                            </tbody>
+                        </table></div>
                     <p>
                         Invalid controls match <code>:invalid</code> and block submission with a
                         browser message. For consistent styling, use <code>:user-invalid</code> so
@@ -600,16 +560,13 @@
                         <li><code>form.checkValidity()</code> returns a boolean.</li>
                         <li
                             ><code>input.setCustomValidity("message")</code> adds a custom
-                            constraint; clear it with an empty string.</li
-                        >
+                            constraint; clear it with an empty string.</li>
                         <li
                             ><code>novalidate</code> on the form disables the browser check so the
-                            server or script can validate.</li
-                        >
+                            server or script can validate.</li>
                         <li
                             >Server-side validation is still required: client constraints are a
-                            convenience, not a security boundary.</li
-                        >
+                            convenience, not a security boundary.</li>
                     </ul>
                 </section>
 
@@ -629,22 +586,18 @@
                         <li
                             ><code>autocomplete="off"</code> is widely ignored by browsers; use a
                             specific token, or a new <code>name</code>, when autofill is genuinely
-                            wrong.</li
-                        >
+                            wrong.</li>
                         <li
                             >For passwords: <code>current-password</code> and
-                            <code>new-password</code>.</li
-                        >
+                            <code>new-password</code>.</li>
                         <li
                             ><code>inputmode</code> chooses the on-screen keyboard:
                             <code>numeric</code>, <code>decimal</code>, <code>tel</code>,
-                            <code>email</code>, <code>url</code>, <code>search</code>.</li
-                        >
+                            <code>email</code>, <code>url</code>, <code>search</code>.</li>
                         <li><code>enterkeyhint</code> labels the keyboard's action key.</li>
                         <li
                             ><code>autocapitalize="none"</code> stops mobile keyboards capitalising
-                            usernames and codes.</li
-                        >
+                            usernames and codes.</li>
                     </ul>
                 </section>
 
@@ -654,33 +607,26 @@
                         <li>One visible label per control. Do not rely on placeholder text.</li>
                         <li
                             >Mark required fields in text, not only with an asterisk; add
-                            <code>required</code> so the state is announced.</li
-                        >
+                            <code>required</code> so the state is announced.</li>
                         <li
                             >Put the error message next to the field, describe it with
                             <code>aria-describedby</code>, and move focus to the first invalid
-                            control on submit.</li
-                        >
+                            control on submit.</li>
                         <li
                             >Do not disable the submit button until the form is valid: a keyboard
-                            user may never learn why.</li
-                        >
+                            user may never learn why.</li>
                         <li
                             >Keep the tab order equal to the visual order; avoid positive
-                            <code>tabindex</code>.</li
-                        >
+                            <code>tabindex</code>.</li>
                         <li
                             >Group radios and related checkboxes in a <code>fieldset</code> with a
-                            <code>legend</code>.</li
-                        >
+                            <code>legend</code>.</li>
                         <li
                             >Never use colour alone to indicate an error. Add text and an icon with
-                            an accessible name.</li
-                        >
+                            an accessible name.</li>
                         <li
                             >Give file inputs a description of the accepted formats and any size
-                            limit.</li
-                        >
+                            limit.</li>
                     </ul>
                     <pre class="doc-code"><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
                     &lt;input
@@ -711,98 +657,33 @@
                     <ul>
                         <li
                             ><code>multiple</code> allows several files; each arrives as a separate
-                            part.</li
-                        >
+                            part.</li>
                         <li><code>accept</code> filters the picker but is not enforcement.</li>
                         <li
                             ><code>capture</code> asks a mobile browser for the camera or
-                            microphone.</li
-                        >
+                            microphone.</li>
                         <li
                             >Limit size and type on the server; the browser's checks are
-                            advisory.</li
-                        >
+                            advisory.</li>
                     </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="tables.html"><span>Previous topic</span>Tables</a>
                     <a href="semantic-structure.html"
-                        ><span>Next topic</span>Semantic structure and landmarks</a
-                    >
+                        ><span>Next topic</span>Semantic structure and landmarks</a>
                 </nav>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

@@ -1082,82 +1082,248 @@ body.docs-page {
     margin-top: 12px;
 }
 
-@media (max-width: 900px) {
-    .docs-main .docs-element-lookup {
-        columns: 4;
-    }
+/* Reading layout: independent Tools and Contents disclosures. */
+body.docs-page {
+    display: block;
+    --muted: #505d70;
+    --line: #dce3ed;
+    background: #fcfdff;
+}
+.docs-page .site-header {
+    min-height: 64px;
+}
+.docs-page .navbar {
+    min-height: 64px;
+}
+.docs-shell {
+    grid-template-columns: 120px 260px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1520px;
+    padding-inline: 28px;
+}
+.docs-tool-rail,
+.docs-sidebar {
+    min-width: 0;
+    padding-top: 24px;
+    scrollbar-width: thin;
+}
+.docs-menu-toggle {
+    padding: 10px 8px;
+    color: #46556b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+}
+.docs-menu-panel {
+    padding: 10px 4px;
+}
+.docs-sidebar-title {
+    font:
+        650 1.1rem/1.4 system-ui,
+        sans-serif;
+}
+.docs-tools a {
+    padding: 11px 10px;
+    border-radius: 6px;
+}
+.docs-tools a:hover {
+    background: #edf2fa;
+}
+.docs-tools .docs-tool-current {
+    color: #224b9e;
+    background: #eaf0fc;
+    border-left-color: #315cc6;
+    font-weight: 650;
+}
+.docs-toc a {
+    padding-block: 7px;
+    overflow-wrap: anywhere;
+}
+.docs-toc .docs-toc-title {
+    margin-top: 18px;
+    font-size: 0.75rem;
+}
+.docs-toc details.docs-toc-group > summary.docs-toc-group-title {
+    padding-block: 8px;
+}
+.docs-main {
+    padding-top: 36px;
+    overflow-wrap: anywhere;
+}
+.docs-title {
+    font-family: system-ui, sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.18;
+}
+.docs-title-tag {
+    font-family: var(--mono);
+}
+.docs-main p,
+.docs-main li {
+    max-width: 78ch;
+}
+.docs-main .docs-contents li {
+    max-width: none;
+}
+.docs-lead {
+    max-width: 68ch;
+}
+.docs-main h2 {
+    line-height: 1.3;
+    scroll-margin-top: 24px;
+}
+.docs-on-page {
+    margin-block: 24px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f3f6fb;
+}
+.docs-on-page summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+.docs-on-page ul {
+    columns: 2;
+}
+.docs-on-page li {
+    break-inside: avoid;
+}
+.docs-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 12px;
+}
+.docs-table-scroll .doc-table {
+    min-width: 440px;
+}
+.doc-code {
+    background: #f3f6fb;
+    border-left: 3px solid #a5b8da;
+}
+.docs-main .docs-property-lookup {
+    columns: 3;
+}
+.docs-main .docs-element-lookup {
+    column-width: 7rem;
+    column-count: auto;
+}
+.docs-main .docs-property-lookup {
+    column-width: 14rem;
+}
+.docs-pager a {
+    max-width: 48%;
+}
+.docs-footer {
+    background: #f3f6fb;
+}
+.docs-start {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-block: 28px;
+}
+.docs-start a {
+    display: block;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+    text-decoration: none;
+}
+.docs-start a:hover {
+    border-color: var(--accent);
+    background: #f3f6fb;
+}
+.docs-start strong {
+    display: block;
+    margin-bottom: 8px;
+}
+.docs-start span {
+    color: #46556b;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+@media (max-width: 1100px) {
     .docs-shell {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-        padding: 0 20px 40px;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 0 24px;
+        padding-inline: 20px;
     }
     .docs-tool-rail {
+        grid-column: 1 / -1;
         position: static;
-        max-height: none;
-        padding: 14px 0 10px;
-        overflow: visible;
+        padding: 8px 0;
         border-bottom: 1px solid var(--line);
-    }
-    .docs-tool-rail .docs-toc-title {
-        margin: 0 0 4px;
+        max-height: none;
     }
     .docs-tools {
         display: flex;
         flex-wrap: wrap;
-        gap: 0 8px;
+        gap: 8px;
     }
-    .docs-tools a {
-        display: inline-block;
-        padding: 4px 6px;
-        border-left: 0;
-        border-bottom: 2px solid transparent;
+    .docs-sidebar {
+        padding-right: 14px;
     }
-    .docs-tools a:hover {
-        border-left: 0;
+    .docs-start {
+        grid-template-columns: 1fr;
     }
-    .docs-tools a.docs-tool-current {
-        border-left: 0;
-        border-bottom-color: var(--accent);
+    .docs-on-page ul {
+        columns: 1;
+    }
+    .docs-contents li {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 700px) {
+    .docs-shell {
+        display: block;
+        padding: 0 16px 32px;
+    }
+    .docs-page .navbar {
+        padding: 10px 16px;
+        gap: 8px;
+    }
+    .docs-page .navbar-links {
+        gap: 4px 14px;
+    }
+    .docs-page .navbar-links a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
     }
     .docs-sidebar {
         position: static;
         max-height: none;
-        padding: 20px 0 16px;
+        padding: 8px 0;
         border-right: 0;
         border-bottom: 1px solid var(--line);
+        overflow: visible;
     }
-    .docs-toc-title:first-of-type {
-        margin-top: 12px;
+    .docs-menu-toggle {
+        min-height: 44px;
+        padding: 12px 8px;
     }
-    /* The open guide list is contextual on guide pages; keep it scrollable so
-       it cannot push the article an entire screen down on a phone. */
-    .docs-toc-topics[open] > ul {
-        max-height: 220px;
+    .docs-sidebar .docs-menu-panel {
+        max-height: 60vh;
+        max-height: 60dvh;
         overflow-y: auto;
-        overscroll-behavior: contain;
     }
     .docs-main {
-        padding-top: 24px;
+        padding-top: 28px;
     }
-}
-
-@media (max-width: 600px) {
-    .docs-title {
-        font-size: 1.75rem;
+    .docs-toc a,
+    .docs-tools a {
+        padding-block: 12px;
     }
-    .docs-contents li {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2px;
+    .docs-toc summary {
+        min-height: 44px;
     }
-    .docs-main .docs-element-lookup {
-        columns: 3;
-        font-size: 0.78rem;
-    }
-    .docs-main .docs-property-lookup {
-        columns: 3;
-    }
-    .doc-table .doc-kind {
-        display: none;
+    .docs-search input {
+        font-size: 1rem;
+        min-height: 44px;
     }
     .doc-name {
         width: auto;
@@ -1165,9 +1331,49 @@ body.docs-page {
     }
     .doc-table th,
     .doc-table td {
-        padding-right: 8px;
+        padding-right: 12px;
     }
     .docs-main h2 {
-        margin-top: 36px;
+        margin-top: 32px;
+    }
+    .docs-title {
+        overflow-wrap: anywhere;
+    }
+    .docs-start {
+        gap: 8px;
+    }
+}
+@media print {
+    body.docs-page {
+        background: white;
+    }
+    .docs-page .site-header,
+    .docs-tool-rail,
+    .docs-sidebar,
+    .docs-on-page,
+    .docs-pager,
+    .skip-link {
+        display: none;
+    }
+    .docs-shell {
+        display: block;
+        padding: 0;
+    }
+    .docs-main {
+        padding: 0;
+    }
+    .docs-table-scroll {
+        overflow: visible;
+    }
+    .doc-code {
+        white-space: pre-wrap;
+    }
+    .doc-code code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .docs-main h2,
+    .docs-main h3 {
+        break-after: avoid;
     }
 }

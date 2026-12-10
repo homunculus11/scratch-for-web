@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,160 +346,142 @@
                 <p class="docs-meta"
                     >Embedded content ·
                     <a href="../global-attributes/index.html">global attributes apply</a> ·
-                    <a href="../guides/images-and-media.html">Topic: Images and media</a></p
-                >
+                    <a href="../guides/images-and-media.html">Topic: Images and media</a></p>
                 <p class="docs-lead"
                     >Embeds an image, or picks one from a set of responsive candidates defined with
-                    srcset and sizes.</p
-                >
+                    srcset and sizes.</p>
 
                 <h2>Syntax</h2>
                 <pre class="doc-code"><code>&lt;img src=&quot;…&quot; /&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <table class="doc-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Attribute</th>
-                            <th scope="col">Description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr id="attr-alt">
-                            <td class="doc-attr-name"><code>alt</code></td>
-                            <td>Defines text that can replace the image in the page.</td>
-                        </tr>
-                        <tr id="attr-attributionsrc">
-                            <td class="doc-attr-name"
-                                ><code>attributionsrc</code
-                                ><span class="badge badge-deprecated">deprecated</span>
-                                <span class="badge badge-void">non-standard</span></td
-                            >
-                            <td
-                                >Specifies that you want the browser to send an
-                                Attribution-Reporting-Eligible header along with the image
-                                request.</td
-                            >
-                        </tr>
-                        <tr id="attr-controls">
-                            <td class="doc-attr-name"><code>controls</code></td>
-                            <td
-                                >A boolean attribute that enables user-agent-defined control widgets
-                                on the image (e.g., a button for viewing in fullscreen).</td
-                            >
-                        </tr>
-                        <tr id="attr-decoding">
-                            <td class="doc-attr-name"><code>decoding</code></td>
-                            <td
-                                >This attribute provides a hint to the browser as to whether it
-                                should perform image decoding along with rendering the other DOM
-                                content in a single presentation step that looks more
-                                &quot;correct&quot; (sync ), or render and…</td
-                            >
-                        </tr>
-                        <tr id="attr-height">
-                            <td class="doc-attr-name"><code>height</code></td>
-                            <td>The intrinsic height of the image, in pixels.</td>
-                        </tr>
-                        <tr id="attr-ismap">
-                            <td class="doc-attr-name"><code>ismap</code></td>
-                            <td
-                                >This Boolean attribute indicates that the image is part of a
-                                server-side map.</td
-                            >
-                        </tr>
-                        <tr id="attr-loading">
-                            <td class="doc-attr-name"><code>loading</code></td>
-                            <td
-                                >Indicates how the browser should load the image: eager: Loads the
-                                image immediately, regardless of whether or not the image is
-                                currently within the visual viewport (this is the default
-                                value).</td
-                            >
-                        </tr>
-                        <tr id="attr-referrerpolicy">
-                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
-                            <td
-                                >A string indicating which referrer to use when fetching the
-                                resource: no-referrer: The Referer header will not be sent.</td
-                            >
-                        </tr>
-                        <tr id="attr-sizes">
-                            <td class="doc-attr-name"><code>sizes</code></td>
-                            <td
-                                >One or more values separated by commas, which can be source sizes
-                                or the auto keyword.</td
-                            >
-                        </tr>
-                        <tr id="attr-src">
-                            <td class="doc-attr-name"><code>src</code></td>
-                            <td>The image URL.</td>
-                        </tr>
-                        <tr id="attr-srcset">
-                            <td class="doc-attr-name"><code>srcset</code></td>
-                            <td
-                                >One or more strings separated by commas, indicating possible image
-                                sources for the user agent to use.</td
-                            >
-                        </tr>
-                        <tr id="attr-width">
-                            <td class="doc-attr-name"><code>width</code></td>
-                            <td>The intrinsic width of the image in pixels.</td>
-                        </tr>
-                        <tr id="attr-usemap">
-                            <td class="doc-attr-name"><code>usemap</code></td>
-                            <td
-                                >The partial URL (starting with ) of an image map associated with
-                                the element.</td
-                            >
-                        </tr>
-                        <tr id="attr-align">
-                            <td class="doc-attr-name"
-                                ><code>align</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>Aligns the image with its surrounding context.</td>
-                        </tr>
-                        <tr id="attr-border">
-                            <td class="doc-attr-name"
-                                ><code>border</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>The width of a border around the image.</td>
-                        </tr>
-                        <tr id="attr-hspace">
-                            <td class="doc-attr-name"
-                                ><code>hspace</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td
-                                >The number of pixels of white space on the left and right of the
-                                image.</td
-                            >
-                        </tr>
-                        <tr id="attr-longdesc">
-                            <td class="doc-attr-name"
-                                ><code>longdesc</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>A link to a more detailed description of the image.</td>
-                        </tr>
-                        <tr id="attr-name">
-                            <td class="doc-attr-name"
-                                ><code>name</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>A name for the element.</td>
-                        </tr>
-                        <tr id="attr-vspace">
-                            <td class="doc-attr-name"
-                                ><code>vspace</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td>The number of pixels of white space above and below the image.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Attribute</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="attr-alt">
+                                <td class="doc-attr-name"><code>alt</code></td>
+                                <td>Defines text that can replace the image in the page.</td>
+                            </tr>
+                            <tr id="attr-attributionsrc">
+                                <td class="doc-attr-name"
+                                    ><code>attributionsrc</code><span class="badge badge-deprecated">deprecated</span>
+                                    <span class="badge badge-void">non-standard</span></td>
+                                <td
+                                    >Specifies that you want the browser to send an
+                                    Attribution-Reporting-Eligible header along with the image
+                                    request.</td>
+                            </tr>
+                            <tr id="attr-controls">
+                                <td class="doc-attr-name"><code>controls</code></td>
+                                <td
+                                    >A boolean attribute that enables user-agent-defined control
+                                    widgets on the image (e.g., a button for viewing in
+                                    fullscreen).</td>
+                            </tr>
+                            <tr id="attr-decoding">
+                                <td class="doc-attr-name"><code>decoding</code></td>
+                                <td
+                                    >This attribute provides a hint to the browser as to whether it
+                                    should perform image decoding along with rendering the other DOM
+                                    content in a single presentation step that looks more
+                                    &quot;correct&quot; (sync ), or render and…</td>
+                            </tr>
+                            <tr id="attr-height">
+                                <td class="doc-attr-name"><code>height</code></td>
+                                <td>The intrinsic height of the image, in pixels.</td>
+                            </tr>
+                            <tr id="attr-ismap">
+                                <td class="doc-attr-name"><code>ismap</code></td>
+                                <td
+                                    >This Boolean attribute indicates that the image is part of a
+                                    server-side map.</td>
+                            </tr>
+                            <tr id="attr-loading">
+                                <td class="doc-attr-name"><code>loading</code></td>
+                                <td
+                                    >Indicates how the browser should load the image: eager: Loads
+                                    the image immediately, regardless of whether or not the image is
+                                    currently within the visual viewport (this is the default
+                                    value).</td>
+                            </tr>
+                            <tr id="attr-referrerpolicy">
+                                <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                                <td
+                                    >A string indicating which referrer to use when fetching the
+                                    resource: no-referrer: The Referer header will not be sent.</td>
+                            </tr>
+                            <tr id="attr-sizes">
+                                <td class="doc-attr-name"><code>sizes</code></td>
+                                <td
+                                    >One or more values separated by commas, which can be source
+                                    sizes or the auto keyword.</td>
+                            </tr>
+                            <tr id="attr-src">
+                                <td class="doc-attr-name"><code>src</code></td>
+                                <td>The image URL.</td>
+                            </tr>
+                            <tr id="attr-srcset">
+                                <td class="doc-attr-name"><code>srcset</code></td>
+                                <td
+                                    >One or more strings separated by commas, indicating possible
+                                    image sources for the user agent to use.</td>
+                            </tr>
+                            <tr id="attr-width">
+                                <td class="doc-attr-name"><code>width</code></td>
+                                <td>The intrinsic width of the image in pixels.</td>
+                            </tr>
+                            <tr id="attr-usemap">
+                                <td class="doc-attr-name"><code>usemap</code></td>
+                                <td
+                                    >The partial URL (starting with ) of an image map associated
+                                    with the element.</td>
+                            </tr>
+                            <tr id="attr-align">
+                                <td class="doc-attr-name"
+                                    ><code>align</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>Aligns the image with its surrounding context.</td>
+                            </tr>
+                            <tr id="attr-border">
+                                <td class="doc-attr-name"
+                                    ><code>border</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>The width of a border around the image.</td>
+                            </tr>
+                            <tr id="attr-hspace">
+                                <td class="doc-attr-name"
+                                    ><code>hspace</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td
+                                    >The number of pixels of white space on the left and right of
+                                    the image.</td>
+                            </tr>
+                            <tr id="attr-longdesc">
+                                <td class="doc-attr-name"
+                                    ><code>longdesc</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>A link to a more detailed description of the image.</td>
+                            </tr>
+                            <tr id="attr-name">
+                                <td class="doc-attr-name"
+                                    ><code>name</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td>A name for the element.</td>
+                            </tr>
+                            <tr id="attr-vspace">
+                                <td class="doc-attr-name"
+                                    ><code>vspace</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td
+                                    >The number of pixels of white space above and below the
+                                    image.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Examples</h2>
                 <h3>An image with its dimensions</h3>
@@ -514,8 +494,7 @@
                 <p
                     ><code>width</code> and <code>height</code> give the browser an aspect ratio. It
                     reserves the right space before the file arrives, so the text below does not
-                    jump when the image loads.</p
-                >
+                    jump when the image loads.</p>
 
                 <h3>Responsive candidates</h3>
                 <pre class="doc-code"><code>&lt;img
@@ -534,8 +513,7 @@
                     ><code>srcset</code> lists candidates by intrinsic width and
                     <code>sizes</code> says how wide the image will be laid out; the browser
                     downloads one file. The <code>src</code> value remains the fallback, so keep it
-                    a usable image.</p
-                >
+                    a usable image.</p>
 
                 <h3>A decorative image</h3>
                 <pre
@@ -544,83 +522,74 @@
                 <p
                     >An empty <code>alt</code> removes the image from the accessibility tree. Use it
                     only when the image adds no information; an omitted <code>alt</code> instead
-                    makes screen readers announce the file name.</p
-                >
+                    makes screen readers announce the file name.</p>
 
                 <h2>Usage</h2>
                 <ul>
                     <li
                         ><code>alt</code> is required: describe the image's purpose, or use an empty
                         value when it is decorative. Always set <code>width</code> and
-                        <code>height</code> to avoid layout shift.</li
-                    >
+                        <code>height</code> to avoid layout shift.</li>
                 </ul>
 
                 <h2>Technical summary</h2>
-                <table class="doc-table doc-summary">
-                    <tbody>
-                        <tr>
-                            <th scope="row">Content categories</th>
-                            <td
-                                >Flow content, phrasing content, embedded content, palpable content.
-                                If the element has a usemap attribute, it also is a part of the
-                                interactive content category.</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted content</th>
-                            <td>None; it is a void element.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Tag omission</th>
-                            <td>Must have a start tag and must not have an end tag.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Implicit ARIA role</th>
-                            <td
-                                >with non-empty alt attribute or no alt attribute: img with empty
-                                alt attribute: presentation</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted parents</th>
-                            <td>Any element that accepts embedded content.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted ARIA roles</th>
-                            <td
-                                >with non-empty alt attribute: button checkbox link menuitem
-                                menuitemcheckbox menuitemradio option progressbar scrollbar
-                                separator slider switch tab treeitem with empty alt attribute, none
-                                or presentation with no alt attribute, no role permitted</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">DOM interface</th>
-                            <td>HTMLImageElement</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table doc-summary">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Content categories</th>
+                                <td
+                                    >Flow content, phrasing content, embedded content, palpable
+                                    content. If the element has a usemap attribute, it also is a
+                                    part of the interactive content category.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted content</th>
+                                <td>None; it is a void element.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tag omission</th>
+                                <td>Must have a start tag and must not have an end tag.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Implicit ARIA role</th>
+                                <td
+                                    >with non-empty alt attribute or no alt attribute: img with
+                                    empty alt attribute: presentation</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted parents</th>
+                                <td>Any element that accepts embedded content.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted ARIA roles</th>
+                                <td
+                                    >with non-empty alt attribute: button checkbox link menuitem
+                                    menuitemcheckbox menuitemradio option progressbar scrollbar
+                                    separator slider switch tab treeitem with empty alt attribute,
+                                    none or presentation with no alt attribute, no role
+                                    permitted</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">DOM interface</th>
+                                <td>HTMLImageElement</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
-                    <li><a href="area.html">&lt;area&gt;</a></li
-                    ><li><a href="audio.html">&lt;audio&gt;</a></li
-                    ><li><a href="canvas.html">&lt;canvas&gt;</a></li
-                    ><li><a href="embed.html">&lt;embed&gt;</a></li
-                    ><li><a href="fencedframe.html">&lt;fencedframe&gt;</a></li
-                    ><li><a href="iframe.html">&lt;iframe&gt;</a></li
-                    ><li><a href="map.html">&lt;map&gt;</a></li
-                    ><li><a href="object.html">&lt;object&gt;</a></li
-                    ><li><a href="param.html">&lt;param&gt;</a></li
-                    ><li><a href="picture.html">&lt;picture&gt;</a></li>
+                    <li><a href="area.html">&lt;area&gt;</a></li><li><a href="audio.html">&lt;audio&gt;</a></li><li><a href="canvas.html">&lt;canvas&gt;</a></li><li><a href="embed.html">&lt;embed&gt;</a></li><li><a href="fencedframe.html">&lt;fencedframe&gt;</a></li><li><a href="iframe.html">&lt;iframe&gt;</a></li><li><a href="map.html">&lt;map&gt;</a></li><li><a href="object.html">&lt;object&gt;</a></li><li><a href="param.html">&lt;param&gt;</a></li><li><a href="picture.html">&lt;picture&gt;</a></li>
                 </ul>
                 <p class="doc-sources">
                     <strong>Source and status:</strong> the normative definition is in the WHATWG
                     HTML Living Standard. This synopsis is adapted from the MDN article
                     <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img"
-                        >Web/HTML/Element/img</a
-                    >
+                        >Web/HTML/Element/img</a>
                     by Mozilla Contributors, used under
                     <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and
                     shortened. Browser support varies by feature — see
@@ -634,75 +603,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

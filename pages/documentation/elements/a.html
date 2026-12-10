@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,99 +346,99 @@
                 <p class="docs-meta"
                     >Text-level semantics ·
                     <a href="../global-attributes/index.html">global attributes apply</a> ·
-                    <a href="../guides/links.html">Topic: Links</a></p
-                >
+                    <a href="../guides/links.html">Topic: Links</a></p>
                 <p class="docs-lead"
                     >An anchor: a hyperlink to another URL, a fragment of this document, an email
-                    address, or a downloadable file.</p
-                >
+                    address, or a downloadable file.</p>
 
                 <h2>Syntax</h2>
                 <pre class="doc-code"><code>&lt;a href=&quot;…&quot;&gt;…&lt;/a&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <table class="doc-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Attribute</th>
-                            <th scope="col">Description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr id="attr-attributionsrc">
-                            <td class="doc-attr-name"
-                                ><code>attributionsrc</code
-                                ><span class="badge badge-deprecated">deprecated</span>
-                                <span class="badge badge-void">non-standard</span></td
-                            >
-                            <td
-                                >Specifies that you want the browser to send an
-                                Attribution-Reporting-Eligible header.</td
-                            >
-                        </tr>
-                        <tr id="attr-download">
-                            <td class="doc-attr-name"><code>download</code></td>
-                            <td>Causes the browser to treat the linked URL as a download.</td>
-                        </tr>
-                        <tr id="attr-href">
-                            <td class="doc-attr-name"><code>href</code></td>
-                            <td>The URL that the hyperlink points to.</td>
-                        </tr>
-                        <tr id="attr-hreflang">
-                            <td class="doc-attr-name"><code>hreflang</code></td>
-                            <td>Hints at the human language of the linked URL.</td>
-                        </tr>
-                        <tr id="attr-interestfor">
-                            <td class="doc-attr-name"
-                                ><code>interestfor</code
-                                ><span class="badge badge-void">non-standard</span></td
-                            >
-                            <td>Defines the element as an interest invoker.</td>
-                        </tr>
-                        <tr id="attr-ping">
-                            <td class="doc-attr-name"><code>ping</code></td>
-                            <td>A space-separated list of URLs.</td>
-                        </tr>
-                        <tr id="attr-referrerpolicy">
-                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
-                            <td
-                                >How much of the referrer to send when fetching the linked
-                                resource.</td
-                            >
-                        </tr>
-                        <tr id="attr-target">
-                            <td class="doc-attr-name"><code>target</code></td>
-                            <td
-                                >Where to display the linked URL, as the name for a browsing context
-                                (a tab, window, or iframe).</td
-                            >
-                        </tr>
-                        <tr id="attr-type">
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td>Hints at the linked URL's format with a MIME type.</td>
-                        </tr>
-                        <tr id="attr-charset">
-                            <td class="doc-attr-name"><code>charset</code></td>
-                            <td>Hinted at the character encoding of the linked URL.</td>
-                        </tr>
-                        <tr id="attr-coords">
-                            <td class="doc-attr-name"><code>coords</code></td>
-                            <td>Used with the shape attribute.</td>
-                        </tr>
-                        <tr id="attr-name">
-                            <td class="doc-attr-name"><code>name</code></td>
-                            <td>Was required to define a possible target location in a page.</td>
-                        </tr>
-                        <tr id="attr-rev">
-                            <td class="doc-attr-name"><code>rev</code></td>
-                            <td>Specified a reverse link; the opposite of the rel attribute.</td>
-                        </tr>
-                        <tr id="attr-shape">
-                            <td class="doc-attr-name"><code>shape</code></td>
-                            <td>The shape of the hyperlink's region in an image map.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Attribute</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="attr-attributionsrc">
+                                <td class="doc-attr-name"
+                                    ><code>attributionsrc</code><span class="badge badge-deprecated">deprecated</span>
+                                    <span class="badge badge-void">non-standard</span></td>
+                                <td
+                                    >Specifies that you want the browser to send an
+                                    Attribution-Reporting-Eligible header.</td>
+                            </tr>
+                            <tr id="attr-download">
+                                <td class="doc-attr-name"><code>download</code></td>
+                                <td>Causes the browser to treat the linked URL as a download.</td>
+                            </tr>
+                            <tr id="attr-href">
+                                <td class="doc-attr-name"><code>href</code></td>
+                                <td>The URL that the hyperlink points to.</td>
+                            </tr>
+                            <tr id="attr-hreflang">
+                                <td class="doc-attr-name"><code>hreflang</code></td>
+                                <td>Hints at the human language of the linked URL.</td>
+                            </tr>
+                            <tr id="attr-interestfor">
+                                <td class="doc-attr-name"
+                                    ><code>interestfor</code><span class="badge badge-void">non-standard</span></td>
+                                <td>Defines the element as an interest invoker.</td>
+                            </tr>
+                            <tr id="attr-ping">
+                                <td class="doc-attr-name"><code>ping</code></td>
+                                <td>A space-separated list of URLs.</td>
+                            </tr>
+                            <tr id="attr-referrerpolicy">
+                                <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                                <td
+                                    >How much of the referrer to send when fetching the linked
+                                    resource.</td>
+                            </tr>
+                            <tr id="attr-target">
+                                <td class="doc-attr-name"><code>target</code></td>
+                                <td
+                                    >Where to display the linked URL, as the name for a browsing
+                                    context (a tab, window, or iframe).</td>
+                            </tr>
+                            <tr id="attr-type">
+                                <td class="doc-attr-name"><code>type</code></td>
+                                <td>Hints at the linked URL's format with a MIME type.</td>
+                            </tr>
+                            <tr id="attr-charset">
+                                <td class="doc-attr-name"><code>charset</code></td>
+                                <td>Hinted at the character encoding of the linked URL.</td>
+                            </tr>
+                            <tr id="attr-coords">
+                                <td class="doc-attr-name"><code>coords</code></td>
+                                <td>Used with the shape attribute.</td>
+                            </tr>
+                            <tr id="attr-name">
+                                <td class="doc-attr-name"><code>name</code></td>
+                                <td
+                                    >Was required to define a possible target location in a
+                                    page.</td>
+                            </tr>
+                            <tr id="attr-rev">
+                                <td class="doc-attr-name"><code>rev</code></td>
+                                <td
+                                    >Specified a reverse link; the opposite of the rel
+                                    attribute.</td>
+                            </tr>
+                            <tr id="attr-shape">
+                                <td class="doc-attr-name"><code>shape</code></td>
+                                <td>The shape of the hyperlink's region in an image map.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Examples</h2>
                 <h3>A local link</h3>
@@ -450,8 +448,7 @@
                     >A root-relative URL starts at the site root; a relative URL resolves against
                     the current page. Name the destination in the link text rather than writing
                     “click here”, which is useless out of context. These paths are examples: each
-                    target must exist for the link to work.</p
-                >
+                    target must exist for the link to work.</p>
 
                 <h3>An external link</h3>
                 <pre
@@ -459,8 +456,7 @@
                 ><code>&lt;a href=&quot;https://example.com/report&quot;&gt;Annual report&lt;/a&gt;</code></pre>
                 <p
                     >An absolute URL leaves the site. Nothing marks it as external for assistive
-                    technology, so add the hint in the text when the change of site matters.</p
-                >
+                    technology, so add the hint in the text when the change of site matters.</p>
 
                 <h3>A link to a section</h3>
                 <pre
@@ -470,8 +466,7 @@
 &lt;h2 id=&quot;attributes&quot;&gt;Attributes&lt;/h2&gt;</code></pre>
                 <p
                     >A fragment scrolls to the element with that id, on this page or another page
-                    (<code>page.html#attributes</code>). Ids must be unique within a document.</p
-                >
+                    (<code>page.html#attributes</code>). Ids must be unique within a document.</p>
 
                 <h3>A link that opens a new tab</h3>
                 <pre
@@ -483,8 +478,7 @@
                     ><code>target="_blank"</code> opens a new browsing context.
                     <code>rel="noopener"</code> prevents the new page from reaching back through
                     <code>window.opener</code>. Say “new tab” in the text so the change of context
-                    is not a surprise.</p
-                >
+                    is not a surprise.</p>
 
                 <h3>A download</h3>
                 <pre
@@ -495,85 +489,74 @@
                 <p
                     ><code>download</code> suggests saving the target instead of navigating to it.
                     It is honoured only for same-origin URLs; a cross-origin link downloads or
-                    navigates according to the response headers.</p
-                >
+                    navigates according to the response headers.</p>
 
                 <h2>Usage</h2>
                 <ul>
                     <li
                         >An <code>a</code> without <code>href</code> is a placeholder, not a link,
                         and receives no keyboard focus. With <code>target="_blank"</code>, add
-                        <code>rel="noopener"</code>.</li
-                    >
+                        <code>rel="noopener"</code>.</li>
                 </ul>
 
                 <h2>Technical summary</h2>
-                <table class="doc-table doc-summary">
-                    <tbody>
-                        <tr>
-                            <th scope="row">Content categories</th>
-                            <td
-                                >Flow content, phrasing content, interactive content, palpable
-                                content.</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted content</th>
-                            <td
-                                >Transparent, except that no descendant may be interactive content
-                                or an &lt;a&gt; element, and no descendant may have a specified
-                                tabindex attribute.</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Tag omission</th>
-                            <td>None, both the starting and ending tag are mandatory.</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Implicit ARIA role</th>
-                            <td>link when href attribute is present, otherwise generic</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted parents</th>
-                            <td
-                                >Any element that accepts flow content, but not other &lt;a&gt;
-                                elements.</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted ARIA roles</th>
-                            <td
-                                >When href attribute is present: button checkbox menuitem
-                                menuitemcheckbox menuitemradio option radio switch tab treeitem When
-                                href attribute is not present: any</td
-                            >
-                        </tr>
-                        <tr>
-                            <th scope="row">DOM interface</th>
-                            <td>HTMLAnchorElement</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table doc-summary">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Content categories</th>
+                                <td
+                                    >Flow content, phrasing content, interactive content, palpable
+                                    content.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted content</th>
+                                <td
+                                    >Transparent, except that no descendant may be interactive
+                                    content or an &lt;a&gt; element, and no descendant may have a
+                                    specified tabindex attribute.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tag omission</th>
+                                <td>None, both the starting and ending tag are mandatory.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Implicit ARIA role</th>
+                                <td>link when href attribute is present, otherwise generic</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted parents</th>
+                                <td
+                                    >Any element that accepts flow content, but not other &lt;a&gt;
+                                    elements.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted ARIA roles</th>
+                                <td
+                                    >When href attribute is present: button checkbox menuitem
+                                    menuitemcheckbox menuitemradio option radio switch tab treeitem
+                                    When href attribute is not present: any</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">DOM interface</th>
+                                <td>HTMLAnchorElement</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
-                    <li><a href="abbr.html">&lt;abbr&gt;</a></li
-                    ><li><a href="b.html">&lt;b&gt;</a></li
-                    ><li><a href="bdi.html">&lt;bdi&gt;</a></li
-                    ><li><a href="bdo.html">&lt;bdo&gt;</a></li
-                    ><li><a href="br.html">&lt;br&gt;</a></li
-                    ><li><a href="cite.html">&lt;cite&gt;</a></li
-                    ><li><a href="code.html">&lt;code&gt;</a></li
-                    ><li><a href="data.html">&lt;data&gt;</a></li
-                    ><li><a href="dfn.html">&lt;dfn&gt;</a></li
-                    ><li><a href="em.html">&lt;em&gt;</a></li>
+                    <li><a href="abbr.html">&lt;abbr&gt;</a></li><li><a href="b.html">&lt;b&gt;</a></li><li><a href="bdi.html">&lt;bdi&gt;</a></li><li><a href="bdo.html">&lt;bdo&gt;</a></li><li><a href="br.html">&lt;br&gt;</a></li><li><a href="cite.html">&lt;cite&gt;</a></li><li><a href="code.html">&lt;code&gt;</a></li><li><a href="data.html">&lt;data&gt;</a></li><li><a href="dfn.html">&lt;dfn&gt;</a></li><li><a href="em.html">&lt;em&gt;</a></li>
                 </ul>
                 <p class="doc-sources">
                     <strong>Source and status:</strong> the normative definition is in the WHATWG
                     HTML Living Standard. This synopsis is adapted from the MDN article
                     <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a"
-                        >Web/HTML/Element/a</a
-                    >
+                        >Web/HTML/Element/a</a>
                     by Mozilla Contributors, used under
                     <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and
                     shortened. Browser support varies by feature — see
@@ -587,75 +570,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

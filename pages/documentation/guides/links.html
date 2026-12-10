@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -347,8 +345,7 @@
                 <p class="docs-lead"
                     >The anchor is the element that made the web a web. This guide covers URL forms,
                     how relative references resolve, link text and accessibility, new-tab behaviour,
-                    downloads, image maps, and the navigation structures built from links.</p
-                >
+                    downloads, image maps, and the navigation structures built from links.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -381,74 +378,59 @@
                         <li
                             ><code>target</code> — the browsing context: <code>_self</code>,
                             <code>_blank</code>, <code>_parent</code>, <code>_top</code>, or a frame
-                            name.</li
-                        >
+                            name.</li>
                         <li
                             ><code>rel</code> — the relationship: <code>noopener</code>,
                             <code>noreferrer</code>, <code>external</code>, <code>nofollow</code>,
                             <code>next</code>/<code>prev</code>, <code>author</code>,
-                            <code>license</code>.</li
-                        >
+                            <code>license</code>.</li>
                         <li
                             ><code>download</code> — suggests saving the resource instead of
-                            navigating.</li
-                        >
+                            navigating.</li>
                         <li
                             ><code>hreflang</code> and <code>type</code> — the language and MIME
-                            type of the destination, as hints.</li
-                        >
+                            type of the destination, as hints.</li>
                         <li
                             ><code>ping</code> — a space-separated list of URLs to notify on click,
-                            for analytics.</li
-                        >
+                            for analytics.</li>
                     </ul>
                 </section>
 
                 <section id="urls">
                     <h2>URL forms and resolution</h2>
                     <p> A URL can be absolute, root-relative, document-relative, or a fragment: </p>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Form</th>
-                                <th scope="col">Example</th>
-                                <th scope="col">Resolves against</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td>Absolute</td><td><code>https://example.com/a/b</code></td
-                                ><td>Itself.</td></tr
-                            >
-                            <tr
-                                ><td>Protocol-relative</td><td><code>//example.com/a</code></td
-                                ><td>The current scheme. Avoid it.</td></tr
-                            >
-                            <tr
-                                ><td>Root-relative</td><td><code>/docs/forms</code></td
-                                ><td>The document's origin.</td></tr
-                            >
-                            <tr
-                                ><td>Document-relative</td><td><code>forms.html</code></td
-                                ><td>The current document's URL.</td></tr
-                            >
-                            <tr
-                                ><td>Directory-relative</td><td><code>../forms.html</code></td
-                                ><td>One directory up.</td></tr
-                            >
-                            <tr
-                                ><td>Fragment</td><td><code>#syntax</code></td
-                                ><td
-                                    >The current document, at the element with that
-                                    <code>id</code>.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td>Query</td><td><code>?q=forms</code></td
-                                ><td>The current path with a new query string.</td></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Form</th>
+                                    <th scope="col">Example</th>
+                                    <th scope="col">Resolves against</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td>Absolute</td><td><code>https://example.com/a/b</code></td><td>Itself.</td></tr>
+                                <tr
+                                    ><td>Protocol-relative</td><td><code>//example.com/a</code></td><td>The current scheme. Avoid it.</td></tr>
+                                <tr
+                                    ><td>Root-relative</td><td><code>/docs/forms</code></td><td>The document's origin.</td></tr>
+                                <tr
+                                    ><td>Document-relative</td><td><code>forms.html</code></td><td>The current document's URL.</td></tr>
+                                <tr
+                                    ><td>Directory-relative</td><td><code>../forms.html</code></td><td>One directory up.</td></tr>
+                                <tr
+                                    ><td>Fragment</td><td><code>#syntax</code></td><td
+                                        >The current document, at the element with that
+                                        <code>id</code>.</td></tr>
+                                <tr
+                                    ><td>Query</td><td><code>?q=forms</code></td><td>The current path with a new query string.</td></tr>
+                            </tbody>
+                        </table></div>
                     <p>
                         A trailing slash matters: <code>/docs/</code> resolves relative links
                         against the directory, while <code>/docs</code> resolves them against the
@@ -468,21 +450,17 @@
                         <li>Do not put a bare URL in the text unless it is the information.</li>
                         <li
                             >Describe the destination, not the mechanism: "Pricing", not "Go to
-                            pricing page".</li
-                        >
+                            pricing page".</li>
                         <li
                             >Use <code>aria-label</code> to extend ambiguous text ("Read more" →
                             "Read more about forms"), never to replace visible text with something
-                            different.</li
-                        >
+                            different.</li>
                         <li
                             >A link with only an image needs the image's alt text to serve as its
-                            name.</li
-                        >
+                            name.</li>
                         <li
                             >Links are activated with <kbd>Enter</kbd>; do not attach click handlers
-                            to non-interactive elements as a substitute.</li
-                        >
+                            to non-interactive elements as a substitute.</li>
                     </ul>
                     <p>
                         The skip link is the canonical example of a link that exists for keyboard
@@ -542,8 +520,7 @@
                         <li>Keep ids stable; they are public URLs once published.</li>
                         <li
                             >Do not start an id with a digit if you also need to select it in CSS
-                            without escaping.</li
-                        >
+                            without escaping.</li>
                         <li>Fragments are case-sensitive, and percent-encoding applies.</li>
                         <li>
                             A fragment link to an element that is not focusable moves the scroll
@@ -580,21 +557,17 @@
                     <ul>
                         <li
                             >Use a list inside nav: the item count is announced, and the structure
-                            is explicit.</li
-                        >
+                            is explicit.</li>
                         <li
                             ><code>aria-current="page"</code> marks the current item; other values
                             include <code>step</code>, <code>location</code>, and
-                            <code>date</code>.</li
-                        >
+                            <code>date</code>.</li>
                         <li
                             >Every group of links is not a nav. Footer links and inline links do not
-                            need one.</li
-                        >
+                            need one.</li>
                         <li
                             >For a pager (previous/next), links are enough; a nav wrapper adds a
-                            landmark only if it is genuinely useful.</li
-                        >
+                            landmark only if it is genuinely useful.</li>
                     </ul>
                 </section>
 
@@ -620,83 +593,21 @@
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="text-content.html"
-                        ><span>Previous topic</span>Text content and inline semantics</a
-                    >
+                        ><span>Previous topic</span>Text content and inline semantics</a>
                     <a href="images-and-media.html"><span>Next topic</span>Images and media</a>
                 </nav>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

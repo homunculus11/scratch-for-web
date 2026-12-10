@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,8 +346,7 @@
                     >Several HTML elements implement interaction natively: details, dialog, popover,
                     datalist, progress, and meter. Using them is less code and more accessible than
                     rebuilding the widget. This guide covers each one and the patterns they
-                    replace.</p
-                >
+                    replace.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -376,24 +373,19 @@
                     <ul>
                         <li
                             ><code>open</code> expands it initially; script toggles
-                            <code>details.open</code>.</li
-                        >
+                            <code>details.open</code>.</li>
                         <li
                             >The element is operable by keyboard and mouse, and its state is
-                            announced.</li
-                        >
+                            announced.</li>
                         <li
                             >A <code>name</code> groups several details into an exclusive
-                            accordion.</li
-                        >
+                            accordion.</li>
                         <li
                             >Do not hide the summary with CSS; it is the only way to open the
-                            widget.</li
-                        >
+                            widget.</li>
                         <li
                             >For menus that overlay content, a popover is a better fit than
-                            details.</li
-                        >
+                            details.</li>
                     </ul>
                 </section>
 
@@ -421,20 +413,16 @@
                     <ul>
                         <li
                             ><code>showModal()</code> makes the rest of the page inert and moves
-                            focus into the dialog.</li
-                        >
+                            focus into the dialog.</li>
                         <li
                             ><kbd>Escape</kbd> closes a modal dialog; the <code>cancel</code> event
-                            fires first.</li
-                        >
+                            fires first.</li>
                         <li
                             >A form with <code>method="dialog"</code> closes the dialog and sets its
-                            <code>returnValue</code>.</li
-                        >
+                            <code>returnValue</code>.</li>
                         <li
                             >Give the dialog an accessible name with
-                            <code>aria-labelledby</code>.</li
-                        >
+                            <code>aria-labelledby</code>.</li>
                         <li>Popovers are for non-modal overlays: menus, tooltips, pickers.</li>
                     </ul>
                 </section>
@@ -455,14 +443,12 @@
                     <ul>
                         <li
                             ><code>popover</code> is the auto state: light-dismiss and only one at a
-                            time.</li
-                        >
+                            time.</li>
                         <li><code>popover="manual"</code> stays open until scripted closed.</li>
                         <li>Keyboard, light dismissal, and the top layer come free.</li>
                         <li
                             >It supplies behaviour, not menu semantics: a real menu still needs
-                            roles, arrow keys, and focus management.</li
-                        >
+                            roles, arrow keys, and focus management.</li>
                     </ul>
                 </section>
 
@@ -498,63 +484,52 @@
                     <ul>
                         <li
                             ><code>progress</code> is a task; <code>meter</code> is a measurement in
-                            a known range.</li
-                        >
+                            a known range.</li>
                         <li
                             ><code>meter</code> colours itself by comparing <code>value</code> with
-                            <code>low</code>, <code>high</code>, and <code>optimum</code>.</li
-                        >
+                            <code>low</code>, <code>high</code>, and <code>optimum</code>.</li>
                         <li
                             >Neither element announces updates by itself; a live region is still
-                            needed for a long task.</li
-                        >
+                            needed for a long task.</li>
                     </ul>
                 </section>
 
                 <section id="native-first">
                     <h2>Native first, custom second</h2>
                     <p> Before writing a widget, check whether the platform already has it: </p>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Need</th>
-                                <th scope="col">Native option</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td>Expand/collapse</td
-                                ><td><code>details</code> and <code>summary</code></td></tr
-                            >
-                            <tr
-                                ><td>Modal</td
-                                ><td><code>dialog</code> with <code>showModal()</code></td></tr
-                            >
-                            <tr
-                                ><td>Menu, tooltip, picker</td><td><code>popover</code></td></tr
-                            >
-                            <tr
-                                ><td>Autocomplete</td
-                                ><td><code>datalist</code> for simple suggestions</td></tr
-                            >
-                            <tr
-                                ><td>Date picker</td><td><code>input type="date"</code></td></tr
-                            >
-                            <tr
-                                ><td>Colour picker</td><td><code>input type="color"</code></td></tr
-                            >
-                            <tr
-                                ><td>Slider</td><td><code>input type="range"</code></td></tr
-                            >
-                            <tr
-                                ><td>Progress</td><td><code>progress</code></td></tr
-                            >
-                            <tr
-                                ><td>Disclosure navigation</td
-                                ><td><code>details</code> inside <code>nav</code></td></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Need</th>
+                                    <th scope="col">Native option</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td>Expand/collapse</td><td><code>details</code> and <code>summary</code></td></tr>
+                                <tr
+                                    ><td>Modal</td><td><code>dialog</code> with <code>showModal()</code></td></tr>
+                                <tr
+                                    ><td>Menu, tooltip, picker</td><td><code>popover</code></td></tr>
+                                <tr
+                                    ><td>Autocomplete</td><td><code>datalist</code> for simple suggestions</td></tr>
+                                <tr
+                                    ><td>Date picker</td><td><code>input type="date"</code></td></tr>
+                                <tr
+                                    ><td>Colour picker</td><td><code>input type="color"</code></td></tr>
+                                <tr
+                                    ><td>Slider</td><td><code>input type="range"</code></td></tr>
+                                <tr
+                                    ><td>Progress</td><td><code>progress</code></td></tr>
+                                <tr
+                                    ><td>Disclosure navigation</td><td><code>details</code> inside <code>nav</code></td></tr>
+                            </tbody>
+                        </table></div>
                     <p>
                         When a custom widget is unavoidable, follow the ARIA Authoring Practices for
                         the pattern, and implement the keyboard interaction and focus management it
@@ -569,75 +544,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

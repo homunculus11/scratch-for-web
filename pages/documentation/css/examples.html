@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,42 +49,45 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li><a href="../../documentation.html">HTML</a></li>
-                    <li
-                        ><a href="../css/index.html" class="docs-tool-current" aria-current="true"
-                            >CSS <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"><a href="../css/index.html">CSS reference</a></p>
-                <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="CSS contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li><a href="../../documentation.html">HTML</a></li>
+                        <li
+                            ><a
+                                href="../css/index.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >CSS <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"><a href="../css/index.html">CSS reference</a></p>
+                    <p class="docs-sidebar-note">W3C modules · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="CSS contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li><a href="../css/index.html">Overview</a></li>
@@ -158,7 +160,7 @@
                         <li><a href="../css/specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -177,14 +179,10 @@
                             <li><a href="#example-centered-page">A centred page layout</a></li>
                             <li
                                 ><a href="#example-responsive-nav"
-                                    >A responsive navigation row</a
-                                ></li
-                            >
+                                    >A responsive navigation row</a></li>
                             <li
                                 ><a href="#example-two-column-grid"
-                                    >A two-column grid that collapses</a
-                                ></li
-                            >
+                                    >A two-column grid that collapses</a></li>
                         </ol>
                     </details>
                     <details class="docs-example-toc-group" open>
@@ -192,9 +190,7 @@
                         <ol>
                             <li
                                 ><a href="#example-content-card"
-                                    >A card with spacing and a border</a
-                                ></li
-                            >
+                                    >A card with spacing and a border</a></li>
                             <li><a href="#example-disclosure-group">Disclosure sections</a></li>
                         </ol>
                     </details>
@@ -203,9 +199,7 @@
                         <ol>
                             <li
                                 ><a href="#example-form-focus"
-                                    >A form control with visible focus</a
-                                ></li
-                            >
+                                    >A form control with visible focus</a></li>
                         </ol>
                     </details>
                     <details class="docs-example-toc-group" open>
@@ -215,9 +209,7 @@
                             <li><a href="#example-responsive-image">A responsive image rule</a></li>
                             <li
                                 ><a href="#example-dark-scheme"
-                                    >A dark color scheme with custom properties</a
-                                ></li
-                            >
+                                    >A dark color scheme with custom properties</a></li>
                         </ol>
                     </details>
                     <details class="docs-example-toc-group" open>
@@ -226,15 +218,11 @@
                             <li><a href="#example-reduced-motion">A reduced-motion override</a></li>
                             <li
                                 ><a href="#example-transition-keyframes"
-                                    >A transition and a keyframe animation</a
-                                ></li
-                            >
+                                    >A transition and a keyframe animation</a></li>
                             <li><a href="#example-print-styles">A print stylesheet</a></li>
                             <li
                                 ><a href="#example-logical-layout"
-                                    >A layout using logical properties</a
-                                ></li
-                            >
+                                    >A layout using logical properties</a></li>
                             <li><a href="#example-container-query">A container query</a></li>
                         </ol>
                     </details>
@@ -242,22 +230,18 @@
                 <section>
                     <h2>Page and layout</h2>
                     <p class="doc-note"
-                        >Centring, columns, and layouts that collapse without a media query.</p
-                    >
+                        >Centring, columns, and layouts that collapse without a media query.</p>
                     <article class="docs-example" id="example-centered-page">
                         <h3>A centred page layout</h3>
                         <p
                             >A readable measure that stays centred and keeps its padding on narrow
-                            screens.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.page {
+                            screens.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.page {
     width: min(100% - 2rem, 65ch);
     margin-inline: auto;
     padding-block: 2rem 3rem;
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;main class=&quot;page&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;main class=&quot;page&quot;&gt;
     &lt;h1&gt;Field notes&lt;/h1&gt;
     &lt;p&gt;Body text sits inside a comfortable measure.&lt;/p&gt;
 &lt;/main&gt;</code></pre>
@@ -267,14 +251,12 @@
                             becomes wider than a readable line.
                             <code>margin-inline: auto</code> splits the leftover space between the
                             two inline sides. <code>padding-block</code> adds space above and below
-                            without adding to the measured width.</p
-                        >
+                            without adding to the measured width.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> <code>ch</code> depends on
                             the font of the element, so a page using a very narrow or wide font
                             measures differently. The rule assumes the body has no default margin;
-                            reset it or account for it.</p
-                        >
+                            reset it or account for it.</p>
                         <ul class="docs-related">
                             <li><a href="functions/min.html">min()</a></li>
                             <li><a href="units/ch.html">ch</a></li>
@@ -285,8 +267,7 @@
                     <article class="docs-example" id="example-responsive-nav">
                         <h3>A responsive navigation row</h3>
                         <p>Links in one row that wrap when space runs out.</p>
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.site-nav ul {
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.site-nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
@@ -303,8 +284,7 @@
     text-decoration: underline;
     text-underline-offset: 0.25em;
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre
+                        <p class="docs-code-label">HTML</p><pre
                             class="doc-code"
                         ><code>&lt;nav class=&quot;site-nav&quot; aria-label=&quot;Main&quot;&gt;
     &lt;ul&gt;
@@ -319,24 +299,20 @@
                             two-value <code>gap</code> sets a smaller row gap than column gap.
                             <code>list-style: none</code> removes markers, and the current page is
                             marked with a real attribute in the markup as well as an underline, so
-                            it does not rely on color.</p
-                        >
+                            it does not rely on color.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> Removing list markers also
                             removes list semantics in some older screen readers;
                             <code>role=&quot;list&quot;</code> can restore them if needed. A
                             wrapping row has no disclosure behaviour; use a
                             <code>&lt;details&gt;</code> or a scripted menu when the list is
-                            long.</p
-                        >
+                            long.</p>
                         <ul class="docs-related">
                             <li><a href="properties/flex-wrap.html">flex-wrap</a></li>
                             <li><a href="properties/gap.html">gap</a></li>
                             <li
                                 ><a href="selectors/attribute-selectors.html"
-                                    >Attribute selectors</a
-                                ></li
-                            >
+                                    >Attribute selectors</a></li>
                             <li><a href="concepts/flexbox.html">Flexbox</a></li>
                         </ul>
                     </article>
@@ -344,10 +320,8 @@
                         <h3>A two-column grid that collapses</h3>
                         <p
                             >A sidebar plus content that becomes one column when there is not enough
-                            room.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.with-sidebar {
+                            room.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.with-sidebar {
     display: grid;
     grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
     gap: 2rem;
@@ -359,8 +333,7 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;div class=&quot;with-sidebar&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;div class=&quot;with-sidebar&quot;&gt;
     &lt;nav aria-label=&quot;On this page&quot;&gt;…&lt;/nav&gt;
     &lt;article&gt;…&lt;/article&gt;
 &lt;/div&gt;</code></pre>
@@ -369,21 +342,17 @@
                             rest. <code>minmax(0, 1fr)</code> allows that track to shrink below its
                             content's minimum width, which prevents long code or unbroken strings
                             from forcing horizontal overflow. The media query switches to one
-                            full-width track when the container is narrow.</p
-                        >
+                            full-width track when the container is narrow.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> The breakpoint is tied to
                             the viewport, not the component. If the grid is placed inside a narrow
                             panel on a wide screen, use a container query instead.
                             <code>align-items: start</code> stops the sidebar from stretching to the
-                            article's height.</p
-                        >
+                            article's height.</p>
                         <ul class="docs-related">
                             <li
                                 ><a href="properties/grid-template-columns.html"
-                                    >grid-template-columns</a
-                                ></li
-                            >
+                                    >grid-template-columns</a></li>
                             <li><a href="functions/minmax.html">minmax()</a></li>
                             <li><a href="concepts/grid.html">Grid layout</a></li>
                             <li><a href="concepts/container-queries.html">Container queries</a></li>
@@ -394,16 +363,13 @@
                     <h2>Components</h2>
                     <p class="doc-note"
                         >Navigation, panels, cards, and disclosure content with predictable
-                        spacing.</p
-                    >
+                        spacing.</p>
                     <article class="docs-example" id="example-content-card">
                         <h3>A card with spacing and a border</h3>
                         <p
                             >A bordered panel whose padding and border do not change its declared
-                            width.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.card {
+                            width.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.card {
     box-sizing: border-box;
     max-width: 28rem;
     padding: 1.25rem 1.5rem;
@@ -419,8 +385,7 @@
 .card &gt; :last-child {
     margin-block-end: 0;
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;section class=&quot;card&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;section class=&quot;card&quot;&gt;
     &lt;h2&gt;Release notes&lt;/h2&gt;
     &lt;p&gt;Two changes and a fix.&lt;/p&gt;
 &lt;/section&gt;</code></pre>
@@ -428,14 +393,12 @@
                             ><code>box-sizing: border-box</code> makes the declared maximum width
                             include padding and border, so the card's outer width stays 28rem. The
                             two child rules remove the top and bottom margins that headings and
-                            paragraphs bring, which would otherwise make the padding look uneven.</p
-                        >
+                            paragraphs bring, which would otherwise make the padding look uneven.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> If your global reset already
                             uses <code>box-sizing: border-box</code> for every element, the first
                             declaration is redundant. The child rules assume the first and last
-                            children are block boxes with margins.</p
-                        >
+                            children are block boxes with margins.</p>
                         <ul class="docs-related">
                             <li><a href="properties/box-sizing.html">box-sizing</a></li>
                             <li><a href="properties/border.html">border</a></li>
@@ -447,10 +410,8 @@
                         <h3>Disclosure sections</h3>
                         <p
                             >Native details elements with consistent spacing and a visible
-                            summary.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.faq details {
+                            summary.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.faq details {
     border-block-end: 1px solid #d5dbe3;
     padding-block: 0.75rem;
 }
@@ -468,8 +429,7 @@
 .faq details &gt; p {
     margin-block: 0.75rem 0;
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;div class=&quot;faq&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;div class=&quot;faq&quot;&gt;
     &lt;details&gt;
         &lt;summary&gt;Do I need JavaScript?&lt;/summary&gt;
         &lt;p&gt;No. The disclosure is native.&lt;/p&gt;
@@ -481,23 +441,19 @@
                             script. The styles add a separator, spacing, and a visible focus ring on
                             the summary. <code>padding-block</code> and
                             <code>border-block-end</code> are logical, so they follow the writing
-                            mode.</p
-                        >
+                            mode.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> Only the first
                             <code>&lt;summary&gt;</code> is the disclosure control. Styling the
                             marker itself needs <code>::marker</code> or <code>list-style</code>,
                             whose support differs. Automatic closing of other sections requires
-                            JavaScript; this example does not add it.</p
-                        >
+                            JavaScript; this example does not add it.</p>
                         <ul class="docs-related">
                             <li><a href="selectors/marker.html">::marker</a></li>
                             <li><a href="selectors/focus-visible.html">focus-visible</a></li>
                             <li
                                 ><a href="concepts/logical-properties.html"
-                                    >Logical properties</a
-                                ></li
-                            >
+                                    >Logical properties</a></li>
                         </ul>
                     </article>
                 </section>
@@ -505,16 +461,13 @@
                     <h2>Forms and focus</h2>
                     <p class="doc-note"
                         >Visible focus, readable controls, and hints that do not rely on color
-                        alone.</p
-                    >
+                        alone.</p>
                     <article class="docs-example" id="example-form-focus">
                         <h3>A form control with visible focus</h3>
                         <p
                             >A text field and label where focus is obvious and the hint is
-                            programmatically associated.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.field {
+                            programmatically associated.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.field {
     display: grid;
     gap: 0.35rem;
     max-width: 26rem;
@@ -543,8 +496,7 @@
     color: #52606d;
     font-size: 0.875rem;
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;div class=&quot;field&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;div class=&quot;field&quot;&gt;
     &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;
     &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;
         aria-describedby=&quot;email-hint&quot; required /&gt;
@@ -555,15 +507,13 @@
                             of the browser's default form font. The focus style uses
                             <code>:focus-visible</code>, so it appears for keyboard focus without
                             drawing a ring on every mouse click. <code>aria-describedby</code> ties
-                            the hint to the input so a screen reader announces it with the field.</p
-                        >
+                            the hint to the input so a screen reader announces it with the field.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong>
                             <code>aria-describedby</code> needs a matching id and does not replace a
                             visible label. Do not remove the outline without providing an equally
                             visible replacement; the two-tone border and outline here are
-                            complementary, not a substitute for contrast.</p
-                        >
+                            complementary, not a substitute for contrast.</p>
                         <ul class="docs-related">
                             <li><a href="selectors/focus-visible.html">focus-visible</a></li>
                             <li><a href="properties/outline.html">outline</a></li>
@@ -575,13 +525,11 @@
                     <h2>Typography and color</h2>
                     <p class="doc-note"
                         >A small type scale, a dark scheme built from custom properties, and image
-                        sizing.</p
-                    >
+                        sizing.</p>
                     <article class="docs-example" id="example-type-scale">
                         <h3>A small typography scale</h3>
                         <p>Fluid headings and body text with a consistent rhythm.</p>
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>:root {
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>:root {
     --step--1: clamp(0.875rem, 0.85rem + 0.15vw, 0.95rem);
     --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
     --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
@@ -610,15 +558,13 @@ h2 {
                             that grows with the viewport, and a maximum. Body text uses the middle
                             step; headings use larger ones. <code>text-wrap: balance</code> lets the
                             browser even out the lines of a heading, where a single long last word
-                            looks awkward.</p
-                        >
+                            looks awkward.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong>
                             <code>text-wrap: balance</code> is limited to a small number of lines in
                             some browsers and is ignored elsewhere. Viewport-relative growth can
                             still produce very large text on very wide screens, which the maximum
-                            prevents.</p
-                        >
+                            prevents.</p>
                         <ul class="docs-related">
                             <li><a href="functions/clamp.html">clamp()</a></li>
                             <li><a href="properties/font-size.html">font-size</a></li>
@@ -629,10 +575,8 @@ h2 {
                         <h3>A responsive image rule</h3>
                         <p
                             >An image that fills its container without distortion and reserves its
-                            space.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.media {
+                            space.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.media {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 0.5rem;
@@ -644,8 +588,7 @@ h2 {
     height: 100%;
     object-fit: cover;
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;figure class=&quot;media&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;figure class=&quot;media&quot;&gt;
     &lt;img src=&quot;harbour.jpg&quot; width=&quot;1600&quot; height=&quot;900&quot;
         alt=&quot;Fishing boats in the harbour at dawn.&quot; /&gt;
 &lt;/figure&gt;</code></pre>
@@ -655,16 +598,14 @@ h2 {
                             intrinsic ratio for the same reason.
                             <code>object-fit: cover</code> fills the box while cropping rather than
                             stretching. <code>display: block</code> removes the inline baseline gap
-                            under the image.</p
-                        >
+                            under the image.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong>
                             <code>object-fit</code> crops content, so keep the subject away from the
                             edges or use <code>contain</code>. For art direction,
                             <code>&lt;picture&gt;</code> with <code>srcset</code> and
                             <code>sizes</code> still selects different files; CSS cannot change
-                            which image is downloaded.</p
-                        >
+                            which image is downloaded.</p>
                         <ul class="docs-related">
                             <li><a href="properties/aspect-ratio.html">aspect-ratio</a></li>
                             <li><a href="properties/object-fit.html">object-fit</a></li>
@@ -674,8 +615,7 @@ h2 {
                     <article class="docs-example" id="example-dark-scheme">
                         <h3>A dark color scheme with custom properties</h3>
                         <p>One set of component rules, two palettes, and a user preference.</p>
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>:root {
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>:root {
     color-scheme: light dark;
     --surface: #ffffff;
     --text: #1f2933;
@@ -706,16 +646,14 @@ h2 {
                             supports both schemes, so form controls and scrollbars adapt. The media
                             query only redefines the variables; the component rule is written once.
                             <code>color-mix()</code> derives a border from the text color, so it
-                            works in both palettes.</p
-                        >
+                            works in both palettes.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong>
                             <code>prefers-color-scheme</code> follows the operating system or
                             browser setting, not a site toggle. Some browsers apply their own forced
                             colors for accessibility, which can override author colors. Check
                             contrast for both palettes rather than assuming the light values still
-                            pass.</p
-                        >
+                            pass.</p>
                         <ul class="docs-related">
                             <li><a href="properties/color-scheme.html">color-scheme</a></li>
                             <li><a href="functions/color-mix.html">color-mix()</a></li>
@@ -727,13 +665,11 @@ h2 {
                     <h2>Motion and adaptation</h2>
                     <p class="doc-note"
                         >Transitions, keyframes, reduced motion, print, logical properties, and
-                        container queries.</p
-                    >
+                        container queries.</p>
                     <article class="docs-example" id="example-reduced-motion">
                         <h3>A reduced-motion override</h3>
                         <p>Keeping the layout identical while removing non-essential movement.</p>
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.spinner {
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.spinner {
     animation: spin 1s linear infinite;
 }
 
@@ -761,21 +697,17 @@ h2 {
                             turning but stays visible, and smooth scrolling becomes immediate. The
                             universal rule catches transitions added by other styles without
                             disabling them entirely; a very short duration still fires transition
-                            events.</p
-                        >
+                            events.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> Do not remove all feedback:
                             a loading indicator still needs to communicate that work is happening,
                             perhaps with a static label. The universal selector has low specificity
                             but <code>!important</code> makes it win; it is scoped inside the media
-                            query for that reason.</p
-                        >
+                            query for that reason.</p>
                         <ul class="docs-related">
                             <li
                                 ><a href="concepts/media-queries.html"
-                                    >prefers-reduced-motion</a
-                                ></li
-                            >
+                                    >prefers-reduced-motion</a></li>
                             <li><a href="properties/animation.html">animation</a></li>
                             <li><a href="properties/scroll-behavior.html">scroll-behavior</a></li>
                         </ul>
@@ -784,10 +716,8 @@ h2 {
                         <h3>A transition and a keyframe animation</h3>
                         <p
                             >A hover transition for a button and an entrance animation for a
-                            notice.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.button {
+                            notice.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.button {
     background: #1d4ed8;
     color: #ffffff;
     border: 0;
@@ -817,15 +747,13 @@ h2 {
                             unrelated changes do not animate. The keyframes set only the starting
                             step; the final state is the element's normal style.
                             <code>both</code> applies the first step before the animation starts and
-                            keeps the last step after it ends.</p
-                        >
+                            keeps the last step after it ends.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> Transitions do not run on
                             first render and do not interpolate discrete properties.
                             <code>translate</code> needs a browser that supports the individual
                             transform properties; the fallback is a jump rather than an error. Both
-                            effects need a reduced-motion override.</p
-                        >
+                            effects need a reduced-motion override.</p>
                         <ul class="docs-related">
                             <li><a href="properties/transition.html">transition</a></li>
                             <li><a href="properties/animation.html">animation</a></li>
@@ -836,10 +764,8 @@ h2 {
                         <h3>A print stylesheet</h3>
                         <p
                             >Hiding navigation, printing link targets, and controlling page
-                            breaks.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>@media print {
+                            breaks.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>@media print {
     .site-header,
     .site-nav,
     .button {
@@ -877,34 +803,28 @@ h2 {
                             print-sized body font, and prints external link targets after the link
                             text. <code>break-after: avoid</code> keeps a heading with the content
                             that follows it, and <code>break-inside: avoid</code> keeps figures and
-                            tables on one page when possible.</p
-                        >
+                            tables on one page when possible.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> Browsers do not print
                             background colors or images by default, and <code>break-*</code> is
                             advisory. <code>attr(href)</code> prints the full URL, which can be
                             long; consider limiting it to external links or omitting it for internal
-                            navigation. Always check the print preview.</p
-                        >
+                            navigation. Always check the print preview.</p>
                         <ul class="docs-related">
                             <li><a href="at-rules/media.html">@media</a></li>
                             <li><a href="at-rules/page.html">@page</a></li>
                             <li><a href="properties/break-inside.html">break-inside</a></li>
                             <li
                                 ><a href="concepts/responsive-print.html"
-                                    >Responsive and print styles</a
-                                ></li
-                            >
+                                    >Responsive and print styles</a></li>
                         </ul>
                     </article>
                     <article class="docs-example" id="example-logical-layout">
                         <h3>A layout using logical properties</h3>
                         <p
                             >The same component mirrored for right-to-left text without extra
-                            rules.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.comment {
+                            rules.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.comment {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.75rem;
@@ -926,8 +846,7 @@ h2 {
         margin-inline-start: 0;
     }
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre
+                        <p class="docs-code-label">HTML</p><pre
                             class="doc-code"
                         ><code>&lt;article class=&quot;comment&quot; dir=&quot;rtl&quot; lang=&quot;ar&quot;&gt;
     &lt;img src=&quot;avatar.jpg&quot; alt=&quot;&quot; width=&quot;40&quot; height=&quot;40&quot; /&gt;
@@ -942,41 +861,31 @@ h2 {
                             which is the right in right-to-left text and the left in left-to-right
                             text. <code>margin-block</code> handles vertical spacing. No mirrored
                             stylesheet is needed because the layout follows <code>dir</code> and
-                            <code>writing-mode</code>.</p
-                        >
+                            <code>writing-mode</code>.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong> Physical effects such as box
                             shadows and transform offsets do not mirror automatically. Images that
                             contain text or directional arrows usually need separate assets or a
                             transform. Test with a real right-to-left locale, not only
-                            <code>dir=&quot;rtl&quot;</code>.</p
-                        >
+                            <code>dir=&quot;rtl&quot;</code>.</p>
                         <ul class="docs-related">
                             <li
                                 ><a href="concepts/logical-properties.html"
-                                    >Logical properties</a
-                                ></li
-                            >
+                                    >Logical properties</a></li>
                             <li
                                 ><a href="properties/padding-inline-start.html"
-                                    >padding-inline-start</a
-                                ></li
-                            >
+                                    >padding-inline-start</a></li>
                             <li
                                 ><a href="properties/border-inline-start.html"
-                                    >border-inline-start</a
-                                ></li
-                            >
+                                    >border-inline-start</a></li>
                         </ul>
                     </article>
                     <article class="docs-example" id="example-container-query">
                         <h3>A container query</h3>
                         <p
                             >A card that changes layout based on the space it is given, not the
-                            viewport.</p
-                        >
-                        <p class="docs-code-label">CSS</p
-                        ><pre class="doc-code"><code>.card-slot {
+                            viewport.</p>
+                        <p class="docs-code-label">CSS</p><pre class="doc-code"><code>.card-slot {
     container-type: inline-size;
     container-name: card;
 }
@@ -996,8 +905,7 @@ h2 {
         font-size: clamp(1.25rem, 2.5cqi, 1.6rem);
     }
 }</code></pre>
-                        <p class="docs-code-label">HTML</p
-                        ><pre class="doc-code"><code>&lt;div class=&quot;card-slot&quot;&gt;
+                        <p class="docs-code-label">HTML</p><pre class="doc-code"><code>&lt;div class=&quot;card-slot&quot;&gt;
     &lt;article class=&quot;card&quot;&gt;
         &lt;img src=&quot;cover.jpg&quot; alt=&quot;&quot; width=&quot;320&quot; height=&quot;320&quot; /&gt;
         &lt;div&gt;
@@ -1011,25 +919,21 @@ h2 {
                             makes it measurable without a layout cycle. Inside the query, the card
                             switches to two columns and the title size uses <code>cqi</code>, a
                             percentage of the container's inline size. The same card can be wide in
-                            a main column and narrow in a sidebar.</p
-                        >
+                            a main column and narrow in a sidebar.</p>
                         <p class="doc-note"
                             ><strong>Prerequisites and limits:</strong>
                             <code>container-type: inline-size</code> stops the container from sizing
                             itself to its contents in the inline axis, so give it a width from its
                             layout. Container queries need a recent browser; the base
                             <code>.card</code> rule is the single-column fallback. Style queries
-                            have narrower support than size queries.</p
-                        >
+                            have narrower support than size queries.</p>
                         <ul class="docs-related">
                             <li><a href="at-rules/container.html">@container</a></li>
                             <li><a href="properties/container-type.html">container-type</a></li>
                             <li><a href="concepts/container-queries.html">Container queries</a></li>
                             <li
                                 ><a href="concepts/container-queries.html"
-                                    >Container query units</a
-                                ></li
-                            >
+                                    >Container query units</a></li>
                         </ul>
                     </article>
                 </section>
@@ -1037,75 +941,14 @@ h2 {
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

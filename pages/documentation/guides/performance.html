@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,8 +346,7 @@
                     >Most performance work happens in HTML: which resources load, when they load,
                     how much space they reserve, and whether they block rendering. This guide covers
                     the loading attributes, resource hints, image and font strategy, frames, and the
-                    metrics that measure the result.</p
-                >
+                    metrics that measure the result.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -389,44 +386,45 @@
 
                 <section id="metrics">
                     <h2>The metrics markup affects</h2>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Metric</th>
-                                <th scope="col">What HTML controls</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Largest Contentful Paint</td>
-                                <td
-                                    >The hero image or heading: its format, size, priority, and
-                                    whether it is lazy-loaded.</td
-                                >
-                            </tr>
-                            <tr>
-                                <td>Cumulative Layout Shift</td>
-                                <td
-                                    >Whether images, ads, and frames reserve space with
-                                    <code>width</code> and <code>height</code>.</td
-                                >
-                            </tr>
-                            <tr>
-                                <td>Interaction to Next Paint</td>
-                                <td
-                                    >How much script runs and how much of it is needed for the first
-                                    interaction.</td
-                                >
-                            </tr>
-                            <tr>
-                                <td>Time to First Byte</td>
-                                <td
-                                    >Server and caching, not markup — but document size affects
-                                    transfer.</td
-                                >
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Metric</th>
+                                    <th scope="col">What HTML controls</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Largest Contentful Paint</td>
+                                    <td
+                                        >The hero image or heading: its format, size, priority, and
+                                        whether it is lazy-loaded.</td>
+                                </tr>
+                                <tr>
+                                    <td>Cumulative Layout Shift</td>
+                                    <td
+                                        >Whether images, ads, and frames reserve space with
+                                        <code>width</code> and <code>height</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Interaction to Next Paint</td>
+                                    <td
+                                        >How much script runs and how much of it is needed for the
+                                        first interaction.</td>
+                                </tr>
+                                <tr>
+                                    <td>Time to First Byte</td>
+                                    <td
+                                        >Server and caching, not markup — but document size affects
+                                        transfer.</td>
+                                </tr>
+                            </tbody>
+                        </table></div>
                 </section>
 
                 <section id="images">
@@ -434,28 +432,22 @@
                     <ul>
                         <li
                             >Always set <code>width</code> and <code>height</code>. The browser
-                            derives the aspect ratio and reserves space before the file arrives.</li
-                        >
+                            derives the aspect ratio and reserves space before the file arrives.</li>
                         <li
                             >Use <code>loading="lazy"</code> for below-the-fold images only. A lazy
-                            hero image delays LCP.</li
-                        >
+                            hero image delays LCP.</li>
                         <li
                             >Use <code>fetchpriority="high"</code> on the single most important
-                            image when it is not discoverable early.</li
-                        >
+                            image when it is not discoverable early.</li>
                         <li
                             >Serve modern formats through <code>picture</code>, with a fallback
-                            <code>img</code>.</li
-                        >
+                            <code>img</code>.</li>
                         <li
                             >Match <code>srcset</code> candidates to real display sizes; oversized
-                            images waste bandwidth without improving sharpness.</li
-                        >
+                            images waste bandwidth without improving sharpness.</li>
                         <li
                             >Use CSS <code>aspect-ratio</code> for containers whose content arrives
-                            later.</li
-                        >
+                            later.</li>
                     </ul>
                 </section>
 
@@ -464,68 +456,56 @@
                     <ul>
                         <li
                             ><code>defer</code> for classic scripts that need the DOM and must keep
-                            their order.</li
-                        >
+                            their order.</li>
                         <li
                             ><code>async</code> for independent third-party tags where order does
-                            not matter.</li
-                        >
+                            not matter.</li>
                         <li
                             ><code>type="module"</code> is deferred by default and splits naturally
-                            into small files.</li
-                        >
+                            into small files.</li>
                         <li
                             >Split code so the first interaction does not need the whole
-                            application.</li
-                        >
+                            application.</li>
                         <li
                             >Remove script before optimising it; a widget that could be
                             <code>details</code> or <code>dialog</code> costs nothing when
-                            native.</li
-                        >
+                            native.</li>
                     </ul>
                 </section>
 
                 <section id="hints">
                     <h2>Resource hints</h2>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Hint</th>
-                                <th scope="col">Use when</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td><code>preconnect</code></td
-                                ><td
-                                    >A critical third-party origin will be used soon: fonts, an API,
-                                    a CDN.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>dns-prefetch</code></td
-                                ><td>Fallback for origins that may be used.</td></tr
-                            >
-                            <tr
-                                ><td><code>preload</code></td
-                                ><td
-                                    >A resource needed for the first screen is discovered late: a
-                                    font, a hero image, a critical script.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>modulepreload</code></td
-                                ><td>A module graph will be needed immediately.</td></tr
-                            >
-                            <tr
-                                ><td><code>prefetch</code></td
-                                ><td
-                                    >A likely next navigation; low priority and easy to overuse.</td
-                                ></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Hint</th>
+                                    <th scope="col">Use when</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td><code>preconnect</code></td><td
+                                        >A critical third-party origin will be used soon: fonts, an
+                                        API, a CDN.</td></tr>
+                                <tr
+                                    ><td><code>dns-prefetch</code></td><td>Fallback for origins that may be used.</td></tr>
+                                <tr
+                                    ><td><code>preload</code></td><td
+                                        >A resource needed for the first screen is discovered late:
+                                        a font, a hero image, a critical script.</td></tr>
+                                <tr
+                                    ><td><code>modulepreload</code></td><td>A module graph will be needed immediately.</td></tr>
+                                <tr
+                                    ><td><code>prefetch</code></td><td
+                                        >A likely next navigation; low priority and easy to
+                                        overuse.</td></tr>
+                            </tbody>
+                        </table></div>
                     <pre
                         class="doc-code"
                     ><code>&lt;link rel="preconnect" href="https://fonts.example.com" crossorigin /&gt;
@@ -543,12 +523,10 @@
                         <li>Use WOFF2; it is supported everywhere and compresses best.</li>
                         <li
                             >Preload the one font used above the fold, with
-                            <code>crossorigin</code> (fonts are always CORS requests).</li
-                        >
+                            <code>crossorigin</code> (fonts are always CORS requests).</li>
                         <li
                             >Use <code>font-display: swap</code> or <code>optional</code> to avoid
-                            invisible text.</li
-                        >
+                            invisible text.</li>
                         <li>Subset large families to the characters you use.</li>
                         <li>Consider a system font stack: it has no download at all.</li>
                     </ul>
@@ -559,21 +537,17 @@
                     <ul>
                         <li
                             ><code>loading="lazy"</code> on <code>iframe</code> defers embeds until
-                            they are near the viewport.</li
-                        >
+                            they are near the viewport.</li>
                         <li>Give embedded media explicit dimensions to prevent shift.</li>
                         <li
                             ><code>preload="none"</code> on <code>video</code> avoids downloading
-                            media that may never play; a poster image is enough.</li
-                        >
+                            media that may never play; a poster image is enough.</li>
                         <li
                             >Third-party embeds bring their own scripts and cookies; load them on
-                            interaction where possible.</li
-                        >
+                            interaction where possible.</li>
                         <li
                             >A click-to-load placeholder is often the largest single win on a
-                            media-heavy page.</li
-                        >
+                            media-heavy page.</li>
                     </ul>
                 </section>
 
@@ -583,103 +557,36 @@
                     <ul>
                         <li
                             >The browser's Performance panel shows the network waterfall,
-                            main-thread work, and layout shifts.</li
-                        >
+                            main-thread work, and layout shifts.</li>
                         <li
                             >Lighthouse gives a lab score and lists concrete opportunities; treat
-                            the score as a rough guide.</li
-                        >
+                            the score as a rough guide.</li>
                         <li
                             >Field data from real users is the only reliable signal; lab conditions
-                            differ from real networks.</li
-                        >
+                            differ from real networks.</li>
                         <li
                             >Change one thing at a time and re-measure. A preload can make a page
-                            slower.</li
-                        >
+                            slower.</li>
                     </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="parsing-and-errors.html"
-                        ><span>Previous topic</span>Parsing and error recovery</a
-                    >
+                        ><span>Previous topic</span>Parsing and error recovery</a>
                     <a href="security-and-privacy.html"
-                        ><span>Next topic</span>Security and privacy in markup</a
-                    >
+                        ><span>Next topic</span>Security and privacy in markup</a>
                 </nav>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

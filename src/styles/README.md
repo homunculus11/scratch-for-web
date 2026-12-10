@@ -11,3 +11,7 @@ order; later rules intentionally override earlier rules:
 Keep rules with their owning view when practical. Before changing shared
 layout, check later files for overrides. Use four spaces and retain the
 section comments that explain groups of rules.
+
+Documentation pages load documentation.css after shell.css. It owns the
+reading layout, Tools and Contents menus, table scroll regions, phone and
+tablet breakpoints, and print styles, independently of the editor styles.

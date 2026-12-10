@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,8 +346,7 @@
                     >A table is for data with two or more dimensions, not for page layout. This
                     guide covers the full table anatomy, header cells and scope, column groups,
                     captions, accessibility, and the responsive techniques that keep wide tables
-                    usable.</p
-                >
+                    usable.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -400,20 +397,16 @@
                     <ul>
                         <li
                             ><code>caption</code> gives the table its accessible name and should be
-                            the first child.</li
-                        >
+                            the first child.</li>
                         <li
                             ><code>thead</code>, <code>tbody</code>, and <code>tfoot</code> group
-                            rows. The browser inserts <code>tbody</code> when you omit it.</li
-                        >
+                            rows. The browser inserts <code>tbody</code> when you omit it.</li>
                         <li
                             ><code>colgroup</code> and <code>col</code> describe columns for styling
-                            and assistive technology; <code>span</code> covers several columns.</li
-                        >
+                            and assistive technology; <code>span</code> covers several columns.</li>
                         <li
                             ><code>tr</code> holds cells only. <code>td</code> is data,
-                            <code>th</code> is a header.</li
-                        >
+                            <code>th</code> is a header.</li>
                     </ul>
                 </section>
 
@@ -426,16 +419,13 @@
                     <ul>
                         <li
                             ><code>scope="col"</code> — the header applies to the cells below
-                            it.</li
-                        >
+                            it.</li>
                         <li
                             ><code>scope="row"</code> — the header applies to the cells to its
-                            right.</li
-                        >
+                            right.</li>
                         <li
                             ><code>scope="colgroup"</code> and <code>scope="rowgroup"</code> — the
-                            header applies to a whole group.</li
-                        >
+                            header applies to a whole group.</li>
                     </ul>
                     <p>
                         For irregular tables, use <code>id</code> on headers and
@@ -476,32 +466,25 @@
                     <ul>
                         <li
                             >Always provide a <code>caption</code>, or name the table with
-                            <code>aria-labelledby</code>.</li
-                        >
+                            <code>aria-labelledby</code>.</li>
                         <li
                             >Use <code>th</code> for every header, including the stub column on the
-                            left.</li
-                        >
+                            left.</li>
                         <li
                             >Do not put headings inside cells to fake structure; use
-                            <code>th</code>.</li
-                        >
+                            <code>th</code>.</li>
                         <li
                             >Keep one value per cell. "3.1 (+4%)" forces every reader to parse two
-                            fields.</li
-                        >
+                            fields.</li>
                         <li
                             >Empty cells are announced as blank; use an em dash or a note where
-                            blank would be ambiguous.</li
-                        >
+                            blank would be ambiguous.</li>
                         <li
                             >Sortable columns need <code>aria-sort="ascending"</code> or
-                            <code>descending</code> on the active header, updated by script.</li
-                        >
+                            <code>descending</code> on the active header, updated by script.</li>
                         <li
                             >Do not use <code>role="presentation"</code> on a data table; it strips
-                            the semantics.</li
-                        >
+                            the semantics.</li>
                     </ul>
                 </section>
 
@@ -517,8 +500,7 @@
                     <ul>
                         <li
                             >Page regions — <code>header</code>, <code>nav</code>,
-                            <code>main</code>, <code>aside</code>, <code>footer</code>.</li
-                        >
+                            <code>main</code>, <code>aside</code>, <code>footer</code>.</li>
                         <li>Columns — CSS grid or flexbox.</li>
                         <li>Equal-height cards — grid or flexbox.</li>
                         <li>Form layout — <code>fieldset</code>, labels, and CSS grid.</li>
@@ -570,24 +552,19 @@
                     <ul>
                         <li
                             ><code>border-collapse: collapse</code> for ruled tables,
-                            <code>separate</code> for card-like tables.</li
-                        >
+                            <code>separate</code> for card-like tables.</li>
                         <li
                             ><code>table-layout: fixed</code> when column widths must be
-                            predictable.</li
-                        >
+                            predictable.</li>
                         <li
                             ><code>text-align: right</code> for numeric columns, aligned on the
-                            decimal point where possible.</li
-                        >
+                            decimal point where possible.</li>
                         <li
                             ><code>font-variant-numeric: tabular-nums</code> keeps digits in
-                            columns.</li
-                        >
+                            columns.</li>
                         <li
                             >Zebra striping helps wide tables; a hover highlight helps long
-                            rows.</li
-                        >
+                            rows.</li>
                     </ul>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
@@ -598,75 +575,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

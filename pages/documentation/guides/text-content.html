@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,17 +346,14 @@
                     >Most of a page is text, and HTML has a rich vocabulary for describing it:
                     headings, paragraphs, lists, quotations, code, and inline elements that mark
                     emphasis, definitions, abbreviations, times, and edits. This guide covers the
-                    choices and when each one is the right one.</p
-                >
+                    choices and when each one is the right one.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
                         <li><a href="#headings">Headings and the outline</a></li>
                         <li
                             ><a href="#paragraphs-and-breaks"
-                                >Paragraphs, breaks, and thematic breaks</a
-                            ></li
-                        >
+                                >Paragraphs, breaks, and thematic breaks</a></li>
                         <li><a href="#lists">Lists</a></li>
                         <li><a href="#quotations">Quotations and citations</a></li>
                         <li><a href="#inline-meaning">Inline elements that carry meaning</a></li>
@@ -379,12 +374,10 @@
                         <li>Use one <code>h1</code> per page, naming the page's subject.</li>
                         <li
                             >Do not skip ranks when descending. An <code>h2</code> followed by an
-                            <code>h4</code> reads as a gap to someone navigating by headings.</li
-                        >
+                            <code>h4</code> reads as a gap to someone navigating by headings.</li>
                         <li
                             >Style a lower rank larger rather than choosing a higher rank for its
-                            look.</li
-                        >
+                            look.</li>
                         <li>Do not use a heading for a paragraph that merely looks important.</li>
                     </ul>
                     <pre class="doc-code"><code>&lt;h1&gt;Forms&lt;/h1&gt;
@@ -403,20 +396,16 @@
                     <ul>
                         <li
                             ><code>br</code> is a line break inside a flow of text: poems,
-                            addresses, song lyrics.</li
-                        >
+                            addresses, song lyrics.</li>
                         <li
                             ><code>wbr</code> marks an optional break point inside a long word or
-                            URL.</li
-                        >
+                            URL.</li>
                         <li
                             ><code>hr</code> marks a thematic shift — a change of scene or topic —
-                            not a decorative rule.</li
-                        >
+                            not a decorative rule.</li>
                         <li
                             ><code>pre</code> preserves whitespace and is the right container for
-                            preformatted text and code.</li
-                        >
+                            preformatted text and code.</li>
                     </ul>
                 </section>
 
@@ -440,17 +429,14 @@
                     <ul>
                         <li
                             >Lists may only contain <code>li</code>, plus script-supporting
-                            elements. Nested lists go inside an <code>li</code>.</li
-                        >
+                            elements. Nested lists go inside an <code>li</code>.</li>
                         <li
                             >In a <code>dl</code>, each term is followed by one or more
-                            descriptions; groups of terms may share descriptions.</li
-                        >
+                            descriptions; groups of terms may share descriptions.</li>
                         <li
                             >Browsers suppress the marker when <code>list-style: none</code> is set,
                             which some screen readers interpret as "not a list". If you remove
-                            markers, keep the list role or use a different structure.</li
-                        >
+                            markers, keep the list role or use a different structure.</li>
                         <li>Do not use lists purely to indent text; that is CSS.</li>
                     </ul>
                 </section>
@@ -482,108 +468,75 @@
                         Inline semantics is where HTML is richest and most often ignored. Each
                         element below says something specific:
                     </p>
-                    <table class="doc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Element</th>
-                                <th scope="col">Meaning</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                ><td><code>strong</code></td
-                                ><td>Strong importance, seriousness, urgency.</td></tr
-                            >
-                            <tr
-                                ><td><code>em</code></td
-                                ><td>Stress emphasis that changes the sentence's meaning.</td></tr
-                            >
-                            <tr
-                                ><td><code>b</code></td
-                                ><td
-                                    >Attention without extra importance: keywords in a summary,
-                                    product names.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>i</code></td
-                                ><td
-                                    >Text in an alternate voice or mood: a term, a foreign phrase, a
-                                    thought.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>mark</code></td
-                                ><td
-                                    >Text highlighted for reference in the current context, such as
-                                    a search hit.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>small</code></td
-                                ><td>Side comments and fine print: legal text, attribution.</td></tr
-                            >
-                            <tr
-                                ><td><code>s</code></td
-                                ><td>No longer accurate or relevant, but not deleted.</td></tr
-                            >
-                            <tr
-                                ><td><code>del</code> / <code>ins</code></td
-                                ><td
-                                    >Removed and inserted content, with optional
-                                    <code>cite</code> and <code>datetime</code>.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>sub</code> / <code>sup</code></td
-                                ><td
-                                    >Subscript and superscript: chemical formulas, footnotes,
-                                    exponents.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>abbr</code></td
-                                ><td
-                                    >An abbreviation; <code>title</code> expands it, but only on
-                                    first use.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>dfn</code></td
-                                ><td>The defining instance of a term.</td></tr
-                            >
-                            <tr
-                                ><td
-                                    ><code>code</code>, <code>kbd</code>, <code>samp</code>,
-                                    <code>var</code></td
-                                ><td>Code, user input, program output, and variables.</td></tr
-                            >
-                            <tr
-                                ><td><code>time</code></td
-                                ><td
-                                    >A machine-readable date or time in <code>datetime</code>.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>data</code></td
-                                ><td
-                                    >A machine-readable value paired with human-readable text.</td
-                                ></tr
-                            >
-                            <tr
-                                ><td><code>ruby</code>, <code>rt</code>, <code>rp</code></td
-                                ><td>Ruby annotations for East Asian pronunciation.</td></tr
-                            >
-                            <tr
-                                ><td><code>bdi</code>, <code>bdo</code></td
-                                ><td>Isolate or override bidirectional text direction.</td></tr
-                            >
-                            <tr
-                                ><td><code>span</code></td
-                                ><td>No meaning: a hook for styling or scripting.</td></tr
-                            >
-                        </tbody>
-                    </table>
+                    <div
+                        class="docs-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Reference table, scroll horizontally for more columns"
+                        ><table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Element</th>
+                                    <th scope="col">Meaning</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    ><td><code>strong</code></td><td>Strong importance, seriousness, urgency.</td></tr>
+                                <tr
+                                    ><td><code>em</code></td><td
+                                        >Stress emphasis that changes the sentence's meaning.</td></tr>
+                                <tr
+                                    ><td><code>b</code></td><td
+                                        >Attention without extra importance: keywords in a summary,
+                                        product names.</td></tr>
+                                <tr
+                                    ><td><code>i</code></td><td
+                                        >Text in an alternate voice or mood: a term, a foreign
+                                        phrase, a thought.</td></tr>
+                                <tr
+                                    ><td><code>mark</code></td><td
+                                        >Text highlighted for reference in the current context, such
+                                        as a search hit.</td></tr>
+                                <tr
+                                    ><td><code>small</code></td><td
+                                        >Side comments and fine print: legal text, attribution.</td></tr>
+                                <tr
+                                    ><td><code>s</code></td><td>No longer accurate or relevant, but not deleted.</td></tr>
+                                <tr
+                                    ><td><code>del</code> / <code>ins</code></td><td
+                                        >Removed and inserted content, with optional
+                                        <code>cite</code> and <code>datetime</code>.</td></tr>
+                                <tr
+                                    ><td><code>sub</code> / <code>sup</code></td><td
+                                        >Subscript and superscript: chemical formulas, footnotes,
+                                        exponents.</td></tr>
+                                <tr
+                                    ><td><code>abbr</code></td><td
+                                        >An abbreviation; <code>title</code> expands it, but only on
+                                        first use.</td></tr>
+                                <tr
+                                    ><td><code>dfn</code></td><td>The defining instance of a term.</td></tr>
+                                <tr
+                                    ><td
+                                        ><code>code</code>, <code>kbd</code>, <code>samp</code>,
+                                        <code>var</code></td><td>Code, user input, program output, and variables.</td></tr>
+                                <tr
+                                    ><td><code>time</code></td><td
+                                        >A machine-readable date or time in
+                                        <code>datetime</code>.</td></tr>
+                                <tr
+                                    ><td><code>data</code></td><td
+                                        >A machine-readable value paired with human-readable
+                                        text.</td></tr>
+                                <tr
+                                    ><td><code>ruby</code>, <code>rt</code>, <code>rp</code></td><td>Ruby annotations for East Asian pronunciation.</td></tr>
+                                <tr
+                                    ><td><code>bdi</code>, <code>bdo</code></td><td>Isolate or override bidirectional text direction.</td></tr>
+                                <tr
+                                    ><td><code>span</code></td><td>No meaning: a hook for styling or scripting.</td></tr>
+                            </tbody>
+                        </table></div>
                     <p>
                         The practical rule: choose the element whose meaning matches, then style it.
                         Reserving <code>strong</code> for genuine importance is what makes it useful
@@ -664,83 +617,21 @@
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="metadata.html"
-                        ><span>Previous topic</span>Metadata and the document head</a
-                    >
+                        ><span>Previous topic</span>Metadata and the document head</a>
                     <a href="links.html"><span>Next topic</span>Links and navigation</a>
                 </nav>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,137 +346,127 @@
                 <p class="docs-meta"
                     >Root and metadata ·
                     <a href="../global-attributes/index.html">global attributes apply</a> ·
-                    <a href="../guides/metadata.html">Topic: Metadata and head</a></p
-                >
+                    <a href="../guides/metadata.html">Topic: Metadata and head</a></p>
                 <p class="docs-lead"
                     >Describes a relationship between this document and another resource:
-                    stylesheets, icons, feeds, canonical URLs, and preload hints.</p
-                >
+                    stylesheets, icons, feeds, canonical URLs, and preload hints.</p>
 
                 <h2>Syntax</h2>
                 <pre class="doc-code"><code>&lt;link href=&quot;…&quot; /&gt;</code></pre>
 
                 <h2>Attributes</h2>
-                <table class="doc-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Attribute</th>
-                            <th scope="col">Description</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr id="attr-as">
-                            <td class="doc-attr-name"><code>as</code></td>
-                            <td
-                                >This attribute is required when rel=&quot;preload&quot; has been
-                                set on the element, optional when rel=&quot;modulepreload&quot; has
-                                been set, and otherwise should not be used.</td
-                            >
-                        </tr>
-                        <tr id="attr-blocking">
-                            <td class="doc-attr-name"><code>blocking</code></td>
-                            <td
-                                >This attribute explicitly indicates that certain operations should
-                                be blocked until specific conditions are met.</td
-                            >
-                        </tr>
-                        <tr id="attr-disabled">
-                            <td class="doc-attr-name"><code>disabled</code></td>
-                            <td
-                                >For rel=&quot;stylesheet&quot; only, the disabled Boolean attribute
-                                indicates whether the described stylesheet should be loaded and
-                                applied to the document.</td
-                            >
-                        </tr>
-                        <tr id="attr-href">
-                            <td class="doc-attr-name"><code>href</code></td>
-                            <td>This attribute specifies the URL of the linked resource.</td>
-                        </tr>
-                        <tr id="attr-hreflang">
-                            <td class="doc-attr-name"><code>hreflang</code></td>
-                            <td>This attribute indicates the language of the linked resource.</td>
-                        </tr>
-                        <tr id="attr-imagesizes">
-                            <td class="doc-attr-name"><code>imagesizes</code></td>
-                            <td
-                                >For rel=&quot;preload&quot; and as=&quot;image&quot; only, the
-                                imagesizes attribute has similar syntax and semantics as the sizes
-                                attribute that indicates to preload the appropriate resource used by
-                                an img element with corresponding…</td
-                            >
-                        </tr>
-                        <tr id="attr-imagesrcset">
-                            <td class="doc-attr-name"><code>imagesrcset</code></td>
-                            <td
-                                >For rel=&quot;preload&quot; and as=&quot;image&quot; only, the
-                                imagesrcset attribute has similar syntax and semantics as the srcset
-                                attribute that indicates to preload the appropriate resource used by
-                                an img element with corresponding…</td
-                            >
-                        </tr>
-                        <tr id="attr-media">
-                            <td class="doc-attr-name"><code>media</code></td>
-                            <td
-                                >This attribute specifies the media that the linked resource applies
-                                to.</td
-                            >
-                        </tr>
-                        <tr id="attr-referrerpolicy">
-                            <td class="doc-attr-name"><code>referrerpolicy</code></td>
-                            <td
-                                >A string indicating which referrer to use when fetching the
-                                resource.</td
-                            >
-                        </tr>
-                        <tr id="attr-sizes">
-                            <td class="doc-attr-name"><code>sizes</code></td>
-                            <td
-                                >This attribute defines the sizes of the icons for visual media
-                                contained in the resource.</td
-                            >
-                        </tr>
-                        <tr id="attr-title">
-                            <td class="doc-attr-name"><code>title</code></td>
-                            <td>The title attribute has special semantics on the element.</td>
-                        </tr>
-                        <tr id="attr-type">
-                            <td class="doc-attr-name"><code>type</code></td>
-                            <td
-                                >This attribute is used to define the type of the content linked
-                                to.</td
-                            >
-                        </tr>
-                        <tr id="attr-target">
-                            <td class="doc-attr-name"><code>target</code></td>
-                            <td
-                                >Defines the frame or window name that has the defined linking
-                                relationship or that will show the rendering of any linked
-                                resource.</td
-                            >
-                        </tr>
-                        <tr id="attr-charset">
-                            <td class="doc-attr-name"
-                                ><code>charset</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td
-                                >This attribute defines the character encoding of the linked
-                                resource.</td
-                            >
-                        </tr>
-                        <tr id="attr-rev">
-                            <td class="doc-attr-name"
-                                ><code>rev</code
-                                ><span class="badge badge-deprecated">deprecated</span></td
-                            >
-                            <td
-                                >The value of this attribute shows the relationship of the current
-                                document to the linked document, as defined by the href
-                                attribute.</td
-                            >
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Attribute</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="attr-as">
+                                <td class="doc-attr-name"><code>as</code></td>
+                                <td
+                                    >This attribute is required when rel=&quot;preload&quot; has
+                                    been set on the element, optional when
+                                    rel=&quot;modulepreload&quot; has been set, and otherwise should
+                                    not be used.</td>
+                            </tr>
+                            <tr id="attr-blocking">
+                                <td class="doc-attr-name"><code>blocking</code></td>
+                                <td
+                                    >This attribute explicitly indicates that certain operations
+                                    should be blocked until specific conditions are met.</td>
+                            </tr>
+                            <tr id="attr-disabled">
+                                <td class="doc-attr-name"><code>disabled</code></td>
+                                <td
+                                    >For rel=&quot;stylesheet&quot; only, the disabled Boolean
+                                    attribute indicates whether the described stylesheet should be
+                                    loaded and applied to the document.</td>
+                            </tr>
+                            <tr id="attr-href">
+                                <td class="doc-attr-name"><code>href</code></td>
+                                <td>This attribute specifies the URL of the linked resource.</td>
+                            </tr>
+                            <tr id="attr-hreflang">
+                                <td class="doc-attr-name"><code>hreflang</code></td>
+                                <td
+                                    >This attribute indicates the language of the linked
+                                    resource.</td>
+                            </tr>
+                            <tr id="attr-imagesizes">
+                                <td class="doc-attr-name"><code>imagesizes</code></td>
+                                <td
+                                    >For rel=&quot;preload&quot; and as=&quot;image&quot; only, the
+                                    imagesizes attribute has similar syntax and semantics as the
+                                    sizes attribute that indicates to preload the appropriate
+                                    resource used by an img element with corresponding…</td>
+                            </tr>
+                            <tr id="attr-imagesrcset">
+                                <td class="doc-attr-name"><code>imagesrcset</code></td>
+                                <td
+                                    >For rel=&quot;preload&quot; and as=&quot;image&quot; only, the
+                                    imagesrcset attribute has similar syntax and semantics as the
+                                    srcset attribute that indicates to preload the appropriate
+                                    resource used by an img element with corresponding…</td>
+                            </tr>
+                            <tr id="attr-media">
+                                <td class="doc-attr-name"><code>media</code></td>
+                                <td
+                                    >This attribute specifies the media that the linked resource
+                                    applies to.</td>
+                            </tr>
+                            <tr id="attr-referrerpolicy">
+                                <td class="doc-attr-name"><code>referrerpolicy</code></td>
+                                <td
+                                    >A string indicating which referrer to use when fetching the
+                                    resource.</td>
+                            </tr>
+                            <tr id="attr-sizes">
+                                <td class="doc-attr-name"><code>sizes</code></td>
+                                <td
+                                    >This attribute defines the sizes of the icons for visual media
+                                    contained in the resource.</td>
+                            </tr>
+                            <tr id="attr-title">
+                                <td class="doc-attr-name"><code>title</code></td>
+                                <td>The title attribute has special semantics on the element.</td>
+                            </tr>
+                            <tr id="attr-type">
+                                <td class="doc-attr-name"><code>type</code></td>
+                                <td
+                                    >This attribute is used to define the type of the content linked
+                                    to.</td>
+                            </tr>
+                            <tr id="attr-target">
+                                <td class="doc-attr-name"><code>target</code></td>
+                                <td
+                                    >Defines the frame or window name that has the defined linking
+                                    relationship or that will show the rendering of any linked
+                                    resource.</td>
+                            </tr>
+                            <tr id="attr-charset">
+                                <td class="doc-attr-name"
+                                    ><code>charset</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td
+                                    >This attribute defines the character encoding of the linked
+                                    resource.</td>
+                            </tr>
+                            <tr id="attr-rev">
+                                <td class="doc-attr-name"
+                                    ><code>rev</code><span class="badge badge-deprecated">deprecated</span></td>
+                                <td
+                                    >The value of this attribute shows the relationship of the
+                                    current document to the linked document, as defined by the href
+                                    attribute.</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Examples</h2>
                 <h3>Stylesheet, icon, and preload</h3>
@@ -490,47 +478,43 @@
                 <p
                     ><code>rel</code> states the relationship and <code>href</code> the resource.
                     <code>as</code> is required for <code>preload</code> so the browser can
-                    prioritise and reuse the fetch correctly.</p
-                >
+                    prioritise and reuse the fetch correctly.</p>
 
                 <h2>Usage</h2>
                 <ul>
                     <li
                         >A <code>rel</code> value that browsers do not recognise is ignored, so the
-                        element degrades quietly. <code>stylesheet</code> links block rendering.</li
-                    >
+                        element degrades quietly. <code>stylesheet</code> links block rendering.</li>
                 </ul>
 
                 <h2>Technical summary</h2>
-                <table class="doc-table doc-summary">
-                    <tbody>
-                        <tr>
-                            <th scope="row">Implicit ARIA role</th>
-                            <td>link with href attribute</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Permitted ARIA roles</th>
-                            <td>No role permitted</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div
+                    class="docs-table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference table, scroll horizontally for more columns"
+                    ><table class="doc-table doc-summary">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Implicit ARIA role</th>
+                                <td>link with href attribute</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Permitted ARIA roles</th>
+                                <td>No role permitted</td>
+                            </tr>
+                        </tbody>
+                    </table></div>
 
                 <h2>Related elements</h2>
                 <ul class="docs-related">
-                    <li><a href="html.html">&lt;html&gt;</a></li
-                    ><li><a href="head.html">&lt;head&gt;</a></li
-                    ><li><a href="title.html">&lt;title&gt;</a></li
-                    ><li><a href="base.html">&lt;base&gt;</a></li
-                    ><li><a href="meta.html">&lt;meta&gt;</a></li
-                    ><li><a href="style.html">&lt;style&gt;</a></li
-                    ><li><a href="body.html">&lt;body&gt;</a></li>
+                    <li><a href="html.html">&lt;html&gt;</a></li><li><a href="head.html">&lt;head&gt;</a></li><li><a href="title.html">&lt;title&gt;</a></li><li><a href="base.html">&lt;base&gt;</a></li><li><a href="meta.html">&lt;meta&gt;</a></li><li><a href="style.html">&lt;style&gt;</a></li><li><a href="body.html">&lt;body&gt;</a></li>
                 </ul>
                 <p class="doc-sources">
                     <strong>Source and status:</strong> the normative definition is in the WHATWG
                     HTML Living Standard. This synopsis is adapted from the MDN article
                     <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link"
-                        >Web/HTML/Element/link</a
-                    >
+                        >Web/HTML/Element/link</a>
                     by Mozilla Contributors, used under
                     <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and
                     shortened. Browser support varies by feature — see
@@ -544,75 +528,14 @@
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>

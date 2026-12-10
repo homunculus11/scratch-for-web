@@ -393,9 +393,18 @@ import { $ } from "../../shared/dom";
         if (!el) return;
         renderPropertyFields(el);
         $("project-tag").textContent = "<" + el.localName + ">";
-        $("project-text").value = el.textContent;
-        $("project-text").disabled =
+        const textField = $("project-text");
+        const keepTextFocus = document.activeElement === textField;
+        const selectionStart = textField.selectionStart;
+        const selectionEnd = textField.selectionEnd;
+        textField.value = el.textContent;
+        textField.disabled =
             el.children.length > 0 || voids.has(el.tagName);
+        if (keepTextFocus)
+            textField.setSelectionRange(
+                Math.min(selectionStart, textField.value.length),
+                Math.min(selectionEnd, textField.value.length),
+            );
         $("project-link").hidden = el.tagName !== "A";
         $("project-href").value = el.getAttribute("href") || "";
     }
@@ -773,7 +782,27 @@ import { $ } from "../../shared/dom";
             let selectedHue = initialHsl.hue,
                 selectedSaturation = initialHsl.saturation,
                 selectedLightness = initialHsl.lightness;
+            let colorSaveTimer = 0;
             hue.value = String(selectedHue);
+            const savePickerColor = () => {
+                window.clearTimeout(colorSaveTimer);
+                colorSaveTimer = window.setTimeout(() => {
+                    const selectedElement = elements[selected];
+                    const nextValue = input.value.trim();
+                    if (
+                        !selectedElement ||
+                        workspace.snapshot().blocked ||
+                        !CSS.supports(key, nextValue)
+                    ) return;
+                    const style = styleFor(selectedElement);
+                    style.setProperty(
+                        key,
+                        nextValue,
+                        style.getPropertyPriority(key),
+                    );
+                    mutate(() => writeStyle(selectedElement, style));
+                }, 120);
+            };
             const updateColor = (
                 syncTextField = true,
                 applyToPage = true,
@@ -845,10 +874,7 @@ import { $ } from "../../shared/dom";
                           ", " +
                           parseInt(hex.slice(5, 7), 16) +
                           ", " + alpha + ")";
-                if (applyToPage)
-                    input.dispatchEvent(
-                        new Event("change", { bubbles: true }),
-                    );
+                if (applyToPage) savePickerColor();
             };
             const updateFromPlane = (event: PointerEvent) => {
                 const rect = plane.getBoundingClientRect();
@@ -913,7 +939,7 @@ import { $ } from "../../shared/dom";
                         160,
                         innerHeight - margin * 2,
                     ) + "px";
-                    updateColor(false);
+                    updateColor(false, false);
                     plane.focus();
                 } else {
                     popup.remove();
@@ -1210,20 +1236,25 @@ import { $ } from "../../shared/dom";
             unit.addEventListener("change", () => {
                 if (selectedUnit === "custom" && unit.value !== "custom")
                     input.value = "";
+                const keywordUnits = [
+                    "auto",
+                    "normal",
+                    "min-content",
+                    "max-content",
+                    "fit-content",
+                    "inherit",
+                    "initial",
+                    "unset",
+                ];
                 input.disabled =
                     unit.value !== "custom" &&
-                    [
-                        "auto",
-                        "normal",
-                        "min-content",
-                        "max-content",
-                        "fit-content",
-                        "inherit",
-                        "initial",
-                        "unset",
-                    ].includes(unit.value);
+                    keywordUnits.includes(unit.value);
                 if (input.disabled) input.value = "";
                 else if (unit.value === "custom") input.focus();
+                else if (
+                    !input.value.trim() &&
+                    keywordUnits.includes(selectedUnit)
+                ) input.value = "0";
                 selectedUnit = unit.value;
             });
             const control = document.createElement("div");
@@ -1360,6 +1391,30 @@ import { $ } from "../../shared/dom";
         const root = $("property-fields");
         const drawer = $("properties-section");
         const scrollTop = drawer.scrollTop;
+        const focusedControl = root.querySelector<HTMLElement>(":focus");
+        const focusControl = focusedControl?.dataset.propertyKey
+            ? focusedControl
+            : focusedControl?.parentElement?.querySelector<HTMLElement>(
+                  "[data-property-key]",
+              );
+        const focusState = focusControl?.dataset.propertyKey
+            ? {
+                  id: focusControl.id,
+                  type: focusControl.dataset.propertyType,
+                  key: focusControl.dataset.propertyKey,
+                  unit: focusControl.classList.contains("property-unit"),
+                  start: focusControl instanceof HTMLInputElement &&
+                          focusControl.type === "text"
+                      ? focusControl.selectionStart
+                      : null,
+                  end: focusControl instanceof HTMLInputElement &&
+                          focusControl.type === "text"
+                      ? focusControl.selectionEnd
+                      : null,
+              }
+            : focusedControl?.id
+              ? { id: focusedControl.id }
+              : null;
         root.replaceChildren();
         const section = (parent: HTMLElement, title: string) => {
             const heading = document.createElement("h4");
@@ -1557,31 +1612,43 @@ import { $ } from "../../shared/dom";
         advanced.append(advancedContent);
         requestAnimationFrame(() => {
             drawer.scrollTop = scrollTop;
+            if (!focusState) return;
+            const nextControl = "id" in focusState && focusState.id
+                ? root.querySelector<HTMLElement>("#" + CSS.escape(focusState.id))
+                : "type" in focusState
+                  ? root.querySelector<HTMLElement>(
+                        '[data-property-type="' +
+                            CSS.escape(focusState.type || "") +
+                            '"][data-property-key="' +
+                            CSS.escape(focusState.key || "") +
+                            '"]',
+                    )
+                  : null;
+            const target = nextControl && "unit" in focusState && focusState.unit
+                ? nextControl.parentElement?.querySelector<HTMLElement>(
+                      ".property-unit",
+                  )
+                : nextControl;
+            target?.focus();
+            if (
+                target instanceof HTMLInputElement &&
+                target.type === "text" &&
+                "start" in focusState &&
+                focusState.start != null &&
+                focusState.end != null
+            )
+                target.setSelectionRange(focusState.start, focusState.end);
         });
     }
     // Validate form values before applying attributes and linked class
     // styles.
     function applyPropertyFields(el: HTMLElement) {
         if (workspace.snapshot().blocked) return false;
-        let attrs: Record<string, string>;
-        try {
-            attrs = JSON.parse($("extra-attributes").value);
-            if (!attrs || Array.isArray(attrs) || typeof attrs !== "object")
-                throw Error();
-            for (const [key, value] of Object.entries(attrs)) {
-                if (
-                    !/^[a-zA-Z_][\w.:-]*$/.test(key) ||
-                    /^on/i.test(key) ||
-                    ["style", "class", "href"].includes(key) ||
-                    typeof value !== "string"
-                )
-                    throw Error();
-            }
-        } catch {
+        const attrs = parseExtraAttributes($("extra-attributes").value);
+        if (!attrs)
             $("project-error").textContent =
                 "Use an attribute JSON object with string values; event handlers are edited in Code.";
-            return false;
-        }
+        else $("project-error").textContent = "";
         const oldStyle = styleFor(el),
             style = document.createElement("span").style;
         style.cssText = oldStyle.cssText;
@@ -1708,9 +1775,10 @@ import { $ } from "../../shared/dom";
             ...attributeNames,
             ...linkNames,
         ]);
-        for (const attr of [...el.attributes])
-            if (!known.has(attr.name) && !/^on/i.test(attr.name))
-                el.removeAttribute(attr.name);
+        if (attrs)
+            for (const attr of [...el.attributes])
+                if (!known.has(attr.name) && !/^on/i.test(attr.name))
+                    el.removeAttribute(attr.name);
         el.className = classes;
         for (const input of $(
             "property-fields",
@@ -1733,11 +1801,31 @@ import { $ } from "../../shared/dom";
                 );
             else el.removeAttribute(key);
         }
-        for (const [key, value] of Object.entries(attrs))
-            el.setAttribute(key, value);
+        if (attrs)
+            for (const [key, value] of Object.entries(attrs))
+                el.setAttribute(key, value);
         el.removeAttribute("style");
         writeStyle(el, style);
         return true;
+    }
+    function parseExtraAttributes(value: string) {
+        try {
+            const attrs: unknown = JSON.parse(value);
+            if (!attrs || Array.isArray(attrs) || typeof attrs !== "object")
+                return null;
+            for (const [key, attributeValue] of Object.entries(attrs)) {
+                if (
+                    !/^[a-zA-Z_][\w.:-]*$/.test(key) ||
+                    /^on/i.test(key) ||
+                    ["style", "class", "href"].includes(key) ||
+                    typeof attributeValue !== "string"
+                )
+                    return null;
+            }
+            return attrs as Record<string, string>;
+        } catch {
+            return null;
+        }
     }
     // Indent structural markup while preserving mixed text and
     // raw-content elements.
@@ -2761,16 +2849,48 @@ import { $ } from "../../shared/dom";
     });
     const propertiesForm = $("project-properties");
     let propertyInputTimer = 0;
-    propertiesForm.addEventListener("input", () => {
+    let textInputTimer = 0;
+    propertiesForm.addEventListener("input", (event) => {
+        const target = event.target;
+        if (
+            target instanceof HTMLTextAreaElement &&
+            target.id === "project-text"
+        ) {
+            window.clearTimeout(textInputTimer);
+            const selectedElement = elements[selected];
+            textInputTimer = window.setTimeout(() => {
+                if (
+                    !selectedElement ||
+                    elements[selected] !== selectedElement ||
+                    selectedElement.children.length > 0 ||
+                    voids.has(selectedElement.tagName)
+                ) return;
+                selectedElement.textContent = target.value;
+                commit();
+            }, 120);
+            return;
+        }
         window.clearTimeout(propertyInputTimer);
         propertyInputTimer = window.setTimeout(
-            () => propertiesForm.requestSubmit(),
+            () => {
+                if (
+                    target instanceof HTMLTextAreaElement &&
+                    target.id === "extra-attributes" &&
+                    !parseExtraAttributes(target.value)
+                ) {
+                    const error = $("project-error");
+                    if (error.textContent?.startsWith("Use an attribute JSON"))
+                        error.textContent = "";
+                    return;
+                }
+                propertiesForm.requestSubmit();
+            },
             140,
         );
     });
-    propertiesForm.addEventListener("change", () =>
-        propertiesForm.requestSubmit(),
-    );
+    propertiesForm.addEventListener("change", (event) => {
+        propertiesForm.requestSubmit();
+    });
     propertiesForm.addEventListener("submit", (event) => {
         event.preventDefault();
         const el = elements[selected];

@@ -20,8 +20,7 @@
                     <a href="../../../index.html">Main Page</a>
                     <a href="../../../pages/learn.html">Learn</a>
                     <a href="../../../pages/documentation.html" aria-current="page"
-                        >Documentation</a
-                    >
+                        >Documentation</a>
                 </div>
                 <button
                     class="settings-button"
@@ -50,47 +49,46 @@
             </nav>
         </header>
         <div class="docs-shell">
-            <aside class="docs-tool-rail" aria-label="Tools">
-                <p class="docs-toc-title">Tools</p>
-                <ul class="docs-tools">
-                    <li
-                        ><a
-                            href="../../documentation.html"
-                            class="docs-tool-current"
-                            aria-current="true"
-                            >HTML <span class="visually-hidden">(current tool)</span></a
-                        ></li
-                    >
-                    <li><a href="../css/index.html">CSS</a></li>
-                </ul>
-            </aside>
-            <aside class="docs-sidebar" aria-label="Documentation contents">
-                <p class="docs-sidebar-title"
-                    ><a href="../../documentation.html">HTML reference</a></p
-                >
-                <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
-                <form class="docs-search" action="../search.html" method="get" role="search">
-                    <label class="visually-hidden" for="docs-q"
-                        >Search the reference (needs JavaScript)</label
-                    >
-                    <input
-                        id="docs-q"
-                        type="search"
-                        name="q"
-                        placeholder="Search HTML and CSS"
-                        autocomplete="off"
-                    />
-                </form>
-                <noscript>
-                    <p class="docs-search-note">
-                        Search needs JavaScript. Browse the
-                        <a href="../elements/index.html">element index</a>, the
-                        <a href="../css/properties/index.html">property index</a>, or the
-                        <a href="../examples.html">examples</a> instead.
-                    </p>
-                </noscript>
-                <!-- prettier-ignore -->
-                <nav class="docs-toc" aria-label="HTML contents">
+            <details class="docs-tool-rail" open>
+                <summary class="docs-menu-toggle">Tools</summary>
+                <div class="docs-menu-panel">
+                    <ul class="docs-tools">
+                        <li
+                            ><a
+                                href="../../documentation.html"
+                                class="docs-tool-current"
+                                aria-current="true"
+                                >HTML <span class="visually-hidden">(current tool)</span></a></li>
+                        <li><a href="../css/index.html">CSS</a></li>
+                        <li><a href="../search.html">Search</a></li><li><a href="../licenses.html">Licenses</a></li></ul>
+                </div></details>
+            <details class="docs-sidebar" open>
+                <summary class="docs-menu-toggle">Contents</summary>
+                <div class="docs-menu-panel">
+                    <p class="docs-sidebar-title"
+                        ><a href="../../documentation.html">HTML reference</a></p>
+                    <p class="docs-sidebar-note">Living Standard · MDN Web Docs</p>
+                    <form class="docs-search" action="../search.html" method="get" role="search">
+                        <label class="visually-hidden" for="docs-q"
+                            >Search the reference (needs JavaScript)</label>
+                        <input
+                            id="docs-q"
+                            type="search"
+                            name="q"
+                            placeholder="Search HTML and CSS"
+                            autocomplete="off"
+                        />
+                    </form>
+                    <noscript>
+                        <p class="docs-search-note">
+                            Search needs JavaScript. Browse the
+                            <a href="../elements/index.html">element index</a>, the
+                            <a href="../css/properties/index.html">property index</a>, or the
+                            <a href="../examples.html">examples</a> instead.
+                        </p>
+                    </noscript>
+                    <!-- prettier-ignore -->
+                    <nav class="docs-toc" aria-label="HTML contents">
                     <p class="docs-toc-title">Contents</p>
                     <ul class="docs-toc-list">
                         <li>
@@ -337,7 +335,7 @@
                                 <li><a href="../specifications.html">Specifications</a></li>
                     </ul>
                 </nav>
-            </aside>
+                </div></details>
             <main id="main" class="docs-main" tabindex="-1">
                 <nav class="docs-breadcrumb" aria-label="Breadcrumb">
                     <a href="../../documentation.html">Documentation</a> /
@@ -348,8 +346,7 @@
                     >HTML has a security surface: it decides what a document may load, where data
                     may be sent, and what embedded content may do. This guide covers injection,
                     escaping, sandboxing, Content Security Policy, referrer policy, permissions, and
-                    the privacy cost of embeds.</p
-                >
+                    the privacy cost of embeds.</p>
                 <nav class="docs-inline-toc" aria-label="In this topic">
                     <p class="docs-toc-title">In this topic</p>
                     <ol>
@@ -372,26 +369,21 @@
                     <ul>
                         <li
                             ><strong>HTML text</strong> — escape <code>&amp;</code>,
-                            <code>&lt;</code>, <code>&gt;</code>.</li
-                        >
+                            <code>&lt;</code>, <code>&gt;</code>.</li>
                         <li
                             ><strong>Quoted attribute</strong> — also escape the quote
-                            character.</li
-                        >
+                            character.</li>
                         <li
                             ><strong>URL attribute</strong> — encode with
                             <code>encodeURIComponent</code>, and allow only expected schemes
                             (<code>https:</code>, <code>mailto:</code>). A
-                            <code>javascript:</code> URL is script execution.</li
-                        >
+                            <code>javascript:</code> URL is script execution.</li>
                         <li
                             ><strong>Script</strong> — serialise as JSON and escape
-                            <code>&lt;</code>; never concatenate user text into code.</li
-                        >
+                            <code>&lt;</code>; never concatenate user text into code.</li>
                         <li
                             ><strong>CSS</strong> — avoid user values entirely, or restrict them to
-                            a safe grammar.</li
-                        >
+                            a safe grammar.</li>
                     </ul>
                     <pre class="doc-code"><code>// Wrong
                     el.innerHTML = "&lt;p&gt;" + userText + "&lt;/p&gt;";
@@ -417,16 +409,13 @@
                     <ul>
                         <li
                             ><code>script-src</code> with a nonce or hash allows specific inline
-                            scripts.</li
-                        >
+                            scripts.</li>
                         <li
                             ><code>object-src 'none'</code> and <code>base-uri 'none'</code> close
-                            two classic injection escalations.</li
-                        >
+                            two classic injection escalations.</li>
                         <li
                             ><code>frame-ancestors</code> prevents your page being framed; it cannot
-                            be set in a meta tag.</li
-                        >
+                            be set in a meta tag.</li>
                         <li>Start in report-only mode, fix violations, then enforce.</li>
                     </ul>
                 </section>
@@ -448,20 +437,16 @@
                     <ul>
                         <li
                             ><code>sandbox</code> blocks forms, popups, scripts, and same-origin
-                            access unless allowed individually.</li
-                        >
+                            access unless allowed individually.</li>
                         <li
                             ><code>allow-scripts allow-same-origin</code> together lets the frame
-                            escape the sandbox; use both only when you trust the content.</li
-                        >
+                            escape the sandbox; use both only when you trust the content.</li>
                         <li
                             ><code>allow</code> grants specific features such as camera, microphone,
-                            or fullscreen.</li
-                        >
+                            or fullscreen.</li>
                         <li
                             ><code>referrerpolicy</code> controls what the frame learns about your
-                            URL.</li
-                        >
+                            URL.</li>
                     </ul>
                 </section>
 
@@ -470,21 +455,17 @@
                     <ul>
                         <li
                             ><code>target="_blank"</code> with <code>rel="noopener"</code> prevents
-                            the opened page from touching <code>window.opener</code>.</li
-                        >
+                            the opened page from touching <code>window.opener</code>.</li>
                         <li
                             ><code>rel="noreferrer"</code> hides the referring URL;
-                            <code>rel="noopener"</code> does not.</li
-                        >
+                            <code>rel="noopener"</code> does not.</li>
                         <li
                             >Set a document-wide referrer policy with
                             <code>&lt;meta name="referrer"&gt;</code> or a header:
-                            <code>strict-origin-when-cross-origin</code> is a good default.</li
-                        >
+                            <code>strict-origin-when-cross-origin</code> is a good default.</li>
                         <li
                             >Never put secrets in URLs: they land in history, logs, and referrer
-                            headers.</li
-                        >
+                            headers.</li>
                         <li>Treat every redirect target as part of your security boundary.</li>
                     </ul>
                 </section>
@@ -494,25 +475,20 @@
                     <ul>
                         <li
                             >Use <code>method="post"</code> for anything sensitive; GET parameters
-                            are logged and shared.</li
-                        >
+                            are logged and shared.</li>
                         <li
                             >Validate on the server. Client constraints are usability features, not
-                            security.</li
-                        >
+                            security.</li>
                         <li
                             >Use a CSRF token for state-changing requests when the session is
-                            cookie-based.</li
-                        >
+                            cookie-based.</li>
                         <li>Never reflect submitted values into HTML without escaping.</li>
                         <li
                             >Do not disable autofill on password fields; password managers improve
-                            security.</li
-                        >
+                            security.</li>
                         <li
                             >Limit upload size and type on the server, and store uploads outside the
-                            document root.</li
-                        >
+                            document root.</li>
                     </ul>
                 </section>
 
@@ -521,28 +497,22 @@
                     <ul>
                         <li
                             >Every third-party embed can set cookies and observe the page; load it
-                            only when needed.</li
-                        >
+                            only when needed.</li>
                         <li
                             ><code>credentialless</code> on an iframe strips credentials from
-                            cross-origin requests, which limits tracking.</li
-                        >
+                            cross-origin requests, which limits tracking.</li>
                         <li
                             >External fonts and scripts reveal visitor IPs to their hosts; self-host
-                            where practical.</li
-                        >
+                            where practical.</li>
                         <li
                             >Images can carry tracking pixels: a one-pixel remote image in email or
-                            a page reports a visit.</li
-                        >
+                            a page reports a visit.</li>
                         <li
                             >Do not put personal data in <code>data-*</code> attributes, hidden
-                            inputs, or comments; all are visible.</li
-                        >
+                            inputs, or comments; all are visible.</li>
                         <li
                             >Tell users what you collect; the markup is often where third-party
-                            collection happens.</li
-                        >
+                            collection happens.</li>
                     </ul>
                 </section>
 
@@ -552,99 +522,34 @@
                         <li>Escape every interpolated value for its context.</li>
                         <li
                             >Allow-list URL schemes before using a value in <code>href</code>,
-                            <code>src</code>, or <code>action</code>.</li
-                        >
+                            <code>src</code>, or <code>action</code>.</li>
                         <li>Set a CSP, at least in report-only mode.</li>
                         <li>Sandbox third-party frames and grant the minimum.</li>
                         <li>Use <code>rel="noopener"</code> on new-tab links.</li>
                         <li>Keep dependencies current; an old script is an old vulnerability.</li>
                         <li
                             >Serve everything over HTTPS; mixed content is blocked or warned
-                            about.</li
-                        >
+                            about.</li>
                     </ol>
                 </section>
                 <nav class="docs-pager" aria-label="Topic pagination">
                     <a href="performance.html"
-                        ><span>Previous topic</span>Performance in the markup</a
-                    >
+                        ><span>Previous topic</span>Performance in the markup</a>
                     <a href="standards-and-support.html"
-                        ><span>Next topic</span>Standards and browser support</a
-                    >
+                        ><span>Next topic</span>Standards and browser support</a>
                 </nav>
             </main>
         </div>
         <footer class="site-footer docs-footer" aria-label="Footer">
             <p class="docs-footer-note">
-                MDN prose is adapted from Mozilla Contributors and used under
-                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; each
-                entry links its source article and notes the changes. MDN code samples are CC0 if
-                added on or after 20 August 2010 and MIT if older. Text written for this site is
-                under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-                W3C specifications are separate works under the W3C Software and Document License.
+                MDN adaptations: © Mozilla Contributors,
+                <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Original
+                reference text and adapted pages:
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source
+                links and changes are identified in the articles.
+                <a href="../licenses.html">Licenses and attribution</a>.
             </p>
         </footer>
-        <script>
-            // The sidebar uses native details elements, so it works without this
-            // script. On narrow screens keep only the path to the current page open,
-            // so the menu stays short. On wide screens open the main sections and the
-            // current path, and keep the other groups closed. Then bring the current
-            // link into view inside the sidebar without moving the article.
-            (function () {
-                var narrow = window.matchMedia("(max-width: 900px)");
-                var sidebar = document.querySelector(".docs-sidebar");
-                if (!sidebar) return;
-                function currentLink() {
-                    return sidebar.querySelector(
-                        '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                    );
-                }
-                function syncDisclosures() {
-                    var nodes = sidebar.querySelectorAll("details.docs-toc-node");
-                    for (var i = 0; i < nodes.length; i += 1) {
-                        var holdsCurrent = Boolean(
-                            nodes[i].querySelector(
-                                '.docs-toc a[aria-current="page"], .docs-toc a[aria-current="true"]',
-                            ),
-                        );
-                        // Phones: keep every section closed so the menu stays
-                        // short; one tap opens a section. Wider screens: open the
-                        // main sections and the path to the current page.
-                        nodes[i].open = narrow.matches
-                            ? false
-                            : nodes[i].hasAttribute("data-open-wide") ||
-                              holdsCurrent;
-                    }
-                    var link = currentLink();
-                    if (!link) return;
-                    // Keep the group holding the current link in view too, so the
-                    // menu shows where the page sits, not just one bare link.
-                    var box = sidebar.getBoundingClientRect();
-                    var linkTop = link.getBoundingClientRect().top - box.top;
-                    var group = link.closest("details.docs-toc-group");
-                    var summary = group ? group.querySelector("summary") : null;
-                    var groupTop = summary
-                        ? summary.getBoundingClientRect().top - box.top
-                        : linkTop;
-                    // Show the group heading and the current link together when
-                    // the group fits; otherwise keep the link in view.
-                    var wanted = Math.max(
-                        groupTop - 12,
-                        linkTop - (box.height - 48),
-                    );
-                    if (wanted < 0) wanted = 0;
-                    if (!narrow.matches && (linkTop < 0 || linkTop > box.height - 48)) {
-                        sidebar.scrollTop = wanted;
-                    }
-                }
-                syncDisclosures();
-                if (narrow.addEventListener) {
-                    narrow.addEventListener("change", syncDisclosures);
-                } else if (narrow.addListener) {
-                    narrow.addListener(syncDisclosures);
-                }
-                window.addEventListener("resize", syncDisclosures);
-            })();
-        </script>
+        <script type="module" src="../../../src/features/documentation/navigation.ts"></script>
     </body>
 </html>
