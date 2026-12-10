@@ -610,6 +610,13 @@ import { $ } from "../../shared/dom";
                 .join("")
         );
     }
+    function colorAlpha(value: string) {
+        const match = value.trim().match(
+            /^rgba\([^,]+,\s*[^,]+,\s*[^,]+,\s*([\d.]+)\s*\)$/i,
+        );
+        if (!match) return 1;
+        return Math.max(0, Math.min(1, Number(match[1])));
+    }
     function rgbToHsl(hex: string) {
         const red = parseInt(hex.slice(1, 3), 16) / 255,
             green = parseInt(hex.slice(3, 5), 16) / 255,
@@ -692,11 +699,17 @@ import { $ } from "../../shared/dom";
             popup.hidden = true;
             popup.setAttribute("role", "dialog");
             popup.setAttribute("aria-label", label + " picker");
+            const popupId = "property-color-picker-" + key + "-" +
+                Math.random().toString(36).slice(2, 8);
+            popup.id = popupId;
+            pickerButton.setAttribute("aria-controls", popupId);
             const plane = document.createElement("div");
             plane.className = "property-color-plane";
             plane.tabIndex = 0;
             plane.setAttribute("role", "slider");
             plane.setAttribute("aria-label", "Saturation and brightness");
+            plane.setAttribute("aria-valuemin", "0");
+            plane.setAttribute("aria-valuemax", "100");
             const hue = document.createElement("input");
             hue.type = "range";
             hue.min = "0";
@@ -707,8 +720,55 @@ import { $ } from "../../shared/dom";
             opacity.min = "0";
             opacity.max = "100";
             opacity.value = "100";
+            opacity.value = String(Math.round(colorAlpha(value) * 100));
             opacity.setAttribute("aria-label", "Opacity");
+            const format = document.createElement("select");
+            format.className = "property-color-format";
+            for (const name of ["HEX", "RGB", "HSL"]) {
+                const option = document.createElement("option");
+                option.value = name;
+                option.textContent = name;
+                format.append(option);
+            }
+            format.value = "RGB";
+            format.setAttribute("aria-label", "Color value format");
+            const channels = document.createElement("div");
+            channels.className = "property-color-channels";
+            const channelInputs = [0, 1, 2].map((index) => {
+                const channel = document.createElement("input");
+                channel.type = "number";
+                channel.setAttribute("aria-label", "Color channel " + (index + 1));
+                channel.step = "any";
+                channels.append(channel);
+                return channel;
+            });
+            const channelLabels = document.createElement("div");
+            channelLabels.className = "property-color-channel-labels";
+            const channelNames = ["R", "G", "B"].map((name) => {
+                const label = document.createElement("span");
+                label.textContent = name;
+                channelLabels.append(label);
+                return label;
+            });
+            const presets = document.createElement("div");
+            presets.className = "property-color-presets";
+            for (const preset of [
+                "#000000", "#ffffff", "#ef4444", "#f97316", "#eab308",
+                "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899",
+            ]) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.style.setProperty("--preset-color", preset);
+                button.setAttribute("aria-label", preset);
+                presets.append(button);
+            }
             const valueOutput = document.createElement("output");
+            const dragHandle = document.createElement("button");
+            dragHandle.type = "button";
+            dragHandle.className = "property-color-drag-handle";
+            dragHandle.textContent = "Color picker";
+            dragHandle.setAttribute("aria-label", "Move color picker");
+            dragHandle.title = "Drag to move the color picker";
             const close = document.createElement("button");
             close.type = "button";
             close.className = "property-color-close";
@@ -718,7 +778,7 @@ import { $ } from "../../shared/dom";
                 selectedSaturation = initialHsl.saturation,
                 selectedLightness = initialHsl.lightness;
             hue.value = String(selectedHue);
-            const updateColor = () => {
+            const updateColor = (syncTextField = true) => {
                 const hex = hslToHex(
                     selectedHue,
                     selectedSaturation,
@@ -726,7 +786,22 @@ import { $ } from "../../shared/dom";
                 );
                 const alpha = Number(opacity.value) / 100;
                 pickerButton.style.setProperty("--property-color", hex);
-                swatch.style.setProperty("--property-color", hex);
+                const alphaColor =
+                    "rgba(" +
+                    parseInt(hex.slice(1, 3), 16) +
+                    ", " +
+                    parseInt(hex.slice(3, 5), 16) +
+                    ", " +
+                    parseInt(hex.slice(5, 7), 16) +
+                    ", " + alpha + ")";
+                swatch.style.setProperty(
+                    "--property-color",
+                    alpha < 1 ? alphaColor : hex,
+                );
+                popup.style.setProperty(
+                    "--property-color",
+                    alpha < 1 ? alphaColor : hex,
+                );
                 plane.style.setProperty(
                     "--picker-hue",
                     "hsl(" + selectedHue + " 100% 50%)",
@@ -734,15 +809,43 @@ import { $ } from "../../shared/dom";
                 valueOutput.textContent = alpha === 1
                     ? hex
                     : hex + " · " + opacity.value + "%";
-                input.value = alpha === 1
-                    ? hex
-                    : "rgba(" +
-                      parseInt(hex.slice(1, 3), 16) +
-                      ", " +
-                      parseInt(hex.slice(3, 5), 16) +
-                      ", " +
-                      parseInt(hex.slice(5, 7), 16) +
-                      ", " + alpha + ")";
+                const channelValues = format.value === "HEX"
+                    ? [hex]
+                    : format.value === "RGB"
+                      ? [
+                            parseInt(hex.slice(1, 3), 16),
+                            parseInt(hex.slice(3, 5), 16),
+                            parseInt(hex.slice(5, 7), 16),
+                        ]
+                      : [
+                            Math.round(selectedHue),
+                            Math.round(selectedSaturation * 100),
+                            Math.round(selectedLightness * 100),
+                        ];
+                channelInputs.forEach((channel, index) => {
+                    channel.hidden = format.value === "HEX" && index > 0;
+                    if (document.activeElement !== channel)
+                        channel.value = String(channelValues[index] ?? "");
+                });
+                channelInputs[0].type = format.value === "HEX" ? "text" : "number";
+                channelNames.forEach((label, index) => {
+                    label.hidden = format.value === "HEX" && index > 0;
+                    label.textContent = format.value === "HEX"
+                        ? "HEX"
+                        : format.value === "RGB"
+                          ? ["R", "G", "B"][index]
+                          : ["H", "S", "L"][index];
+                });
+                if (syncTextField)
+                    input.value = alpha === 1
+                        ? hex
+                        : "rgba(" +
+                          parseInt(hex.slice(1, 3), 16) +
+                          ", " +
+                          parseInt(hex.slice(3, 5), 16) +
+                          ", " +
+                          parseInt(hex.slice(5, 7), 16) +
+                          ", " + alpha + ")";
             };
             const commitColor = () =>
                 input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -764,31 +867,159 @@ import { $ } from "../../shared/dom";
                     "--picker-y",
                     (1 - selectedLightness) * 100 + "%",
                 );
+                plane.setAttribute(
+                    "aria-valuenow",
+                    String(Math.round(selectedSaturation * 100)),
+                );
+                plane.setAttribute(
+                    "aria-valuetext",
+                    Math.round(selectedSaturation * 100) +
+                        "% saturation, " +
+                        Math.round(selectedLightness * 100) +
+                        "% brightness",
+                );
                 updateColor();
             };
             pickerButton.addEventListener("click", () => {
                 popup.hidden = !popup.hidden;
                 pickerButton.setAttribute("aria-expanded", String(!popup.hidden));
-                if (!popup.hidden) plane.focus();
+                if (!popup.hidden) {
+                    popup.hidden = false;
+                    popup.style.position = "fixed";
+                    document.body.append(popup);
+                    const buttonRect = pickerButton.getBoundingClientRect();
+                    const popupRect = popup.getBoundingClientRect();
+                    const margin = 12;
+                    const gap = 8;
+                    const maxLeft = Math.max(
+                        margin,
+                        innerWidth - popupRect.width - margin,
+                    );
+                    const left = Math.max(
+                        margin,
+                        Math.min(buttonRect.left, maxLeft),
+                    );
+                    const belowTop = buttonRect.bottom + gap;
+                    const aboveTop = buttonRect.top - popupRect.height - gap;
+                    const fitsBelow = belowTop + popupRect.height <= innerHeight - margin;
+                    const fitsAbove = aboveTop >= margin;
+                    const top = fitsBelow || !fitsAbove
+                        ? Math.min(belowTop, Math.max(margin, innerHeight - popupRect.height - margin))
+                        : aboveTop;
+                    popup.style.left = left + "px";
+                    popup.style.top = top + "px";
+                    popup.style.maxHeight = Math.max(
+                        160,
+                        innerHeight - margin * 2,
+                    ) + "px";
+                    updateColor(false);
+                    plane.focus();
+                } else {
+                    popup.remove();
+                }
             });
             hue.addEventListener("input", () => {
                 selectedHue = Number(hue.value);
                 updateColor();
             });
-            opacity.addEventListener("input", updateColor);
-            hue.addEventListener("change", (event) => {
+            opacity.addEventListener("input", () => updateColor());
+            format.addEventListener("change", (event) => {
                 event.stopPropagation();
-                commitColor();
+                updateColor();
             });
-            opacity.addEventListener("change", (event) => {
-                event.stopPropagation();
-                commitColor();
+            channelInputs.forEach((channel) => {
+                channel.addEventListener("input", () => {
+                    if (format.value === "HEX") {
+                        const hex = colorHex(channel.value);
+                        if (!hex) return;
+                        const selected = rgbToHsl(hex);
+                        selectedHue = selected.hue;
+                        selectedSaturation = selected.saturation;
+                        selectedLightness = selected.lightness;
+                    } else {
+                        const values = channelInputs.map((item) =>
+                            Number(item.value),
+                        );
+                        if (values.some((item) => !Number.isFinite(item))) return;
+                        if (format.value === "HSL") {
+                            selectedHue = Math.max(0, Math.min(360, values[0]));
+                            selectedSaturation = Math.max(0, Math.min(100, values[1])) / 100;
+                            selectedLightness = Math.max(0, Math.min(100, values[2])) / 100;
+                        } else {
+                            const hex = "#" + values.map((item) =>
+                                Math.max(0, Math.min(255, Math.round(item)))
+                                    .toString(16)
+                                    .padStart(2, "0"),
+                            ).join("");
+                            const selected = rgbToHsl(hex);
+                            selectedHue = selected.hue;
+                            selectedSaturation = selected.saturation;
+                            selectedLightness = selected.lightness;
+                        }
+                    }
+                    hue.value = String(selectedHue);
+                    updateColor();
+                });
+            });
+            presets.addEventListener("click", (event) => {
+                const target = event.target;
+                if (!(target instanceof HTMLButtonElement)) return;
+                const selected = rgbToHsl(
+                    target.style.getPropertyValue("--preset-color"),
+                );
+                selectedHue = selected.hue;
+                selectedSaturation = selected.saturation;
+                selectedLightness = selected.lightness;
+                hue.value = String(selectedHue);
+                updateColor();
             });
             plane.addEventListener("pointerdown", (event) => {
                 plane.setPointerCapture(event.pointerId);
                 updateFromPlane(event);
             });
-            plane.addEventListener("pointerup", commitColor);
+            let dragOffsetX = 0;
+            let dragOffsetY = 0;
+            dragHandle.addEventListener("pointerdown", (event) => {
+                if (event.button !== 0) return;
+                const rect = popup.getBoundingClientRect();
+                dragOffsetX = event.clientX - rect.left;
+                dragOffsetY = event.clientY - rect.top;
+                dragHandle.setPointerCapture(event.pointerId);
+                event.preventDefault();
+            });
+            dragHandle.addEventListener("pointermove", (event) => {
+                if (!dragHandle.hasPointerCapture(event.pointerId)) return;
+                const rect = popup.getBoundingClientRect();
+                const margin = 8;
+                popup.style.left = Math.max(
+                    margin,
+                    Math.min(
+                        event.clientX - dragOffsetX,
+                        innerWidth - rect.width - margin,
+                    ),
+                ) + "px";
+                popup.style.top = Math.max(
+                    margin,
+                    Math.min(
+                        event.clientY - dragOffsetY,
+                        innerHeight - rect.height - margin,
+                    ),
+                ) + "px";
+            });
+            dragHandle.addEventListener("keydown", (event) => {
+                const delta = event.shiftKey ? 24 : 8;
+                const rect = popup.getBoundingClientRect();
+                let left = rect.left;
+                let top = rect.top;
+                if (event.key === "ArrowLeft") left -= delta;
+                else if (event.key === "ArrowRight") left += delta;
+                else if (event.key === "ArrowUp") top -= delta;
+                else if (event.key === "ArrowDown") top += delta;
+                else return;
+                event.preventDefault();
+                popup.style.left = Math.max(8, Math.min(left, innerWidth - rect.width - 8)) + "px";
+                popup.style.top = Math.max(8, Math.min(top, innerHeight - rect.height - 8)) + "px";
+            });
             plane.addEventListener("pointermove", (event) => {
                 if (plane.hasPointerCapture(event.pointerId))
                     updateFromPlane(event);
@@ -804,15 +1035,34 @@ import { $ } from "../../shared/dom";
                 selectedSaturation = Math.max(0, Math.min(1, selectedSaturation));
                 selectedLightness = Math.max(0, Math.min(1, selectedLightness));
                 updateColor();
-                commitColor();
             });
             close.addEventListener("click", () => {
-                commitColor();
                 popup.hidden = true;
                 pickerButton.setAttribute("aria-expanded", "false");
+                popup.remove();
+                commitColor();
+            });
+            popup.addEventListener("keydown", (event) => {
+                if (event.key !== "Escape") return;
+                popup.hidden = true;
+                pickerButton.setAttribute("aria-expanded", "false");
+                popup.remove();
                 pickerButton.focus();
             });
-            popup.append(plane, hue, opacity, valueOutput, close);
+            document.addEventListener("pointerdown", (event) => {
+                if (
+                    popup.hidden ||
+                    popup.contains(event.target as Node) ||
+                    pickerButton.contains(event.target as Node)
+                ) return;
+                popup.hidden = true;
+                popup.remove();
+                pickerButton.setAttribute("aria-expanded", "false");
+            });
+            const controls = document.createElement("div");
+            controls.className = "property-color-controls";
+            controls.append(format, channels, channelLabels, presets);
+            popup.append(dragHandle, plane, hue, opacity, controls, valueOutput, close);
             pickerButton.style.setProperty("--property-color", initialColor);
             input.addEventListener("input", () => {
                 const normalized = colorHex(input.value.trim());
@@ -823,17 +1073,27 @@ import { $ } from "../../shared/dom";
                     selectedHue = updated.hue;
                     selectedSaturation = updated.saturation;
                     selectedLightness = updated.lightness;
+                    opacity.value = String(
+                        Math.round(colorAlpha(input.value.trim()) * 100),
+                    );
                     hue.value = String(selectedHue);
                     plane.style.setProperty(
                         "--picker-hue",
                         "hsl(" + selectedHue + " 100% 50%)",
                     );
+                    updateColor(false);
                 }
             });
             const control = document.createElement("div");
             control.className = "property-color-control";
             pickerButton.append(swatch);
             control.append(pickerButton, input, popup);
+            plane.style.setProperty("--picker-x", selectedSaturation * 100 + "%");
+            plane.style.setProperty(
+                "--picker-y",
+                (1 - selectedLightness) * 100 + "%",
+            );
+            updateColor(false);
             wrapper.append(caption, control);
             parent.append(wrapper);
             propertyHelp.attach(caption, input, key);
