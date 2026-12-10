@@ -474,7 +474,7 @@ import { $ } from "../../shared/dom";
         Dimensions: "min-height max-height min-width max-width aspect-ratio",
         Text: "color font-family font-size font-weight font-style line-height letter-spacing word-spacing text-align text-decoration text-transform text-indent white-space word-break",
         Appearance:
-            "background-color background-image background-size background-position border border-radius box-shadow opacity cursor visibility",
+            "background-color background-image background-size background-position border-radius box-shadow opacity cursor visibility",
     };
     const lengthUnits = [
         "",
@@ -520,7 +520,7 @@ import { $ } from "../../shared/dom";
         "custom",
     ];
     const lengthProperties = new Set(
-        "width height min-width max-width min-height max-height top right bottom left margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left gap row-gap column-gap font-size line-height letter-spacing word-spacing text-indent border-radius".split(
+        "width height min-width max-width min-height max-height top right bottom left margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left gap row-gap column-gap font-size line-height letter-spacing word-spacing text-indent border-radius border-width".split(
             " ",
         ),
     );
@@ -545,6 +545,7 @@ import { $ } from "../../shared/dom";
         "background-position": "0% 0%",
         border: "none",
         "border-radius": "0px",
+        "border-width": "0px",
         opacity: "1",
         visibility: "visible",
         cursor: "auto",
@@ -588,6 +589,69 @@ import { $ } from "../../shared/dom";
             unit: lengthUnits.includes(unit) ? unit : "custom",
         };
     }
+    function colorHex(value: string) {
+        if (!value || !CSS.supports("color", value)) return null;
+        const context = document.createElement("canvas").getContext("2d");
+        if (!context) return null;
+        context.fillStyle = "#000000";
+        context.fillStyle = value;
+        const normalized = context.fillStyle;
+        if (/^#[\da-f]{6}$/i.test(normalized))
+            return normalized.toLowerCase();
+        const channels = normalized.match(
+            /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i,
+        );
+        if (!channels) return null;
+        return (
+            "#" +
+            channels
+                .slice(1, 4)
+                .map((channel) => Number(channel).toString(16).padStart(2, "0"))
+                .join("")
+        );
+    }
+    function rgbToHsl(hex: string) {
+        const red = parseInt(hex.slice(1, 3), 16) / 255,
+            green = parseInt(hex.slice(3, 5), 16) / 255,
+            blue = parseInt(hex.slice(5, 7), 16) / 255,
+            max = Math.max(red, green, blue),
+            min = Math.min(red, green, blue),
+            delta = max - min;
+        let hue = 0;
+        const lightness = (max + min) / 2;
+        let saturation = 0;
+        if (delta) {
+            saturation = delta / (1 - Math.abs(2 * lightness - 1));
+            hue = max === red
+                ? ((green - blue) / delta) % 6
+                : max === green
+                  ? (blue - red) / delta + 2
+                  : (red - green) / delta + 4;
+            hue = (hue * 60 + 360) % 360;
+        }
+        return { hue, saturation, lightness };
+    }
+    function hslToHex(hue: number, saturation: number, lightness: number) {
+        const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation,
+            part = chroma * (1 - Math.abs(((hue / 60) % 2) - 1)),
+            offset = lightness - chroma / 2;
+        const rgb: [number, number, number] = hue < 60
+            ? [chroma, part, 0]
+            : hue < 120
+              ? [part, chroma, 0]
+              : hue < 180
+                ? [0, chroma, part]
+                : hue < 240
+                  ? [0, part, chroma]
+                  : hue < 300
+                    ? [part, 0, chroma]
+                    : [chroma, 0, part];
+        return "#" + rgb.map((channel) =>
+            Math.round((channel + offset) * 255)
+                .toString(16)
+                .padStart(2, "0"),
+        ).join("");
+    }
     // Create a labeled field, retaining existing values outside known
     // keyword lists.
     function propertyInput(
@@ -601,6 +665,180 @@ import { $ } from "../../shared/dom";
         wrapper.className = "property-field";
         const caption = document.createElement("label");
         caption.textContent = label;
+        if (
+            type === "style" &&
+            ["color", "background-color", "border-color"].includes(key)
+        ) {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = value;
+            input.placeholder =
+                key === "background-color" ? "transparent" : "#000000";
+            input.dataset.propertyType = type;
+            input.dataset.propertyKey = key;
+            input.dataset.initialValue = value;
+            const initialColor = colorHex(value) || "#000000";
+            const pickerButton = document.createElement("button");
+            pickerButton.type = "button";
+            pickerButton.className = "property-color-picker-button";
+            pickerButton.setAttribute("aria-label", "Choose " + label);
+            pickerButton.setAttribute("aria-expanded", "false");
+            const swatch = document.createElement("span");
+            swatch.className = "property-color-swatch";
+            swatch.setAttribute("aria-hidden", "true");
+            swatch.style.setProperty("--property-color", initialColor);
+            const popup = document.createElement("div");
+            popup.className = "property-color-popover";
+            popup.hidden = true;
+            popup.setAttribute("role", "dialog");
+            popup.setAttribute("aria-label", label + " picker");
+            const plane = document.createElement("div");
+            plane.className = "property-color-plane";
+            plane.tabIndex = 0;
+            plane.setAttribute("role", "slider");
+            plane.setAttribute("aria-label", "Saturation and brightness");
+            const hue = document.createElement("input");
+            hue.type = "range";
+            hue.min = "0";
+            hue.max = "360";
+            hue.setAttribute("aria-label", "Hue");
+            const opacity = document.createElement("input");
+            opacity.type = "range";
+            opacity.min = "0";
+            opacity.max = "100";
+            opacity.value = "100";
+            opacity.setAttribute("aria-label", "Opacity");
+            const valueOutput = document.createElement("output");
+            const close = document.createElement("button");
+            close.type = "button";
+            close.className = "property-color-close";
+            close.textContent = "Done";
+            const initialHsl = rgbToHsl(initialColor);
+            let selectedHue = initialHsl.hue,
+                selectedSaturation = initialHsl.saturation,
+                selectedLightness = initialHsl.lightness;
+            hue.value = String(selectedHue);
+            const updateColor = () => {
+                const hex = hslToHex(
+                    selectedHue,
+                    selectedSaturation,
+                    selectedLightness,
+                );
+                const alpha = Number(opacity.value) / 100;
+                pickerButton.style.setProperty("--property-color", hex);
+                swatch.style.setProperty("--property-color", hex);
+                plane.style.setProperty(
+                    "--picker-hue",
+                    "hsl(" + selectedHue + " 100% 50%)",
+                );
+                valueOutput.textContent = alpha === 1
+                    ? hex
+                    : hex + " · " + opacity.value + "%";
+                input.value = alpha === 1
+                    ? hex
+                    : "rgba(" +
+                      parseInt(hex.slice(1, 3), 16) +
+                      ", " +
+                      parseInt(hex.slice(3, 5), 16) +
+                      ", " +
+                      parseInt(hex.slice(5, 7), 16) +
+                      ", " + alpha + ")";
+            };
+            const commitColor = () =>
+                input.dispatchEvent(new Event("change", { bubbles: true }));
+            const updateFromPlane = (event: PointerEvent) => {
+                const rect = plane.getBoundingClientRect();
+                selectedSaturation = Math.max(
+                    0,
+                    Math.min(1, (event.clientX - rect.left) / rect.width),
+                );
+                selectedLightness = Math.max(
+                    0,
+                    Math.min(1, 1 - (event.clientY - rect.top) / rect.height),
+                );
+                plane.style.setProperty(
+                    "--picker-x",
+                    selectedSaturation * 100 + "%",
+                );
+                plane.style.setProperty(
+                    "--picker-y",
+                    (1 - selectedLightness) * 100 + "%",
+                );
+                updateColor();
+            };
+            pickerButton.addEventListener("click", () => {
+                popup.hidden = !popup.hidden;
+                pickerButton.setAttribute("aria-expanded", String(!popup.hidden));
+                if (!popup.hidden) plane.focus();
+            });
+            hue.addEventListener("input", () => {
+                selectedHue = Number(hue.value);
+                updateColor();
+            });
+            opacity.addEventListener("input", updateColor);
+            hue.addEventListener("change", (event) => {
+                event.stopPropagation();
+                commitColor();
+            });
+            opacity.addEventListener("change", (event) => {
+                event.stopPropagation();
+                commitColor();
+            });
+            plane.addEventListener("pointerdown", (event) => {
+                plane.setPointerCapture(event.pointerId);
+                updateFromPlane(event);
+            });
+            plane.addEventListener("pointerup", commitColor);
+            plane.addEventListener("pointermove", (event) => {
+                if (plane.hasPointerCapture(event.pointerId))
+                    updateFromPlane(event);
+            });
+            plane.addEventListener("keydown", (event) => {
+                const step = event.shiftKey ? 0.1 : 0.02;
+                if (event.key === "ArrowLeft") selectedSaturation -= step;
+                else if (event.key === "ArrowRight") selectedSaturation += step;
+                else if (event.key === "ArrowUp") selectedLightness += step;
+                else if (event.key === "ArrowDown") selectedLightness -= step;
+                else return;
+                event.preventDefault();
+                selectedSaturation = Math.max(0, Math.min(1, selectedSaturation));
+                selectedLightness = Math.max(0, Math.min(1, selectedLightness));
+                updateColor();
+                commitColor();
+            });
+            close.addEventListener("click", () => {
+                commitColor();
+                popup.hidden = true;
+                pickerButton.setAttribute("aria-expanded", "false");
+                pickerButton.focus();
+            });
+            popup.append(plane, hue, opacity, valueOutput, close);
+            pickerButton.style.setProperty("--property-color", initialColor);
+            input.addEventListener("input", () => {
+                const normalized = colorHex(input.value.trim());
+                if (normalized) {
+                    pickerButton.style.setProperty("--property-color", normalized);
+                    swatch.style.setProperty("--property-color", normalized);
+                    const updated = rgbToHsl(normalized);
+                    selectedHue = updated.hue;
+                    selectedSaturation = updated.saturation;
+                    selectedLightness = updated.lightness;
+                    hue.value = String(selectedHue);
+                    plane.style.setProperty(
+                        "--picker-hue",
+                        "hsl(" + selectedHue + " 100% 50%)",
+                    );
+                }
+            });
+            const control = document.createElement("div");
+            control.className = "property-color-control";
+            pickerButton.append(swatch);
+            control.append(pickerButton, input, popup);
+            wrapper.append(caption, control);
+            parent.append(wrapper);
+            propertyHelp.attach(caption, input, key);
+            return;
+        }
         const options = propertyHelp.options(type, key);
         const input = document.createElement(options ? "select" : "input");
         if (options) {
@@ -629,9 +867,50 @@ import { $ } from "../../shared/dom";
             }
         }
         input.value = value;
+        if (input instanceof HTMLInputElement)
+            input.placeholder =
+                key === "font-size" || key === "border-radius"
+                    ? "16"
+                    : key === "display"
+                      ? "block"
+                      : key === "width" || key === "height"
+                        ? "auto"
+                        : key === "gap"
+                          ? "0"
+                          : "Enter " + label.toLowerCase();
         input.dataset.propertyType = type;
         input.dataset.propertyKey! = key;
         input.dataset.initialValue = value;
+        if (type === "style" && ["font-size", "border-radius"].includes(key)) {
+            const match = value.trim().match(
+                /^(-?(?:\d+\.?\d*|\.\d+))px$/i,
+            );
+            const pxInput = document.createElement("input");
+            pxInput.type = match || !value ? "number" : "text";
+            pxInput.inputMode = "decimal";
+            pxInput.min = "0";
+            pxInput.step = "any";
+            pxInput.value = match ? match[1] : value;
+            pxInput.placeholder = "16";
+            pxInput.dataset.propertyType = type;
+            pxInput.dataset.propertyKey = key;
+            pxInput.dataset.initialValue = value;
+            pxInput.dataset.unitControl = match || !value
+                ? "px-only"
+                : "px-existing";
+            pxInput.dataset.initialAmount = pxInput.value;
+            pxInput.dataset.initialUnit = "px";
+            const suffix = document.createElement("span");
+            suffix.className = "property-unit-label";
+            suffix.textContent = "px";
+            const control = document.createElement("div");
+            control.className = "property-static-length-control";
+            control.append(pxInput, suffix);
+            wrapper.append(caption, control);
+            parent.append(wrapper);
+            propertyHelp.attach(caption, input, key);
+            return;
+        }
         if (type === "style" && lengthProperties.has(key) && !options) {
             const parsed = splitLength(value);
             input.value = parsed.unit === "custom" ? value : parsed.amount;
@@ -698,8 +977,53 @@ import { $ } from "../../shared/dom";
         propertyHelp.attach(caption, input, key);
     }
 
-    // Keep the box-model side controls compact while retaining direct
-    // CSS values and independent units on each side.
+    function staticLengthField(
+        parent: HTMLElement,
+        label: string,
+        value: string,
+        key: string,
+    ) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "property-field";
+        const caption = document.createElement("label");
+        caption.textContent = label;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "decimal";
+        input.setAttribute("aria-label", label);
+        const match = value.trim().match(
+            /^(-?(?:\d+\.?\d*|\.\d+))(px|%|em|rem|vw|vh|vmin|vmax|ch|ex|cm|mm|in|pt|pc)?$/i,
+        );
+        const suffix = document.createElement("span");
+        suffix.className = "property-unit-label";
+        suffix.textContent = "px";
+        if (match) {
+            input.value = match[1];
+            suffix.textContent = match[2] || suffix.textContent;
+        } else {
+            input.value = value;
+            suffix.hidden = true;
+        }
+        input.dataset.propertyType = "style";
+        input.dataset.propertyKey = key;
+        input.dataset.unitControl = "static";
+        input.dataset.initialAmount = input.value;
+        input.dataset.initialUnit = suffix.textContent;
+        input.dataset.initialUnitHidden = String(suffix.hidden);
+        input.addEventListener("input", () => {
+            suffix.hidden = !/^\s*-?(?:\d+\.?\d*|\.\d+)\s*$/.test(
+                input.value,
+            );
+        });
+        const control = document.createElement("div");
+        control.className = "property-static-length-control";
+        control.append(input, suffix);
+        wrapper.append(caption, control);
+        parent.append(wrapper);
+        propertyHelp.attach(caption, input, key);
+    }
+
+    // Keep each box-model control inline and allow typed CSS values.
     function spacingFields(
         parent: HTMLElement,
         box: "margin" | "padding",
@@ -719,11 +1043,7 @@ import { $ } from "../../shared/dom";
             const wrapper = document.createElement("div");
             wrapper.className = "property-field";
             const caption = document.createElement("label");
-            const shortSide = side[0].toUpperCase();
-            caption.textContent = shortSide;
-            caption.title = box + " " + side;
-            caption.setAttribute("aria-label", box + " " + side);
-            const input = document.createElement("input");
+            caption.textContent = side[0].toUpperCase() + side.slice(1);
             const parsed = splitLength(
                 style.getPropertyValue(key) ||
                     computed?.getPropertyValue(key) ||
@@ -735,66 +1055,32 @@ import { $ } from "../../shared/dom";
                 computed?.getPropertyValue(key) ||
                 cssDefaults[key] ||
                 "";
-            const unit = document.createElement("select");
-            unit.className = "property-unit";
-            unit.setAttribute("aria-label", box + " " + side + " unit");
-            const units = workspace.snapshot().settings.advancedUnits
-                ? advancedLengthUnits
-                : commonLengthUnits;
-            const availableUnits = units.includes(parsed.unit)
-                ? units
-                : [...units, parsed.unit];
-            for (const unitValue of availableUnits) {
-                const option = document.createElement("option");
-                option.value = unitValue;
-                option.textContent = unitValue || "unitless";
-                unit.append(option);
-            }
-            unit.value = parsed.unit;
+            const input = document.createElement("input");
             input.type = "text";
+            input.inputMode = "decimal";
             input.value = parsed.unit === "custom" ? value : parsed.amount;
-            input.title = box + " " + side;
             input.setAttribute("aria-label", box + " " + side);
+            const suffix = document.createElement("span");
+            suffix.className = "property-unit-label";
+            suffix.textContent = "px";
+            if (parsed.unit === "custom" || !parsed.amount) {
+                suffix.hidden = true;
+                input.value = value;
+            } else suffix.textContent = parsed.unit || suffix.textContent;
             input.dataset.propertyType = "style";
             input.dataset.propertyKey = key;
+            input.dataset.unitControl = "static";
             input.dataset.initialAmount = input.value;
-            input.dataset.initialUnit = parsed.unit;
-            input.dataset.unitControl = "true";
-            unit.dataset.initialUnit = parsed.unit;
-            let selectedUnit = parsed.unit;
-            input.disabled = [
-                "auto",
-                "normal",
-                "min-content",
-                "max-content",
-                "fit-content",
-                "inherit",
-                "initial",
-                "unset",
-            ].includes(parsed.unit);
-            unit.addEventListener("change", () => {
-                if (
-                    selectedUnit === "custom" ||
-                    unit.value === "custom"
-                )
-                    input.value = "";
-                input.disabled = [
-                    "auto",
-                    "normal",
-                    "min-content",
-                    "max-content",
-                    "fit-content",
-                    "inherit",
-                    "initial",
-                    "unset",
-                ].includes(unit.value);
-                if (input.disabled) input.value = "";
-                else if (unit.value === "custom") input.focus();
-                selectedUnit = unit.value;
+            input.dataset.initialUnit = suffix.textContent;
+            input.dataset.initialUnitHidden = String(suffix.hidden);
+            input.addEventListener("input", () => {
+                suffix.hidden = !/^\s*-?(?:\d+\.?\d*|\.\d+)\s*$/.test(
+                    input.value,
+                );
             });
             const controls = document.createElement("div");
-            controls.className = "property-spacing-control";
-            controls.append(input, unit);
+            controls.className = "property-static-length-control";
+            controls.append(input, suffix);
             wrapper.append(caption, controls);
             group.append(wrapper);
             propertyHelp.attach(caption, input, key);
@@ -848,22 +1134,38 @@ import { $ } from "../../shared/dom";
             "color",
             "font-size",
             "background-color",
-            "border",
+            "border-width",
+            "border-color",
             "border-radius",
         ];
         spacingFields(common, "margin", style, computed);
         spacingFields(common, "padding", style, computed);
-        for (const name of commonStyles)
-            propertyInput(
-                common,
-                name,
+        const layout = section(root, "Layout");
+        const typography = section(root, "Typography");
+        const color = section(root, "Color");
+        const border = section(root, "Border");
+        const groups: Record<string, HTMLElement> = {
+            display: layout,
+            width: layout,
+            height: layout,
+            gap: layout,
+            color: typography,
+            "font-size": typography,
+            "background-color": color,
+            "border-width": border,
+            "border-color": border,
+            "border-radius": border,
+        };
+        for (const name of commonStyles) {
+            const value =
                 style.getPropertyValue(name) ||
-                    computed?.getPropertyValue(name) ||
-                    cssDefaults[name] ||
-                    "",
-                "style",
-                name,
-            );
+                computed?.getPropertyValue(name) ||
+                cssDefaults[name] ||
+                "";
+            if (name === "border-width")
+                staticLengthField(border, name, value, name);
+            else propertyInput(groups[name], name, value, "style", name);
+        }
 
         if (!workspace.snapshot().settings.advancedProperties) {
             requestAnimationFrame(() => {
@@ -961,6 +1263,9 @@ import { $ } from "../../shared/dom";
             "height",
             "margin",
             "padding",
+            "border",
+            "border-color",
+            "border-style",
             "margin-top",
             "margin-right",
             "margin-bottom",
@@ -1041,17 +1346,46 @@ import { $ } from "../../shared/dom";
         ).querySelectorAll<PropertyControl>("input, select")) {
             if (input.dataset.propertyType !== "style") continue;
             const key = input.dataset.propertyKey!,
-                unit = input.dataset.unitControl
+                unitControl = input.dataset.unitControl,
+                unit = unitControl === "true"
                     ? input.parentElement?.querySelector<HTMLSelectElement>(
                           ".property-unit",
                       )
                     : null,
-                unchanged = input.dataset.unitControl
+                suffix = unitControl === "static"
+                    ? input.parentElement?.querySelector<HTMLElement>(
+                          ".property-unit-label",
+                      )
+                    : null,
+                pxOnly = unitControl === "px-only",
+                pxExisting = unitControl === "px-existing",
+                unchanged = unitControl === "static"
+                    ? input.value === input.dataset.initialAmount &&
+                      suffix?.textContent === input.dataset.initialUnit &&
+                      String(suffix?.hidden) ===
+                          input.dataset.initialUnitHidden
+                    : unitControl === "true"
                     ? input.value === input.dataset.initialAmount &&
                       unit?.value === input.dataset.initialUnit
+                    : pxOnly
+                      ? input.value === input.dataset.initialAmount
+                      : pxExisting
+                        ? input.value.trim() === input.dataset.initialValue
                     : input.value.trim() === input.dataset.initialValue;
             if (unchanged) continue;
-            const value = unit
+            const value = pxOnly
+                ? input.value.trim()
+                  ? input.value.trim() + "px"
+                  : ""
+                : pxExisting
+                  ? input.value.trim()
+                : unitControl === "static"
+                ? suffix?.hidden
+                    ? input.value.trim()
+                    : input.value.trim()
+                      ? input.value.trim() + suffix?.textContent
+                      : ""
+                : unit
                 ? unit.value === "custom"
                     ? input.value.trim()
                     : [
@@ -1089,6 +1423,14 @@ import { $ } from "../../shared/dom";
                 else style.removeProperty(key);
             }
         }
+        const borderWidth = style.getPropertyValue("border-width");
+        const renderedStyle = computedStyleFor(el);
+        if (
+            borderWidth &&
+            Number.parseFloat(borderWidth) > 0 &&
+            renderedStyle?.borderStyle === "none"
+        )
+            style.setProperty("border-style", "solid");
         const classes = $("property-fields")
             .querySelector<HTMLInputElement>('[data-property-type="class"]')!
             .value.trim();

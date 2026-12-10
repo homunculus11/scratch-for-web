@@ -94,6 +94,10 @@ export const propertyHelp = (() => {
             "Inner space below. Enter a length such as 12px or 1rem.",
         "padding-left":
             "Inner space on the left. Enter a length such as 12px or 1rem.",
+        "border-width":
+            "Thickness of the border. A positive width uses a solid line when no border style is set.",
+        "border-color":
+            "Color of the border. Choose from the color swatch or type any CSS color value.",
         gap: "Spacing between flex or grid items. One value sets both axes; two values set row and column gaps. Example: 12px 24px.",
         "flex-direction":
             "Direction of the main axis in a flex container: row, column, or their reversed versions. Requires display: flex or inline-flex.",

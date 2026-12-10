@@ -46,10 +46,7 @@
     cursor: help;
     opacity: 0;
     pointer-events: none;
-    transform: scale(0.82);
-    transition:
-        opacity 160ms ease 200ms,
-        transform 160ms ease 200ms;
+    transition: opacity 110ms ease;
 }
 .property-label:hover .property-help,
 .property-help:focus-within {
@@ -59,15 +56,11 @@
 .property-help:focus-within .property-help-button {
     opacity: 1;
     pointer-events: auto;
-    transform: scale(1);
-    transition:
-        opacity 160ms ease 200ms,
-        transform 160ms ease 200ms;
+    transition: opacity 110ms ease;
 }
 .property-help-button:focus-visible {
     opacity: 1;
     pointer-events: auto;
-    transform: scale(1);
     transition: none;
 }
 .property-help-button:hover,
@@ -102,4 +95,10 @@
     line-height: 1.55;
     text-align: left;
     white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .property-help-button {
+        transition: none;
+    }
 }

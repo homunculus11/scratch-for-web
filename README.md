@@ -84,6 +84,12 @@ return; temporary UI and undo history can reset when the workspace reloads. The 
   additional attributes as JSON and browser-supported CSS declarations;
   not every CSS property has a dedicated widget. Event handlers remain
   editable in Code, and never run in preview.
+- Common margin and padding controls show Top, Right, Bottom, and Left
+  inline with a static unit suffix (px by default); typing a CSS length
+  such as `1rem` or `5%` remains supported. Text and border colors pair an
+  editable CSS color field with a native color picker. Border width and
+  color are separate controls; choosing a positive width makes a border
+  solid if no visible border style was set.
 - The navbar Settings dialog controls whether Advanced Properties are
   shown and whether advanced CSS length units appear in dropdowns. These
   preferences persist with the browser workspace. Rebuilding property
@@ -393,6 +399,52 @@ added. Record actual decisions and results, not assumptions or planned
 work presented as completed work.
 
 ## Change log
+
+### 2026-12-10 — Spacing, color, and border property controls
+
+- Kept margin and padding values inline while replacing side initials with
+  full labels. Unit selectors became readable suffixes, with px as the
+  default and typed CSS lengths still accepted.
+- Added native color pickers beside editable CSS color fields for text and
+  border color. Split the common border control into width and color; a
+  positive width uses a solid style when the selected element has no visible
+  border style.
+- Replaced the delayed fade-and-scale help icon motion with a quick opacity
+  transition and disabled motion when the user requests reduced motion.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+  At 1280px the four full side labels and all new controls fit inside the
+  inspector; a 303px view also keeps each side inline. In an isolated origin,
+  typing `1rem` kept the unit, and manually setting border width/color updated
+  the controls. The native picker opened, but choosing a color through its
+  popup and keyboard/touch behavior were not verified. Prettier is unavailable
+  in the workspace; the build reports two existing HTML parse warnings in
+  documentation inline scripts containing `<` comparisons.
+
+### 2026-12-10 — Property panel grouping and compact color controls
+
+- Moved native color pickers into the beginning of the editable color field
+  and styled each swatch as a compact rounded square. Added the same picker to
+  background color. Added examples as placeholders to blank common fields.
+- Grouped common style fields into Layout, Typography, Color, and Border
+  sections alongside the existing Margin and Padding sections. Font size and
+  border radius now accept pixel values only, shown with a fixed `px` suffix;
+  existing non-pixel values remain visible until edited.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+  The build still reports the two existing `<` comparison parse warnings in
+  mirrored documentation scripts. Color picker selection and the visual
+  layout were not verified in a browser.
+
+### 2026-12-10 — Custom CSS color picker
+
+- Replaced the operating-system color popup with an in-page picker: a square
+  saturation/brightness surface, hue and opacity sliders, a square selection
+  marker, and a Done control. The compact rounded-square swatch opens it;
+  manual CSS color entry remains available. Picker changes preview while
+  dragging and save on release/slider change.
+- Checks: `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+  Browser interaction, touch behavior, and visual positioning have not been
+  verified. The build output continues to contain two upstream documentation
+  HTML parse warnings caused by literal `<` comparisons in scripts.
 
 ### 2026-12-09 — Three-column Documentation layout and attribution fixes
 
