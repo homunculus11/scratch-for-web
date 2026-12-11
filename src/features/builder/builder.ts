@@ -2010,6 +2010,19 @@ import { $ } from "../../shared/dom";
     let moveSaveTimer = 0;
     let movementAdornmentTimer = 0;
     let hideMovementAdornments = false;
+    const movementKeys = new Set<string>();
+    function finishArrowMovement(event?: KeyboardEvent) {
+        if (event && !movementKeys.has(event.key)) return;
+        if (event) movementKeys.delete(event.key);
+        else movementKeys.clear();
+        if (movementKeys.size) return;
+        window.clearTimeout(movementAdornmentTimer);
+        movementAdornmentTimer = window.setTimeout(() => {
+            movementAdornmentTimer = 0;
+            hideMovementAdornments = false;
+            decorate();
+        }, 250);
+    }
     const movementTargets = new WeakMap<HTMLElement, { left: number; top: number }>();
     function moveSelectedWithArrow(event: KeyboardEvent) {
         const directions: Record<string, [number, number]> = {
@@ -2092,13 +2105,9 @@ import { $ } from "../../shared/dom";
             node.style.setProperty("left", oldLeft + dx + "px", "important");
             node.style.setProperty("top", oldTop + dy + "px", "important");
         }
+        movementKeys.add(event.key);
         hideMovementAdornments = true;
         window.clearTimeout(movementAdornmentTimer);
-        movementAdornmentTimer = window.setTimeout(() => {
-            movementAdornmentTimer = 0;
-            hideMovementAdornments = false;
-            decorate();
-        }, 450);
         decorate();
         window.clearTimeout(moveSaveTimer);
         moveSaveTimer = window.setTimeout(() => {
@@ -2112,7 +2121,10 @@ import { $ } from "../../shared/dom";
         moveSaveTimer = 0;
         commit();
     }
-    frame.addEventListener("blur", flushMovement);
+    frame.addEventListener("blur", () => {
+        flushMovement();
+        finishArrowMovement();
+    });
     let suppressCanvasClick = false;
     function beginCanvasDrag(event: PointerEvent) {
         if (
@@ -2997,6 +3009,7 @@ import { $ } from "../../shared/dom";
         doc.addEventListener("keydown", deleteShortcut);
         doc.addEventListener("keydown", visibilityShortcut);
         doc.addEventListener("keydown", moveSelectedWithArrow);
+        doc.addEventListener("keyup", finishArrowMovement);
         doc.addEventListener("keydown", copyPasteShortcut);
         doc.addEventListener("focusin", (event) => {
             if (preview) return;
