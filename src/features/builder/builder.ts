@@ -2007,11 +2007,13 @@ import { $ } from "../../shared/dom";
         action();
         commit();
     }
-    let moveSaveTimer = 0;
+    let movementDirty = false;
     let movementAdornmentTimer = 0;
     let hideMovementAdornments = false;
+    let pointerMoving = false;
     const movementKeys = new Set<string>();
     function finishArrowMovement(event?: KeyboardEvent) {
+        if (!movementKeys.size && !hideMovementAdornments) return;
         if (event && !movementKeys.has(event.key)) return;
         if (event) movementKeys.delete(event.key);
         else movementKeys.clear();
@@ -2020,8 +2022,9 @@ import { $ } from "../../shared/dom";
         movementAdornmentTimer = window.setTimeout(() => {
             movementAdornmentTimer = 0;
             hideMovementAdornments = false;
+            flushMovement();
             decorate();
-        }, 250);
+        }, 100);
     }
     const movementTargets = new WeakMap<HTMLElement, { left: number; top: number }>();
     function moveSelectedWithArrow(event: KeyboardEvent) {
@@ -2109,22 +2112,18 @@ import { $ } from "../../shared/dom";
         hideMovementAdornments = true;
         window.clearTimeout(movementAdornmentTimer);
         decorate();
-        window.clearTimeout(moveSaveTimer);
-        moveSaveTimer = window.setTimeout(() => {
-            moveSaveTimer = 0;
-            commit();
-        }, 350);
+        // Save on release, never during the OS key-repeat delay: committing
+        // replaces the iframe and loses the held key's focus and keyup event.
+        movementDirty = true;
     }
     function flushMovement() {
-        if (!moveSaveTimer) return;
-        window.clearTimeout(moveSaveTimer);
-        moveSaveTimer = 0;
+        if (!movementDirty) return;
+        movementDirty = false;
         commit();
     }
-    frame.addEventListener("blur", () => {
-        flushMovement();
-        finishArrowMovement();
-    });
+    frame.addEventListener("blur", () => finishArrowMovement());
+    window.addEventListener("blur", () => finishArrowMovement());
+    document.addEventListener("keyup", finishArrowMovement);
     let suppressCanvasClick = false;
     function beginCanvasDrag(event: PointerEvent) {
         if (
@@ -2165,6 +2164,8 @@ import { $ } from "../../shared/dom";
             if (!dragging && Math.hypot(move.clientX - startX, move.clientY - startY) < 4) return;
             if (!dragging) {
                 dragging = true;
+                pointerMoving = true;
+                decorate();
                 rendered.style.setProperty("position", "fixed", "important");
                 rendered.style.setProperty("left", startRect.left + "px", "important");
                 rendered.style.setProperty("top", startRect.top + "px", "important");
@@ -2188,6 +2189,7 @@ import { $ } from "../../shared/dom";
             rendered.ownerDocument.removeEventListener("pointercancel", cancel, true);
             rendered.ownerDocument.body.style.cursor = "";
             if (!dragging) return;
+            pointerMoving = false;
             suppressCanvasClick = true;
             window.setTimeout(() => { suppressCanvasClick = false; }, 2000);
 
@@ -2306,6 +2308,7 @@ import { $ } from "../../shared/dom";
             rendered.ownerDocument.removeEventListener("pointercancel", cancel, true);
             rendered.ownerDocument.body.style.cursor = "";
             if (dragging) {
+                pointerMoving = false;
                 if (oldStyle === null) rendered.removeAttribute("style");
                 else rendered.setAttribute("style", oldStyle);
                 decorate();
@@ -2520,6 +2523,7 @@ import { $ } from "../../shared/dom";
         }
         if (preview) return;
         if (pageSelected) {
+            if (pointerMoving || hideMovementAdornments) return;
             const overlay = doc.createElement("div");
             overlay.dataset.editorOverlay = "";
             overlay.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box";
@@ -2544,6 +2548,9 @@ import { $ } from "../../shared/dom";
         };
         target.style.setProperty("outline", "2px solid #536b95", "important");
         target.style.setProperty("outline-offset", "-1px", "important");
+        // Omit the controls entirely so redraws cannot bring them back during
+        // either keyboard movement or a pointer drag. Keep the attached outline.
+        if (hideMovementAdornments || pointerMoving) return;
         const rect = target.getBoundingClientRect();
         const viewport = doc.documentElement;
         const overlay = doc.createElement("div");
@@ -2597,9 +2604,6 @@ import { $ } from "../../shared/dom";
             ";left:" +
             (rect.left < 2 ? "2px" : "-2px") +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
-        if (hideMovementAdornments)
-            for (const adornment of [badge, cornerHandle, widthHandle, heightHandle])
-                adornment.style.visibility = "hidden";
         overlay.append(
             badge,
             cornerHandle,
