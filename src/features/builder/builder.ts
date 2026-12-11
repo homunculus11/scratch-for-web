@@ -2468,12 +2468,35 @@ import { $ } from "../../shared/dom";
     }
     // Add selection overlays and pointer resize controls only to the
     // preview copy.
+    let outlinedTarget: HTMLElement | null = null;
+    let outlinedTargetOutline = {
+        value: "",
+        priority: "",
+        offsetValue: "",
+        offsetPriority: "",
+    };
     function decorate() {
         const doc = frame.contentDocument;
         if (!doc) return;
         doc.querySelectorAll("[data-editor-overlay]").forEach((el) =>
             el.remove(),
         );
+        // Keep the selection edge attached to the element itself. The old
+        // fixed-position overlay was recreated at each arrow step, so it
+        // stayed at the destination while the element animated toward it.
+        if (outlinedTarget) {
+            outlinedTarget.style.setProperty(
+                "outline",
+                outlinedTargetOutline.value,
+                outlinedTargetOutline.priority,
+            );
+            outlinedTarget.style.setProperty(
+                "outline-offset",
+                outlinedTargetOutline.offsetValue,
+                outlinedTargetOutline.offsetPriority,
+            );
+            outlinedTarget = null;
+        }
         if (preview) return;
         if (pageSelected) {
             const overlay = doc.createElement("div");
@@ -2491,12 +2514,21 @@ import { $ } from "../../shared/dom";
             '[data-workspace-element="' + selected + '"]',
         );
         if (!target) return;
+        outlinedTarget = target;
+        outlinedTargetOutline = {
+            value: target.style.getPropertyValue("outline"),
+            priority: target.style.getPropertyPriority("outline"),
+            offsetValue: target.style.getPropertyValue("outline-offset"),
+            offsetPriority: target.style.getPropertyPriority("outline-offset"),
+        };
+        target.style.setProperty("outline", "2px solid #536b95", "important");
+        target.style.setProperty("outline-offset", "-1px", "important");
         const rect = target.getBoundingClientRect();
         const viewport = doc.documentElement;
         const overlay = doc.createElement("div");
         overlay.dataset.editorOverlay = "";
         overlay.style.cssText =
-            "position:fixed;contain:none!important;overflow:visible!important;max-width:none!important;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box;left:" +
+            "position:fixed;contain:none!important;overflow:visible!important;max-width:none!important;pointer-events:none;z-index:2147483647;border:0;box-sizing:border-box;left:" +
             rect.left +
             "px;top:" +
             rect.top +
