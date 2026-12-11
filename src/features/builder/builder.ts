@@ -2098,7 +2098,7 @@ import { $ } from "../../shared/dom";
             movementAdornmentTimer = 0;
             hideMovementAdornments = false;
             decorate();
-        }, 160);
+        }, 450);
         decorate();
         window.clearTimeout(moveSaveTimer);
         moveSaveTimer = window.setTimeout(() => {
