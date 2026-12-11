@@ -19,19 +19,17 @@ import { $ } from "../../shared/dom";
             key,
         );
     }
-    type DragPayload =
-        { tag: string; index?: never } | { index: number; tag?: never };
     let fileId: string | null = null,
         source = "",
         model: Document | null = null,
         elements: HTMLElement[] = [],
         selected = -1,
+        pageSelected = false,
         advancedPropertiesOpen = false;
     let preview = false,
         propertiesOpen = false,
         propertiesCollapsed = false,
         signature = "",
-        dragged: DragPayload | null = null,
         queued = false,
         writing = false;
     let cssName = "",
@@ -242,6 +240,7 @@ import { $ } from "../../shared/dom";
                 if (fileId === file.id) return;
                 fileId = file.id;
                 selected = -1;
+                pageSelected = false;
                 workspace.select(file.id);
                 refresh(true);
             });
@@ -307,7 +306,10 @@ import { $ } from "../../shared/dom";
             state.blocked,
         ]);
         if (!force && signature === next) return;
-        if (model && source !== file?.content) selected = -1;
+        if (model && source !== file?.content) {
+            selected = -1;
+            pageSelected = false;
+        }
         signature = next;
         source = file?.content || "";
         if (!file) {
@@ -331,6 +333,9 @@ import { $ } from "../../shared/dom";
             state.files.find((item) => item.name === cssName)?.content || "";
         cssDraft = cssSource;
         model = new DOMParser().parseFromString(source, "text/html");
+        model.body.style.setProperty("margin", "0", "important");
+        for (const child of model.body.querySelectorAll<HTMLElement>("*"))
+            child.style.setProperty("margin", "0", "important");
         for (const link of model.querySelectorAll('link[rel="stylesheet"]')) {
             try {
                 const url = new URL(
@@ -340,7 +345,7 @@ import { $ } from "../../shared/dom";
                 const path = decodeURIComponent(url.pathname.slice(1));
                 if (
                     url.origin === "https://workspace.invalid" &&
-                    /-style\.css$/i.test(path) &&
+                    /\.css$/i.test(path) &&
                     state.files.some((item) => item.name === path)
                 ) {
                     cssName = path;
@@ -358,6 +363,7 @@ import { $ } from "../../shared/dom";
             editable,
         );
         if (!elements[selected]) selected = -1;
+        if (pageSelected && !preview) selected = -1;
         inspector();
         renderFrame(state.files, file.name);
         if (state.blocked)
@@ -368,15 +374,27 @@ import { $ } from "../../shared/dom";
     // Update selection without writing editing markers into the source.
     function select(index: number) {
         selected = index;
+        pageSelected = false;
         propertiesOpen = index >= 0 && !preview;
         propertiesCollapsed = false;
         inspector();
         decorate();
     }
+    function selectPage() {
+        selected = -1;
+        pageSelected = true;
+        propertiesOpen = !preview;
+        propertiesCollapsed = false;
+        inspector();
+        decorate();
+    }
+    function propertyTarget() {
+        return pageSelected ? model?.body ?? null : elements[selected] ?? null;
+    }
     // Show properties only for an editable selection outside clean
     // preview.
     function inspector() {
-        const el = elements[selected];
+        const el = pageSelected ? model?.body ?? null : elements[selected];
         const toggle = $("project-properties-toggle");
         if (!el || preview) {
             propertiesOpen = false;
@@ -392,7 +410,10 @@ import { $ } from "../../shared/dom";
         $("project-error").textContent = "";
         if (!el) return;
         renderPropertyFields(el);
-        $("project-tag").textContent = "<" + el.localName + ">";
+        $("properties-title").textContent = pageSelected ? "Page properties" : "Element properties";
+        $("project-tag").textContent = pageSelected ? "<body> · whole page" : "<" + el.localName + ">";
+        $("project-text").hidden = pageSelected;
+        document.querySelector<HTMLLabelElement>('label[for="project-text"]')!.hidden = pageSelected;
         const textField = $("project-text");
         const keepTextFocus = document.activeElement === textField;
         const selectionStart = textField.selectionStart;
@@ -405,7 +426,7 @@ import { $ } from "../../shared/dom";
                 Math.min(selectionStart, textField.value.length),
                 Math.min(selectionEnd, textField.value.length),
             );
-        $("project-link").hidden = el.tagName !== "A";
+        $("project-link").hidden = pageSelected || el.tagName !== "A";
         $("project-href").value = el.getAttribute("href") || "";
     }
     // Assign a unique tag-based class when the element has none.
@@ -415,6 +436,23 @@ import { $ } from "../../shared/dom";
         while (model!.querySelector("." + el.localName + n)) n++;
         el.className = el.localName + n;
         return el.classList[0];
+    }
+    function ensureFreshClass(el: HTMLElement) {
+        let n = 1;
+        let name = "ws-new-" + el.localName + "-" + n;
+        const hasRule = (candidate: string) => {
+            try {
+                const sheet = new CSSStyleSheet();
+                sheet.replaceSync(cssDraft);
+                return [...sheet.cssRules].some(
+                    (rule) => rule instanceof CSSStyleRule && rule.selectorText === "." + CSS.escape(candidate),
+                );
+            } catch { return false; }
+        };
+        while (model!.querySelector("." + CSS.escape(name)) || hasRule(name))
+            name = "ws-new-" + el.localName + "-" + ++n;
+        el.className = name;
+        return name;
     }
     // Read the first class rule and inline overrides, not the computed
     // cascade.
@@ -459,9 +497,11 @@ import { $ } from "../../shared/dom";
                     ";",
             )
             .join("\n");
+        // Keep repeated visual edits from accumulating blank lines in the linked CSS.
+        const normalizedCss = cssDraft.replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n").trimEnd();
         cssDraft =
-            cssDraft.trimEnd() +
-            "\n\n" +
+            normalizedCss +
+            (normalizedCss ? "\n\n" : "") +
             start +
             "\n." +
             CSS.escape(name) +
@@ -580,8 +620,8 @@ import { $ } from "../../shared/dom";
         const rendered = frame.contentDocument?.querySelector<HTMLElement>(
             '[data-workspace-element="' + index + '"]',
         );
-        return rendered
-            ? frame.contentWindow?.getComputedStyle(rendered) || null
+        return rendered || el === model?.body
+            ? frame.contentWindow?.getComputedStyle(rendered || frame.contentDocument!.body) || null
             : null;
     }
     // Separate numeric CSS lengths from their selected unit.
@@ -787,10 +827,11 @@ import { $ } from "../../shared/dom";
             const savePickerColor = () => {
                 window.clearTimeout(colorSaveTimer);
                 colorSaveTimer = window.setTimeout(() => {
-                    const selectedElement = elements[selected];
+                    const selectedElement = propertyTarget();
                     const nextValue = input.value.trim();
                     if (
                         !selectedElement ||
+                        propertyTarget() !== selectedElement ||
                         workspace.snapshot().blocked ||
                         !CSS.supports(key, nextValue)
                     ) return;
@@ -1931,9 +1972,10 @@ import { $ } from "../../shared/dom";
             link.setAttribute("href", href);
             model.head.append(link);
         }
-        if (!cssDraft.includes("/* Parent boundaries */"))
-            cssDraft +=
-                "\n/* Parent boundaries */\nbody { overflow-x: clip; }\nbody * { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; overflow-wrap: anywhere; contain: paint; overflow: clip; }\n";
+        cssDraft = cssDraft.replace(
+            /\s*\/\* Parent boundaries \*\/\s*body\s*\{\s*overflow-x:\s*clip;\s*\}\s*body\s*\*\s*\{[^}]*\}\s*/g,
+            "\n",
+        );
         const content = serialize();
         writing = true;
         const okay = workspace.updatePage(
@@ -1955,7 +1997,9 @@ import { $ } from "../../shared/dom";
         source = content;
         cssSource = cssDraft;
         signature = "";
+        const restoreCanvasFocus = document.activeElement === frame;
         refresh(true);
+        if (restoreCanvasFocus) frame.focus();
     }
     // Run a visual edit through the shared commit and refresh path.
     function mutate(action: () => void) {
@@ -1963,16 +2007,388 @@ import { $ } from "../../shared/dom";
         action();
         commit();
     }
+    let moveSaveTimer = 0;
+    const movementTargets = new WeakMap<HTMLElement, { left: number; top: number }>();
+    function moveSelectedWithArrow(event: KeyboardEvent) {
+        const directions: Record<string, [number, number]> = {
+            ArrowLeft: [-1, 0],
+            ArrowRight: [1, 0],
+            ArrowUp: [0, -1],
+            ArrowDown: [0, 1],
+        };
+        const direction = directions[event.key];
+        if (
+            !direction ||
+            event.defaultPrevented ||
+            event.ctrlKey || event.metaKey || event.altKey ||
+            event.isComposing || preview || pageSelected || selected < 0 ||
+            $("project-view").hidden || workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        ) return;
+        const eventTarget = event.target as Element | null;
+        if (eventTarget?.closest("input, textarea, select, [contenteditable='true']")) return;
+        const el = elements[selected];
+        const rendered = frame.contentDocument?.querySelector<HTMLElement>(
+            `[data-workspace-element="${selected}"]`,
+        );
+        const parent = rendered?.parentElement;
+        const frameDoc = frame.contentDocument;
+        const frameWindow = frame.contentWindow;
+        if (!el || !rendered || !parent || !frameDoc || !frameWindow) return;
+
+        const rect = rendered.getBoundingClientRect();
+        const parentRect = parent.getBoundingClientRect();
+        const parentStyle = frameWindow.getComputedStyle(parent);
+        const isBody = parent === frameDoc.body;
+        // Allow a child to occupy its parent's padding, while keeping it inside
+        // the parent's inner border edge.
+        const leftBound = parentRect.left + parent.clientLeft;
+        const rightBound = parentRect.left + parent.clientLeft + parent.clientWidth;
+        const topBound = parentRect.top + parent.clientTop;
+        const bottomBound = isBody
+            ? parentRect.top + Math.max(parent.clientHeight, parent.scrollHeight)
+            : parentRect.top + parent.clientTop + parent.clientHeight;
+        const step = event.shiftKey ? 32 : 8;
+        let dx = direction[0] * step;
+        let dy = direction[1] * step;
+        dx = Math.max(leftBound - rect.left, Math.min(rightBound - rect.right, dx));
+        dy = Math.max(topBound - rect.top, Math.min(bottomBound - rect.bottom, dy));
+        if (!dx && !dy) return;
+        const next = { left: rect.left + dx, right: rect.right + dx, top: rect.top + dy, bottom: rect.bottom + dy };
+        const overlapArea = (first: Pick<DOMRect, "left" | "right" | "top" | "bottom">, second: Pick<DOMRect, "left" | "right" | "top" | "bottom">) =>
+            Math.max(0, Math.min(first.right, second.right) - Math.max(first.left, second.left)) *
+            Math.max(0, Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top));
+        for (const sibling of [...parent.children]) {
+            if (sibling === rendered || sibling.hasAttribute("data-editor-overlay")) continue;
+            const other = sibling.getBoundingClientRect();
+            const beforeArea = overlapArea(rect, other);
+            const areaAfter = overlapArea(next, other);
+            const swept = {
+                left: Math.min(rect.left, next.left),
+                right: Math.max(rect.right, next.right),
+                top: Math.min(rect.top, next.top),
+                bottom: Math.max(rect.bottom, next.bottom),
+            };
+            if (
+                overlapArea(swept, other) &&
+                (!beforeArea || areaAfter >= beforeArea)
+            ) return;
+        }
+        event.preventDefault();
+        const computed = frameWindow.getComputedStyle(rendered);
+        const target = movementTargets.get(rendered) ?? {
+            left: computed.position === "static" ? 0 : Number.parseFloat(computed.left) || 0,
+            top: computed.position === "static" ? 0 : Number.parseFloat(computed.top) || 0,
+        };
+        const oldLeft = target.left;
+        const oldTop = target.top;
+        movementTargets.set(rendered, { left: oldLeft + dx, top: oldTop + dy });
+        const position = computed.position === "static" ? "relative" : computed.position;
+        rendered.style.transition = "left 70ms ease-out, top 70ms ease-out";
+        for (const node of [el, rendered]) {
+            node.style.setProperty("position", position, "important");
+            node.style.setProperty("left", oldLeft + dx + "px", "important");
+            node.style.setProperty("top", oldTop + dy + "px", "important");
+        }
+        decorate();
+        window.clearTimeout(moveSaveTimer);
+        moveSaveTimer = window.setTimeout(() => {
+            moveSaveTimer = 0;
+            commit();
+        }, 350);
+    }
+    function flushMovement() {
+        if (!moveSaveTimer) return;
+        window.clearTimeout(moveSaveTimer);
+        moveSaveTimer = 0;
+        commit();
+    }
+    frame.addEventListener("blur", flushMovement);
+    let suppressCanvasClick = false;
+    function beginCanvasDrag(event: PointerEvent) {
+        if (
+            event.button !== 0 || event.defaultPrevented || preview ||
+            workspace.snapshot().blocked || document.querySelector("dialog[open]")
+        ) return;
+        const targetNode = event.target as Node | null;
+        const target = targetNode?.nodeType === 1
+            ? targetNode as Element
+            : targetNode?.parentElement || null;
+        const hit = target || frame.contentDocument?.elementFromPoint(event.clientX, event.clientY) || null;
+        if (hit?.closest("input, textarea, select, button, [contenteditable='true']")) return;
+        let rendered = hit?.closest<HTMLElement>("[data-workspace-element]");
+        const selectedRendered = selected >= 0
+            ? frame.contentDocument?.querySelector<HTMLElement>(`[data-workspace-element="${selected}"]`)
+            : null;
+        if (
+            rendered && selectedRendered && rendered !== selectedRendered &&
+            (rendered.contains(selectedRendered) || selectedRendered.contains(rendered))
+        ) {
+            const selectedRect = selectedRendered.getBoundingClientRect();
+            if (
+                event.clientX >= selectedRect.left && event.clientX <= selectedRect.right &&
+                event.clientY >= selectedRect.top && event.clientY <= selectedRect.bottom
+            ) rendered = selectedRendered.contains(rendered) ? rendered : selectedRendered;
+        }
+        if (!rendered || target?.closest("[data-editor-overlay]")) return;
+        const index = Number(rendered.dataset.workspaceElement);
+        const element = elements[index];
+        if (!element || voids.has(element.tagName)) return;
+        try { rendered.setPointerCapture(event.pointerId); } catch { /* Document listeners still handle the drag. */ }
+        const startRect = rendered.getBoundingClientRect();
+        const startX = event.clientX, startY = event.clientY;
+        const grabX = startX - startRect.left, grabY = startY - startRect.top;
+        let dragging = false;
+        const oldStyle = rendered.getAttribute("style");
+        const onMove = (move: PointerEvent) => {
+            if (!dragging && Math.hypot(move.clientX - startX, move.clientY - startY) < 4) return;
+            if (!dragging) {
+                dragging = true;
+                rendered.style.setProperty("position", "fixed", "important");
+                rendered.style.setProperty("left", startRect.left + "px", "important");
+                rendered.style.setProperty("top", startRect.top + "px", "important");
+                rendered.style.setProperty("width", startRect.width + "px", "important");
+                rendered.style.setProperty("height", startRect.height + "px", "important");
+                rendered.style.setProperty("margin", "0", "important");
+                rendered.style.setProperty("z-index", "2147483646", "important");
+                rendered.style.setProperty("pointer-events", "none", "important");
+                rendered.style.setProperty("transition", "none", "important");
+                rendered.style.setProperty("box-sizing", "border-box", "important");
+                rendered.style.setProperty("opacity", ".82", "important");
+                rendered.ownerDocument.body.style.cursor = "grabbing";
+            }
+            rendered.style.setProperty("left", move.clientX - grabX + "px", "important");
+            rendered.style.setProperty("top", move.clientY - grabY + "px", "important");
+            move.preventDefault();
+        };
+        const finish = (up: PointerEvent) => {
+            rendered.ownerDocument.removeEventListener("pointermove", onMove, true);
+            rendered.ownerDocument.removeEventListener("pointerup", finish, true);
+            rendered.ownerDocument.removeEventListener("pointercancel", cancel, true);
+            rendered.ownerDocument.body.style.cursor = "";
+            if (!dragging) return;
+            suppressCanvasClick = true;
+            window.setTimeout(() => { suppressCanvasClick = false; }, 2000);
+
+            const doc = rendered.ownerDocument;
+            const frameWindow = doc.defaultView;
+            const draggedRect = rendered.getBoundingClientRect();
+            const hit = doc.elementFromPoint(up.clientX, up.clientY);
+            const hitContainer = hit?.closest<HTMLElement>("[data-workspace-element]");
+            const hitSource = hitContainer ? elements[Number(hitContainer.dataset.workspaceElement)] : null;
+            const destination = up.altKey
+                ? element.parentElement || model!.body
+                : hitSource && hitSource !== element && containers.has(hitSource.tagName)
+                ? hitSource
+                : model!.body;
+            const destinationRendered = destination === model!.body
+                ? doc.body
+                : doc.querySelector<HTMLElement>(`[data-workspace-element="${elements.indexOf(destination)}"]`);
+            let accepted = !!frameWindow && !!destinationRendered && destination !== element && !element.contains(destination);
+            if (accepted && destinationRendered) {
+                const parentRect = destinationRendered.getBoundingClientRect();
+                const originX = parentRect.left + destinationRendered.clientLeft;
+                const originY = parentRect.top + destinationRendered.clientTop;
+                const maxRight = destinationRendered === doc.body
+                    ? doc.documentElement.clientWidth
+                    : originX + destinationRendered.clientWidth;
+                const maxBottom = destinationRendered === doc.body
+                    ? Math.max(doc.documentElement.clientHeight, doc.body.scrollHeight)
+                    : originY + destinationRendered.clientHeight;
+                const candidate = {
+                    left: draggedRect.left, top: draggedRect.top,
+                    right: draggedRect.left + startRect.width,
+                    bottom: draggedRect.top + startRect.height,
+                };
+                const droppedOutsideParent =
+                    candidate.left < originX ||
+                    candidate.top < originY ||
+                    (destination === model!.body &&
+                        (candidate.right > maxRight || candidate.bottom > maxBottom));
+                if (droppedOutsideParent)
+                    accepted = false;
+                for (let i = 0; accepted && i < elements.length; i++) {
+                    const otherSource = elements[i];
+                    const otherRendered = doc.querySelector<HTMLElement>(`[data-workspace-element="${i}"]`);
+                    if (
+                        !otherRendered || otherRendered === rendered ||
+                        otherSource === destination || otherSource.contains(destination) ||
+                        otherSource.contains(element) || element.contains(otherSource)
+                    ) continue;
+                    const other = otherRendered.getBoundingClientRect();
+                    if (candidate.left < other.right && candidate.right > other.left && candidate.top < other.bottom && candidate.bottom > other.top)
+                        accepted = false;
+                }
+                if (accepted && frameWindow) {
+                    const left = Math.round(draggedRect.left - originX);
+                    const top = Math.round(draggedRect.top - originY);
+                    mutate(() => {
+                        if (destination !== model!.body) {
+                            const parentStyle = styleFor(destination);
+                            const parentComputed = frameWindow.getComputedStyle(destinationRendered);
+                            if (parentComputed.position === "static")
+                                parentStyle.position = "relative";
+                            // Absolute-positioned children do not contribute to
+                            // their parent's layout size. Grow a short container
+                            // to keep a dropped child within its own border box.
+                            const requiredOuterWidth = Math.max(
+                                destinationRendered.offsetWidth,
+                                draggedRect.right - parentRect.left + destinationRendered.offsetWidth - destinationRendered.clientWidth - destinationRendered.clientLeft,
+                            );
+                            const requiredOuterHeight = Math.max(
+                                destinationRendered.offsetHeight,
+                                draggedRect.bottom - parentRect.top + destinationRendered.offsetHeight - destinationRendered.clientHeight - destinationRendered.clientTop,
+                            );
+                            const paddingX = Number.parseFloat(parentComputed.paddingLeft) + Number.parseFloat(parentComputed.paddingRight);
+                            const paddingY = Number.parseFloat(parentComputed.paddingTop) + Number.parseFloat(parentComputed.paddingBottom);
+                            const borderX = destinationRendered.offsetWidth - destinationRendered.clientWidth;
+                            const borderY = destinationRendered.offsetHeight - destinationRendered.clientHeight;
+                            const minWidth = parentComputed.boxSizing === "border-box"
+                                ? requiredOuterWidth
+                                : Math.max(0, requiredOuterWidth - paddingX - borderX);
+                            const minHeight = parentComputed.boxSizing === "border-box"
+                                ? requiredOuterHeight
+                                : Math.max(0, requiredOuterHeight - paddingY - borderY);
+                            if (requiredOuterWidth > destinationRendered.offsetWidth)
+                                parentStyle.setProperty("min-width", `${Math.ceil(minWidth)}px`, "important");
+                            if (requiredOuterHeight > destinationRendered.offsetHeight)
+                                parentStyle.setProperty("min-height", `${Math.ceil(minHeight)}px`, "important");
+                            writeStyle(destination, parentStyle);
+                        } else if (frameWindow.getComputedStyle(doc.body).position === "static") {
+                            model!.body.style.position = "relative";
+                        }
+                        const style = styleFor(element);
+                        style.setProperty("position", "absolute", "important");
+                        style.setProperty("left", left + "px", "important");
+                        style.setProperty("top", top + "px", "important");
+                        style.setProperty("right", "auto", "important");
+                        style.setProperty("bottom", "auto", "important");
+                        style.setProperty("margin", "0", "important");
+                        writeStyle(element, style);
+                        destination.append(element);
+                        elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(editable);
+                        selected = elements.indexOf(element);
+                    });
+                }
+            }
+            if (!accepted) {
+                if (oldStyle === null) rendered.removeAttribute("style");
+                else rendered.setAttribute("style", oldStyle);
+                decorate();
+                select(index);
+            }
+            up.preventDefault();
+        };
+        const cancel = () => {
+            rendered.ownerDocument.removeEventListener("pointermove", onMove, true);
+            rendered.ownerDocument.removeEventListener("pointerup", finish, true);
+            rendered.ownerDocument.removeEventListener("pointercancel", cancel, true);
+            rendered.ownerDocument.body.style.cursor = "";
+            if (dragging) {
+                if (oldStyle === null) rendered.removeAttribute("style");
+                else rendered.setAttribute("style", oldStyle);
+                decorate();
+                select(index);
+            }
+        };
+        rendered.ownerDocument.addEventListener("pointermove", onMove, true);
+        rendered.ownerDocument.addEventListener("pointerup", finish, true);
+        rendered.ownerDocument.addEventListener("pointercancel", cancel, true);
+    }
+    let copiedElement: HTMLElement | null = null;
+    let copiedSource: HTMLElement | null = null;
+    function copyPasteShortcut(event: KeyboardEvent) {
+        const key = event.key.toLowerCase();
+        if (
+            !event.ctrlKey && !event.metaKey ||
+            (key !== "c" && key !== "v") ||
+            event.defaultPrevented || event.isComposing || preview ||
+            $("project-view").hidden || workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        ) return;
+        const target = event.target as Element | null;
+        if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+        if (key === "c") {
+            const current = elements[selected];
+            if (!current || pageSelected) return;
+            copiedElement = current.cloneNode(true) as HTMLElement;
+            copiedSource = current;
+            event.preventDefault();
+            return;
+        }
+        if (!copiedElement || !model) return;
+        event.preventDefault();
+        const copy = copiedElement.cloneNode(true) as HTMLElement;
+        mutate(() => {
+            const current = elements[selected];
+            const destination = current && current !== copiedSource && containers.has(current.tagName)
+                ? current
+                : current?.parentElement || model!.body;
+            if (current && destination === current) current.append(copy);
+            else if (current?.parentElement) current.after(copy);
+            else destination.append(copy);
+            const copies = [copy, ...copy.querySelectorAll<HTMLElement>("*")];
+            const copiedIds = new Map<string, string>();
+            for (const node of copies) {
+                const oldClasses = [...node.classList];
+                const previousStyle = styleFor(node);
+                const hadInlineStyle = node.hasAttribute("style");
+                node.className = "";
+                ensureClass(node);
+                node.classList.add(...oldClasses);
+                if (hadInlineStyle) node.style.cssText = previousStyle.cssText;
+                if (node === copy) {
+                    node.style.setProperty("position", "static", "important");
+                    for (const property of ["left", "right", "top", "bottom"])
+                        node.style.setProperty(property, "auto", "important");
+                    node.style.setProperty("margin", "0", "important");
+                }
+                const oldId = node.id;
+                if (oldId) {
+                    let newId = oldId + "-copy";
+                    let suffix = 2;
+                    while (model!.querySelector("#" + CSS.escape(newId)))
+                        newId = oldId + "-copy-" + suffix++;
+                    copiedIds.set(oldId, newId);
+                    node.id = newId;
+                }
+            }
+            for (const node of copies) {
+                for (const attr of ["for", "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns"]) {
+                    const value = node.getAttribute(attr);
+                    if (value)
+                        node.setAttribute(attr, value.split(/\s+/).map((part) => copiedIds.get(part) || part).join(" "));
+                }
+                const href = node.getAttribute("href");
+                if (href?.startsWith("#") && copiedIds.has(href.slice(1)))
+                    node.setAttribute("href", "#" + copiedIds.get(href.slice(1)));
+            }
+            elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(editable);
+            selected = elements.indexOf(copy);
+            pageSelected = false;
+        });
+    }
     // Insert a supported palette element into the chosen container.
     function add(tag: string, parent: HTMLElement | null) {
         const el = model!.createElement(tag);
+        ensureFreshClass(el);
+        // Palette additions are new elements, not copies of the last element
+        // of this tag. Give each one a clean positioning baseline so CSS from
+        // an earlier instance cannot make it sit on top of its siblings.
+        const style = el.style;
+        style.setProperty("position", "static", "important");
+        style.setProperty("inset", "auto", "important");
+        style.setProperty("transform", "none", "important");
+        style.setProperty("float", "none", "important");
+        style.setProperty("z-index", "auto", "important");
+        style.setProperty("margin", "0", "important");
+        style.setProperty("box-sizing", "border-box", "important");
         if (tag === "div") {
-            ensureClass(el);
-            const style = styleFor(el);
-            style.minHeight = "40px";
-            style.padding = "16px";
-            writeStyle(el, style);
+            style.setProperty("display", "block", "important");
+            style.setProperty("min-height", "40px", "important");
+            style.setProperty("padding", "16px", "important");
         } else el.textContent = tag === "p" ? "Your paragraph" : "Your link";
+        writeStyle(el, style);
         if (tag === "a") el.setAttribute("href", "#");
         if (parent && containers.has(parent.tagName))
             ensureParentFits(parent);
@@ -1981,6 +2397,7 @@ import { $ } from "../../shared/dom";
             editable,
         );
         selected = elements.indexOf(el);
+        pageSelected = false;
         return el;
     }
     // Let a fixed-height container grow when a new child needs more room.
@@ -1988,50 +2405,6 @@ import { $ } from "../../shared/dom";
         const style = styleFor(parent);
         style.minHeight = "max-content";
         writeStyle(parent, style);
-    }
-    // Capture the palette tag or existing element for a canvas drop.
-    function startDrag(event: DragEvent, value: DragPayload) {
-        if (!event.dataTransfer) return;
-        dragged = value;
-        event.stopPropagation();
-        event.dataTransfer.effectAllowed = "move";
-        event.dataTransfer.setData("text/plain", "website-element");
-    }
-    // Reject cyclic/invalid nesting before applying a document-flow
-    // move.
-    function drop(index: number) {
-        if (!dragged || !model) return;
-        const payload = dragged;
-        dragged = null;
-        let target = index < 0 ? model.body : elements[index];
-        const mode = containers.has(target?.tagName) ? "inside" : "after";
-        if (
-            !target ||
-            (mode === "inside" && !containers.has(target.tagName))
-        ) {
-            message(
-                "Choose Before/After to place beside this element, or drop inside a container.",
-            );
-            return;
-        }
-        const moving =
-            payload.index === undefined ? null : elements[payload.index];
-        if (moving && (moving === target || moving.contains(target))) {
-            message("An element cannot be placed inside itself.");
-            return;
-        }
-        mutate(() => {
-            const el = moving || add(payload.tag!, null);
-            if (mode === "after") target.after(el);
-            else {
-                ensureParentFits(target);
-                target.append(el);
-            }
-            elements = [
-                ...model!.body.querySelectorAll<HTMLElement>("*"),
-            ].filter(editable);
-            selected = elements.indexOf(el);
-        });
     }
     // Build a sanitized render copy; original scripts and handlers stay
     // in Code.
@@ -2088,7 +2461,7 @@ import { $ } from "../../shared/dom";
         if (!preview) {
             const style = clone.createElement("style");
             style.textContent =
-                "[data-workspace-element]{outline:1px dashed #bdc6d3;outline-offset:-1px;cursor:grab}body{min-height:90vh} [data-workspace-element]:empty{min-width:24px;min-height:24px}";
+                "[data-workspace-element]{outline:1px dashed #bdc6d3;outline-offset:-1px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}body{min-height:90vh} [data-workspace-element]:empty{min-width:24px;min-height:24px}";
             clone.head.append(style);
         }
         frame.srcdoc = "<!doctype html>" + clone.documentElement.outerHTML;
@@ -2101,7 +2474,19 @@ import { $ } from "../../shared/dom";
         doc.querySelectorAll("[data-editor-overlay]").forEach((el) =>
             el.remove(),
         );
-        if (preview || selected < 0) return;
+        if (preview) return;
+        if (pageSelected) {
+            const overlay = doc.createElement("div");
+            overlay.dataset.editorOverlay = "";
+            overlay.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box";
+            const badge = doc.createElement("span");
+            badge.textContent = "Page · <body>";
+            badge.style.cssText = "position:absolute;top:0;left:0;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
+            overlay.append(badge);
+            doc.body.append(overlay);
+            return;
+        }
+        if (selected < 0) return;
         const target = doc.querySelector<HTMLElement>(
             '[data-workspace-element="' + selected + '"]',
         );
@@ -2350,6 +2735,7 @@ import { $ } from "../../shared/dom";
         // Targets in the preview belong to another window. Inspect the
         // node type instead of using the parent window's instanceof.
         const target = event.target as Element | null;
+        if (target?.closest("input, textarea, select, button, [contenteditable='true']")) return;
         if (
             target?.nodeType === 1 &&
             target.closest("input, textarea, select, [contenteditable]")
@@ -2562,9 +2948,12 @@ import { $ } from "../../shared/dom";
     frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         if (!doc) return;
+        doc.addEventListener("pointerdown", beginCanvasDrag, true);
         doc.addEventListener("keydown", historyShortcut);
         doc.addEventListener("keydown", deleteShortcut);
         doc.addEventListener("keydown", visibilityShortcut);
+        doc.addEventListener("keydown", moveSelectedWithArrow);
+        doc.addEventListener("keydown", copyPasteShortcut);
         doc.addEventListener("focusin", (event) => {
             if (preview) return;
             const target = (event.target as Element).closest<HTMLElement>(
@@ -2580,6 +2969,12 @@ import { $ } from "../../shared/dom";
         doc.addEventListener(
             "click",
             (event) => {
+                if (suppressCanvasClick) {
+                    suppressCanvasClick = false;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    return;
+                }
                 if (
                     (event.target as Element).closest<HTMLElement>(
                         "[data-editor-overlay]",
@@ -2593,33 +2988,14 @@ import { $ } from "../../shared/dom";
                 const target = (event.target as Element).closest<HTMLElement>(
                     "[data-workspace-element]",
                 );
-                select(target ? Number(target.dataset.workspaceElement) : -1);
+                if (target) select(Number(target.dataset.workspaceElement));
+                else selectPage();
             },
             true,
         );
         if (selected >= 0 && elements[selected])
             renderPropertyFields(elements[selected]);
         if (!preview) {
-            doc.querySelectorAll<HTMLElement>(
-                "[data-workspace-element]",
-            ).forEach((el) => {
-                el.draggable = true;
-                el.addEventListener("dragstart", (event) =>
-                    startDrag(event, {
-                        index: Number(el.dataset.workspaceElement),
-                    }),
-                );
-            });
-            doc.addEventListener("dragover", (event) =>
-                event.preventDefault(),
-            );
-            doc.addEventListener("drop", (event) => {
-                event.preventDefault();
-                const target = (event.target as Element).closest<HTMLElement>(
-                    "[data-workspace-element]",
-                );
-                drop(target ? Number(target.dataset.workspaceElement) : -1);
-            });
             doc.addEventListener("scroll", decorate, true);
         }
         decorate();
@@ -2633,7 +3009,7 @@ import { $ } from "../../shared/dom";
         .forEach((button) => {
             button.addEventListener("click", () =>
                 mutate(() => {
-                    const target = elements[selected];
+                    const target = propertyTarget();
                     add(
                         button.dataset.addTag!,
                         target && containers.has(target.tagName)
@@ -2641,9 +3017,6 @@ import { $ } from "../../shared/dom";
                             : target?.parentElement || model!.body,
                     );
                 }),
-            );
-            button.addEventListener("dragstart", (event) =>
-                startDrag(event, { tag: button.dataset.addTag! }),
             );
         });
     $("project-new-page").addEventListener("click", () => workspace.newPage());
@@ -2665,7 +3038,7 @@ import { $ } from "../../shared/dom";
         propertiesOpen = !propertiesOpen;
         propertiesCollapsed = false;
         inspector();
-        if (propertiesOpen) $("project-text").focus();
+        if (propertiesOpen) (pageSelected ? $("property-fields").querySelector<HTMLElement>("input, select") : $("project-text"))?.focus();
     });
     $("properties-close").addEventListener("click", () => {
         propertiesOpen = false;
@@ -2684,7 +3057,7 @@ import { $ } from "../../shared/dom";
         propertiesCollapsed = false;
         propertiesOpen = true;
         inspector();
-        $("project-text").focus();
+        (pageSelected ? $("property-fields").querySelector<HTMLElement>("input, select") : $("project-text"))?.focus();
     });
     const drawer = $("properties-section");
     const dragHandle = $("properties-drag-handle");
@@ -2857,11 +3230,12 @@ import { $ } from "../../shared/dom";
             target.id === "project-text"
         ) {
             window.clearTimeout(textInputTimer);
-            const selectedElement = elements[selected];
+            const selectedElement = propertyTarget();
             textInputTimer = window.setTimeout(() => {
                 if (
                     !selectedElement ||
-                    elements[selected] !== selectedElement ||
+                    propertyTarget() !== selectedElement ||
+                    pageSelected ||
                     selectedElement.children.length > 0 ||
                     voids.has(selectedElement.tagName)
                 ) return;
@@ -2893,7 +3267,7 @@ import { $ } from "../../shared/dom";
     });
     propertiesForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        const el = elements[selected];
+        const el = propertyTarget();
         if (!el || workspace.snapshot().blocked) return;
         const href = $("project-href").value.trim();
         if (el.tagName === "A" && !safeLink(href)) {
@@ -2903,14 +3277,14 @@ import { $ } from "../../shared/dom";
         }
         if (!applyPropertyFields(el)) return;
         mutate(() => {
-            if (!el.children.length && !voids.has(el.tagName))
+            if (!pageSelected && !el.children.length && !voids.has(el.tagName))
                 el.textContent = $("project-text").value;
-            if (el.tagName === "A") el.setAttribute("href", href || "#");
+            if (!pageSelected && el.tagName === "A") el.setAttribute("href", href || "#");
         });
     });
     window.addEventListener("workspace-change", schedule);
     window.addEventListener("property-settings-change", () => {
-        const element = elements[selected];
+        const element = propertyTarget();
         if (element) renderPropertyFields(element);
     });
     new MutationObserver(() => {
