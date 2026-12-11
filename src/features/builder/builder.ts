@@ -2008,6 +2008,8 @@ import { $ } from "../../shared/dom";
         commit();
     }
     let moveSaveTimer = 0;
+    let movementAdornmentTimer = 0;
+    let hideMovementAdornments = false;
     const movementTargets = new WeakMap<HTMLElement, { left: number; top: number }>();
     function moveSelectedWithArrow(event: KeyboardEvent) {
         const directions: Record<string, [number, number]> = {
@@ -2090,6 +2092,13 @@ import { $ } from "../../shared/dom";
             node.style.setProperty("left", oldLeft + dx + "px", "important");
             node.style.setProperty("top", oldTop + dy + "px", "important");
         }
+        hideMovementAdornments = true;
+        window.clearTimeout(movementAdornmentTimer);
+        movementAdornmentTimer = window.setTimeout(() => {
+            movementAdornmentTimer = 0;
+            hideMovementAdornments = false;
+            decorate();
+        }, 160);
         decorate();
         window.clearTimeout(moveSaveTimer);
         moveSaveTimer = window.setTimeout(() => {
@@ -2576,6 +2585,9 @@ import { $ } from "../../shared/dom";
             ";left:" +
             (rect.left < 2 ? "2px" : "-2px") +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
+        if (hideMovementAdornments)
+            for (const adornment of [badge, cornerHandle, widthHandle, heightHandle])
+                adornment.style.visibility = "hidden";
         overlay.append(
             badge,
             cornerHandle,
