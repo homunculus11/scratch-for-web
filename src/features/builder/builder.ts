@@ -3034,6 +3034,7 @@ import { $ } from "../../shared/dom";
         doc.addEventListener("keydown", historyShortcut);
         doc.addEventListener("keydown", deleteShortcut);
         doc.addEventListener("keydown", visibilityShortcut);
+        doc.addEventListener("keydown", hidePropertiesOnEscape);
         doc.addEventListener("keydown", moveSelectedWithArrow);
         doc.addEventListener("keyup", finishArrowMovement);
         doc.addEventListener("keydown", copyPasteShortcut);
@@ -3131,13 +3132,14 @@ import { $ } from "../../shared/dom";
         inspector();
         $("project-properties-toggle").focus();
     });
-    document.addEventListener("keydown", (event) => {
+    function hidePropertiesOnEscape(event: KeyboardEvent) {
         if (event.key !== "Escape" || !propertiesOpen) return;
         propertiesOpen = false;
         propertiesCollapsed = false;
         inspector();
         $("project-properties-toggle").focus();
-    });
+    }
+    document.addEventListener("keydown", hidePropertiesOnEscape);
     $("properties-reopen").addEventListener("click", () => {
         propertiesCollapsed = false;
         propertiesOpen = true;
