@@ -87,6 +87,7 @@ interface ShellElements {
     "show-line-numbers": HTMLInputElement;
     "show-advanced-properties": HTMLInputElement;
     "show-advanced-units": HTMLInputElement;
+    "show-drag-alignment": HTMLInputElement;
     "folder-menu": HTMLElement;
     "menu-new-file": HTMLButtonElement;
     "menu-new-folder": HTMLButtonElement;

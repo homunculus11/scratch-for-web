@@ -559,6 +559,21 @@ import { $ } from "../../shared/dom";
         style.cssText += styleFor(el).cssText;
         return style;
     }
+    function isolateEditableClass(el: HTMLElement) {
+        const name = el.classList[0];
+        if (!name) {
+            ensureFreshClass(el);
+            return;
+        }
+        if (model!.querySelectorAll("." + CSS.escape(name)).length < 2) return;
+        const oldClasses = [...el.classList];
+        const inheritedStyle = copyStyle(el);
+        ensureFreshClass(el);
+        el.classList.add(
+            ...oldClasses.filter((oldName) => !isElementClass(oldName)),
+        );
+        if (inheritedStyle.length) writeStyle(el, inheritedStyle);
+    }
     // Replace only this class's marked block in the linked stylesheet.
     function writeStyle(el: HTMLElement, style: CSSStyleDeclaration) {
         const name = ensureClass(el),
@@ -2440,6 +2455,125 @@ import { $ } from "../../shared/dom";
             grabY = startY - startRect.top;
         let dragging = false;
         const oldStyle = rendered.getAttribute("style");
+        const doc = rendered.ownerDocument;
+        const alignmentEnabled = workspace.snapshot().settings.dragAlignment;
+        const dragWidth = startRect.width;
+        let guides: HTMLDivElement | null = null;
+        const destinationAt = (x: number, y: number, keepParent: boolean) => {
+            if (keepParent) return element.parentElement || model!.body;
+            let hit = doc.elementFromPoint(x, y);
+            while (hit && hit !== doc.body) {
+                const marker = hit.closest<HTMLElement>(
+                    "[data-workspace-element]",
+                );
+                if (!marker) break;
+                const candidate =
+                    elements[Number(marker.dataset.workspaceElement)];
+                if (
+                    candidate &&
+                    candidate !== element &&
+                    !element.contains(candidate) &&
+                    containers.has(candidate.tagName)
+                )
+                    return candidate;
+                hit = marker.parentElement;
+            }
+            return model!.body;
+        };
+        const renderedFor = (sourceElement: HTMLElement) =>
+            sourceElement === model!.body
+                ? doc.body
+                : doc.querySelector<HTMLElement>(
+                      `[data-workspace-element="${elements.indexOf(sourceElement)}"]`,
+                  );
+        const showGuides = (x: number, y: number, move: PointerEvent) => {
+            guides?.replaceChildren();
+            if (!alignmentEnabled || !guides) return { x, y };
+            const destination = destinationAt(
+                move.clientX,
+                move.clientY,
+                move.altKey,
+            );
+            const parent = renderedFor(destination);
+            if (!parent || parent === rendered || rendered.contains(parent))
+                return { x, y };
+            const parentRect = parent.getBoundingClientRect();
+            const left = parentRect.left + parent.clientLeft;
+            const top = parentRect.top + parent.clientTop;
+            const right = left + parent.clientWidth;
+            const bottom = top + parent.clientHeight;
+            type SnapOption = { position: number; guide: number };
+            const xOptions: SnapOption[] = [
+                { position: left, guide: left },
+                { position: right - dragWidth, guide: right },
+            ];
+            const yOptions: SnapOption[] = [
+                { position: top, guide: top },
+                { position: bottom - startRect.height, guide: bottom },
+            ];
+            for (const sibling of [...parent.children]) {
+                if (
+                    sibling === rendered ||
+                    sibling.hasAttribute("data-editor-overlay") ||
+                    !sibling.hasAttribute("data-workspace-element")
+                )
+                    continue;
+                const box = sibling.getBoundingClientRect();
+                xOptions.push(
+                    { position: box.left, guide: box.left },
+                    { position: box.right - dragWidth, guide: box.right },
+                    {
+                        position: (box.left + box.right - dragWidth) / 2,
+                        guide: (box.left + box.right) / 2,
+                    },
+                    { position: box.right + 8, guide: box.right },
+                    {
+                        position: box.left - dragWidth - 8,
+                        guide: box.left,
+                    },
+                );
+                yOptions.push(
+                    { position: box.top, guide: box.top },
+                    {
+                        position: box.bottom - startRect.height,
+                        guide: box.bottom,
+                    },
+                    {
+                        position:
+                            (box.top + box.bottom - startRect.height) / 2,
+                        guide: (box.top + box.bottom) / 2,
+                    },
+                    { position: box.bottom + 8, guide: box.bottom },
+                    {
+                        position: box.top - startRect.height - 8,
+                        guide: box.top,
+                    },
+                );
+            }
+            const nearest = (value: number, options: SnapOption[]) =>
+                options.reduce<SnapOption | null>(
+                    (best, candidate) =>
+                        Math.abs(candidate.position - value) <= 8 &&
+                        (best === null ||
+                            Math.abs(candidate.position - value) <
+                                Math.abs(best.position - value))
+                            ? candidate
+                            : best,
+                    null,
+                );
+            const snapX = nearest(x, xOptions);
+            const snapY = nearest(y, yOptions);
+            const guide = (vertical: boolean, position: number) => {
+                const line = doc.createElement("div");
+                line.style.cssText = vertical
+                    ? `position:absolute;left:${position}px;top:${top}px;height:${bottom - top}px;border-left:1px dashed #3178d4`
+                    : `position:absolute;left:${left}px;top:${position}px;width:${right - left}px;border-top:1px dashed #3178d4`;
+                guides!.append(line);
+            };
+            if (snapX) guide(true, snapX.guide);
+            if (snapY) guide(false, snapY.guide);
+            return { x: snapX?.position ?? x, y: snapY?.position ?? y };
+        };
         const onMove = (move: PointerEvent) => {
             if (
                 !dragging &&
@@ -2463,7 +2597,7 @@ import { $ } from "../../shared/dom";
                 );
                 rendered.style.setProperty(
                     "width",
-                    startRect.width + "px",
+                    dragWidth + "px",
                     "important",
                 );
                 rendered.style.setProperty(
@@ -2490,17 +2624,25 @@ import { $ } from "../../shared/dom";
                 );
                 rendered.style.setProperty("opacity", ".82", "important");
                 rendered.ownerDocument.body.style.cursor = "grabbing";
+                if (alignmentEnabled) {
+                    guides = doc.createElement("div");
+                    guides.dataset.editorOverlay = "";
+                    guides.style.cssText =
+                        "position:fixed;inset:0;pointer-events:none;z-index:2147483647";
+                    doc.body.append(guides);
+                }
             }
+            const placement = showGuides(
+                move.clientX - grabX,
+                move.clientY - grabY,
+                move,
+            );
             rendered.style.setProperty(
                 "left",
-                move.clientX - grabX + "px",
+                placement.x + "px",
                 "important",
             );
-            rendered.style.setProperty(
-                "top",
-                move.clientY - grabY + "px",
-                "important",
-            );
+            rendered.style.setProperty("top", placement.y + "px", "important");
             move.preventDefault();
         };
         const finish = (up: PointerEvent) => {
@@ -2520,6 +2662,8 @@ import { $ } from "../../shared/dom";
                 true,
             );
             rendered.ownerDocument.body.style.cursor = "";
+            guides?.remove();
+            guides = null;
             if (!dragging) return;
             pointerMoving = false;
             suppressCanvasClick = true;
@@ -2527,29 +2671,14 @@ import { $ } from "../../shared/dom";
                 suppressCanvasClick = false;
             }, 2000);
 
-            const doc = rendered.ownerDocument;
             const frameWindow = doc.defaultView;
             const draggedRect = rendered.getBoundingClientRect();
-            const hit = doc.elementFromPoint(up.clientX, up.clientY);
-            const hitContainer = hit?.closest<HTMLElement>(
-                "[data-workspace-element]",
+            const destination = destinationAt(
+                up.clientX,
+                up.clientY,
+                up.altKey,
             );
-            const hitSource = hitContainer
-                ? elements[Number(hitContainer.dataset.workspaceElement)]
-                : null;
-            const destination = up.altKey
-                ? element.parentElement || model!.body
-                : hitSource &&
-                    hitSource !== element &&
-                    containers.has(hitSource.tagName)
-                  ? hitSource
-                  : model!.body;
-            const destinationRendered =
-                destination === model!.body
-                    ? doc.body
-                    : doc.querySelector<HTMLElement>(
-                          `[data-workspace-element="${elements.indexOf(destination)}"]`,
-                      );
+            const destinationRendered = renderedFor(destination);
             let accepted =
                 !!frameWindow &&
                 !!destinationRendered &&
@@ -2574,15 +2703,14 @@ import { $ } from "../../shared/dom";
                 const candidate = {
                     left: draggedRect.left,
                     top: draggedRect.top,
-                    right: draggedRect.left + startRect.width,
-                    bottom: draggedRect.top + startRect.height,
+                    right: draggedRect.right,
+                    bottom: draggedRect.bottom,
                 };
                 const droppedOutsideParent =
                     candidate.left < originX ||
                     candidate.top < originY ||
-                    (destination === model!.body &&
-                        (candidate.right > maxRight ||
-                            candidate.bottom > maxBottom));
+                    candidate.right > maxRight ||
+                    candidate.bottom > maxBottom;
                 if (droppedOutsideParent) accepted = false;
                 if (accepted && frameWindow) {
                     const left = Math.round(draggedRect.left - originX);
@@ -2634,6 +2762,21 @@ import { $ } from "../../shared/dom";
                             "important",
                         );
                         rendered.style.setProperty("margin", "0", "important");
+                        rendered.style.setProperty(
+                            "width",
+                            draggedRect.width + "px",
+                            "important",
+                        );
+                        rendered.style.setProperty(
+                            "height",
+                            draggedRect.height + "px",
+                            "important",
+                        );
+                        rendered.style.setProperty(
+                            "box-sizing",
+                            "border-box",
+                            "important",
+                        );
                         destinationRendered.append(rendered);
                         const placed = rendered.getBoundingClientRect();
                         for (let i = 0; i < elements.length; i++) {
@@ -2683,81 +2826,13 @@ import { $ } from "../../shared/dom";
                     mutate(() => {
                         if (destination !== model!.body) {
                             const parentStyle = styleFor(destination);
+                            isolateEditableClass(destination);
                             const parentComputed =
                                 frameWindow.getComputedStyle(
                                     destinationRendered,
                                 );
                             if (parentComputed.position === "static")
                                 parentStyle.position = "relative";
-                            // Absolute-positioned children do not contribute to
-                            // their parent's layout size. Grow a short container
-                            // to keep a dropped child within its own border box.
-                            const requiredOuterWidth = Math.max(
-                                destinationRendered.offsetWidth,
-                                draggedRect.right -
-                                    parentRect.left +
-                                    destinationRendered.offsetWidth -
-                                    destinationRendered.clientWidth -
-                                    destinationRendered.clientLeft,
-                            );
-                            const requiredOuterHeight = Math.max(
-                                destinationRendered.offsetHeight,
-                                draggedRect.bottom -
-                                    parentRect.top +
-                                    destinationRendered.offsetHeight -
-                                    destinationRendered.clientHeight -
-                                    destinationRendered.clientTop,
-                            );
-                            const paddingX =
-                                Number.parseFloat(parentComputed.paddingLeft) +
-                                Number.parseFloat(parentComputed.paddingRight);
-                            const paddingY =
-                                Number.parseFloat(parentComputed.paddingTop) +
-                                Number.parseFloat(
-                                    parentComputed.paddingBottom,
-                                );
-                            const borderX =
-                                destinationRendered.offsetWidth -
-                                destinationRendered.clientWidth;
-                            const borderY =
-                                destinationRendered.offsetHeight -
-                                destinationRendered.clientHeight;
-                            const minWidth =
-                                parentComputed.boxSizing === "border-box"
-                                    ? requiredOuterWidth
-                                    : Math.max(
-                                          0,
-                                          requiredOuterWidth -
-                                              paddingX -
-                                              borderX,
-                                      );
-                            const minHeight =
-                                parentComputed.boxSizing === "border-box"
-                                    ? requiredOuterHeight
-                                    : Math.max(
-                                          0,
-                                          requiredOuterHeight -
-                                              paddingY -
-                                              borderY,
-                                      );
-                            if (
-                                requiredOuterWidth >
-                                destinationRendered.offsetWidth
-                            )
-                                parentStyle.setProperty(
-                                    "min-width",
-                                    `${Math.ceil(minWidth)}px`,
-                                    "important",
-                                );
-                            if (
-                                requiredOuterHeight >
-                                destinationRendered.offsetHeight
-                            )
-                                parentStyle.setProperty(
-                                    "min-height",
-                                    `${Math.ceil(minHeight)}px`,
-                                    "important",
-                                );
                             writeStyle(destination, parentStyle);
                         } else if (
                             frameWindow.getComputedStyle(doc.body).position ===
@@ -2766,12 +2841,28 @@ import { $ } from "../../shared/dom";
                             model!.body.style.position = "relative";
                         }
                         const style = styleFor(element);
+                        isolateEditableClass(element);
                         style.setProperty("position", "absolute", "important");
                         style.setProperty("left", left + "px", "important");
                         style.setProperty("top", top + "px", "important");
                         style.setProperty("right", "auto", "important");
                         style.setProperty("bottom", "auto", "important");
                         style.setProperty("margin", "0", "important");
+                        style.setProperty(
+                            "width",
+                            draggedRect.width + "px",
+                            "important",
+                        );
+                        style.setProperty(
+                            "height",
+                            draggedRect.height + "px",
+                            "important",
+                        );
+                        style.setProperty(
+                            "box-sizing",
+                            "border-box",
+                            "important",
+                        );
                         writeStyle(element, style);
                         destination.append(element);
                         elements = [
@@ -2806,6 +2897,8 @@ import { $ } from "../../shared/dom";
                 true,
             );
             rendered.ownerDocument.body.style.cursor = "";
+            guides?.remove();
+            guides = null;
             if (dragging) {
                 pointerMoving = false;
                 if (oldStyle === null) rendered.removeAttribute("style");

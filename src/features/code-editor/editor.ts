@@ -17,6 +17,7 @@ export const codeWorkspace = (() => {
         lineNumbers: true,
         advancedProperties: true,
         advancedUnits: false,
+        dragAlignment: true,
     };
     let state: WorkspaceState = {
         files: [],
@@ -217,6 +218,10 @@ export const codeWorkspace = (() => {
                     typeof prefs.advancedUnits === "boolean"
                         ? prefs.advancedUnits
                         : false,
+                dragAlignment:
+                    typeof prefs.dragAlignment === "boolean"
+                        ? prefs.dragAlignment
+                        : true,
             };
         }
     } catch {
@@ -299,6 +304,7 @@ export const codeWorkspace = (() => {
         $("show-advanced-properties").checked =
             state.settings.advancedProperties;
         $("show-advanced-units").checked = state.settings.advancedUnits;
+        $("show-drag-alignment").checked = state.settings.dragAlignment;
     }
 
     // Refresh active-file UI while retaining per-file editor position.
@@ -1324,6 +1330,7 @@ export const codeWorkspace = (() => {
         "show-line-numbers",
         "show-advanced-properties",
         "show-advanced-units",
+        "show-drag-alignment",
     ]) {
         $(name).addEventListener("change", () => {
             state.settings = {
@@ -1333,6 +1340,7 @@ export const codeWorkspace = (() => {
                 lineNumbers: $("show-line-numbers").checked,
                 advancedProperties: $("show-advanced-properties").checked,
                 advancedUnits: $("show-advanced-units").checked,
+                dragAlignment: $("show-drag-alignment").checked,
             };
             applySettings();
             save();
@@ -1548,12 +1556,7 @@ export const codeWorkspace = (() => {
             if (storageBlocked || fileId === targetId) return false;
             const source = state.files.find((file) => file.id === fileId);
             const target = state.files.find((file) => file.id === targetId);
-            if (
-                !source ||
-                !target ||
-                !isPage(source) ||
-                !isPage(target)
-            )
+            if (!source || !target || !isPage(source) || !isPage(target))
                 return false;
             const ordered = state.files
                 .filter((file) => isPage(file))
