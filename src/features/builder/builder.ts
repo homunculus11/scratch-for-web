@@ -3182,7 +3182,6 @@ import { $ } from "../../shared/dom";
         se: "nwse-resize",
         sw: "nesw-resize",
     };
-    drawer.style.removeProperty("top");
     let resizing = false;
     drawer.addEventListener("pointermove", (event) => {
         if (resizing) return;
@@ -3202,13 +3201,18 @@ import { $ } from "../../shared/dom";
         const startX = event.clientX;
         const startY = event.clientY;
         const startBounds = drawer.getBoundingClientRect();
-        const workspaceBounds = drawer.parentElement!.getBoundingClientRect();
+        // The drawer is anchored to the outer workspace edge, independently
+        // of the iframe and the Project pane's scrolling area.
+        const workspaceBounds = $("main-page").getBoundingClientRect();
         const startLeft = startBounds.left - workspaceBounds.left;
         const startTop = startBounds.top - workspaceBounds.top;
         const startRight = startLeft + startBounds.width;
         const startHeight = startBounds.height;
         const minWidth = Math.min(240, workspaceBounds.width - 16);
-        const minHeight = Math.min(180, workspaceBounds.height - 16);
+        const minHeight = Math.min(
+            180,
+            workspaceBounds.height - startTop - 8,
+        );
         const maxHeight = Math.max(
             minHeight,
             workspaceBounds.height - startTop - 8,
@@ -3238,6 +3242,7 @@ import { $ } from "../../shared/dom";
                     minHeight,
                     maxHeight,
                 );
+                drawer.style.top = `${startTop + startHeight - height}px`;
             } else if (direction.includes("s")) {
                 height = clamp(
                     startHeight + deltaY,
