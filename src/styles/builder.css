@@ -726,6 +726,8 @@
 .property-color-swatch {
     position: absolute;
     inset: 0;
+    box-sizing: border-box;
+    border: 1px solid #343a46;
     border-radius: 5px;
     background: var(--property-color, #000000);
     pointer-events: none;
@@ -896,7 +898,7 @@
     width: 17px;
     height: 17px;
     padding: 0;
-    border: 1px solid rgb(0 0 0 / 16%);
+    border: 1px solid #343a46;
     border-radius: 4px;
     background: var(--preset-color);
     cursor: pointer;

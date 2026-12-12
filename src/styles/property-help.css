@@ -77,6 +77,21 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* Suppress outer-app focus rings; the iframe keeps its own canvas focus UI. */
+body :focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+}
+.property-static-length-control:focus-within,
+.property-color-control:focus-within {
+    border-color: #cbd3df;
+    box-shadow: none;
+}
+.property-color-picker-button:focus-within .property-color-swatch {
+    outline: none;
+}
 .property-tooltip {
     position: fixed;
     z-index: 100;
