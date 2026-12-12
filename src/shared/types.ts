@@ -3,9 +3,9 @@ export interface WorkspaceFile {
     id: string;
     name: string;
     content: string;
-    pinned?: boolean;
-    pinnedAt?: number;
+    /** Legacy access timestamp used to migrate older saved page orders. */
     lastAccessed?: number;
+    pageOrder?: number;
 }
 
 export interface WorkspaceState {

@@ -84,10 +84,19 @@ export const codeWorkspace = (() => {
         pageOrderClock = Math.max(Date.now(), pageOrderClock + 1);
         return pageOrderClock;
     }
-    function trackPageAccess(file: WorkspaceFile) {
+    function ensurePageOrder(file: WorkspaceFile) {
         if (!isPage(file)) return;
-        file.pinned ??= false;
-        file.lastAccessed = nextPageOrder();
+        if (!Number.isFinite(file.pageOrder))
+            file.pageOrder = Number.isFinite(file.lastAccessed)
+                ? file.lastAccessed
+                : nextPageOrder();
+        const legacy = file as WorkspaceFile & {
+            pinned?: boolean;
+            pinnedAt?: number;
+        };
+        delete legacy.pinned;
+        delete legacy.pinnedAt;
+        delete file.lastAccessed;
     }
     let savingStarted: number | null = null;
     let statusTimer: ReturnType<typeof setTimeout> | undefined;
@@ -155,16 +164,21 @@ export const codeWorkspace = (() => {
             state.files = saved.files;
             state.files.forEach((file, index) => {
                 if (!isPage(file)) return;
-                file.pinned = file.pinned === true;
                 if (!Number.isFinite(file.lastAccessed))
                     file.lastAccessed = index;
-                if (file.pinned && !Number.isFinite(file.pinnedAt))
-                    file.pinnedAt = file.lastAccessed;
+                if (!Number.isFinite(file.pageOrder))
+                    file.pageOrder = file.lastAccessed;
                 pageOrderClock = Math.max(
                     pageOrderClock,
-                    (file.lastAccessed ?? 0) + 1,
-                    file.pinnedAt ?? 0,
+                    (file.pageOrder ?? 0) + 1,
                 );
+                const legacy = file as WorkspaceFile & {
+                    pinned?: boolean;
+                    pinnedAt?: number;
+                };
+                delete legacy.pinned;
+                delete legacy.pinnedAt;
+                delete file.lastAccessed;
             });
             if (
                 saved.folders !== undefined &&
@@ -182,7 +196,7 @@ export const codeWorkspace = (() => {
             )
                 ? saved.activeId
                 : (saved.files[0]?.id ?? null);
-            if (active()) trackPageAccess(active()!);
+            if (active()) ensurePageOrder(active()!);
             const prefs = saved.settings ?? {};
             state.settings = {
                 fontSize: [14, 16, 18, 20].includes(prefs.fontSize)
@@ -666,7 +680,7 @@ export const codeWorkspace = (() => {
                 button.addEventListener("click", () => {
                     rememberPosition();
                     state.activeId = item.id;
-                    trackPageAccess(item);
+                    ensurePageOrder(item);
                     selectedFolder = parent;
                     render();
                     save();
@@ -1040,7 +1054,7 @@ export const codeWorkspace = (() => {
             const old = file.name;
             relocateLinks((path: string) => (path === old ? name : path));
             file.name = name;
-            trackPageAccess(file);
+            ensurePageOrder(file);
         } else {
             const file = { id: id(), name, content: "" };
             if (/\.html?$/i.test(name) && !initializePage(file)) {
@@ -1048,7 +1062,7 @@ export const codeWorkspace = (() => {
                     "The styles path conflicts with an existing file or folder.";
                 return;
             }
-            trackPageAccess(file);
+            ensurePageOrder(file);
             state.files.push(file);
             state.activeId = file.id;
         }
@@ -1117,7 +1131,7 @@ export const codeWorkspace = (() => {
         rememberPosition();
         ensureFolders(parentOf(deleted.file.name));
         state.files.splice(deleted.index, 0, deleted.file);
-        trackPageAccess(deleted.file);
+        ensurePageOrder(deleted.file);
         state.activeId = deleted.file.id;
         deleted = null;
         $("undo-delete").hidden = true;
@@ -1274,7 +1288,7 @@ export const codeWorkspace = (() => {
                     name,
                     content: content.replace(/\r\n?/g, "\n"),
                 };
-                trackPageAccess(file);
+                ensurePageOrder(file);
                 state.files.push(file);
                 state.activeId = file.id;
                 imported++;
@@ -1449,13 +1463,12 @@ export const codeWorkspace = (() => {
     }
     // Resolve a page's local stylesheet links against its workspace path.
     function referencesStyle(page: WorkspaceFile, styleName: string) {
-        const doc = new DOMParser().parseFromString(
-            page.content,
-            "text/html",
-        );
-        return [...doc.querySelectorAll<HTMLLinkElement>(
-            'link[rel~="stylesheet"][href]',
-        )].some((link) => {
+        const doc = new DOMParser().parseFromString(page.content, "text/html");
+        return [
+            ...doc.querySelectorAll<HTMLLinkElement>(
+                'link[rel~="stylesheet"][href]',
+            ),
+        ].some((link) => {
             try {
                 const resolved = new URL(
                     link.getAttribute("href") || "",
@@ -1526,17 +1539,35 @@ export const codeWorkspace = (() => {
             if (!state.files.some((file) => file.id === fileId)) return;
             rememberPosition();
             state.activeId = fileId;
-            trackPageAccess(active()!);
+            ensurePageOrder(active()!);
             selectedFolder = parentOf(active()!.name);
             render();
             save();
         },
-        togglePagePin(fileId: string) {
-            const file = state.files.find((item) => item.id === fileId);
-            if (storageBlocked || !file || !isPage(file)) return false;
-            file.pinned = !file.pinned;
-            if (file.pinned) file.pinnedAt = nextPageOrder();
-            else delete file.pinnedAt;
+        reorderPage(fileId: string, targetId: string, before: boolean) {
+            if (storageBlocked || fileId === targetId) return false;
+            const source = state.files.find((file) => file.id === fileId);
+            const target = state.files.find((file) => file.id === targetId);
+            if (
+                !source ||
+                !target ||
+                !isPage(source) ||
+                !isPage(target)
+            )
+                return false;
+            const ordered = state.files
+                .filter((file) => isPage(file))
+                .sort(
+                    (first, second) =>
+                        (second.pageOrder ?? 0) - (first.pageOrder ?? 0),
+                );
+            const sourceIndex = ordered.indexOf(source);
+            ordered.splice(sourceIndex, 1);
+            const targetIndex = ordered.indexOf(target);
+            ordered.splice(targetIndex + (before ? 0 : 1), 0, source);
+            ordered.forEach((file, index) => {
+                file.pageOrder = ordered.length - index;
+            });
             render();
             save();
             return true;
@@ -1557,11 +1588,7 @@ export const codeWorkspace = (() => {
             // history so the Delete shortcut can reverse tab actions.
             if (!redo && pageDeletionIndex > 0) {
                 const action = pageDeletions[--pageDeletionIndex];
-                if (
-                    action.files.every(
-                        ({ file }) => !occupied(file.name),
-                    )
-                ) {
+                if (action.files.every(({ file }) => !occupied(file.name))) {
                     for (const item of action.files) {
                         ensureFolders(parentOf(item.file.name));
                         state.files.splice(
@@ -1569,7 +1596,7 @@ export const codeWorkspace = (() => {
                             0,
                             item.file,
                         );
-                        trackPageAccess(item.file);
+                        ensurePageOrder(item.file);
                     }
                     state.activeId = action.activeId;
                     deleted = null;
@@ -1577,9 +1604,7 @@ export const codeWorkspace = (() => {
                     save();
                 } else {
                     pageDeletionIndex++;
-                    status(
-                        "Rename conflicting files before restoring pages.",
-                    );
+                    status("Rename conflicting files before restoring pages.");
                     return;
                 }
                 return;
@@ -1620,9 +1645,7 @@ export const codeWorkspace = (() => {
                         ids.has(file.id) && /\.html?$/i.test(file.name),
                 );
             if (!pages.length) return false;
-            const deletedPageIds = new Set(
-                pages.map(({ file }) => file.id),
-            );
+            const deletedPageIds = new Set(pages.map(({ file }) => file.id));
             const styleNames = new Set(
                 pages.map(({ file }) => pageStyleName(file.name)),
             );
@@ -1657,9 +1680,8 @@ export const codeWorkspace = (() => {
                 (file) => !fileIdsToDelete.has(file.id),
             );
             state.activeId =
-                state.files[
-                    Math.min(firstIndex, state.files.length - 1)
-                ]?.id ?? null;
+                state.files[Math.min(firstIndex, state.files.length - 1)]
+                    ?.id ?? null;
             deleted = null;
             render();
             save();

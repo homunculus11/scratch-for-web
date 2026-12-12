@@ -32,6 +32,7 @@ import { $ } from "../../shared/dom";
         signature = "",
         queued = false,
         writing = false;
+    let draggingPageId: string | null = null;
     let cssName = "",
         cssSource = "",
         cssDraft = "";
@@ -48,8 +49,12 @@ import { $ } from "../../shared/dom";
         }
         const width = Number.parseInt(viewportWidth.value, 10);
         const height = Number.parseInt(viewportHeight.value, 10);
-        const customWidth = viewportWidth.value !== "" && Number.isFinite(width) && width > 0;
-        const customHeight = viewportHeight.value !== "" && Number.isFinite(height) && height > 0;
+        const customWidth =
+            viewportWidth.value !== "" && Number.isFinite(width) && width > 0;
+        const customHeight =
+            viewportHeight.value !== "" &&
+            Number.isFinite(height) &&
+            height > 0;
         frame.style.width = customWidth ? `${width}px` : "100%";
         frame.style.height = customHeight ? `${height}px` : "";
         frame.style.minHeight = customHeight ? "0" : "";
@@ -75,8 +80,7 @@ import { $ } from "../../shared/dom";
                 const strip = pages.getBoundingClientRect();
                 const tab = active.getBoundingClientRect();
                 let target = pages.scrollLeft;
-                if (tab.left < strip.left)
-                    target -= strip.left - tab.left;
+                if (tab.left < strip.left) target -= strip.left - tab.left;
                 else if (tab.right > strip.right)
                     target += tab.right - strip.right;
                 if (target !== pages.scrollLeft) {
@@ -92,8 +96,7 @@ import { $ } from "../../shared/dom";
         } else {
             previous.hidden = pages.scrollLeft <= 1;
             next.hidden =
-                pages.scrollLeft + pages.clientWidth >=
-                pages.scrollWidth - 1;
+                pages.scrollLeft + pages.clientWidth >= pages.scrollWidth - 1;
         }
     }
     $("project-pages-left").addEventListener("click", () => {
@@ -181,16 +184,7 @@ import { $ } from "../../shared/dom";
         const htmlFiles = state.files
             .filter((file) => /\.html?$/i.test(file.name))
             .sort((first, second) => {
-                const firstPinned = first.pinned === true;
-                const secondPinned = second.pinned === true;
-                if (firstPinned !== secondPinned)
-                    return firstPinned ? -1 : 1;
-                if (firstPinned)
-                    return (first.pinnedAt ?? 0) - (second.pinnedAt ?? 0);
-                return (
-                    (second.lastAccessed ?? 0) -
-                    (first.lastAccessed ?? 0)
-                );
+                return (second.pageOrder ?? 0) - (first.pageOrder ?? 0);
             });
         const active = htmlFiles.find((file) => file.id === state.activeId);
         if (active) fileId = active.id;
@@ -203,61 +197,26 @@ import { $ } from "../../shared/dom";
                 null;
         const pageTabs = $("project-pages");
         const previousScrollLeft = pageTabs.scrollLeft;
-        const focusedControl =
-            pageTabs.querySelector<HTMLElement>(":focus");
+        const focusedControl = pageTabs.querySelector<HTMLElement>(":focus");
         const focusedPageId = focusedControl?.dataset.fileId;
-        const focusedPin = focusedControl?.hasAttribute("data-page-pin");
         pageTabs.replaceChildren();
         for (const file of htmlFiles) {
             const entry = document.createElement("div");
             entry.className = "project-page-entry";
             entry.setAttribute("role", "group");
             entry.setAttribute("aria-label", file.name);
-            entry.dataset.pinned = String(file.pinned === true);
             entry.dataset.active = String(file.id === fileId);
             const tab = document.createElement("button");
             tab.type = "button";
             tab.className = "project-page-tab";
+            tab.draggable = true;
             tab.dataset.fileId = file.id;
-            tab.dataset.pinned = String(file.pinned === true);
             tab.setAttribute("role", "tab");
             tab.setAttribute("aria-selected", String(file.id === fileId));
             tab.tabIndex = file.id === fileId ? 0 : -1;
             tab.textContent = file.name.split("/").pop() || file.name;
-            tab.title = file.pinned
-                ? file.name + " · Pinned"
-                : file.name;
+            tab.title = file.name;
             tab.setAttribute("aria-label", file.name);
-            const pin = document.createElement("button");
-            pin.type = "button";
-            pin.className = "project-page-pin";
-            pin.dataset.fileId = file.id;
-            pin.dataset.pagePin = "true";
-            pin.setAttribute("aria-pressed", String(file.pinned === true));
-            pin.setAttribute(
-                "aria-label",
-                (file.pinned ? "Unpin " : "Pin ") + file.name,
-            );
-            pin.title = (file.pinned ? "Unpin " : "Pin ") + file.name;
-            const icon = document.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "svg",
-            );
-            icon.setAttribute("viewBox", "0 0 24 24");
-            icon.setAttribute("aria-hidden", "true");
-            const iconPath = document.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "path",
-            );
-            iconPath.setAttribute(
-                "d",
-                "M16 3H8v4l-2 3v1h5v10l1-1 1 1V11h5v-1l-2-3V3z",
-            );
-            icon.append(iconPath);
-            pin.append(icon);
-            pin.addEventListener("click", () =>
-                workspace.togglePagePin(file.id),
-            );
             tab.addEventListener("click", () => {
                 if (fileId === file.id) return;
                 fileId = file.id;
@@ -265,6 +224,73 @@ import { $ } from "../../shared/dom";
                 pageSelected = false;
                 workspace.select(file.id);
                 refresh(true);
+            });
+            tab.addEventListener("dragstart", (event) => {
+                if (state.blocked) {
+                    event.preventDefault();
+                    return;
+                }
+                draggingPageId = file.id;
+                event.dataTransfer?.setData("text/plain", file.id);
+                if (event.dataTransfer)
+                    event.dataTransfer.effectAllowed = "move";
+                entry.dataset.dragging = "true";
+            });
+            tab.addEventListener("dragend", () => {
+                draggingPageId = null;
+                pageTabs
+                    .querySelectorAll<HTMLElement>(".project-page-entry")
+                    .forEach((item) => {
+                        delete item.dataset.dragging;
+                        delete item.dataset.dropPosition;
+                    });
+            });
+            entry.addEventListener("dragover", (event) => {
+                if (!draggingPageId || draggingPageId === file.id) return;
+                const dragged = workspace
+                    .snapshot()
+                    .files.find((item) => item.id === draggingPageId);
+                if (!dragged) return;
+                event.preventDefault();
+                if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+                entry.dataset.dropPosition =
+                    event.clientX <
+                    entry.getBoundingClientRect().left +
+                        entry.getBoundingClientRect().width / 2
+                        ? "before"
+                        : "after";
+            });
+            entry.addEventListener("dragleave", (event) => {
+                if (!entry.contains(event.relatedTarget as Node | null))
+                    delete entry.dataset.dropPosition;
+            });
+            entry.addEventListener("drop", (event) => {
+                if (!draggingPageId || draggingPageId === file.id) return;
+                const dragged = workspace
+                    .snapshot()
+                    .files.find((item) => item.id === draggingPageId);
+                if (!dragged) return;
+                event.preventDefault();
+                const position =
+                    entry.dataset.dropPosition ??
+                    (event.clientX <
+                    entry.getBoundingClientRect().left +
+                        entry.getBoundingClientRect().width / 2
+                        ? "before"
+                        : "after");
+                const sourceId = draggingPageId;
+                draggingPageId = null;
+                pageTabs
+                    .querySelectorAll<HTMLElement>(".project-page-entry")
+                    .forEach((item) => {
+                        delete item.dataset.dragging;
+                        delete item.dataset.dropPosition;
+                    });
+                workspace.reorderPage(
+                    sourceId,
+                    file.id,
+                    position === "before",
+                );
             });
             tab.addEventListener("keydown", (event) => {
                 if (
@@ -285,9 +311,11 @@ import { $ } from "../../shared/dom";
                     });
                     return;
                 }
-                const tabs = [...pageTabs.querySelectorAll<HTMLButtonElement>(
-                    '[role="tab"]',
-                )];
+                const tabs = [
+                    ...pageTabs.querySelectorAll<HTMLButtonElement>(
+                        '[role="tab"]',
+                    ),
+                ];
                 const index = tabs.indexOf(tab);
                 const next =
                     event.key === "ArrowRight"
@@ -304,10 +332,9 @@ import { $ } from "../../shared/dom";
                 tabs[next].focus();
                 tabs[next].click();
             });
-            entry.append(tab, pin);
+            entry.append(tab);
             pageTabs.append(entry);
-            if (file.id === focusedPageId)
-                (focusedPin ? pin : tab).focus();
+            if (file.id === focusedPageId) tab.focus();
         }
         pageTabs.scrollLeft = previousScrollLeft;
         updatePageScrollControls(true);
@@ -315,9 +342,7 @@ import { $ } from "../../shared/dom";
         $("project-empty").hidden = !!fileId;
         $("project-layout").hidden = !fileId;
         document
-            .querySelectorAll<HTMLButtonElement>(
-                "[data-add-tag]",
-            )
+            .querySelectorAll<HTMLButtonElement>("[data-add-tag]")
             .forEach((el) => {
                 el.disabled = !fileId || state.blocked;
             });
@@ -411,12 +436,14 @@ import { $ } from "../../shared/dom";
         decorate();
     }
     function propertyTarget() {
-        return pageSelected ? model?.body ?? null : elements[selected] ?? null;
+        return pageSelected
+            ? (model?.body ?? null)
+            : (elements[selected] ?? null);
     }
     // Show properties only for an editable selection outside clean
     // preview.
     function inspector() {
-        const el = pageSelected ? model?.body ?? null : elements[selected];
+        const el = pageSelected ? (model?.body ?? null) : elements[selected];
         const toggle = $("project-properties-toggle");
         if (!el || preview) {
             propertiesOpen = false;
@@ -427,22 +454,26 @@ import { $ } from "../../shared/dom";
         toggle.setAttribute("aria-expanded", String(open));
         $("project-properties").hidden = !el;
         $("properties-section").hidden = !open;
-        $("properties-reopen").hidden =
-            !el || preview || !propertiesCollapsed;
+        $("properties-reopen").hidden = !el || preview || !propertiesCollapsed;
         $("project-error").textContent = "";
         if (!el) return;
         renderPropertyFields(el);
-        $("properties-title").textContent = pageSelected ? "Page properties" : "Element properties";
-        $("project-tag").textContent = pageSelected ? "<body> · whole page" : "<" + el.localName + ">";
+        $("properties-title").textContent = pageSelected
+            ? "Page properties"
+            : "Element properties";
+        $("project-tag").textContent = pageSelected
+            ? "<body> · whole page"
+            : "<" + el.localName + ">";
         $("project-text").hidden = pageSelected;
-        document.querySelector<HTMLLabelElement>('label[for="project-text"]')!.hidden = pageSelected;
+        document.querySelector<HTMLLabelElement>(
+            'label[for="project-text"]',
+        )!.hidden = pageSelected;
         const textField = $("project-text");
         const keepTextFocus = document.activeElement === textField;
         const selectionStart = textField.selectionStart;
         const selectionEnd = textField.selectionEnd;
         textField.value = el.textContent;
-        textField.disabled =
-            el.children.length > 0 || voids.has(el.tagName);
+        textField.disabled = el.children.length > 0 || voids.has(el.tagName);
         if (keepTextFocus)
             textField.setSelectionRange(
                 Math.min(selectionStart, textField.value.length),
@@ -467,9 +498,13 @@ import { $ } from "../../shared/dom";
                 const sheet = new CSSStyleSheet();
                 sheet.replaceSync(cssDraft);
                 return [...sheet.cssRules].some(
-                    (rule) => rule instanceof CSSStyleRule && rule.selectorText === "." + CSS.escape(candidate),
+                    (rule) =>
+                        rule instanceof CSSStyleRule &&
+                        rule.selectorText === "." + CSS.escape(candidate),
                 );
-            } catch { return false; }
+            } catch {
+                return false;
+            }
         };
         while (model!.querySelector("." + CSS.escape(name)) || hasRule(name))
             name = "ws-new-" + el.localName + "-" + ++n;
@@ -520,7 +555,9 @@ import { $ } from "../../shared/dom";
             )
             .join("\n");
         // Keep repeated visual edits from accumulating blank lines in the linked CSS.
-        const normalizedCss = cssDraft.replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n").trimEnd();
+        const normalizedCss = cssDraft
+            .replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n")
+            .trimEnd();
         cssDraft =
             normalizedCss +
             (normalizedCss ? "\n\n" : "") +
@@ -574,12 +611,7 @@ import { $ } from "../../shared/dom";
         "unset",
         "custom",
     ];
-    const commonLengthUnits = [
-        "px",
-        "%",
-        "em",
-        "rem",
-    ];
+    const commonLengthUnits = ["px", "%", "em", "rem"];
     const advancedLengthUnits = [
         ...commonLengthUnits,
         "vw",
@@ -643,7 +675,9 @@ import { $ } from "../../shared/dom";
             '[data-workspace-element="' + index + '"]',
         );
         return rendered || el === model?.body
-            ? frame.contentWindow?.getComputedStyle(rendered || frame.contentDocument!.body) || null
+            ? frame.contentWindow?.getComputedStyle(
+                  rendered || frame.contentDocument!.body,
+              ) || null
             : null;
     }
     // Separate numeric CSS lengths from their selected unit.
@@ -667,8 +701,7 @@ import { $ } from "../../shared/dom";
         context.fillStyle = "#000000";
         context.fillStyle = value;
         const normalized = context.fillStyle;
-        if (/^#[\da-f]{6}$/i.test(normalized))
-            return normalized.toLowerCase();
+        if (/^#[\da-f]{6}$/i.test(normalized)) return normalized.toLowerCase();
         const channels = normalized.match(
             /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i,
         );
@@ -677,14 +710,16 @@ import { $ } from "../../shared/dom";
             "#" +
             channels
                 .slice(1, 4)
-                .map((channel) => Number(channel).toString(16).padStart(2, "0"))
+                .map((channel) =>
+                    Number(channel).toString(16).padStart(2, "0"),
+                )
                 .join("")
         );
     }
     function colorAlpha(value: string) {
-        const match = value.trim().match(
-            /^rgba\([^,]+,\s*[^,]+,\s*[^,]+,\s*([\d.]+)\s*\)$/i,
-        );
+        const match = value
+            .trim()
+            .match(/^rgba\([^,]+,\s*[^,]+,\s*[^,]+,\s*([\d.]+)\s*\)$/i);
         if (!match) return 1;
         return Math.max(0, Math.min(1, Number(match[1])));
     }
@@ -700,11 +735,12 @@ import { $ } from "../../shared/dom";
         let saturation = 0;
         if (delta) {
             saturation = delta / (1 - Math.abs(2 * lightness - 1));
-            hue = max === red
-                ? ((green - blue) / delta) % 6
-                : max === green
-                  ? (blue - red) / delta + 2
-                  : (red - green) / delta + 4;
+            hue =
+                max === red
+                    ? ((green - blue) / delta) % 6
+                    : max === green
+                      ? (blue - red) / delta + 2
+                      : (red - green) / delta + 4;
             hue = (hue * 60 + 360) % 360;
         }
         return { hue, saturation, lightness };
@@ -713,22 +749,28 @@ import { $ } from "../../shared/dom";
         const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation,
             part = chroma * (1 - Math.abs(((hue / 60) % 2) - 1)),
             offset = lightness - chroma / 2;
-        const rgb: [number, number, number] = hue < 60
-            ? [chroma, part, 0]
-            : hue < 120
-              ? [part, chroma, 0]
-              : hue < 180
-                ? [0, chroma, part]
-                : hue < 240
-                  ? [0, part, chroma]
-                  : hue < 300
-                    ? [part, 0, chroma]
-                    : [chroma, 0, part];
-        return "#" + rgb.map((channel) =>
-            Math.round((channel + offset) * 255)
-                .toString(16)
-                .padStart(2, "0"),
-        ).join("");
+        const rgb: [number, number, number] =
+            hue < 60
+                ? [chroma, part, 0]
+                : hue < 120
+                  ? [part, chroma, 0]
+                  : hue < 180
+                    ? [0, chroma, part]
+                    : hue < 240
+                      ? [0, part, chroma]
+                      : hue < 300
+                        ? [part, 0, chroma]
+                        : [chroma, 0, part];
+        return (
+            "#" +
+            rgb
+                .map((channel) =>
+                    Math.round((channel + offset) * 255)
+                        .toString(16)
+                        .padStart(2, "0"),
+                )
+                .join("")
+        );
     }
     // Create a labeled field, retaining existing values outside known
     // keyword lists.
@@ -770,7 +812,10 @@ import { $ } from "../../shared/dom";
             popup.hidden = true;
             popup.setAttribute("role", "dialog");
             popup.setAttribute("aria-label", label + " picker");
-            const popupId = "property-color-picker-" + key + "-" +
+            const popupId =
+                "property-color-picker-" +
+                key +
+                "-" +
                 Math.random().toString(36).slice(2, 8);
             popup.id = popupId;
             pickerButton.setAttribute("aria-controls", popupId);
@@ -808,7 +853,10 @@ import { $ } from "../../shared/dom";
             const channelInputs = [0, 1, 2].map((index) => {
                 const channel = document.createElement("input");
                 channel.type = "number";
-                channel.setAttribute("aria-label", "Color channel " + (index + 1));
+                channel.setAttribute(
+                    "aria-label",
+                    "Color channel " + (index + 1),
+                );
                 channel.step = "any";
                 channels.append(channel);
                 return channel;
@@ -824,8 +872,16 @@ import { $ } from "../../shared/dom";
             const presets = document.createElement("div");
             presets.className = "property-color-presets";
             for (const preset of [
-                "#000000", "#ffffff", "#ef4444", "#f97316", "#eab308",
-                "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899",
+                "#000000",
+                "#ffffff",
+                "#ef4444",
+                "#f97316",
+                "#eab308",
+                "#22c55e",
+                "#06b6d4",
+                "#3b82f6",
+                "#8b5cf6",
+                "#ec4899",
             ]) {
                 const button = document.createElement("button");
                 button.type = "button";
@@ -856,7 +912,8 @@ import { $ } from "../../shared/dom";
                         propertyTarget() !== selectedElement ||
                         workspace.snapshot().blocked ||
                         !CSS.supports(key, nextValue)
-                    ) return;
+                    )
+                        return;
                     const style = styleFor(selectedElement);
                     style.setProperty(
                         key,
@@ -866,10 +923,7 @@ import { $ } from "../../shared/dom";
                     mutate(() => writeStyle(selectedElement, style));
                 }, 120);
             };
-            const updateColor = (
-                syncTextField = true,
-                applyToPage = true,
-            ) => {
+            const updateColor = (syncTextField = true, applyToPage = true) => {
                 const hex = hslToHex(
                     selectedHue,
                     selectedSaturation,
@@ -884,7 +938,9 @@ import { $ } from "../../shared/dom";
                     parseInt(hex.slice(3, 5), 16) +
                     ", " +
                     parseInt(hex.slice(5, 7), 16) +
-                    ", " + alpha + ")";
+                    ", " +
+                    alpha +
+                    ")";
                 swatch.style.setProperty(
                     "--property-color",
                     alpha < 1 ? alphaColor : hex,
@@ -897,46 +953,51 @@ import { $ } from "../../shared/dom";
                     "--picker-hue",
                     "hsl(" + selectedHue + " 100% 50%)",
                 );
-                valueOutput.textContent = alpha === 1
-                    ? hex
-                    : hex + " · " + opacity.value + "%";
-                const channelValues = format.value === "HEX"
-                    ? [hex]
-                    : format.value === "RGB"
-                      ? [
-                            parseInt(hex.slice(1, 3), 16),
-                            parseInt(hex.slice(3, 5), 16),
-                            parseInt(hex.slice(5, 7), 16),
-                        ]
-                      : [
-                            Math.round(selectedHue),
-                            Math.round(selectedSaturation * 100),
-                            Math.round(selectedLightness * 100),
-                        ];
+                valueOutput.textContent =
+                    alpha === 1 ? hex : hex + " · " + opacity.value + "%";
+                const channelValues =
+                    format.value === "HEX"
+                        ? [hex]
+                        : format.value === "RGB"
+                          ? [
+                                parseInt(hex.slice(1, 3), 16),
+                                parseInt(hex.slice(3, 5), 16),
+                                parseInt(hex.slice(5, 7), 16),
+                            ]
+                          : [
+                                Math.round(selectedHue),
+                                Math.round(selectedSaturation * 100),
+                                Math.round(selectedLightness * 100),
+                            ];
                 channelInputs.forEach((channel, index) => {
                     channel.hidden = format.value === "HEX" && index > 0;
                     if (document.activeElement !== channel)
                         channel.value = String(channelValues[index] ?? "");
                 });
-                channelInputs[0].type = format.value === "HEX" ? "text" : "number";
+                channelInputs[0].type =
+                    format.value === "HEX" ? "text" : "number";
                 channelNames.forEach((label, index) => {
                     label.hidden = format.value === "HEX" && index > 0;
-                    label.textContent = format.value === "HEX"
-                        ? "HEX"
-                        : format.value === "RGB"
-                          ? ["R", "G", "B"][index]
-                          : ["H", "S", "L"][index];
+                    label.textContent =
+                        format.value === "HEX"
+                            ? "HEX"
+                            : format.value === "RGB"
+                              ? ["R", "G", "B"][index]
+                              : ["H", "S", "L"][index];
                 });
                 if (syncTextField)
-                    input.value = alpha === 1
-                        ? hex
-                        : "rgba(" +
-                          parseInt(hex.slice(1, 3), 16) +
-                          ", " +
-                          parseInt(hex.slice(3, 5), 16) +
-                          ", " +
-                          parseInt(hex.slice(5, 7), 16) +
-                          ", " + alpha + ")";
+                    input.value =
+                        alpha === 1
+                            ? hex
+                            : "rgba(" +
+                              parseInt(hex.slice(1, 3), 16) +
+                              ", " +
+                              parseInt(hex.slice(3, 5), 16) +
+                              ", " +
+                              parseInt(hex.slice(5, 7), 16) +
+                              ", " +
+                              alpha +
+                              ")";
                 if (applyToPage) savePickerColor();
             };
             const updateFromPlane = (event: PointerEvent) => {
@@ -972,7 +1033,10 @@ import { $ } from "../../shared/dom";
             };
             pickerButton.addEventListener("click", () => {
                 popup.hidden = !popup.hidden;
-                pickerButton.setAttribute("aria-expanded", String(!popup.hidden));
+                pickerButton.setAttribute(
+                    "aria-expanded",
+                    String(!popup.hidden),
+                );
                 if (!popup.hidden) {
                     popup.hidden = false;
                     popup.style.position = "fixed";
@@ -991,17 +1055,23 @@ import { $ } from "../../shared/dom";
                     );
                     const belowTop = buttonRect.bottom + gap;
                     const aboveTop = buttonRect.top - popupRect.height - gap;
-                    const fitsBelow = belowTop + popupRect.height <= innerHeight - margin;
+                    const fitsBelow =
+                        belowTop + popupRect.height <= innerHeight - margin;
                     const fitsAbove = aboveTop >= margin;
-                    const top = fitsBelow || !fitsAbove
-                        ? Math.min(belowTop, Math.max(margin, innerHeight - popupRect.height - margin))
-                        : aboveTop;
+                    const top =
+                        fitsBelow || !fitsAbove
+                            ? Math.min(
+                                  belowTop,
+                                  Math.max(
+                                      margin,
+                                      innerHeight - popupRect.height - margin,
+                                  ),
+                              )
+                            : aboveTop;
                     popup.style.left = left + "px";
                     popup.style.top = top + "px";
-                    popup.style.maxHeight = Math.max(
-                        160,
-                        innerHeight - margin * 2,
-                    ) + "px";
+                    popup.style.maxHeight =
+                        Math.max(160, innerHeight - margin * 2) + "px";
                     updateColor(false, false);
                     plane.focus();
                 } else {
@@ -1030,17 +1100,30 @@ import { $ } from "../../shared/dom";
                         const values = channelInputs.map((item) =>
                             Number(item.value),
                         );
-                        if (values.some((item) => !Number.isFinite(item))) return;
+                        if (values.some((item) => !Number.isFinite(item)))
+                            return;
                         if (format.value === "HSL") {
-                            selectedHue = Math.max(0, Math.min(360, values[0]));
-                            selectedSaturation = Math.max(0, Math.min(100, values[1])) / 100;
-                            selectedLightness = Math.max(0, Math.min(100, values[2])) / 100;
+                            selectedHue = Math.max(
+                                0,
+                                Math.min(360, values[0]),
+                            );
+                            selectedSaturation =
+                                Math.max(0, Math.min(100, values[1])) / 100;
+                            selectedLightness =
+                                Math.max(0, Math.min(100, values[2])) / 100;
                         } else {
-                            const hex = "#" + values.map((item) =>
-                                Math.max(0, Math.min(255, Math.round(item)))
-                                    .toString(16)
-                                    .padStart(2, "0"),
-                            ).join("");
+                            const hex =
+                                "#" +
+                                values
+                                    .map((item) =>
+                                        Math.max(
+                                            0,
+                                            Math.min(255, Math.round(item)),
+                                        )
+                                            .toString(16)
+                                            .padStart(2, "0"),
+                                    )
+                                    .join("");
                             const selected = rgbToHsl(hex);
                             selectedHue = selected.hue;
                             selectedSaturation = selected.saturation;
@@ -1081,20 +1164,22 @@ import { $ } from "../../shared/dom";
                 if (!dragHandle.hasPointerCapture(event.pointerId)) return;
                 const rect = popup.getBoundingClientRect();
                 const margin = 8;
-                popup.style.left = Math.max(
-                    margin,
-                    Math.min(
-                        event.clientX - dragOffsetX,
-                        innerWidth - rect.width - margin,
-                    ),
-                ) + "px";
-                popup.style.top = Math.max(
-                    margin,
-                    Math.min(
-                        event.clientY - dragOffsetY,
-                        innerHeight - rect.height - margin,
-                    ),
-                ) + "px";
+                popup.style.left =
+                    Math.max(
+                        margin,
+                        Math.min(
+                            event.clientX - dragOffsetX,
+                            innerWidth - rect.width - margin,
+                        ),
+                    ) + "px";
+                popup.style.top =
+                    Math.max(
+                        margin,
+                        Math.min(
+                            event.clientY - dragOffsetY,
+                            innerHeight - rect.height - margin,
+                        ),
+                    ) + "px";
             });
             dragHandle.addEventListener("keydown", (event) => {
                 const delta = event.shiftKey ? 24 : 8;
@@ -1107,8 +1192,12 @@ import { $ } from "../../shared/dom";
                 else if (event.key === "ArrowDown") top += delta;
                 else return;
                 event.preventDefault();
-                popup.style.left = Math.max(8, Math.min(left, innerWidth - rect.width - 8)) + "px";
-                popup.style.top = Math.max(8, Math.min(top, innerHeight - rect.height - 8)) + "px";
+                popup.style.left =
+                    Math.max(8, Math.min(left, innerWidth - rect.width - 8)) +
+                    "px";
+                popup.style.top =
+                    Math.max(8, Math.min(top, innerHeight - rect.height - 8)) +
+                    "px";
             });
             plane.addEventListener("pointermove", (event) => {
                 if (plane.hasPointerCapture(event.pointerId))
@@ -1117,13 +1206,20 @@ import { $ } from "../../shared/dom";
             plane.addEventListener("keydown", (event) => {
                 const step = event.shiftKey ? 0.1 : 0.02;
                 if (event.key === "ArrowLeft") selectedSaturation -= step;
-                else if (event.key === "ArrowRight") selectedSaturation += step;
+                else if (event.key === "ArrowRight")
+                    selectedSaturation += step;
                 else if (event.key === "ArrowUp") selectedLightness += step;
                 else if (event.key === "ArrowDown") selectedLightness -= step;
                 else return;
                 event.preventDefault();
-                selectedSaturation = Math.max(0, Math.min(1, selectedSaturation));
-                selectedLightness = Math.max(0, Math.min(1, selectedLightness));
+                selectedSaturation = Math.max(
+                    0,
+                    Math.min(1, selectedSaturation),
+                );
+                selectedLightness = Math.max(
+                    0,
+                    Math.min(1, selectedLightness),
+                );
                 updateColor();
             });
             popup.addEventListener("keydown", (event) => {
@@ -1138,7 +1234,8 @@ import { $ } from "../../shared/dom";
                     popup.hidden ||
                     popup.contains(event.target as Node) ||
                     pickerButton.contains(event.target as Node)
-                ) return;
+                )
+                    return;
                 popup.hidden = true;
                 popup.remove();
                 pickerButton.setAttribute("aria-expanded", "false");
@@ -1158,7 +1255,10 @@ import { $ } from "../../shared/dom";
             input.addEventListener("input", () => {
                 const normalized = colorHex(input.value.trim());
                 if (normalized) {
-                    pickerButton.style.setProperty("--property-color", normalized);
+                    pickerButton.style.setProperty(
+                        "--property-color",
+                        normalized,
+                    );
                     swatch.style.setProperty("--property-color", normalized);
                     const updated = rgbToHsl(normalized);
                     selectedHue = updated.hue;
@@ -1179,7 +1279,10 @@ import { $ } from "../../shared/dom";
             control.className = "property-color-control";
             pickerButton.append(swatch);
             control.append(pickerButton, input, popup);
-            plane.style.setProperty("--picker-x", selectedSaturation * 100 + "%");
+            plane.style.setProperty(
+                "--picker-x",
+                selectedSaturation * 100 + "%",
+            );
             plane.style.setProperty(
                 "--picker-y",
                 (1 - selectedLightness) * 100 + "%",
@@ -1233,9 +1336,7 @@ import { $ } from "../../shared/dom";
         input.dataset.propertyKey! = key;
         input.dataset.initialValue = value;
         if (type === "style" && ["font-size", "border-radius"].includes(key)) {
-            const match = value.trim().match(
-                /^(-?(?:\d+\.?\d*|\.\d+))px$/i,
-            );
+            const match = value.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))px$/i);
             const pxInput = document.createElement("input");
             pxInput.type = match || !value ? "number" : "text";
             pxInput.inputMode = "decimal";
@@ -1246,9 +1347,8 @@ import { $ } from "../../shared/dom";
             pxInput.dataset.propertyType = type;
             pxInput.dataset.propertyKey = key;
             pxInput.dataset.initialValue = value;
-            pxInput.dataset.unitControl = match || !value
-                ? "px-only"
-                : "px-existing";
+            pxInput.dataset.unitControl =
+                match || !value ? "px-only" : "px-existing";
             pxInput.dataset.initialAmount = pxInput.value;
             pxInput.dataset.initialUnit = "px";
             const suffix = document.createElement("span");
@@ -1317,7 +1417,8 @@ import { $ } from "../../shared/dom";
                 else if (
                     !input.value.trim() &&
                     keywordUnits.includes(selectedUnit)
-                ) input.value = "0";
+                )
+                    input.value = "0";
                 selectedUnit = unit.value;
             });
             const control = document.createElement("div");
@@ -1347,9 +1448,11 @@ import { $ } from "../../shared/dom";
         input.type = "text";
         input.inputMode = "decimal";
         input.setAttribute("aria-label", label);
-        const match = value.trim().match(
-            /^(-?(?:\d+\.?\d*|\.\d+))(px|%|em|rem|vw|vh|vmin|vmax|ch|ex|cm|mm|in|pt|pc)?$/i,
-        );
+        const match = value
+            .trim()
+            .match(
+                /^(-?(?:\d+\.?\d*|\.\d+))(px|%|em|rem|vw|vh|vmin|vmax|ch|ex|cm|mm|in|pt|pc)?$/i,
+            );
         const suffix = document.createElement("span");
         suffix.className = "property-unit-label";
         suffix.textContent = "px";
@@ -1367,9 +1470,7 @@ import { $ } from "../../shared/dom";
         input.dataset.initialUnit = suffix.textContent;
         input.dataset.initialUnitHidden = String(suffix.hidden);
         input.addEventListener("input", () => {
-            suffix.hidden = !/^\s*-?(?:\d+\.?\d*|\.\d+)\s*$/.test(
-                input.value,
-            );
+            suffix.hidden = !/^\s*-?(?:\d+\.?\d*|\.\d+)\s*$/.test(input.value);
         });
         const control = document.createElement("div");
         control.className = "property-static-length-control";
@@ -1466,14 +1567,16 @@ import { $ } from "../../shared/dom";
                   type: focusControl.dataset.propertyType,
                   key: focusControl.dataset.propertyKey,
                   unit: focusControl.classList.contains("property-unit"),
-                  start: focusControl instanceof HTMLInputElement &&
-                          focusControl.type === "text"
-                      ? focusControl.selectionStart
-                      : null,
-                  end: focusControl instanceof HTMLInputElement &&
-                          focusControl.type === "text"
-                      ? focusControl.selectionEnd
-                      : null,
+                  start:
+                      focusControl instanceof HTMLInputElement &&
+                      focusControl.type === "text"
+                          ? focusControl.selectionStart
+                          : null,
+                  end:
+                      focusControl instanceof HTMLInputElement &&
+                      focusControl.type === "text"
+                          ? focusControl.selectionEnd
+                          : null,
               }
             : focusedControl?.id
               ? { id: focusedControl.id }
@@ -1568,7 +1671,9 @@ import { $ } from "../../shared/dom";
 
         const attrs = section(advancedContent, "HTML attributes");
         const advancedAttributes = [
-            ...attributeNames.filter((name) => !commonAttributes.includes(name)),
+            ...attributeNames.filter(
+                (name) => !commonAttributes.includes(name),
+            ),
             ...(el.tagName === "A" ? linkNames : []),
         ];
         for (const name of advancedAttributes)
@@ -1676,22 +1781,26 @@ import { $ } from "../../shared/dom";
         requestAnimationFrame(() => {
             drawer.scrollTop = scrollTop;
             if (!focusState) return;
-            const nextControl = "id" in focusState && focusState.id
-                ? root.querySelector<HTMLElement>("#" + CSS.escape(focusState.id))
-                : "type" in focusState
-                  ? root.querySelector<HTMLElement>(
-                        '[data-property-type="' +
-                            CSS.escape(focusState.type || "") +
-                            '"][data-property-key="' +
-                            CSS.escape(focusState.key || "") +
-                            '"]',
-                    )
-                  : null;
-            const target = nextControl && "unit" in focusState && focusState.unit
-                ? nextControl.parentElement?.querySelector<HTMLElement>(
-                      ".property-unit",
-                  )
-                : nextControl;
+            const nextControl =
+                "id" in focusState && focusState.id
+                    ? root.querySelector<HTMLElement>(
+                          "#" + CSS.escape(focusState.id),
+                      )
+                    : "type" in focusState
+                      ? root.querySelector<HTMLElement>(
+                            '[data-property-type="' +
+                                CSS.escape(focusState.type || "") +
+                                '"][data-property-key="' +
+                                CSS.escape(focusState.key || "") +
+                                '"]',
+                        )
+                      : null;
+            const target =
+                nextControl && "unit" in focusState && focusState.unit
+                    ? nextControl.parentElement?.querySelector<HTMLElement>(
+                          ".property-unit",
+                      )
+                    : nextControl;
             target?.focus();
             if (
                 target instanceof HTMLInputElement &&
@@ -1739,62 +1848,67 @@ import { $ } from "../../shared/dom";
             if (input.dataset.propertyType !== "style") continue;
             const key = input.dataset.propertyKey!,
                 unitControl = input.dataset.unitControl,
-                unit = unitControl === "true"
-                    ? input.parentElement?.querySelector<HTMLSelectElement>(
-                          ".property-unit",
-                      )
-                    : null,
-                suffix = unitControl === "static"
-                    ? input.parentElement?.querySelector<HTMLElement>(
-                          ".property-unit-label",
-                      )
-                    : null,
+                unit =
+                    unitControl === "true"
+                        ? input.parentElement?.querySelector<HTMLSelectElement>(
+                              ".property-unit",
+                          )
+                        : null,
+                suffix =
+                    unitControl === "static"
+                        ? input.parentElement?.querySelector<HTMLElement>(
+                              ".property-unit-label",
+                          )
+                        : null,
                 pxOnly = unitControl === "px-only",
                 pxExisting = unitControl === "px-existing",
-                unchanged = unitControl === "static"
-                    ? input.value === input.dataset.initialAmount &&
-                      suffix?.textContent === input.dataset.initialUnit &&
-                      String(suffix?.hidden) ===
-                          input.dataset.initialUnitHidden
-                    : unitControl === "true"
-                    ? input.value === input.dataset.initialAmount &&
-                      unit?.value === input.dataset.initialUnit
-                    : pxOnly
-                      ? input.value === input.dataset.initialAmount
-                      : pxExisting
-                        ? input.value.trim() === input.dataset.initialValue
-                    : input.value.trim() === input.dataset.initialValue;
+                unchanged =
+                    unitControl === "static"
+                        ? input.value === input.dataset.initialAmount &&
+                          suffix?.textContent === input.dataset.initialUnit &&
+                          String(suffix?.hidden) ===
+                              input.dataset.initialUnitHidden
+                        : unitControl === "true"
+                          ? input.value === input.dataset.initialAmount &&
+                            unit?.value === input.dataset.initialUnit
+                          : pxOnly
+                            ? input.value === input.dataset.initialAmount
+                            : pxExisting
+                              ? input.value.trim() ===
+                                input.dataset.initialValue
+                              : input.value.trim() ===
+                                input.dataset.initialValue;
             if (unchanged) continue;
             const value = pxOnly
                 ? input.value.trim()
-                  ? input.value.trim() + "px"
-                  : ""
+                    ? input.value.trim() + "px"
+                    : ""
                 : pxExisting
                   ? input.value.trim()
-                : unitControl === "static"
-                ? suffix?.hidden
-                    ? input.value.trim()
-                    : input.value.trim()
-                      ? input.value.trim() + suffix?.textContent
-                      : ""
-                : unit
-                ? unit.value === "custom"
-                    ? input.value.trim()
-                    : [
-                          "auto",
-                          "normal",
-                          "min-content",
-                          "max-content",
-                          "fit-content",
-                          "inherit",
-                          "initial",
-                          "unset",
-                      ].includes(unit.value)
-                      ? unit.value
-                      : input.value.trim()
-                        ? input.value.trim() + unit.value
-                        : ""
-                : input.value.trim();
+                  : unitControl === "static"
+                    ? suffix?.hidden
+                        ? input.value.trim()
+                        : input.value.trim()
+                          ? input.value.trim() + suffix?.textContent
+                          : ""
+                    : unit
+                      ? unit.value === "custom"
+                          ? input.value.trim()
+                          : [
+                                  "auto",
+                                  "normal",
+                                  "min-content",
+                                  "max-content",
+                                  "fit-content",
+                                  "inherit",
+                                  "initial",
+                                  "unset",
+                              ].includes(unit.value)
+                            ? unit.value
+                            : input.value.trim()
+                              ? input.value.trim() + unit.value
+                              : ""
+                      : input.value.trim();
             {
                 if (
                     value &&
@@ -2048,7 +2162,10 @@ import { $ } from "../../shared/dom";
             decorate();
         }, 100);
     }
-    const movementTargets = new WeakMap<HTMLElement, { left: number; top: number }>();
+    const movementTargets = new WeakMap<
+        HTMLElement,
+        { left: number; top: number }
+    >();
     function moveSelectedWithArrow(event: KeyboardEvent) {
         const directions: Record<string, [number, number]> = {
             ArrowLeft: [-1, 0],
@@ -2060,13 +2177,25 @@ import { $ } from "../../shared/dom";
         if (
             !direction ||
             event.defaultPrevented ||
-            event.ctrlKey || event.metaKey || event.altKey ||
-            event.isComposing || preview || pageSelected || selected < 0 ||
-            $("project-view").hidden || workspace.snapshot().blocked ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.altKey ||
+            event.isComposing ||
+            preview ||
+            pageSelected ||
+            selected < 0 ||
+            $("project-view").hidden ||
+            workspace.snapshot().blocked ||
             document.querySelector("dialog[open]")
-        ) return;
+        )
+            return;
         const eventTarget = event.target as Element | null;
-        if (eventTarget?.closest("input, textarea, select, [contenteditable='true']")) return;
+        if (
+            eventTarget?.closest(
+                "input, textarea, select, [contenteditable='true']",
+            )
+        )
+            return;
         const el = elements[selected];
         const rendered = frame.contentDocument?.querySelector<HTMLElement>(
             `[data-workspace-element="${selected}"]`,
@@ -2083,23 +2212,51 @@ import { $ } from "../../shared/dom";
         // Allow a child to occupy its parent's padding, while keeping it inside
         // the parent's inner border edge.
         const leftBound = parentRect.left + parent.clientLeft;
-        const rightBound = parentRect.left + parent.clientLeft + parent.clientWidth;
+        const rightBound =
+            parentRect.left + parent.clientLeft + parent.clientWidth;
         const topBound = parentRect.top + parent.clientTop;
         const bottomBound = isBody
-            ? parentRect.top + Math.max(parent.clientHeight, parent.scrollHeight)
+            ? parentRect.top +
+              Math.max(parent.clientHeight, parent.scrollHeight)
             : parentRect.top + parent.clientTop + parent.clientHeight;
         const step = event.shiftKey ? 32 : 8;
         let dx = direction[0] * step;
         let dy = direction[1] * step;
-        dx = Math.max(leftBound - rect.left, Math.min(rightBound - rect.right, dx));
-        dy = Math.max(topBound - rect.top, Math.min(bottomBound - rect.bottom, dy));
+        dx = Math.max(
+            leftBound - rect.left,
+            Math.min(rightBound - rect.right, dx),
+        );
+        dy = Math.max(
+            topBound - rect.top,
+            Math.min(bottomBound - rect.bottom, dy),
+        );
         if (!dx && !dy) return;
-        const next = { left: rect.left + dx, right: rect.right + dx, top: rect.top + dy, bottom: rect.bottom + dy };
-        const overlapArea = (first: Pick<DOMRect, "left" | "right" | "top" | "bottom">, second: Pick<DOMRect, "left" | "right" | "top" | "bottom">) =>
-            Math.max(0, Math.min(first.right, second.right) - Math.max(first.left, second.left)) *
-            Math.max(0, Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top));
+        const next = {
+            left: rect.left + dx,
+            right: rect.right + dx,
+            top: rect.top + dy,
+            bottom: rect.bottom + dy,
+        };
+        const overlapArea = (
+            first: Pick<DOMRect, "left" | "right" | "top" | "bottom">,
+            second: Pick<DOMRect, "left" | "right" | "top" | "bottom">,
+        ) =>
+            Math.max(
+                0,
+                Math.min(first.right, second.right) -
+                    Math.max(first.left, second.left),
+            ) *
+            Math.max(
+                0,
+                Math.min(first.bottom, second.bottom) -
+                    Math.max(first.top, second.top),
+            );
         for (const sibling of [...parent.children]) {
-            if (sibling === rendered || sibling.hasAttribute("data-editor-overlay")) continue;
+            if (
+                sibling === rendered ||
+                sibling.hasAttribute("data-editor-overlay")
+            )
+                continue;
             const other = sibling.getBoundingClientRect();
             const beforeArea = overlapArea(rect, other);
             const areaAfter = overlapArea(next, other);
@@ -2112,18 +2269,29 @@ import { $ } from "../../shared/dom";
             if (
                 overlapArea(swept, other) &&
                 (!beforeArea || areaAfter >= beforeArea)
-            ) return;
+            )
+                return;
         }
         event.preventDefault();
         const computed = frameWindow.getComputedStyle(rendered);
         const target = movementTargets.get(rendered) ?? {
-            left: computed.position === "static" ? 0 : Number.parseFloat(computed.left) || 0,
-            top: computed.position === "static" ? 0 : Number.parseFloat(computed.top) || 0,
+            left:
+                computed.position === "static"
+                    ? 0
+                    : Number.parseFloat(computed.left) || 0,
+            top:
+                computed.position === "static"
+                    ? 0
+                    : Number.parseFloat(computed.top) || 0,
         };
         const oldLeft = target.left;
         const oldTop = target.top;
-        movementTargets.set(rendered, { left: oldLeft + dx, top: oldTop + dy });
-        const position = computed.position === "static" ? "relative" : computed.position;
+        movementTargets.set(rendered, {
+            left: oldLeft + dx,
+            top: oldTop + dy,
+        });
+        const position =
+            computed.position === "static" ? "relative" : computed.position;
         rendered.style.transition = "left 70ms ease-out, top 70ms ease-out";
         for (const node of [el, rendered]) {
             node.style.setProperty("position", position, "important");
@@ -2149,99 +2317,206 @@ import { $ } from "../../shared/dom";
     let suppressCanvasClick = false;
     function beginCanvasDrag(event: PointerEvent) {
         if (
-            event.button !== 0 || event.defaultPrevented || preview ||
-            workspace.snapshot().blocked || document.querySelector("dialog[open]")
-        ) return;
+            event.button !== 0 ||
+            event.defaultPrevented ||
+            preview ||
+            workspace.snapshot().blocked ||
+            document.querySelector("dialog[open]")
+        )
+            return;
         const targetNode = event.target as Node | null;
-        const target = targetNode?.nodeType === 1
-            ? targetNode as Element
-            : targetNode?.parentElement || null;
-        const hit = target || frame.contentDocument?.elementFromPoint(event.clientX, event.clientY) || null;
-        if (hit?.closest("input, textarea, select, button, [contenteditable='true']")) return;
-        let rendered = hit?.closest<HTMLElement>("[data-workspace-element]");
-        const selectedRendered = selected >= 0
-            ? frame.contentDocument?.querySelector<HTMLElement>(`[data-workspace-element="${selected}"]`)
-            : null;
+        const target =
+            targetNode?.nodeType === 1
+                ? (targetNode as Element)
+                : targetNode?.parentElement || null;
+        const hit =
+            target ||
+            frame.contentDocument?.elementFromPoint(
+                event.clientX,
+                event.clientY,
+            ) ||
+            null;
         if (
-            rendered && selectedRendered && rendered !== selectedRendered &&
-            (rendered.contains(selectedRendered) || selectedRendered.contains(rendered))
+            hit?.closest(
+                "input, textarea, select, button, [contenteditable='true']",
+            )
+        )
+            return;
+        let rendered = hit?.closest<HTMLElement>("[data-workspace-element]");
+        const selectedRendered =
+            selected >= 0
+                ? frame.contentDocument?.querySelector<HTMLElement>(
+                      `[data-workspace-element="${selected}"]`,
+                  )
+                : null;
+        if (
+            rendered &&
+            selectedRendered &&
+            rendered !== selectedRendered &&
+            (rendered.contains(selectedRendered) ||
+                selectedRendered.contains(rendered))
         ) {
             const selectedRect = selectedRendered.getBoundingClientRect();
             if (
-                event.clientX >= selectedRect.left && event.clientX <= selectedRect.right &&
-                event.clientY >= selectedRect.top && event.clientY <= selectedRect.bottom
-            ) rendered = selectedRendered.contains(rendered) ? rendered : selectedRendered;
+                event.clientX >= selectedRect.left &&
+                event.clientX <= selectedRect.right &&
+                event.clientY >= selectedRect.top &&
+                event.clientY <= selectedRect.bottom
+            )
+                rendered = selectedRendered.contains(rendered)
+                    ? rendered
+                    : selectedRendered;
         }
         if (!rendered || target?.closest("[data-editor-overlay]")) return;
         const index = Number(rendered.dataset.workspaceElement);
         const element = elements[index];
         if (!element || voids.has(element.tagName)) return;
-        try { rendered.setPointerCapture(event.pointerId); } catch { /* Document listeners still handle the drag. */ }
+        try {
+            rendered.setPointerCapture(event.pointerId);
+        } catch {
+            /* Document listeners still handle the drag. */
+        }
         const startRect = rendered.getBoundingClientRect();
-        const startX = event.clientX, startY = event.clientY;
-        const grabX = startX - startRect.left, grabY = startY - startRect.top;
+        const startX = event.clientX,
+            startY = event.clientY;
+        const grabX = startX - startRect.left,
+            grabY = startY - startRect.top;
         let dragging = false;
         const oldStyle = rendered.getAttribute("style");
         const onMove = (move: PointerEvent) => {
-            if (!dragging && Math.hypot(move.clientX - startX, move.clientY - startY) < 4) return;
+            if (
+                !dragging &&
+                Math.hypot(move.clientX - startX, move.clientY - startY) < 4
+            )
+                return;
             if (!dragging) {
                 dragging = true;
                 pointerMoving = true;
                 decorate();
                 rendered.style.setProperty("position", "fixed", "important");
-                rendered.style.setProperty("left", startRect.left + "px", "important");
-                rendered.style.setProperty("top", startRect.top + "px", "important");
-                rendered.style.setProperty("width", startRect.width + "px", "important");
-                rendered.style.setProperty("height", startRect.height + "px", "important");
+                rendered.style.setProperty(
+                    "left",
+                    startRect.left + "px",
+                    "important",
+                );
+                rendered.style.setProperty(
+                    "top",
+                    startRect.top + "px",
+                    "important",
+                );
+                rendered.style.setProperty(
+                    "width",
+                    startRect.width + "px",
+                    "important",
+                );
+                rendered.style.setProperty(
+                    "height",
+                    startRect.height + "px",
+                    "important",
+                );
                 rendered.style.setProperty("margin", "0", "important");
-                rendered.style.setProperty("z-index", "2147483646", "important");
-                rendered.style.setProperty("pointer-events", "none", "important");
+                rendered.style.setProperty(
+                    "z-index",
+                    "2147483646",
+                    "important",
+                );
+                rendered.style.setProperty(
+                    "pointer-events",
+                    "none",
+                    "important",
+                );
                 rendered.style.setProperty("transition", "none", "important");
-                rendered.style.setProperty("box-sizing", "border-box", "important");
+                rendered.style.setProperty(
+                    "box-sizing",
+                    "border-box",
+                    "important",
+                );
                 rendered.style.setProperty("opacity", ".82", "important");
                 rendered.ownerDocument.body.style.cursor = "grabbing";
             }
-            rendered.style.setProperty("left", move.clientX - grabX + "px", "important");
-            rendered.style.setProperty("top", move.clientY - grabY + "px", "important");
+            rendered.style.setProperty(
+                "left",
+                move.clientX - grabX + "px",
+                "important",
+            );
+            rendered.style.setProperty(
+                "top",
+                move.clientY - grabY + "px",
+                "important",
+            );
             move.preventDefault();
         };
         const finish = (up: PointerEvent) => {
-            rendered.ownerDocument.removeEventListener("pointermove", onMove, true);
-            rendered.ownerDocument.removeEventListener("pointerup", finish, true);
-            rendered.ownerDocument.removeEventListener("pointercancel", cancel, true);
+            rendered.ownerDocument.removeEventListener(
+                "pointermove",
+                onMove,
+                true,
+            );
+            rendered.ownerDocument.removeEventListener(
+                "pointerup",
+                finish,
+                true,
+            );
+            rendered.ownerDocument.removeEventListener(
+                "pointercancel",
+                cancel,
+                true,
+            );
             rendered.ownerDocument.body.style.cursor = "";
             if (!dragging) return;
             pointerMoving = false;
             suppressCanvasClick = true;
-            window.setTimeout(() => { suppressCanvasClick = false; }, 2000);
+            window.setTimeout(() => {
+                suppressCanvasClick = false;
+            }, 2000);
 
             const doc = rendered.ownerDocument;
             const frameWindow = doc.defaultView;
             const draggedRect = rendered.getBoundingClientRect();
             const hit = doc.elementFromPoint(up.clientX, up.clientY);
-            const hitContainer = hit?.closest<HTMLElement>("[data-workspace-element]");
-            const hitSource = hitContainer ? elements[Number(hitContainer.dataset.workspaceElement)] : null;
+            const hitContainer = hit?.closest<HTMLElement>(
+                "[data-workspace-element]",
+            );
+            const hitSource = hitContainer
+                ? elements[Number(hitContainer.dataset.workspaceElement)]
+                : null;
             const destination = up.altKey
                 ? element.parentElement || model!.body
-                : hitSource && hitSource !== element && containers.has(hitSource.tagName)
-                ? hitSource
-                : model!.body;
-            const destinationRendered = destination === model!.body
-                ? doc.body
-                : doc.querySelector<HTMLElement>(`[data-workspace-element="${elements.indexOf(destination)}"]`);
-            let accepted = !!frameWindow && !!destinationRendered && destination !== element && !element.contains(destination);
+                : hitSource &&
+                    hitSource !== element &&
+                    containers.has(hitSource.tagName)
+                  ? hitSource
+                  : model!.body;
+            const destinationRendered =
+                destination === model!.body
+                    ? doc.body
+                    : doc.querySelector<HTMLElement>(
+                          `[data-workspace-element="${elements.indexOf(destination)}"]`,
+                      );
+            let accepted =
+                !!frameWindow &&
+                !!destinationRendered &&
+                destination !== element &&
+                !element.contains(destination);
             if (accepted && destinationRendered) {
                 const parentRect = destinationRendered.getBoundingClientRect();
-                const originX = parentRect.left + destinationRendered.clientLeft;
+                const originX =
+                    parentRect.left + destinationRendered.clientLeft;
                 const originY = parentRect.top + destinationRendered.clientTop;
-                const maxRight = destinationRendered === doc.body
-                    ? doc.documentElement.clientWidth
-                    : originX + destinationRendered.clientWidth;
-                const maxBottom = destinationRendered === doc.body
-                    ? Math.max(doc.documentElement.clientHeight, doc.body.scrollHeight)
-                    : originY + destinationRendered.clientHeight;
+                const maxRight =
+                    destinationRendered === doc.body
+                        ? doc.documentElement.clientWidth
+                        : originX + destinationRendered.clientWidth;
+                const maxBottom =
+                    destinationRendered === doc.body
+                        ? Math.max(
+                              doc.documentElement.clientHeight,
+                              doc.body.scrollHeight,
+                          )
+                        : originY + destinationRendered.clientHeight;
                 const candidate = {
-                    left: draggedRect.left, top: draggedRect.top,
+                    left: draggedRect.left,
+                    top: draggedRect.top,
                     right: draggedRect.left + startRect.width,
                     bottom: draggedRect.top + startRect.height,
                 };
@@ -2249,19 +2524,30 @@ import { $ } from "../../shared/dom";
                     candidate.left < originX ||
                     candidate.top < originY ||
                     (destination === model!.body &&
-                        (candidate.right > maxRight || candidate.bottom > maxBottom));
-                if (droppedOutsideParent)
-                    accepted = false;
+                        (candidate.right > maxRight ||
+                            candidate.bottom > maxBottom));
+                if (droppedOutsideParent) accepted = false;
                 for (let i = 0; accepted && i < elements.length; i++) {
                     const otherSource = elements[i];
-                    const otherRendered = doc.querySelector<HTMLElement>(`[data-workspace-element="${i}"]`);
+                    const otherRendered = doc.querySelector<HTMLElement>(
+                        `[data-workspace-element="${i}"]`,
+                    );
                     if (
-                        !otherRendered || otherRendered === rendered ||
-                        otherSource === destination || otherSource.contains(destination) ||
-                        otherSource.contains(element) || element.contains(otherSource)
-                    ) continue;
+                        !otherRendered ||
+                        otherRendered === rendered ||
+                        otherSource === destination ||
+                        otherSource.contains(destination) ||
+                        otherSource.contains(element) ||
+                        element.contains(otherSource)
+                    )
+                        continue;
                     const other = otherRendered.getBoundingClientRect();
-                    if (candidate.left < other.right && candidate.right > other.left && candidate.top < other.bottom && candidate.bottom > other.top)
+                    if (
+                        candidate.left < other.right &&
+                        candidate.right > other.left &&
+                        candidate.top < other.bottom &&
+                        candidate.bottom > other.top
+                    )
                         accepted = false;
                 }
                 if (accepted && frameWindow) {
@@ -2270,7 +2556,10 @@ import { $ } from "../../shared/dom";
                     mutate(() => {
                         if (destination !== model!.body) {
                             const parentStyle = styleFor(destination);
-                            const parentComputed = frameWindow.getComputedStyle(destinationRendered);
+                            const parentComputed =
+                                frameWindow.getComputedStyle(
+                                    destinationRendered,
+                                );
                             if (parentComputed.position === "static")
                                 parentStyle.position = "relative";
                             // Absolute-positioned children do not contribute to
@@ -2278,28 +2567,75 @@ import { $ } from "../../shared/dom";
                             // to keep a dropped child within its own border box.
                             const requiredOuterWidth = Math.max(
                                 destinationRendered.offsetWidth,
-                                draggedRect.right - parentRect.left + destinationRendered.offsetWidth - destinationRendered.clientWidth - destinationRendered.clientLeft,
+                                draggedRect.right -
+                                    parentRect.left +
+                                    destinationRendered.offsetWidth -
+                                    destinationRendered.clientWidth -
+                                    destinationRendered.clientLeft,
                             );
                             const requiredOuterHeight = Math.max(
                                 destinationRendered.offsetHeight,
-                                draggedRect.bottom - parentRect.top + destinationRendered.offsetHeight - destinationRendered.clientHeight - destinationRendered.clientTop,
+                                draggedRect.bottom -
+                                    parentRect.top +
+                                    destinationRendered.offsetHeight -
+                                    destinationRendered.clientHeight -
+                                    destinationRendered.clientTop,
                             );
-                            const paddingX = Number.parseFloat(parentComputed.paddingLeft) + Number.parseFloat(parentComputed.paddingRight);
-                            const paddingY = Number.parseFloat(parentComputed.paddingTop) + Number.parseFloat(parentComputed.paddingBottom);
-                            const borderX = destinationRendered.offsetWidth - destinationRendered.clientWidth;
-                            const borderY = destinationRendered.offsetHeight - destinationRendered.clientHeight;
-                            const minWidth = parentComputed.boxSizing === "border-box"
-                                ? requiredOuterWidth
-                                : Math.max(0, requiredOuterWidth - paddingX - borderX);
-                            const minHeight = parentComputed.boxSizing === "border-box"
-                                ? requiredOuterHeight
-                                : Math.max(0, requiredOuterHeight - paddingY - borderY);
-                            if (requiredOuterWidth > destinationRendered.offsetWidth)
-                                parentStyle.setProperty("min-width", `${Math.ceil(minWidth)}px`, "important");
-                            if (requiredOuterHeight > destinationRendered.offsetHeight)
-                                parentStyle.setProperty("min-height", `${Math.ceil(minHeight)}px`, "important");
+                            const paddingX =
+                                Number.parseFloat(parentComputed.paddingLeft) +
+                                Number.parseFloat(parentComputed.paddingRight);
+                            const paddingY =
+                                Number.parseFloat(parentComputed.paddingTop) +
+                                Number.parseFloat(
+                                    parentComputed.paddingBottom,
+                                );
+                            const borderX =
+                                destinationRendered.offsetWidth -
+                                destinationRendered.clientWidth;
+                            const borderY =
+                                destinationRendered.offsetHeight -
+                                destinationRendered.clientHeight;
+                            const minWidth =
+                                parentComputed.boxSizing === "border-box"
+                                    ? requiredOuterWidth
+                                    : Math.max(
+                                          0,
+                                          requiredOuterWidth -
+                                              paddingX -
+                                              borderX,
+                                      );
+                            const minHeight =
+                                parentComputed.boxSizing === "border-box"
+                                    ? requiredOuterHeight
+                                    : Math.max(
+                                          0,
+                                          requiredOuterHeight -
+                                              paddingY -
+                                              borderY,
+                                      );
+                            if (
+                                requiredOuterWidth >
+                                destinationRendered.offsetWidth
+                            )
+                                parentStyle.setProperty(
+                                    "min-width",
+                                    `${Math.ceil(minWidth)}px`,
+                                    "important",
+                                );
+                            if (
+                                requiredOuterHeight >
+                                destinationRendered.offsetHeight
+                            )
+                                parentStyle.setProperty(
+                                    "min-height",
+                                    `${Math.ceil(minHeight)}px`,
+                                    "important",
+                                );
                             writeStyle(destination, parentStyle);
-                        } else if (frameWindow.getComputedStyle(doc.body).position === "static") {
+                        } else if (
+                            frameWindow.getComputedStyle(doc.body).position ===
+                            "static"
+                        ) {
                             model!.body.style.position = "relative";
                         }
                         const style = styleFor(element);
@@ -2311,7 +2647,9 @@ import { $ } from "../../shared/dom";
                         style.setProperty("margin", "0", "important");
                         writeStyle(element, style);
                         destination.append(element);
-                        elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(editable);
+                        elements = [
+                            ...model!.body.querySelectorAll<HTMLElement>("*"),
+                        ].filter(editable);
                         selected = elements.indexOf(element);
                     });
                 }
@@ -2325,9 +2663,21 @@ import { $ } from "../../shared/dom";
             up.preventDefault();
         };
         const cancel = () => {
-            rendered.ownerDocument.removeEventListener("pointermove", onMove, true);
-            rendered.ownerDocument.removeEventListener("pointerup", finish, true);
-            rendered.ownerDocument.removeEventListener("pointercancel", cancel, true);
+            rendered.ownerDocument.removeEventListener(
+                "pointermove",
+                onMove,
+                true,
+            );
+            rendered.ownerDocument.removeEventListener(
+                "pointerup",
+                finish,
+                true,
+            );
+            rendered.ownerDocument.removeEventListener(
+                "pointercancel",
+                cancel,
+                true,
+            );
             rendered.ownerDocument.body.style.cursor = "";
             if (dragging) {
                 pointerMoving = false;
@@ -2346,14 +2696,23 @@ import { $ } from "../../shared/dom";
     function copyPasteShortcut(event: KeyboardEvent) {
         const key = event.key.toLowerCase();
         if (
-            !event.ctrlKey && !event.metaKey ||
+            (!event.ctrlKey && !event.metaKey) ||
             (key !== "c" && key !== "v") ||
-            event.defaultPrevented || event.isComposing || preview ||
-            $("project-view").hidden || workspace.snapshot().blocked ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            preview ||
+            $("project-view").hidden ||
+            workspace.snapshot().blocked ||
             document.querySelector("dialog[open]")
-        ) return;
+        )
+            return;
         const target = event.target as Element | null;
-        if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+        if (
+            target?.closest(
+                "input, textarea, select, [contenteditable='true']",
+            )
+        )
+            return;
         if (key === "c") {
             const current = elements[selected];
             if (!current || pageSelected) return;
@@ -2367,9 +2726,12 @@ import { $ } from "../../shared/dom";
         const copy = copiedElement.cloneNode(true) as HTMLElement;
         mutate(() => {
             const current = elements[selected];
-            const destination = current && current !== copiedSource && containers.has(current.tagName)
-                ? current
-                : current?.parentElement || model!.body;
+            const destination =
+                current &&
+                current !== copiedSource &&
+                containers.has(current.tagName)
+                    ? current
+                    : current?.parentElement || model!.body;
             if (current && destination === current) current.append(copy);
             else if (current?.parentElement) current.after(copy);
             else destination.append(copy);
@@ -2400,16 +2762,33 @@ import { $ } from "../../shared/dom";
                 }
             }
             for (const node of copies) {
-                for (const attr of ["for", "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns"]) {
+                for (const attr of [
+                    "for",
+                    "aria-labelledby",
+                    "aria-describedby",
+                    "aria-controls",
+                    "aria-owns",
+                ]) {
                     const value = node.getAttribute(attr);
                     if (value)
-                        node.setAttribute(attr, value.split(/\s+/).map((part) => copiedIds.get(part) || part).join(" "));
+                        node.setAttribute(
+                            attr,
+                            value
+                                .split(/\s+/)
+                                .map((part) => copiedIds.get(part) || part)
+                                .join(" "),
+                        );
                 }
                 const href = node.getAttribute("href");
                 if (href?.startsWith("#") && copiedIds.has(href.slice(1)))
-                    node.setAttribute("href", "#" + copiedIds.get(href.slice(1)));
+                    node.setAttribute(
+                        "href",
+                        "#" + copiedIds.get(href.slice(1)),
+                    );
             }
-            elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(editable);
+            elements = [
+                ...model!.body.querySelectorAll<HTMLElement>("*"),
+            ].filter(editable);
             selected = elements.indexOf(copy);
             pageSelected = false;
         });
@@ -2436,8 +2815,7 @@ import { $ } from "../../shared/dom";
         } else el.textContent = tag === "p" ? "Your paragraph" : "Your link";
         writeStyle(el, style);
         if (tag === "a") el.setAttribute("href", "#");
-        if (parent && containers.has(parent.tagName))
-            ensureParentFits(parent);
+        if (parent && containers.has(parent.tagName)) ensureParentFits(parent);
         (parent || model!.body).append(el);
         elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(
             editable,
@@ -2548,10 +2926,12 @@ import { $ } from "../../shared/dom";
             if (pointerMoving || hideMovementAdornments) return;
             const overlay = doc.createElement("div");
             overlay.dataset.editorOverlay = "";
-            overlay.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box";
+            overlay.style.cssText =
+                "position:fixed;inset:0;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box";
             const badge = doc.createElement("span");
             badge.textContent = "Page · <body>";
-            badge.style.cssText = "position:absolute;top:0;left:0;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
+            badge.style.cssText =
+                "position:absolute;top:0;left:0;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
             overlay.append(badge);
             doc.body.append(overlay);
             return;
@@ -2626,82 +3006,78 @@ import { $ } from "../../shared/dom";
             ";left:" +
             (rect.left < 2 ? "2px" : "-2px") +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
-        overlay.append(
-            badge,
-            cornerHandle,
-            widthHandle,
-            heightHandle,
-        );
+        overlay.append(badge, cornerHandle, widthHandle, heightHandle);
         doc.body.append(overlay);
         const startResize = (
             handle: HTMLButtonElement,
             axis: "both" | "width" | "height",
-        ) => handle.addEventListener("pointerdown", (event) => {
-            if (workspace.snapshot().blocked) return;
-            event.preventDefault();
-            event.stopPropagation();
-            handle.setPointerCapture(event.pointerId);
-            const startX = event.clientX,
-                startY = event.clientY,
-                element = elements[selected];
-            const maxWidth = availableWithinParent(target, "width");
-            const maxHeight =
-                target.parentElement === doc.body
-                    ? 10000
-                    : availableWithinParent(target, "height");
-            const minWidth = Math.min(24, maxWidth);
-            const minHeight = Math.min(24, maxHeight);
-            let width = rect.width,
-                height = rect.height;
-            const move = (e: PointerEvent) => {
-                if (axis !== "height")
-                    width = Math.max(
-                        minWidth,
-                        Math.min(
-                            maxWidth,
-                            Math.round(rect.width + e.clientX - startX),
-                        ),
-                    );
-                if (axis !== "width")
-                    height = Math.max(
-                        minHeight,
-                        Math.min(
-                            maxHeight,
-                            Math.round(rect.height + e.clientY - startY),
-                        ),
-                    );
-                if (axis !== "height")
-                    target.style.setProperty(
-                        "width",
-                        width + "px",
-                        "important",
-                    );
-                if (axis !== "width")
-                    target.style.setProperty(
-                        "height",
-                        height + "px",
-                        "important",
-                    );
-                target.style.boxSizing = "border-box";
-                target.style.display = "block";
-                overlay.style.width = width + "px";
-                overlay.style.height = height + "px";
-            };
-            const finish = () => {
-                handle.removeEventListener("pointermove", move);
-                mutate(() => setSize(element, width, height));
-            };
-            handle.addEventListener("pointermove", move);
-            handle.addEventListener("pointerup", finish, { once: true });
-            handle.addEventListener(
-                "pointercancel",
-                () => {
+        ) =>
+            handle.addEventListener("pointerdown", (event) => {
+                if (workspace.snapshot().blocked) return;
+                event.preventDefault();
+                event.stopPropagation();
+                handle.setPointerCapture(event.pointerId);
+                const startX = event.clientX,
+                    startY = event.clientY,
+                    element = elements[selected];
+                const maxWidth = availableWithinParent(target, "width");
+                const maxHeight =
+                    target.parentElement === doc.body
+                        ? 10000
+                        : availableWithinParent(target, "height");
+                const minWidth = Math.min(24, maxWidth);
+                const minHeight = Math.min(24, maxHeight);
+                let width = rect.width,
+                    height = rect.height;
+                const move = (e: PointerEvent) => {
+                    if (axis !== "height")
+                        width = Math.max(
+                            minWidth,
+                            Math.min(
+                                maxWidth,
+                                Math.round(rect.width + e.clientX - startX),
+                            ),
+                        );
+                    if (axis !== "width")
+                        height = Math.max(
+                            minHeight,
+                            Math.min(
+                                maxHeight,
+                                Math.round(rect.height + e.clientY - startY),
+                            ),
+                        );
+                    if (axis !== "height")
+                        target.style.setProperty(
+                            "width",
+                            width + "px",
+                            "important",
+                        );
+                    if (axis !== "width")
+                        target.style.setProperty(
+                            "height",
+                            height + "px",
+                            "important",
+                        );
+                    target.style.boxSizing = "border-box";
+                    target.style.display = "block";
+                    overlay.style.width = width + "px";
+                    overlay.style.height = height + "px";
+                };
+                const finish = () => {
                     handle.removeEventListener("pointermove", move);
-                    refresh(true);
-                },
-                { once: true },
-            );
-        });
+                    mutate(() => setSize(element, width, height));
+                };
+                handle.addEventListener("pointermove", move);
+                handle.addEventListener("pointerup", finish, { once: true });
+                handle.addEventListener(
+                    "pointercancel",
+                    () => {
+                        handle.removeEventListener("pointermove", move);
+                        refresh(true);
+                    },
+                    { once: true },
+                );
+            });
         startResize(cornerHandle, "both");
         startResize(widthHandle, "width");
         startResize(heightHandle, "height");
@@ -2725,10 +3101,7 @@ import { $ } from "../../shared/dom";
     }
     // Limit a resized border box to the parent's content box, accounting
     // for the child's margins and the parent's padding and border.
-    function availableWithinParent(
-        el: HTMLElement,
-        axis: "width" | "height",
-    ) {
+    function availableWithinParent(el: HTMLElement, axis: "width" | "height") {
         const parent = el.parentElement;
         const view = el.ownerDocument.defaultView;
         if (!parent || !view) return 1;
@@ -2752,9 +3125,7 @@ import { $ } from "../../shared/dom";
         const elementStart = horizontal ? elementRect.left : elementRect.top;
         return Math.max(
             1,
-            clientEdge -
-                elementStart -
-                (Number.isFinite(margin) ? margin : 0),
+            clientEdge - elementStart - (Number.isFinite(margin) ? margin : 0),
         );
     }
     // Clamp pixel dimensions to the rendered parent and write linked
@@ -2765,10 +3136,7 @@ import { $ } from "../../shared/dom";
             `[data-workspace-element="${elements.indexOf(el)}"]`,
         );
         if (rendered) {
-            width = Math.min(
-                width,
-                availableWithinParent(rendered, "width"),
-            );
+            width = Math.min(width, availableWithinParent(rendered, "width"));
             if (rendered.parentElement !== frame.contentDocument!.body)
                 height = Math.min(
                     height,
@@ -2817,7 +3185,12 @@ import { $ } from "../../shared/dom";
         // Targets in the preview belong to another window. Inspect the
         // node type instead of using the parent window's instanceof.
         const target = event.target as Element | null;
-        if (target?.closest("input, textarea, select, button, [contenteditable='true']")) return;
+        if (
+            target?.closest(
+                "input, textarea, select, button, [contenteditable='true']",
+            )
+        )
+            return;
         if (
             target?.nodeType === 1 &&
             target.closest("input, textarea, select, [contenteditable]")
@@ -3124,7 +3497,13 @@ import { $ } from "../../shared/dom";
         propertiesOpen = !propertiesOpen;
         propertiesCollapsed = false;
         inspector();
-        if (propertiesOpen) (pageSelected ? $("property-fields").querySelector<HTMLElement>("input, select") : $("project-text"))?.focus();
+        if (propertiesOpen)
+            (pageSelected
+                ? $("property-fields").querySelector<HTMLElement>(
+                      "input, select",
+                  )
+                : $("project-text")
+            )?.focus();
     });
     $("properties-close").addEventListener("click", () => {
         propertiesOpen = false;
@@ -3144,7 +3523,10 @@ import { $ } from "../../shared/dom";
         propertiesCollapsed = false;
         propertiesOpen = true;
         inspector();
-        (pageSelected ? $("property-fields").querySelector<HTMLElement>("input, select") : $("project-text"))?.focus();
+        (pageSelected
+            ? $("property-fields").querySelector<HTMLElement>("input, select")
+            : $("project-text")
+        )?.focus();
     });
     const drawer = $("properties-section");
     const dragHandle = $("properties-drag-handle");
@@ -3235,10 +3617,7 @@ import { $ } from "../../shared/dom";
         const startRight = startLeft + startBounds.width;
         const startHeight = startBounds.height;
         const minWidth = Math.min(240, workspaceBounds.width - 16);
-        const minHeight = Math.min(
-            180,
-            workspaceBounds.height - startTop - 8,
-        );
+        const minHeight = Math.min(180, workspaceBounds.height - startTop - 8);
         const maxHeight = Math.max(
             minHeight,
             workspaceBounds.height - startTop - 8,
@@ -3263,18 +3642,10 @@ import { $ } from "../../shared/dom";
                     workspaceBounds.width - 8,
                 );
             if (direction.includes("n")) {
-                height = clamp(
-                    startHeight - deltaY,
-                    minHeight,
-                    maxHeight,
-                );
+                height = clamp(startHeight - deltaY, minHeight, maxHeight);
                 drawer.style.top = `${startTop + startHeight - height}px`;
             } else if (direction.includes("s")) {
-                height = clamp(
-                    startHeight + deltaY,
-                    minHeight,
-                    maxHeight,
-                );
+                height = clamp(startHeight + deltaY, minHeight, maxHeight);
             }
             drawer.style.width = `${right - left}px`;
             drawer.style.height = `${height}px`;
@@ -3330,29 +3701,27 @@ import { $ } from "../../shared/dom";
                     pageSelected ||
                     selectedElement.children.length > 0 ||
                     voids.has(selectedElement.tagName)
-                ) return;
+                )
+                    return;
                 selectedElement.textContent = target.value;
                 commit();
             }, 120);
             return;
         }
         window.clearTimeout(propertyInputTimer);
-        propertyInputTimer = window.setTimeout(
-            () => {
-                if (
-                    target instanceof HTMLTextAreaElement &&
-                    target.id === "extra-attributes" &&
-                    !parseExtraAttributes(target.value)
-                ) {
-                    const error = $("project-error");
-                    if (error.textContent?.startsWith("Use an attribute JSON"))
-                        error.textContent = "";
-                    return;
-                }
-                propertiesForm.requestSubmit();
-            },
-            140,
-        );
+        propertyInputTimer = window.setTimeout(() => {
+            if (
+                target instanceof HTMLTextAreaElement &&
+                target.id === "extra-attributes" &&
+                !parseExtraAttributes(target.value)
+            ) {
+                const error = $("project-error");
+                if (error.textContent?.startsWith("Use an attribute JSON"))
+                    error.textContent = "";
+                return;
+            }
+            propertiesForm.requestSubmit();
+        }, 140);
     });
     propertiesForm.addEventListener("change", (event) => {
         propertiesForm.requestSubmit();
@@ -3371,7 +3740,8 @@ import { $ } from "../../shared/dom";
         mutate(() => {
             if (!pageSelected && !el.children.length && !voids.has(el.tagName))
                 el.textContent = $("project-text").value;
-            if (!pageSelected && el.tagName === "A") el.setAttribute("href", href || "#");
+            if (!pageSelected && el.tagName === "A")
+                el.setAttribute("href", href || "#");
         });
     });
     window.addEventListener("workspace-change", schedule);
