@@ -17,6 +17,8 @@ interface ShellElements {
     "project-empty": HTMLElement;
     "project-layout": HTMLElement;
     "project-frame": HTMLIFrameElement;
+    "canvas-width": HTMLInputElement;
+    "canvas-height": HTMLInputElement;
     "properties-section": HTMLElement;
     "properties-close": HTMLButtonElement;
     "properties-reopen": HTMLButtonElement;

@@ -36,6 +36,28 @@ import { $ } from "../../shared/dom";
         cssSource = "",
         cssDraft = "";
     const frame = $("project-frame");
+    const viewportWidth = $("canvas-width");
+    const viewportHeight = $("canvas-height");
+    function applyCanvasSize() {
+        if (preview) {
+            frame.style.removeProperty("width");
+            frame.style.removeProperty("height");
+            frame.style.removeProperty("min-height");
+            frame.style.flex = "1";
+            return;
+        }
+        const width = Number.parseInt(viewportWidth.value, 10);
+        const height = Number.parseInt(viewportHeight.value, 10);
+        const customWidth = viewportWidth.value !== "" && Number.isFinite(width) && width > 0;
+        const customHeight = viewportHeight.value !== "" && Number.isFinite(height) && height > 0;
+        frame.style.width = customWidth ? `${width}px` : "100%";
+        frame.style.height = customHeight ? `${height}px` : "";
+        frame.style.minHeight = customHeight ? "0" : "";
+        frame.style.flex = customHeight ? "none" : "1 0 auto";
+    }
+    viewportWidth.addEventListener("input", applyCanvasSize);
+    viewportHeight.addEventListener("input", applyCanvasSize);
+    applyCanvasSize();
     const message = (text: string) => {
         $("project-status").textContent = text;
     };
@@ -3058,6 +3080,7 @@ import { $ } from "../../shared/dom";
             renderPropertyFields(elements[selected]);
         if (!preview) {
             doc.addEventListener("scroll", decorate, true);
+            frame.contentWindow?.addEventListener("resize", decorate);
         }
         decorate();
     });
@@ -3083,6 +3106,7 @@ import { $ } from "../../shared/dom";
     $("project-new-page").addEventListener("click", () => workspace.newPage());
     $("project-preview").addEventListener("click", () => {
         preview = !preview;
+        applyCanvasSize();
         if (preview) {
             propertiesOpen = false;
             propertiesCollapsed = false;

@@ -150,7 +150,15 @@
                             >
                         </aside>
                         <div class="builder-stage"
-                            ><iframe
+                            ><div class="canvas-viewport-controls" aria-label="Preview size">
+                                <span>Page size</span>
+                                <label for="canvas-width">Width</label>
+                                <input id="canvas-width" type="text" inputmode="numeric" placeholder="Auto" aria-label="Preview width in pixels" />
+                                <span class="canvas-size-unit" aria-hidden="true">px</span>
+                                <label for="canvas-height">Height</label>
+                                <input id="canvas-height" type="text" inputmode="numeric" placeholder="Auto" aria-label="Preview height in pixels" />
+                                <span class="canvas-size-unit" aria-hidden="true">px</span>
+                            </div><iframe
                                 id="project-frame"
                                 title="Website preview"
                                 sandbox="allow-same-origin"
