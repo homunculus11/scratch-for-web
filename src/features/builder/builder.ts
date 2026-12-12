@@ -410,6 +410,15 @@ import { $ } from "../../shared/dom";
         elements = [...model!.body.querySelectorAll<HTMLElement>("*")].filter(
             editable,
         );
+        // Older copies retained their source's editable class. Detach those
+        // aliases before another edit can move both elements through one rule.
+        for (const el of elements) {
+            const aliases = [...el.classList].slice(1).filter(isElementClass);
+            if (!aliases.length) continue;
+            const style = copyStyle(el);
+            el.classList.remove(...aliases);
+            el.style.cssText = style.cssText;
+        }
         if (!elements[selected]) selected = -1;
         if (pageSelected && !preview) selected = -1;
         inspector();
@@ -530,6 +539,24 @@ import { $ } from "../../shared/dom";
             /* Unsupported rules stay preserved in the CSS source. */
         }
         style.cssText += el.getAttribute("style") || "";
+        return style;
+    }
+    function isElementClass(name: string) {
+        return cssDraft.includes(
+            "/* Element " + encodeURIComponent(name) + " */",
+        );
+    }
+    function copyStyle(el: HTMLElement) {
+        const style = document.createElement("span").style;
+        // Keep styles inherited from old copy aliases, with the element's own
+        // editable rule taking precedence. Inline edits remain the final layer.
+        for (const name of [...el.classList].reverse()) {
+            if (!isElementClass(name)) continue;
+            const proxy = document.createElement("span");
+            proxy.className = name;
+            style.cssText += styleFor(proxy).cssText;
+        }
+        style.cssText += styleFor(el).cssText;
         return style;
     }
     // Replace only this class's marked block in the linked stylesheet.
@@ -2213,6 +2240,9 @@ import { $ } from "../../shared/dom";
             )
         )
             return;
+        // Blocked moves are still editor commands. Otherwise the browser
+        // scrolls the preview when the element reaches a sibling or edge.
+        event.preventDefault();
         const el = elements[selected];
         const rendered = frame.contentDocument?.querySelector<HTMLElement>(
             `[data-workspace-element="${selected}"]`,
@@ -2223,36 +2253,58 @@ import { $ } from "../../shared/dom";
         if (!el || !rendered || !parent || !frameDoc || !frameWindow) return;
 
         const rect = rendered.getBoundingClientRect();
+        const computed = frameWindow.getComputedStyle(rendered);
+        const target = movementTargets.get(rendered) ?? {
+            left:
+                computed.position === "static"
+                    ? 0
+                    : Number.parseFloat(computed.left) || 0,
+            top:
+                computed.position === "static"
+                    ? 0
+                    : Number.parseFloat(computed.top) || 0,
+        };
+        const liveLeft = Number.parseFloat(computed.left) || 0;
+        const liveTop = Number.parseFloat(computed.top) || 0;
+        // A held arrow key can issue another move before the CSS transition
+        // reaches its previous destination. Test collision and bounds against
+        // that destination, not the interpolated frame currently on screen.
+        const currentRect = movementTargets.has(rendered)
+            ? {
+                  left: rect.left + target.left - liveLeft,
+                  right: rect.right + target.left - liveLeft,
+                  top: rect.top + target.top - liveTop,
+                  bottom: rect.bottom + target.top - liveTop,
+              }
+            : rect;
         const parentRect = parent.getBoundingClientRect();
-        const parentStyle = frameWindow.getComputedStyle(parent);
-        const isBody = parent === frameDoc.body;
         // Allow a child to occupy its parent's padding, while keeping it inside
         // the parent's inner border edge.
         const leftBound = parentRect.left + parent.clientLeft;
         const rightBound =
             parentRect.left + parent.clientLeft + parent.clientWidth;
         const topBound = parentRect.top + parent.clientTop;
-        const bottomBound = isBody
-            ? parentRect.top +
-              Math.max(parent.clientHeight, parent.scrollHeight)
-            : parentRect.top + parent.clientTop + parent.clientHeight;
+        // scrollHeight includes children shifted outside the page by relative
+        // positioning. Using it here lets each move enlarge the next limit.
+        const bottomBound =
+            parentRect.top + parent.clientTop + parent.clientHeight;
         const step = event.shiftKey ? 32 : 8;
         let dx = direction[0] * step;
         let dy = direction[1] * step;
-        dx = Math.max(
-            leftBound - rect.left,
-            Math.min(rightBound - rect.right, dx),
-        );
-        dy = Math.max(
-            topBound - rect.top,
-            Math.min(bottomBound - rect.bottom, dy),
-        );
+        dx =
+            dx > 0
+                ? Math.max(0, Math.min(dx, rightBound - currentRect.right))
+                : Math.min(0, Math.max(dx, leftBound - currentRect.left));
+        dy =
+            dy > 0
+                ? Math.max(0, Math.min(dy, bottomBound - currentRect.bottom))
+                : Math.min(0, Math.max(dy, topBound - currentRect.top));
         if (!dx && !dy) return;
         const next = {
-            left: rect.left + dx,
-            right: rect.right + dx,
-            top: rect.top + dy,
-            bottom: rect.bottom + dy,
+            left: currentRect.left + dx,
+            right: currentRect.right + dx,
+            top: currentRect.top + dy,
+            bottom: currentRect.bottom + dy,
         };
         const overlapArea = (
             first: Pick<DOMRect, "left" | "right" | "top" | "bottom">,
@@ -2275,13 +2327,13 @@ import { $ } from "../../shared/dom";
             )
                 continue;
             const other = sibling.getBoundingClientRect();
-            const beforeArea = overlapArea(rect, other);
+            const beforeArea = overlapArea(currentRect, other);
             const areaAfter = overlapArea(next, other);
             const swept = {
-                left: Math.min(rect.left, next.left),
-                right: Math.max(rect.right, next.right),
-                top: Math.min(rect.top, next.top),
-                bottom: Math.max(rect.bottom, next.bottom),
+                left: Math.min(currentRect.left, next.left),
+                right: Math.max(currentRect.right, next.right),
+                top: Math.min(currentRect.top, next.top),
+                bottom: Math.max(currentRect.bottom, next.bottom),
             };
             if (
                 overlapArea(swept, other) &&
@@ -2289,18 +2341,6 @@ import { $ } from "../../shared/dom";
             )
                 return;
         }
-        event.preventDefault();
-        const computed = frameWindow.getComputedStyle(rendered);
-        const target = movementTargets.get(rendered) ?? {
-            left:
-                computed.position === "static"
-                    ? 0
-                    : Number.parseFloat(computed.left) || 0,
-            top:
-                computed.position === "static"
-                    ? 0
-                    : Number.parseFloat(computed.top) || 0,
-        };
         const oldLeft = target.left;
         const oldTop = target.top;
         movementTargets.set(rendered, {
@@ -2544,28 +2584,98 @@ import { $ } from "../../shared/dom";
                         (candidate.right > maxRight ||
                             candidate.bottom > maxBottom));
                 if (droppedOutsideParent) accepted = false;
-                for (let i = 0; accepted && i < elements.length; i++) {
-                    const otherSource = elements[i];
-                    const otherRendered = doc.querySelector<HTMLElement>(
-                        `[data-workspace-element="${i}"]`,
-                    );
-                    if (
-                        !otherRendered ||
-                        otherRendered === rendered ||
-                        otherSource === destination ||
-                        otherSource.contains(destination) ||
-                        otherSource.contains(element) ||
-                        element.contains(otherSource)
-                    )
-                        continue;
-                    const other = otherRendered.getBoundingClientRect();
-                    if (
-                        candidate.left < other.right &&
-                        candidate.right > other.left &&
-                        candidate.top < other.bottom &&
-                        candidate.bottom > other.top
-                    )
-                        accepted = false;
+                if (accepted && frameWindow) {
+                    const left = Math.round(draggedRect.left - originX);
+                    const top = Math.round(draggedRect.top - originY);
+                    // Removing a normal-flow child makes its siblings move.
+                    // Check the layout they will have after the drop, while
+                    // keeping this preview separate from the source document.
+                    const originalParent = rendered.parentNode;
+                    const originalNext = rendered.nextSibling;
+                    const draggedStyle = rendered.getAttribute("style");
+                    const destinationStyle =
+                        destinationRendered.getAttribute("style");
+                    try {
+                        if (
+                            frameWindow.getComputedStyle(destinationRendered)
+                                .position === "static"
+                        )
+                            destinationRendered.style.setProperty(
+                                "position",
+                                "relative",
+                                "important",
+                            );
+                        if (oldStyle === null)
+                            rendered.removeAttribute("style");
+                        else rendered.setAttribute("style", oldStyle);
+                        rendered.style.setProperty(
+                            "position",
+                            "absolute",
+                            "important",
+                        );
+                        rendered.style.setProperty(
+                            "left",
+                            left + "px",
+                            "important",
+                        );
+                        rendered.style.setProperty(
+                            "top",
+                            top + "px",
+                            "important",
+                        );
+                        rendered.style.setProperty(
+                            "right",
+                            "auto",
+                            "important",
+                        );
+                        rendered.style.setProperty(
+                            "bottom",
+                            "auto",
+                            "important",
+                        );
+                        rendered.style.setProperty("margin", "0", "important");
+                        destinationRendered.append(rendered);
+                        const placed = rendered.getBoundingClientRect();
+                        for (let i = 0; i < elements.length; i++) {
+                            const otherSource = elements[i];
+                            const otherRendered =
+                                doc.querySelector<HTMLElement>(
+                                    `[data-workspace-element="${i}"]`,
+                                );
+                            if (
+                                !otherRendered ||
+                                otherRendered === rendered ||
+                                otherSource === destination ||
+                                otherSource.contains(destination) ||
+                                otherSource.contains(element) ||
+                                element.contains(otherSource)
+                            )
+                                continue;
+                            const other =
+                                otherRendered.getBoundingClientRect();
+                            if (
+                                placed.left < other.right &&
+                                placed.right > other.left &&
+                                placed.top < other.bottom &&
+                                placed.bottom > other.top
+                            ) {
+                                accepted = false;
+                                break;
+                            }
+                        }
+                    } finally {
+                        originalParent?.insertBefore(rendered, originalNext);
+                        if (draggedStyle === null)
+                            rendered.removeAttribute("style");
+                        else rendered.setAttribute("style", draggedStyle);
+                        if (destinationStyle === null)
+                            destinationRendered.removeAttribute("style");
+                        else
+                            destinationRendered.setAttribute(
+                                "style",
+                                destinationStyle,
+                            );
+                    }
                 }
                 if (accepted && frameWindow) {
                     const left = Math.round(draggedRect.left - originX);
@@ -2734,6 +2844,11 @@ import { $ } from "../../shared/dom";
             const current = elements[selected];
             if (!current || pageSelected) return;
             copiedElement = current.cloneNode(true) as HTMLElement;
+            for (const node of [
+                copiedElement,
+                ...copiedElement.querySelectorAll<HTMLElement>("*"),
+            ])
+                node.style.cssText = copyStyle(node).cssText;
             copiedSource = current;
             event.preventDefault();
             return;
@@ -2756,12 +2871,12 @@ import { $ } from "../../shared/dom";
             const copiedIds = new Map<string, string>();
             for (const node of copies) {
                 const oldClasses = [...node.classList];
-                const previousStyle = styleFor(node);
-                const hadInlineStyle = node.hasAttribute("style");
-                node.className = "";
-                ensureClass(node);
-                node.classList.add(...oldClasses);
-                if (hadInlineStyle) node.style.cssText = previousStyle.cssText;
+                const previousStyle = node.style.cssText;
+                ensureFreshClass(node);
+                node.classList.add(
+                    ...oldClasses.filter((name) => !isElementClass(name)),
+                );
+                node.style.cssText = previousStyle;
                 if (node === copy) {
                     node.style.setProperty("position", "static", "important");
                     for (const property of ["left", "right", "top", "bottom"])
@@ -2948,7 +3063,7 @@ import { $ } from "../../shared/dom";
             const badge = doc.createElement("span");
             badge.textContent = model?.title || "My page";
             badge.style.cssText =
-                "position:absolute;top:0;left:0;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
+                "position:absolute;top:0;left:0;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px";
             overlay.append(badge);
             doc.body.append(overlay);
             return;
@@ -3022,7 +3137,7 @@ import { $ } from "../../shared/dom";
             (rect.top < 22 ? "2px" : "-20px") +
             ";left:" +
             (rect.left < 2 ? "2px" : "-2px") +
-            ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
+            ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px";
         overlay.append(badge, cornerHandle, widthHandle, heightHandle);
         doc.body.append(overlay);
         const startResize = (
@@ -3749,9 +3864,9 @@ import { $ } from "../../shared/dom";
         if (!el || workspace.snapshot().blocked) return;
         if (pageSelected && model) {
             const title =
-                $("page-title-property").querySelector<HTMLInputElement>(
-                    "input",
-                )?.value.trim() || "My page";
+                $("page-title-property")
+                    .querySelector<HTMLInputElement>("input")
+                    ?.value.trim() || "My page";
             if (model.title !== title) mutate(() => (model!.title = title));
             return;
         }
