@@ -1512,7 +1512,7 @@ export const codeWorkspace = (() => {
         ensureFolders(folder);
         const href = "styles/" + encodeURIComponent(basename(cssName));
         file.content =
-            '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>My website</title>\n    <link rel="stylesheet" href="' +
+            '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>My page</title>\n    <link rel="stylesheet" href="' +
             href +
             '">\n  </head>\n  <body>\n  </body>\n</html>\n';
         return true;

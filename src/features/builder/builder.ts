@@ -380,6 +380,7 @@ import { $ } from "../../shared/dom";
             state.files.find((item) => item.name === cssName)?.content || "";
         cssDraft = cssSource;
         model = new DOMParser().parseFromString(source, "text/html");
+        if (!model.title.trim()) model.title = "My page";
         model.body.style.setProperty("margin", "0", "important");
         for (const child of model.body.querySelectorAll<HTMLElement>("*"))
             child.style.setProperty("margin", "0", "important");
@@ -462,7 +463,7 @@ import { $ } from "../../shared/dom";
             ? "Page properties"
             : "Element properties";
         $("project-tag").textContent = pageSelected
-            ? "<body> · whole page"
+            ? model?.title || "My page"
             : "<" + el.localName + ">";
         $("project-text").hidden = pageSelected;
         document.querySelector<HTMLLabelElement>(
@@ -1582,6 +1583,22 @@ import { $ } from "../../shared/dom";
               ? { id: focusedControl.id }
               : null;
         root.replaceChildren();
+        if (pageSelected) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "property-field";
+            const caption = document.createElement("label");
+            caption.htmlFor = "page-title-property";
+            caption.textContent = "Page title";
+            const input = document.createElement("input");
+            input.type = "text";
+            input.id = "page-title-property";
+            input.value = model?.title || "My page";
+            input.placeholder = "My page";
+            input.dataset.propertyKey = "page-title";
+            input.setAttribute("aria-label", "Page title");
+            wrapper.append(caption, input);
+            root.append(wrapper);
+        }
         const section = (parent: HTMLElement, title: string) => {
             const heading = document.createElement("h4");
             heading.textContent = title;
@@ -2929,7 +2946,7 @@ import { $ } from "../../shared/dom";
             overlay.style.cssText =
                 "position:fixed;inset:0;pointer-events:none;z-index:2147483647;border:2px solid #536b95;box-sizing:border-box";
             const badge = doc.createElement("span");
-            badge.textContent = "Page · <body>";
+            badge.textContent = model?.title || "My page";
             badge.style.cssText =
                 "position:absolute;top:0;left:0;background:#536b95;color:white;font:12px monospace;padding:2px 5px";
             overlay.append(badge);
@@ -3730,6 +3747,14 @@ import { $ } from "../../shared/dom";
         event.preventDefault();
         const el = propertyTarget();
         if (!el || workspace.snapshot().blocked) return;
+        if (pageSelected && model) {
+            const title =
+                $("page-title-property").querySelector<HTMLInputElement>(
+                    "input",
+                )?.value.trim() || "My page";
+            if (model.title !== title) mutate(() => (model!.title = title));
+            return;
+        }
         const href = $("project-href").value.trim();
         if (el.tagName === "A" && !safeLink(href)) {
             $("project-error").textContent =
