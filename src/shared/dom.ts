@@ -93,6 +93,7 @@ interface ShellElements {
     "show-friendly-element-names": HTMLInputElement;
     "add-image": HTMLButtonElement;
     "image-upload": HTMLInputElement;
+    "media-upload": HTMLInputElement;
     "folder-menu": HTMLElement;
     "menu-new-file": HTMLButtonElement;
     "menu-new-folder": HTMLButtonElement;

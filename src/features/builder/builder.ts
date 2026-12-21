@@ -26,6 +26,7 @@ import { $ } from "../../shared/dom";
         selected = -1,
         pageSelected = false,
         replacementImage: HTMLImageElement | null = null,
+        replacementMedia: HTMLMediaElement | null = null,
         advancedPropertiesOpen = false;
     let preview = false,
         propertiesOpen = false,
@@ -44,6 +45,8 @@ import { $ } from "../../shared/dom";
         a: "Link",
         button: "Button",
         img: "Image",
+        audio: "Audio",
+        video: "Video",
         section: "Section",
         header: "Header",
         footer: "Footer",
@@ -117,6 +120,18 @@ import { $ } from "../../shared/dom";
         } catch {
             // showPicker may be unavailable in embedded browsers; click is
             // still valid here because this runs directly from a user action.
+            picker.click();
+        }
+    }
+    function openMediaPicker(media: HTMLMediaElement) {
+        replacementMedia = media;
+        const picker = $("media-upload");
+        picker.value = "";
+        picker.accept = media.localName === "audio" ? "audio/*" : "video/*";
+        try {
+            if (typeof picker.showPicker === "function") picker.showPicker();
+            else picker.click();
+        } catch {
             picker.click();
         }
     }
@@ -575,6 +590,30 @@ import { $ } from "../../shared/dom";
             name = "ws-new-" + el.localName + "-" + ++n;
         el.className = name;
         return name;
+    }
+    function silentAudioPlaceholder() {
+        const sampleCount = 800;
+        const wav = new Uint8Array(44 + sampleCount);
+        const view = new DataView(wav.buffer);
+        const writeText = (offset: number, value: string) => {
+            for (let i = 0; i < value.length; i++)
+                wav[offset + i] = value.charCodeAt(i);
+        };
+        writeText(0, "RIFF");
+        view.setUint32(4, 36 + sampleCount, true);
+        writeText(8, "WAVEfmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, 8000, true);
+        view.setUint32(28, 8000, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true);
+        writeText(36, "data");
+        view.setUint32(40, sampleCount, true);
+        wav.fill(128, 44);
+        const binary = Array.from(wav, (byte) => String.fromCharCode(byte)).join("");
+        return "data:audio/wav;base64," + btoa(binary);
     }
     // Read the first class rule and inline overrides, not the computed
     // cascade.
@@ -1727,14 +1766,16 @@ import { $ } from "../../shared/dom";
                 "attribute",
                 name,
             );
-        if (el.tagName === "IMG") {
+        if (["IMG", "AUDIO", "VIDEO"].includes(el.tagName)) {
             const replaceButton = document.createElement("button");
             replaceButton.type = "button";
             replaceButton.className = "property-replace-image";
-            replaceButton.textContent = "Replace image";
-            replaceButton.addEventListener("click", () =>
-                openImagePicker(el as HTMLImageElement),
-            );
+            const mediaName = el.localName;
+            replaceButton.textContent = `Choose ${mediaName} from device`;
+            replaceButton.addEventListener("click", () => {
+                if (el.tagName === "IMG") openImagePicker(el as HTMLImageElement);
+                else openMediaPicker(el as HTMLMediaElement);
+            });
             root.append(replaceButton);
         }
         const style = styleFor(el),
@@ -2486,40 +2527,9 @@ import { $ } from "../../shared/dom";
         )
             return;
         let rendered = hit?.closest<HTMLElement>("[data-workspace-element]");
-        const selectedRendered =
-            selected >= 0
-                ? frame.contentDocument?.querySelector<HTMLElement>(
-                      `[data-workspace-element="${selected}"]`,
-                  )
-                : null;
-        if (
-            rendered &&
-            selectedRendered &&
-            rendered !== selectedRendered &&
-            (rendered.contains(selectedRendered) ||
-                selectedRendered.contains(rendered))
-        ) {
-            const selectedRect = selectedRendered.getBoundingClientRect();
-            if (
-                event.clientX >= selectedRect.left &&
-                event.clientX <= selectedRect.right &&
-                event.clientY >= selectedRect.top &&
-                event.clientY <= selectedRect.bottom
-            ) {
-                const selectedElement = elements[selected];
-                // A selected container should be draggable from its contents;
-                // otherwise every nested child steals the pointer-down and the
-                // container can never leave its parent. A selected child still
-                // wins when the pointer lands on its containing div.
-                if (
-                    rendered.contains(selectedRendered) ||
-                    (selectedElement &&
-                        containers.has(selectedElement.tagName) &&
-                        selectedRendered.contains(rendered))
-                )
-                    rendered = selectedRendered;
-            }
-        }
+        // Select the deepest editable element hit by the pointer. Containers
+        // remain selectable from their empty area and outline; clicking a
+        // child must never redirect selection to its ancestor.
         if (!rendered || target?.closest("[data-editor-overlay]")) return;
         const index = Number(rendered.dataset.workspaceElement);
         const element = elements[index];
@@ -3147,6 +3157,14 @@ import { $ } from "../../shared/dom";
         if (!copiedElement || !model) return;
         event.preventDefault();
         const copy = copiedElement.cloneNode(true) as HTMLElement;
+        const renderDoc = frame.contentDocument;
+        const originalRendered =
+            copiedSource && renderDoc
+                ? renderDoc.querySelector<HTMLElement>(
+                      `[data-workspace-element="${elements.indexOf(copiedSource)}"]`,
+                  )
+                : null;
+        const originalRect = originalRendered?.getBoundingClientRect();
         mutate(() => {
             const current = elements[selected];
             const destination =
@@ -3155,6 +3173,13 @@ import { $ } from "../../shared/dom";
                 containers.has(current.tagName)
                     ? current
                     : current?.parentElement || model!.body;
+            const destinationIndex = elements.indexOf(destination);
+            const destinationRendered =
+                destination === model!.body
+                    ? renderDoc?.body
+                    : renderDoc?.querySelector<HTMLElement>(
+                          `[data-workspace-element="${destinationIndex}"]`,
+                      );
             if (current && destination === current) current.append(copy);
             else if (current?.parentElement) current.after(copy);
             else destination.append(copy);
@@ -3169,10 +3194,99 @@ import { $ } from "../../shared/dom";
                 );
                 node.style.cssText = previousStyle;
                 if (node === copy) {
-                    node.style.setProperty("position", "static", "important");
+                    node.style.setProperty("position", "absolute", "important");
+                    node.style.setProperty("inset", "auto", "important");
                     for (const property of ["left", "right", "top", "bottom"])
                         node.style.setProperty(property, "auto", "important");
                     node.style.setProperty("margin", "0", "important");
+                    node.style.setProperty("transform", "none", "important");
+                    node.style.setProperty("translate", "none", "important");
+                    node.style.setProperty("float", "none", "important");
+                    node.style.setProperty("box-sizing", "border-box", "important");
+                    if (originalRect && destinationRendered && renderDoc) {
+                        const frameWindow = renderDoc.defaultView;
+                        const parentRect = destinationRendered.getBoundingClientRect();
+                        const originX = parentRect.left + destinationRendered.clientLeft;
+                        const originY = parentRect.top + destinationRendered.clientTop;
+                        const isBody = destination === model!.body;
+                        const maxWidth = isBody
+                            ? renderDoc.documentElement.clientWidth
+                            : destinationRendered.clientWidth;
+                        const width = Math.min(originalRect.width, maxWidth);
+                        const height = originalRect.height;
+                        const blockers = [...destinationRendered.children]
+                            .filter((child) =>
+                                child.hasAttribute("data-workspace-element"),
+                            )
+                            .map((child) => child.getBoundingClientRect());
+                        const candidates: Array<{ left: number; top: number }> = [
+                            {
+                                left: originalRect.right - originX + 12,
+                                top: originalRect.top - originY,
+                            },
+                            {
+                                left: originalRect.left - originX,
+                                top: originalRect.bottom - originY + 12,
+                            },
+                            ...blockers.flatMap((rect) => [
+                                {
+                                    left: rect.right - originX + 12,
+                                    top: rect.top - originY,
+                                },
+                                {
+                                    left: rect.left - originX,
+                                    top: rect.bottom - originY + 12,
+                                },
+                            ]),
+                            { left: 0, top: 0 },
+                        ];
+                        const maxHeight = isBody
+                            ? Number.POSITIVE_INFINITY
+                            : destinationRendered.clientHeight;
+                        const placed = candidates
+                            .filter(({ left, top }) =>
+                                left >= 0 &&
+                                top >= 0 &&
+                                left + width <= maxWidth &&
+                                top + height <= maxHeight &&
+                                blockers.every((rect) =>
+                                    originX + left >= rect.right ||
+                                    originX + left + width <= rect.left ||
+                                    originY + top >= rect.bottom ||
+                                    originY + top + height <= rect.top,
+                                ),
+                            )
+                            .sort((a, b) =>
+                                Math.abs(a.left - (originalRect.left - originX)) +
+                                    Math.abs(a.top - (originalRect.top - originY)) -
+                                (Math.abs(b.left - (originalRect.left - originX)) +
+                                    Math.abs(b.top - (originalRect.top - originY))),
+                            )[0];
+                        const fallbackTop = blockers.reduce(
+                            (bottom, rect) => Math.max(bottom, rect.bottom - originY),
+                            originalRect.bottom - originY,
+                        ) + 12;
+                        node.style.setProperty(
+                            "left",
+                            `${placed?.left ?? 0}px`,
+                            "important",
+                        );
+                        node.style.setProperty(
+                            "top",
+                            `${placed?.top ?? fallbackTop}px`,
+                            "important",
+                        );
+                        node.style.setProperty("width", `${width}px`, "important");
+                        node.style.setProperty("height", `${height}px`, "important");
+                        if (
+                            frameWindow?.getComputedStyle(destinationRendered)
+                                .position === "static"
+                        ) {
+                            const parentStyle = styleFor(destination);
+                            parentStyle.setProperty("position", "relative", "important");
+                            writeStyle(destination, parentStyle);
+                        }
+                    }
                 }
                 const oldId = node.id;
                 if (oldId) {
@@ -3253,6 +3367,35 @@ import { $ } from "../../shared/dom";
             style.setProperty("max-width", "100%", "important");
             style.setProperty("object-fit", "cover", "important");
             style.setProperty("border", "1px solid #9aabc3", "important");
+        } else if (tag === "audio") {
+            el.setAttribute("controls", "");
+            el.setAttribute("preload", "metadata");
+            el.setAttribute("src", silentAudioPlaceholder());
+            el.setAttribute("aria-label", "Audio placeholder — choose an audio file");
+            style.setProperty("display", "block", "important");
+            style.setProperty("width", "320px", "important");
+            style.setProperty("height", "54px", "important");
+            style.setProperty("min-width", "180px", "important");
+            style.setProperty("min-height", "54px", "important");
+            style.setProperty("max-width", "100%", "important");
+            style.setProperty("border", "1px solid #9aabc3", "important");
+        } else if (tag === "video") {
+            const poster = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#e8f0ff"/><stop offset="1" stop-color="#c6d5eb"/></linearGradient></defs><rect width="320" height="180" rx="10" fill="url(#bg)"/><circle cx="160" cy="90" r="28" fill="#fff" fill-opacity=".92"/><path d="M153 75v30l24-15z" fill="#536b95"/><rect x="1" y="1" width="318" height="178" rx="9" fill="none" stroke="#8ba2c3" stroke-width="2"/></svg>`;
+            el.setAttribute("controls", "");
+            el.setAttribute("preload", "metadata");
+            el.setAttribute(
+                "poster",
+                `data:image/svg+xml;charset=utf-8,${encodeURIComponent(poster)}`,
+            );
+            el.setAttribute("aria-label", "Video placeholder — choose a video file");
+            style.setProperty("display", "block", "important");
+            style.setProperty("width", "320px", "important");
+            style.setProperty("height", "180px", "important");
+            style.setProperty("min-width", "160px", "important");
+            style.setProperty("min-height", "90px", "important");
+            style.setProperty("max-width", "100%", "important");
+            style.setProperty("object-fit", "cover", "important");
+            style.setProperty("border", "1px solid #9aabc3", "important");
         }
         writeStyle(el, style);
         if (tag === "a") el.setAttribute("href", "#");
@@ -3304,6 +3447,17 @@ import { $ } from "../../shared/dom";
             image.style.setProperty("max-width", "100%", "important");
             image.style.setProperty("max-height", "100%", "important");
         });
+        clone.querySelectorAll<HTMLMediaElement>("audio, video").forEach((media) => {
+            // Browser-native controls live in a shadow tree and consume pointer
+            // input before the editor's canvas drag handler can see it. Keep
+            // them in the authored model and preview, but remove them from the
+            // isolated editing copy so the media surface and resize grips work.
+            if (!preview) media.controls = false;
+            media.style.setProperty("box-sizing", "border-box", "important");
+            media.style.setProperty("max-width", "100%", "important");
+            if (media.tagName === "VIDEO")
+                media.style.setProperty("max-height", "100%", "important");
+        });
         clone.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
             try {
                 const resolved = new URL(
@@ -3329,7 +3483,7 @@ import { $ } from "../../shared/dom";
         const policy = clone.createElement("meta");
         policy.httpEquiv = "Content-Security-Policy";
         policy.content =
-            "default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'";
+            "default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'";
         clone.head.prepend(policy);
         if (!preview) {
             const style = clone.createElement("style");
@@ -3484,13 +3638,14 @@ import { $ } from "../../shared/dom";
             (rect.left < 2 ? "2px" : "-2px") +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px";
         overlay.append(badge, cornerHandle, widthHandle, heightHandle);
-        if (target.tagName === "IMG") {
+        if (["IMG", "AUDIO", "VIDEO"].includes(target.tagName)) {
             const replace = doc.createElement("button");
             replace.type = "button";
             replace.innerHTML =
                 '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10h17"/></svg>';
-            replace.setAttribute("aria-label", "Replace image from device");
-            replace.title = "Replace image";
+            const mediaName = target.localName;
+            replace.setAttribute("aria-label", `Choose ${mediaName} from device`);
+            replace.title = `Choose ${mediaName} from device`;
             replace.style.cssText =
                 "position:absolute;top:6px;right:6px;width:30px;height:30px;display:grid;place-items:center;pointer-events:auto;border:1px solid rgba(83,107,149,.45);border-radius:7px;background:rgba(255,255,255,.94);color:#304767;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(20,35,60,.18)";
             replace.addEventListener("pointerdown", (event) =>
@@ -3499,7 +3654,10 @@ import { $ } from "../../shared/dom";
             replace.addEventListener("click", (event) => {
                 event.preventDefault();
                 event.stopPropagation();
-                openImagePicker(elements[selected] as HTMLImageElement);
+                const selectedElement = elements[selected];
+                if (selectedElement.tagName === "IMG")
+                    openImagePicker(selectedElement as HTMLImageElement);
+                else openMediaPicker(selectedElement as HTMLMediaElement);
             });
             overlay.append(replace);
         }
@@ -3522,11 +3680,23 @@ import { $ } from "../../shared/dom";
                         ? 10000
                         : availableWithinParent(target, "height");
                 const minWidth = Math.min(
-                    element.tagName === "IMG" ? 128 : 24,
+                    element.tagName === "IMG"
+                        ? 128
+                        : element.tagName === "VIDEO"
+                          ? 160
+                          : element.tagName === "AUDIO"
+                            ? 180
+                            : 24,
                     maxWidth,
                 );
                 const minHeight = Math.min(
-                    element.tagName === "IMG" ? 96 : 24,
+                    element.tagName === "IMG"
+                        ? 96
+                        : element.tagName === "VIDEO"
+                          ? 90
+                          : element.tagName === "AUDIO"
+                            ? 54
+                            : 24,
                     maxHeight,
                 );
                 let width = rect.width,
@@ -4172,6 +4342,62 @@ import { $ } from "../../shared/dom";
             message("This image could not be opened.");
         };
         image.src = imageUrl;
+    });
+    $("media-upload").addEventListener("change", () => {
+        const file = $("media-upload").files?.[0];
+        if (!file) {
+            replacementMedia = null;
+            return;
+        }
+        const targetMedia = replacementMedia;
+        replacementMedia = null;
+        const mediaTag =
+            targetMedia?.localName ||
+            (file.type.startsWith("audio/") ? "audio" : "video");
+        if (
+            (mediaTag === "audio" && !file.type.startsWith("audio/")) ||
+            (mediaTag === "video" && !file.type.startsWith("video/"))
+        ) {
+            message("Choose a " + mediaTag + " file.");
+            return;
+        }
+        if (file.size > 1_800_000) {
+            message("Choose a media file smaller than 1.8 MB so it can be saved in the project.");
+            return;
+        }
+        const requestedPageId = fileId;
+        const reader = new FileReader();
+        reader.onerror = () => message("This media file could not be opened.");
+        reader.onload = () => {
+            const source = reader.result;
+            if (typeof source !== "string" || source.length > 2_500_000) {
+                message("This media file is too large to save in the project.");
+                return;
+            }
+            if (!requestedPageId || fileId !== requestedPageId) return;
+            mutate(() => {
+                let media =
+                    targetMedia && elements.includes(targetMedia)
+                        ? targetMedia
+                        : null;
+                if (!media) {
+                    const target = propertyTarget();
+                    const parent =
+                        target && containers.has(target.tagName)
+                            ? target
+                            : target?.parentElement || model!.body;
+                    media = add(mediaTag, parent) as HTMLMediaElement;
+                }
+                media.controls = true;
+                media.preload = "metadata";
+                media.src = source;
+                media.load();
+                selected = elements.indexOf(media);
+                pageSelected = false;
+            });
+            message("Added " + file.name);
+        };
+        reader.readAsDataURL(file);
     });
     $("project-new-page").addEventListener("click", () => workspace.newPage());
     $("project-preview").addEventListener("click", () => {
