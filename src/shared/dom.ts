@@ -91,6 +91,8 @@ interface ShellElements {
     "show-advanced-units": HTMLInputElement;
     "show-drag-alignment": HTMLInputElement;
     "show-friendly-element-names": HTMLInputElement;
+    "add-image": HTMLButtonElement;
+    "image-upload": HTMLInputElement;
     "folder-menu": HTMLElement;
     "menu-new-file": HTMLButtonElement;
     "menu-new-folder": HTMLButtonElement;

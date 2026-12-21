@@ -25,6 +25,7 @@ import { $ } from "../../shared/dom";
         elements: HTMLElement[] = [],
         selected = -1,
         pageSelected = false,
+        replacementImage: HTMLImageElement | null = null,
         advancedPropertiesOpen = false;
     let preview = false,
         propertiesOpen = false,
@@ -106,6 +107,19 @@ import { $ } from "../../shared/dom";
     const message = (text: string) => {
         $("project-status").textContent = text;
     };
+    function openImagePicker(image: HTMLImageElement) {
+        replacementImage = image;
+        const picker = $("image-upload");
+        picker.value = "";
+        try {
+            if (typeof picker.showPicker === "function") picker.showPicker();
+            else picker.click();
+        } catch {
+            // showPicker may be unavailable in embedded browsers; click is
+            // still valid here because this runs directly from a user action.
+            picker.click();
+        }
+    }
     // Show each page scroll control only while more tabs remain that way.
     function updatePageScrollControls(revealActive = false) {
         const pages = $("project-pages");
@@ -386,6 +400,7 @@ import { $ } from "../../shared/dom";
             .forEach((el) => {
                 el.disabled = !fileId || state.blocked;
             });
+        $("add-image").disabled = !fileId || state.blocked;
         const file = state.files.find((item) => item.id === fileId);
         const next = JSON.stringify([
             file,
@@ -1697,7 +1712,13 @@ import { $ } from "../../shared/dom";
             "class",
             "class",
         );
-        const commonAttributes = ["id", "title", "role", "aria-label"];
+        const commonAttributes = [
+            "id",
+            "title",
+            "role",
+            "aria-label",
+            ...(el.tagName === "IMG" ? ["alt"] : []),
+        ];
         for (const name of commonAttributes)
             propertyInput(
                 common,
@@ -1706,6 +1727,16 @@ import { $ } from "../../shared/dom";
                 "attribute",
                 name,
             );
+        if (el.tagName === "IMG") {
+            const replaceButton = document.createElement("button");
+            replaceButton.type = "button";
+            replaceButton.className = "property-replace-image";
+            replaceButton.textContent = "Replace image";
+            replaceButton.addEventListener("click", () =>
+                openImagePicker(el as HTMLImageElement),
+            );
+            root.append(replaceButton);
+        }
         const style = styleFor(el),
             computed = computedStyleFor(el);
         const commonStyles = [
@@ -2492,7 +2523,8 @@ import { $ } from "../../shared/dom";
         if (!rendered || target?.closest("[data-editor-overlay]")) return;
         const index = Number(rendered.dataset.workspaceElement);
         const element = elements[index];
-        if (!element || voids.has(element.tagName)) return;
+        if (!element || (voids.has(element.tagName) && element.tagName !== "IMG"))
+            return;
         try {
             rendered.setPointerCapture(event.pointerId);
         } catch {
@@ -3203,7 +3235,25 @@ import { $ } from "../../shared/dom";
             style.setProperty("display", "block", "important");
             style.setProperty("min-height", "40px", "important");
             style.setProperty("padding", "16px", "important");
-        } else el.textContent = tag === "p" ? "Your paragraph" : "Your link";
+        } else if (tag === "p") el.textContent = "Your paragraph";
+        else if (tag === "a") el.textContent = "Your link";
+        else if (tag === "img") {
+            const placeholder = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e6efff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient></defs><rect width="320" height="220" rx="12" fill="url(#sky)"/><circle cx="242" cy="67" r="25" fill="#f7bf58"/><path d="M0 172 90 80l76 80 44-45 110 92v13H0Z" fill="#9cb5d8"/><path d="m104 94 62 66 44-45 58 49-20 31H72Z" fill="#6f8eb9"/><path d="m0 184 68-55 56 44 54-33 82 60v20H0Z" fill="#c4d2e5"/><rect x="1" y="1" width="318" height="218" rx="11" fill="none" stroke="#8ba2c3" stroke-width="2"/></svg>`;
+            el.setAttribute(
+                "src",
+                "data:image/svg+xml;charset=utf-8," +
+                    encodeURIComponent(placeholder),
+            );
+            el.setAttribute("alt", "Image placeholder — replace with your image");
+            style.setProperty("display", "block", "important");
+            style.setProperty("width", "240px", "important");
+            style.setProperty("height", "160px", "important");
+            style.setProperty("min-width", "128px", "important");
+            style.setProperty("min-height", "96px", "important");
+            style.setProperty("max-width", "100%", "important");
+            style.setProperty("object-fit", "cover", "important");
+            style.setProperty("border", "1px solid #9aabc3", "important");
+        }
         writeStyle(el, style);
         if (tag === "a") el.setAttribute("href", "#");
         if (parent && containers.has(parent.tagName)) ensureParentFits(parent);
@@ -3245,6 +3295,14 @@ import { $ } from "../../shared/dom";
         clone.querySelectorAll<HTMLElement>("*").forEach((el) => {
             for (const attr of [...el.attributes])
                 if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+        });
+        // Native image dragging captures the browser drag gesture and prevents
+        // the canvas pointer handler from moving the selected image instead.
+        clone.querySelectorAll<HTMLImageElement>("img").forEach((image) => {
+            image.draggable = false;
+            image.style.setProperty("box-sizing", "border-box", "important");
+            image.style.setProperty("max-width", "100%", "important");
+            image.style.setProperty("max-height", "100%", "important");
         });
         clone.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
             try {
@@ -3311,6 +3369,34 @@ import { $ } from "../../shared/dom";
                 outlinedTargetOutline.offsetPriority,
             );
             outlinedTarget = null;
+        }
+        // Keep images within the remaining space of a nested parent. A plain
+        // percentage max-height only considers the parent height and can let
+        // an absolutely positioned image spill past its lower edge.
+        for (const image of doc.querySelectorAll<HTMLImageElement>(
+            'img[data-workspace-element]',
+        )) {
+            const maxWidth = availableWithinParent(image, "width");
+            image.style.setProperty("box-sizing", "border-box", "important");
+            image.style.setProperty("max-width", `${maxWidth}px`, "important");
+            image.style.setProperty(
+                "min-width",
+                `${Math.min(128, maxWidth)}px`,
+                "important",
+            );
+            if (image.parentElement !== doc.body) {
+                const maxHeight = availableWithinParent(image, "height");
+                image.style.setProperty(
+                    "max-height",
+                    `${maxHeight}px`,
+                    "important",
+                );
+                image.style.setProperty(
+                    "min-height",
+                    `${Math.min(96, maxHeight)}px`,
+                    "important",
+                );
+            }
         }
         if (preview) return;
         if (pageSelected) {
@@ -3398,6 +3484,25 @@ import { $ } from "../../shared/dom";
             (rect.left < 2 ? "2px" : "-2px") +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px";
         overlay.append(badge, cornerHandle, widthHandle, heightHandle);
+        if (target.tagName === "IMG") {
+            const replace = doc.createElement("button");
+            replace.type = "button";
+            replace.innerHTML =
+                '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10h17"/></svg>';
+            replace.setAttribute("aria-label", "Replace image from device");
+            replace.title = "Replace image";
+            replace.style.cssText =
+                "position:absolute;top:6px;right:6px;width:30px;height:30px;display:grid;place-items:center;pointer-events:auto;border:1px solid rgba(83,107,149,.45);border-radius:7px;background:rgba(255,255,255,.94);color:#304767;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(20,35,60,.18)";
+            replace.addEventListener("pointerdown", (event) =>
+                event.stopPropagation(),
+            );
+            replace.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                openImagePicker(elements[selected] as HTMLImageElement);
+            });
+            overlay.append(replace);
+        }
         doc.body.append(overlay);
         const startResize = (
             handle: HTMLButtonElement,
@@ -3416,8 +3521,14 @@ import { $ } from "../../shared/dom";
                     target.parentElement === doc.body
                         ? 10000
                         : availableWithinParent(target, "height");
-                const minWidth = Math.min(24, maxWidth);
-                const minHeight = Math.min(24, maxHeight);
+                const minWidth = Math.min(
+                    element.tagName === "IMG" ? 128 : 24,
+                    maxWidth,
+                );
+                const minHeight = Math.min(
+                    element.tagName === "IMG" ? 96 : 24,
+                    maxHeight,
+                );
                 let width = rect.width,
                     height = rect.height;
                 const move = (e: PointerEvent) => {
@@ -3804,7 +3915,7 @@ import { $ } from "../../shared/dom";
             const tag = value.replace("web-scratch-element:", "");
             if (
                 !value.startsWith("web-scratch-element:") ||
-                !["div", "p", "a"].includes(tag) ||
+                !["div", "p", "a", "img"].includes(tag) ||
                 preview
             )
                 return;
@@ -3990,6 +4101,78 @@ import { $ } from "../../shared/dom";
                 }),
             );
         });
+    $("image-upload").addEventListener("change", () => {
+        const file = $("image-upload").files?.[0];
+        if (!file) {
+            replacementImage = null;
+            return;
+        }
+        const targetImage = replacementImage;
+        replacementImage = null;
+        const requestedPageId = fileId;
+        if (!file.type.startsWith("image/")) {
+            message("Choose an image file.");
+            return;
+        }
+        if (file.size > 12 * 1024 * 1024) {
+            message("Choose an image smaller than 12 MB.");
+            return;
+        }
+        const imageUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+            URL.revokeObjectURL(imageUrl);
+            if (!requestedPageId || fileId !== requestedPageId) return;
+            const scale = Math.min(
+                1,
+                1800 / Math.max(image.naturalWidth, image.naturalHeight),
+            );
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const context = canvas.getContext("2d");
+            if (!context) {
+                message("This image could not be prepared for the page.");
+                return;
+            }
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            let source: string;
+            try {
+                source = canvas.toDataURL("image/webp", 0.82);
+            } catch {
+                message("This image could not be prepared for the page.");
+                return;
+            }
+            if (source.length > 2_500_000) {
+                message("This image is still too large after optimization.");
+                return;
+            }
+            const alt = file.name.replace(/\\.[^.]+$/, "").trim() || "Image";
+            mutate(() => {
+                if (targetImage && elements.includes(targetImage)) {
+                    targetImage.src = source;
+                    targetImage.alt = alt;
+                    selected = elements.indexOf(targetImage);
+                    pageSelected = false;
+                } else {
+                    const target = propertyTarget();
+                    const parent =
+                        target && containers.has(target.tagName)
+                            ? target
+                            : target?.parentElement || model!.body;
+                    const created = add("img", parent) as HTMLImageElement;
+                    created.src = source;
+                    created.alt = alt;
+                }
+            });
+            message(`Added ${file.name}`);
+        };
+        image.onerror = () => {
+            URL.revokeObjectURL(imageUrl);
+            message("This image could not be opened.");
+        };
+        image.src = imageUrl;
+    });
     $("project-new-page").addEventListener("click", () => workspace.newPage());
     $("project-preview").addEventListener("click", () => {
         preview = !preview;

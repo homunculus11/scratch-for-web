@@ -173,6 +173,11 @@
 .element-palette button:hover {
     background: #eef1f5;
 }
+.element-palette button {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
 .builder-tree,
 .builder-tree ul {
     list-style: none;
@@ -1075,4 +1080,18 @@
         min-width: min(240px, calc(100% - 16px));
         padding: 12px;
     }
+}
+
+.property-replace-image {
+    margin: 4px 0 8px;
+    padding: 7px 11px;
+    border: 1px solid #c5d2e4;
+    border-radius: 5px;
+    background: #f4f7fc;
+    color: #304767;
+    font: inherit;
+    cursor: pointer;
+}
+.property-replace-image:hover {
+    background: #eaf0fa;
 }
