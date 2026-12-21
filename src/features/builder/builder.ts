@@ -37,6 +37,46 @@ import { $ } from "../../shared/dom";
         cssSource = "",
         cssDraft = "";
     const frame = $("project-frame");
+    const friendlyElementNames: Record<string, string> = {
+        div: "Container",
+        p: "Text",
+        a: "Link",
+        button: "Button",
+        img: "Image",
+        section: "Section",
+        header: "Header",
+        footer: "Footer",
+        nav: "Navigation",
+        main: "Main content",
+        article: "Article",
+        h1: "Heading",
+        h2: "Heading",
+        h3: "Heading",
+        h4: "Heading",
+        h5: "Heading",
+        h6: "Heading",
+        ul: "List",
+        ol: "Numbered list",
+        li: "List item",
+        span: "Inline text",
+    };
+    function elementName(el: HTMLElement): string {
+        if (!workspace.snapshot().settings.friendlyElementNames)
+            return `<${el.localName}>`;
+        return friendlyElementNames[el.localName] ?? `<${el.localName}>`;
+    }
+    function refreshPaletteNames() {
+        const useFriendlyNames =
+            workspace.snapshot().settings.friendlyElementNames;
+        document
+            .querySelectorAll<HTMLButtonElement>("[data-add-tag]")
+            .forEach((button) => {
+                const tag = button.dataset.addTag!;
+                button.textContent = useFriendlyNames
+                    ? `+ ${friendlyElementNames[tag] ?? `<${tag}>`}`
+                    : `+ <${tag}>`;
+            });
+    }
     const viewportWidth = $("canvas-width");
     const viewportHeight = $("canvas-height");
     function applyCanvasSize() {
@@ -473,7 +513,7 @@ import { $ } from "../../shared/dom";
             : "Element properties";
         $("project-tag").textContent = pageSelected
             ? model?.title || "My page"
-            : "<" + el.localName + ">";
+            : elementName(el);
         $("project-text").hidden = pageSelected;
         document.querySelector<HTMLLabelElement>(
             'label[for="project-text"]',
@@ -2434,10 +2474,20 @@ import { $ } from "../../shared/dom";
                 event.clientX <= selectedRect.right &&
                 event.clientY >= selectedRect.top &&
                 event.clientY <= selectedRect.bottom
-            )
-                rendered = selectedRendered.contains(rendered)
-                    ? rendered
-                    : selectedRendered;
+            ) {
+                const selectedElement = elements[selected];
+                // A selected container should be draggable from its contents;
+                // otherwise every nested child steals the pointer-down and the
+                // container can never leave its parent. A selected child still
+                // wins when the pointer lands on its containing div.
+                if (
+                    rendered.contains(selectedRendered) ||
+                    (selectedElement &&
+                        containers.has(selectedElement.tagName) &&
+                        selectedRendered.contains(rendered))
+                )
+                    rendered = selectedRendered;
+            }
         }
         if (!rendered || target?.closest("[data-editor-overlay]")) return;
         const index = Number(rendered.dataset.workspaceElement);
@@ -2458,6 +2508,9 @@ import { $ } from "../../shared/dom";
         const doc = rendered.ownerDocument;
         const alignmentEnabled = workspace.snapshot().settings.dragAlignment;
         const dragWidth = startRect.width;
+        let flowPlaceholder: HTMLElement | null = null;
+        let pendingMove: PointerEvent | null = null;
+        let moveFrame = 0;
         let guides: HTMLDivElement | null = null;
         const destinationAt = (x: number, y: number, keepParent: boolean) => {
             if (keepParent) return element.parentElement || model!.body;
@@ -2488,7 +2541,7 @@ import { $ } from "../../shared/dom";
                   );
         const showGuides = (x: number, y: number, move: PointerEvent) => {
             guides?.replaceChildren();
-            if (!alignmentEnabled || !guides) return { x, y };
+            if (!guides) return { x, y };
             const destination = destinationAt(
                 move.clientX,
                 move.clientY,
@@ -2502,6 +2555,10 @@ import { $ } from "../../shared/dom";
             const top = parentRect.top + parent.clientTop;
             const right = left + parent.clientWidth;
             const bottom = top + parent.clientHeight;
+            const targetOutline = doc.createElement("div");
+            targetOutline.style.cssText = `position:fixed;left:${parentRect.left}px;top:${parentRect.top}px;width:${parentRect.width}px;height:${parentRect.height}px;box-sizing:border-box;border:1px solid rgba(49,120,212,.55);background:rgba(49,120,212,.035)`;
+            guides!.append(targetOutline);
+            if (!alignmentEnabled) return { x, y };
             type SnapOption = { position: number; guide: number };
             const xOptions: SnapOption[] = [
                 { position: left, guide: left },
@@ -2574,7 +2631,7 @@ import { $ } from "../../shared/dom";
             if (snapY) guide(false, snapY.guide);
             return { x: snapX?.position ?? x, y: snapY?.position ?? y };
         };
-        const onMove = (move: PointerEvent) => {
+        const updateDrag = (move: PointerEvent) => {
             if (
                 !dragging &&
                 Math.hypot(move.clientX - startX, move.clientY - startY) < 4
@@ -2584,6 +2641,87 @@ import { $ } from "../../shared/dom";
                 dragging = true;
                 pointerMoving = true;
                 decorate();
+                // Keep the old layout slot while the real element follows the
+                // pointer. Without this, removing a paragraph from normal flow
+                // makes its siblings jump under the pointer and changes the
+                // drop target throughout the drag.
+                const computed = doc.defaultView?.getComputedStyle(rendered);
+                if (
+                    computed &&
+                    computed.position !== "absolute" &&
+                    computed.position !== "fixed"
+                ) {
+                    flowPlaceholder = rendered.cloneNode(false) as HTMLElement;
+                    flowPlaceholder.removeAttribute("id");
+                    flowPlaceholder.removeAttribute("data-workspace-element");
+                    flowPlaceholder.setAttribute("aria-hidden", "true");
+                    flowPlaceholder.style.setProperty(
+                        "position",
+                        "static",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "inset",
+                        "auto",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "transform",
+                        "none",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "visibility",
+                        "hidden",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "pointer-events",
+                        "none",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "outline",
+                        "0",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "box-sizing",
+                        "border-box",
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "display",
+                        computed.display === "inline"
+                            ? "inline-block"
+                            : computed.display,
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "width",
+                        `${startRect.width}px`,
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "height",
+                        `${startRect.height}px`,
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "margin",
+                        computed.margin,
+                        "important",
+                    );
+                    flowPlaceholder.style.setProperty(
+                        "vertical-align",
+                        computed.verticalAlign,
+                        "important",
+                    );
+                    rendered.parentNode?.insertBefore(
+                        flowPlaceholder,
+                        rendered,
+                    );
+                }
                 rendered.style.setProperty("position", "fixed", "important");
                 rendered.style.setProperty(
                     "left",
@@ -2624,13 +2762,11 @@ import { $ } from "../../shared/dom";
                 );
                 rendered.style.setProperty("opacity", ".82", "important");
                 rendered.ownerDocument.body.style.cursor = "grabbing";
-                if (alignmentEnabled) {
-                    guides = doc.createElement("div");
-                    guides.dataset.editorOverlay = "";
-                    guides.style.cssText =
-                        "position:fixed;inset:0;pointer-events:none;z-index:2147483647";
-                    doc.body.append(guides);
-                }
+                guides = doc.createElement("div");
+                guides.dataset.editorOverlay = "";
+                guides.style.cssText =
+                    "position:fixed;inset:0;pointer-events:none;z-index:2147483647";
+                doc.body.append(guides);
             }
             const placement = showGuides(
                 move.clientX - grabX,
@@ -2645,7 +2781,21 @@ import { $ } from "../../shared/dom";
             rendered.style.setProperty("top", placement.y + "px", "important");
             move.preventDefault();
         };
+        const onMove = (move: PointerEvent) => {
+            pendingMove = move;
+            if (moveFrame) return;
+            moveFrame = window.requestAnimationFrame(() => {
+                moveFrame = 0;
+                const latest = pendingMove;
+                pendingMove = null;
+                if (latest) updateDrag(latest);
+            });
+        };
         const finish = (up: PointerEvent) => {
+            if (moveFrame) window.cancelAnimationFrame(moveFrame);
+            moveFrame = 0;
+            pendingMove = null;
+            updateDrag(up);
             rendered.ownerDocument.removeEventListener(
                 "pointermove",
                 onMove,
@@ -2700,21 +2850,32 @@ import { $ } from "../../shared/dom";
                               doc.body.scrollHeight,
                           )
                         : originY + destinationRendered.clientHeight;
-                const candidate = {
-                    left: draggedRect.left,
-                    top: draggedRect.top,
-                    right: draggedRect.right,
-                    bottom: draggedRect.bottom,
-                };
-                const droppedOutsideParent =
-                    candidate.left < originX ||
-                    candidate.top < originY ||
-                    candidate.right > maxRight ||
-                    candidate.bottom > maxBottom;
-                if (droppedOutsideParent) accepted = false;
+                const availableWidth = maxRight - originX;
+                const availableHeight = maxBottom - originY;
+                if (
+                    draggedRect.width > availableWidth ||
+                    draggedRect.height > availableHeight
+                )
+                    accepted = false;
+                const left = Math.round(
+                    Math.max(
+                        originX,
+                        Math.min(
+                            draggedRect.left,
+                            maxRight - draggedRect.width,
+                        ),
+                    ) - originX,
+                );
+                const top = Math.round(
+                    Math.max(
+                        originY,
+                        Math.min(
+                            draggedRect.top,
+                            maxBottom - draggedRect.height,
+                        ),
+                    ) - originY,
+                );
                 if (accepted && frameWindow) {
-                    const left = Math.round(draggedRect.left - originX);
-                    const top = Math.round(draggedRect.top - originY);
                     // Removing a normal-flow child makes its siblings move.
                     // Check the layout they will have after the drop, while
                     // keeping this preview separate from the source document.
@@ -2821,8 +2982,6 @@ import { $ } from "../../shared/dom";
                     }
                 }
                 if (accepted && frameWindow) {
-                    const left = Math.round(draggedRect.left - originX);
-                    const top = Math.round(draggedRect.top - originY);
                     mutate(() => {
                         if (destination !== model!.body) {
                             const parentStyle = styleFor(destination);
@@ -2873,14 +3032,20 @@ import { $ } from "../../shared/dom";
                 }
             }
             if (!accepted) {
+                flowPlaceholder?.remove();
                 if (oldStyle === null) rendered.removeAttribute("style");
                 else rendered.setAttribute("style", oldStyle);
                 decorate();
                 select(index);
+            } else {
+                flowPlaceholder?.remove();
             }
             up.preventDefault();
         };
         const cancel = () => {
+            if (moveFrame) window.cancelAnimationFrame(moveFrame);
+            moveFrame = 0;
+            pendingMove = null;
             rendered.ownerDocument.removeEventListener(
                 "pointermove",
                 onMove,
@@ -2901,6 +3066,7 @@ import { $ } from "../../shared/dom";
             guides = null;
             if (dragging) {
                 pointerMoving = false;
+                flowPlaceholder?.remove();
                 if (oldStyle === null) rendered.removeAttribute("style");
                 else rendered.setAttribute("style", oldStyle);
                 decorate();
@@ -3224,7 +3390,7 @@ import { $ } from "../../shared/dom";
             (rect.bottom + 14 > viewport.clientHeight ? "0" : "-14px") +
             ";left:calc(50% + 2px);transform:translateX(-50%)";
         const badge = doc.createElement("span");
-        badge.textContent = "<" + elements[selected].localName + ">";
+        badge.textContent = elementName(elements[selected]);
         badge.style.cssText =
             "position:absolute;top:" +
             (rect.top < 22 ? "2px" : "-20px") +
@@ -3628,6 +3794,28 @@ import { $ } from "../../shared/dom";
     frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         if (!doc) return;
+        doc.addEventListener("dragover", (event) => {
+            if (!event.dataTransfer?.types.includes("text/plain")) return;
+            event.preventDefault();
+            if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+        });
+        doc.addEventListener("drop", (event) => {
+            const value = event.dataTransfer?.getData("text/plain") || "";
+            const tag = value.replace("web-scratch-element:", "");
+            if (
+                !value.startsWith("web-scratch-element:") ||
+                !["div", "p", "a"].includes(tag) ||
+                preview
+            )
+                return;
+            event.preventDefault();
+            const rect = frame.getBoundingClientRect();
+            dropPaletteElement(
+                tag,
+                rect.left + frame.clientLeft + event.clientX,
+                rect.top + frame.clientTop + event.clientY,
+            );
+        });
         doc.addEventListener("pointerdown", beginCanvasDrag, true);
         doc.addEventListener("keydown", historyShortcut);
         doc.addEventListener("keydown", deleteShortcut);
@@ -3711,9 +3899,85 @@ import { $ } from "../../shared/dom";
             outlineToggle.focus();
         }
     });
+    function dropPaletteElement(
+        tag: string,
+        clientX: number,
+        clientY: number,
+    ) {
+        const frameRect = frame.getBoundingClientRect();
+        if (
+            !fileId ||
+            preview ||
+            clientX < frameRect.left ||
+            clientX > frameRect.right ||
+            clientY < frameRect.top ||
+            clientY > frameRect.bottom
+        )
+            return;
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const childX = clientX - frameRect.left - frame.clientLeft;
+        const childY = clientY - frameRect.top - frame.clientTop;
+        const hit = doc
+            .elementFromPoint(childX, childY)
+            ?.closest<HTMLElement>("[data-workspace-element]");
+        if (hit?.closest("[data-editor-overlay]")) return;
+        const hitElement = hit
+            ? elements[Number(hit.dataset.workspaceElement)]
+            : model!.body;
+        const parent =
+            hitElement && containers.has(hitElement.tagName)
+                ? hitElement
+                : hitElement?.parentElement || model!.body;
+        mutate(() => {
+            const parentRendered =
+                parent === model!.body
+                    ? doc.body
+                    : doc.querySelector<HTMLElement>(
+                          `[data-workspace-element="${elements.indexOf(parent)}"]`,
+                      ) || doc.body;
+            const parentStyle = styleFor(parent);
+            if (
+                frame.contentWindow?.getComputedStyle(parentRendered)
+                    .position === "static"
+            ) {
+                parentStyle.position = "relative";
+                writeStyle(parent, parentStyle);
+            }
+            const created = add(tag, parent);
+            const parentRect = parentRendered.getBoundingClientRect();
+            const createdStyle = styleFor(created);
+            createdStyle.setProperty("position", "absolute", "important");
+            createdStyle.setProperty(
+                "left",
+                `${Math.max(0, Math.round(childX - parentRect.left - parentRendered.clientLeft))}px`,
+                "important",
+            );
+            createdStyle.setProperty(
+                "top",
+                `${Math.max(0, Math.round(childY - parentRect.top - parentRendered.clientTop))}px`,
+                "important",
+            );
+            createdStyle.setProperty("right", "auto", "important");
+            createdStyle.setProperty("bottom", "auto", "important");
+            writeStyle(created, createdStyle);
+        });
+    }
     document
         .querySelectorAll<HTMLButtonElement>("[data-add-tag]")
         .forEach((button) => {
+            button.addEventListener("dragstart", (event) => {
+                if (!fileId || workspace.snapshot().blocked || preview) {
+                    event.preventDefault();
+                    return;
+                }
+                event.dataTransfer?.setData(
+                    "text/plain",
+                    `web-scratch-element:${button.dataset.addTag}`,
+                );
+                if (event.dataTransfer)
+                    event.dataTransfer.effectAllowed = "copy";
+            });
             button.addEventListener("click", () =>
                 mutate(() => {
                     const target = propertyTarget();
@@ -4003,8 +4267,12 @@ import { $ } from "../../shared/dom";
     });
     window.addEventListener("workspace-change", schedule);
     window.addEventListener("property-settings-change", () => {
+        refreshPaletteNames();
         const element = propertyTarget();
-        if (element) renderPropertyFields(element);
+        if (element) {
+            renderPropertyFields(element);
+            refresh(true);
+        }
     });
     new MutationObserver(() => {
         if (!$("project-view").hidden) refresh(true);
@@ -4013,4 +4281,5 @@ import { $ } from "../../shared/dom";
         attributeFilter: ["hidden"],
     });
     refresh();
+    refreshPaletteNames();
 })();

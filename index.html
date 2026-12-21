@@ -144,9 +144,9 @@
                             aria-label="Add elements"
                             ><h2 class="pane-title">Elements</h2>
                             <div class="element-palette"
-                                ><button data-add-tag="div">+ &lt;div&gt;</button
-                                ><button data-add-tag="p">+ &lt;p&gt;</button
-                                ><button data-add-tag="a">+ &lt;a&gt;</button></div
+                                ><button data-add-tag="div" draggable="true">+ Container</button
+                                ><button data-add-tag="p" draggable="true">+ Text</button
+                                ><button data-add-tag="a" draggable="true">+ Link</button></div
                             >
                         </aside>
                         <button
@@ -503,6 +503,9 @@
             <label class="checkbox-label"
                 ><input id="show-drag-alignment" type="checkbox" checked /> Align elements while
                 dragging</label
+            >
+            <label class="checkbox-label"
+                ><input id="show-friendly-element-names" type="checkbox" checked /> Use friendly element names</label
             >
             <p class="small-note">Applies to this editor. Preferences are saved in this browser.</p>
         </dialog>

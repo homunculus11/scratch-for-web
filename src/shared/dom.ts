@@ -90,6 +90,7 @@ interface ShellElements {
     "show-advanced-properties": HTMLInputElement;
     "show-advanced-units": HTMLInputElement;
     "show-drag-alignment": HTMLInputElement;
+    "show-friendly-element-names": HTMLInputElement;
     "folder-menu": HTMLElement;
     "menu-new-file": HTMLButtonElement;
     "menu-new-folder": HTMLButtonElement;

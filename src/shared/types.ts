@@ -19,6 +19,7 @@ export interface WorkspaceState {
         advancedProperties: boolean;
         advancedUnits: boolean;
         dragAlignment: boolean;
+        friendlyElementNames: boolean;
     };
 }
 

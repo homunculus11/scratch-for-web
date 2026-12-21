@@ -18,6 +18,7 @@ export const codeWorkspace = (() => {
         advancedProperties: true,
         advancedUnits: false,
         dragAlignment: true,
+        friendlyElementNames: true,
     };
     let state: WorkspaceState = {
         files: [],
@@ -222,6 +223,10 @@ export const codeWorkspace = (() => {
                     typeof prefs.dragAlignment === "boolean"
                         ? prefs.dragAlignment
                         : true,
+                friendlyElementNames:
+                    typeof prefs.friendlyElementNames === "boolean"
+                        ? prefs.friendlyElementNames
+                        : true,
             };
         }
     } catch {
@@ -305,6 +310,8 @@ export const codeWorkspace = (() => {
             state.settings.advancedProperties;
         $("show-advanced-units").checked = state.settings.advancedUnits;
         $("show-drag-alignment").checked = state.settings.dragAlignment;
+        $("show-friendly-element-names").checked =
+            state.settings.friendlyElementNames;
     }
 
     // Refresh active-file UI while retaining per-file editor position.
@@ -1331,6 +1338,7 @@ export const codeWorkspace = (() => {
         "show-advanced-properties",
         "show-advanced-units",
         "show-drag-alignment",
+        "show-friendly-element-names",
     ]) {
         $(name).addEventListener("change", () => {
             state.settings = {
@@ -1341,6 +1349,7 @@ export const codeWorkspace = (() => {
                 advancedProperties: $("show-advanced-properties").checked,
                 advancedUnits: $("show-advanced-units").checked,
                 dragAlignment: $("show-drag-alignment").checked,
+                friendlyElementNames: $("show-friendly-element-names").checked,
             };
             applySettings();
             save();
