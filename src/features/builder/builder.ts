@@ -2583,9 +2583,9 @@ import { $ } from "../../shared/dom";
                         position: (box.left + box.right - dragWidth) / 2,
                         guide: (box.left + box.right) / 2,
                     },
-                    { position: box.right + 8, guide: box.right },
+                    { position: box.right, guide: box.right },
                     {
-                        position: box.left - dragWidth - 8,
+                        position: box.left - dragWidth,
                         guide: box.left,
                     },
                 );
@@ -2600,9 +2600,9 @@ import { $ } from "../../shared/dom";
                             (box.top + box.bottom - startRect.height) / 2,
                         guide: (box.top + box.bottom) / 2,
                     },
-                    { position: box.bottom + 8, guide: box.bottom },
+                    { position: box.bottom, guide: box.bottom },
                     {
-                        position: box.top - startRect.height - 8,
+                        position: box.top - startRect.height,
                         guide: box.top,
                     },
                 );
