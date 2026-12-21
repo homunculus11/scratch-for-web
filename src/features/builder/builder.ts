@@ -3687,6 +3687,30 @@ import { $ } from "../../shared/dom";
         decorate();
         updatePageScrollControls();
     });
+    const outline = $("builder-outline");
+    const outlineToggle = $("builder-outline-toggle");
+    const setOutlineOpen = (open: boolean) => {
+        outline.classList.toggle("is-open", open);
+        outlineToggle.setAttribute("aria-expanded", String(open));
+        outlineToggle.setAttribute(
+            "aria-label",
+            open ? "Hide element menu" : "Show element menu",
+        );
+        outlineToggle.title = open ? "Hide element menu" : "Show element menu";
+        outlineToggle.textContent = open ? "‹" : "›";
+    };
+    outlineToggle.addEventListener("click", () => {
+        setOutlineOpen(outlineToggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Escape" &&
+            outlineToggle.getAttribute("aria-expanded") === "true"
+        ) {
+            setOutlineOpen(false);
+            outlineToggle.focus();
+        }
+    });
     document
         .querySelectorAll<HTMLButtonElement>("[data-add-tag]")
         .forEach((button) => {

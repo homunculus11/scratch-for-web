@@ -16,6 +16,8 @@ interface ShellElements {
     "project-properties-toggle": HTMLButtonElement;
     "project-empty": HTMLElement;
     "project-layout": HTMLElement;
+    "builder-outline": HTMLElement;
+    "builder-outline-toggle": HTMLButtonElement;
     "project-frame": HTMLIFrameElement;
     "canvas-width": HTMLInputElement;
     "canvas-height": HTMLInputElement;

@@ -49,11 +49,7 @@
         <main id="main" class="main-window" tabindex="-1">
             <div id="main-page" class="workspace">
                 <div class="workspace-toolbar">
-                    <div
-                        class="view-switcher"
-                        role="tablist"
-                        aria-label="Workspace view"
-                    >
+                    <div class="view-switcher" role="tablist" aria-label="Workspace view">
                         <button
                             id="project-tab"
                             class="view-tab"
@@ -61,7 +57,8 @@
                             role="tab"
                             aria-selected="true"
                             aria-controls="project-view"
-                            >Project</button>
+                            >Project</button
+                        >
                         <button
                             id="code-tab"
                             class="view-tab"
@@ -70,7 +67,8 @@
                             aria-selected="false"
                             aria-controls="code-view"
                             tabindex="-1"
-                            >Code</button>
+                            >Code</button
+                        >
                     </div>
                     <button
                         id="project-properties-toggle"
@@ -95,12 +93,11 @@
                             <path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h3m4 0h9" />
                             <circle cx="11" cy="6" r="2" />
                             <circle cx="15" cy="12" r="2" />
-                            <circle cx="9" cy="18" r="2" /></svg></button>
-                    <button
-                        id="project-preview"
-                        class="primary-button"
-                        aria-pressed="false"
-                        >Preview website</button>
+                            <circle cx="9" cy="18" r="2" /></svg
+                    ></button>
+                    <button id="project-preview" class="primary-button" aria-pressed="false"
+                        >Preview website</button
+                    >
                 </div>
                 <section
                     id="project-view"
@@ -117,7 +114,8 @@
                                 type="button"
                                 aria-label="Scroll to previous pages"
                                 hidden
-                                >‹</button>
+                                >‹</button
+                            >
                             <div
                                 id="project-pages"
                                 class="project-pages"
@@ -130,18 +128,20 @@
                                 type="button"
                                 aria-label="Scroll to more pages"
                                 hidden
-                                >›</button>
+                                >›</button
+                            >
                         </div>
-                        <button id="project-new-page" class="text-button"
-                            >+ New page</button
-                        >
+                        <button id="project-new-page" class="text-button">+ New page</button>
                     </div>
                     <div id="project-empty" class="builder-empty">
                         <h2>Start with an HTML file</h2>
                         <p>Add a page above or import an HTML file in Code.</p>
                     </div>
                     <div id="project-layout" class="builder-layout" hidden>
-                        <aside class="builder-outline" aria-label="Page structure"
+                        <aside
+                            id="builder-outline"
+                            class="builder-outline"
+                            aria-label="Add elements"
                             ><h2 class="pane-title">Elements</h2>
                             <div class="element-palette"
                                 ><button data-add-tag="div">+ &lt;div&gt;</button
@@ -149,15 +149,37 @@
                                 ><button data-add-tag="a">+ &lt;a&gt;</button></div
                             >
                         </aside>
+                        <button
+                            id="builder-outline-toggle"
+                            class="builder-outline-toggle"
+                            type="button"
+                            aria-label="Show element menu"
+                            aria-controls="builder-outline"
+                            aria-expanded="false"
+                            title="Show element menu"
+                            >›</button
+                        >
                         <div class="builder-stage"
                             ><div class="canvas-viewport-controls" aria-label="Preview size">
                                 <label for="canvas-width">Width</label>
-                                <input id="canvas-width" type="text" inputmode="numeric" placeholder="Auto" aria-label="Preview width in pixels" />
+                                <input
+                                    id="canvas-width"
+                                    type="text"
+                                    inputmode="numeric"
+                                    placeholder="Auto"
+                                    aria-label="Preview width in pixels"
+                                />
                                 <span class="canvas-size-unit" aria-hidden="true">px</span>
                                 <label for="canvas-height">Height</label>
-                                <input id="canvas-height" type="text" inputmode="numeric" placeholder="Auto" aria-label="Preview height in pixels" />
-                                <span class="canvas-size-unit" aria-hidden="true">px</span>
-                            </div><iframe
+                                <input
+                                    id="canvas-height"
+                                    type="text"
+                                    inputmode="numeric"
+                                    placeholder="Auto"
+                                    aria-label="Preview height in pixels"
+                                />
+                                <span class="canvas-size-unit" aria-hidden="true">px</span> </div
+                            ><iframe
                                 id="project-frame"
                                 title="Website preview"
                                 sandbox="allow-same-origin"
@@ -185,36 +207,38 @@
                                     type="button"
                                     aria-label="Drag properties panel; move to the right edge to hide"
                                     title="Drag to the right edge to hide"
-                                ><svg
-                                    width="18"
-                                    height="18"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <circle cx="8" cy="6" r="1.5" />
-                                    <circle cx="16" cy="6" r="1.5" />
-                                    <circle cx="8" cy="12" r="1.5" />
-                                    <circle cx="16" cy="12" r="1.5" />
-                                    <circle cx="8" cy="18" r="1.5" />
-                                    <circle cx="16" cy="18" r="1.5" /></svg></button>
+                                    ><svg
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="8" cy="6" r="1.5" />
+                                        <circle cx="16" cy="6" r="1.5" />
+                                        <circle cx="8" cy="12" r="1.5" />
+                                        <circle cx="16" cy="12" r="1.5" />
+                                        <circle cx="8" cy="18" r="1.5" />
+                                        <circle cx="16" cy="18" r="1.5" /></svg
+                                ></button>
                                 <button
                                     id="properties-close"
                                     class="icon-button"
                                     type="button"
                                     aria-label="Close element properties"
                                     title="Close properties"
-                                ><svg
-                                    width="18"
-                                    height="18"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="m6 6 12 12M18 6 6 18" /></svg></button>
+                                    ><svg
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m6 6 12 12M18 6 6 18" /></svg
+                                ></button>
                             </div>
                         </header>
                         <form id="project-properties" hidden>
@@ -235,18 +259,19 @@
                         aria-label="Reopen element properties"
                         title="Show element properties"
                         hidden
-                    ><svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="m14 5-7 7 7 7" /></svg></button>
+                        ><svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="m14 5-7 7 7 7" /></svg
+                    ></button>
                     <p id="project-status" class="builder-status" role="status"></p>
                 </section>
                 <section
@@ -469,15 +494,17 @@
                 ><input id="show-line-numbers" type="checkbox" checked /> Show line numbers</label
             >
             <label class="checkbox-label"
-                ><input id="show-advanced-properties" type="checkbox" checked /> Show Advanced Properties</label
+                ><input id="show-advanced-properties" type="checkbox" checked /> Show Advanced
+                Properties</label
             >
             <label class="checkbox-label"
                 ><input id="show-advanced-units" type="checkbox" /> Show advanced CSS units</label
             >
             <label class="checkbox-label"
-                ><input id="show-drag-alignment" type="checkbox" checked /> Align elements while dragging</label
+                ><input id="show-drag-alignment" type="checkbox" checked /> Align elements while
+                dragging</label
             >
- <p class="small-note">Applies to this editor. Preferences are saved in this browser.</p>
+            <p class="small-note">Applies to this editor. Preferences are saved in this browser.</p>
         </dialog>
         <div id="folder-menu" class="folder-menu" role="menu" aria-label="Folder actions" hidden>
             <button role="menuitem" id="menu-new-file">＋ New file</button>
