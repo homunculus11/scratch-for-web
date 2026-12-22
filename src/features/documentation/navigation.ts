@@ -5,6 +5,19 @@ const toolsMenu =
 const mobile = matchMedia("(max-width: 700px)");
 const tablet = matchMedia("(max-width: 1100px)");
 
+// Keep the top-level Templates destination available from every reference
+// article without rewriting the generated documentation pages.
+const navbarLinks = document.querySelector<HTMLElement>(".navbar-links");
+const mainPageLink = navbarLinks?.querySelector<HTMLAnchorElement>(
+    'a[href$="index.html"]',
+);
+if (navbarLinks && mainPageLink && !navbarLinks.querySelector('[href*="templates.html"]')) {
+    const templatesLink = document.createElement("a");
+    templatesLink.href = new URL("pages/templates.html", mainPageLink.href).href;
+    templatesLink.textContent = "Templates";
+    navbarLinks.insertBefore(templatesLink, navbarLinks.querySelector('a[href*="documentation.html"]'));
+}
+
 function syncMenus(): void {
     if (sidebar) sidebar.open = !mobile.matches;
     if (toolsMenu) toolsMenu.open = !tablet.matches;

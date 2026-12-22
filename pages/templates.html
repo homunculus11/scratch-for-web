@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <meta
+            name="description"
+            content="Start a website with one ready-to-edit coffee shop template."
+        />
+        <title>Templates | Project workspace</title>
+        <link rel="stylesheet" href="../src/styles/shell.css" />
+        <link rel="stylesheet" href="../src/styles/templates.css" />
+        <script type="module" src="../src/features/templates/templates.ts"></script>
+    </head>
+    <body class="templates-page">
+        <a class="skip-link" href="#main">Skip to templates</a>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <div class="navbar-links">
+                    <a href="../index.html">Main Page</a>
+                    <a href="learn.html">Learn</a>
+                    <a href="templates.html" aria-current="page">Templates</a>
+                    <a href="documentation.html">Documentation</a>
+                </div>
+                <a class="templates-back-link" href="../index.html">Open workspace</a>
+            </nav>
+        </header>
+        <main id="main" class="templates-main">
+            <section class="templates-intro" aria-labelledby="templates-heading">
+                <p class="templates-eyebrow">A starting point for your next idea</p>
+                <h1 id="templates-heading">Templates</h1>
+                <p>
+                    Pick a ready-made page, then make it yours in the visual
+                    editor. Here is one carefully put-together starter to begin
+                    with.
+                </p>
+            </section>
+            <article class="template-card" aria-labelledby="coffee-title">
+                <div class="template-card-heading">
+                    <div>
+                        <p class="template-kicker">01 · Café and hospitality</p>
+                        <h2 id="coffee-title">Copper & Bloom Coffee</h2>
+                        <p class="template-description">
+                            A welcoming neighborhood café page with a clear
+                            menu, opening hours, and room for your own story.
+                        </p>
+                    </div>
+                    <button id="use-coffee-template" class="template-use-button" type="button">
+                        Use this template
+                    </button>
+                </div>
+                <div class="template-preview-wrap">
+                    <div class="template-preview-topline">
+                        <span>LIVE PREVIEW</span>
+                        <span>Responsive · single page · easy to edit</span>
+                    </div>
+                    <iframe
+                        id="coffee-template-preview"
+                        class="template-preview"
+                        title="Preview of the Copper & Bloom coffee shop template"
+                        loading="lazy"
+                        sandbox="allow-same-origin"
+                    ></iframe>
+                </div>
+                <p id="template-status" class="template-status" role="status" aria-live="polite"></p>
+            </article>
+            <p class="templates-note">
+                The preview uses only built-in HTML, CSS, and vector shapes, so
+                it is ready to customize without downloading image assets.
+            </p>
+        </main>
+    </body>
+</html>
