@@ -2410,11 +2410,6 @@ import { $ } from "../../shared/dom";
         const leftBound = parentRect.left + parent.clientLeft;
         const rightBound =
             parentRect.left + parent.clientLeft + parent.clientWidth;
-        const topBound = parentRect.top + parent.clientTop;
-        // scrollHeight includes children shifted outside the page by relative
-        // positioning. Using it here lets each move enlarge the next limit.
-        const bottomBound =
-            parentRect.top + parent.clientTop + parent.clientHeight;
         const step = event.shiftKey ? 32 : 8;
         let dx = direction[0] * step;
         let dy = direction[1] * step;
@@ -2422,52 +2417,11 @@ import { $ } from "../../shared/dom";
             dx > 0
                 ? Math.max(0, Math.min(dx, rightBound - currentRect.right))
                 : Math.min(0, Math.max(dx, leftBound - currentRect.left));
-        dy =
-            dy > 0
-                ? Math.max(0, Math.min(dy, bottomBound - currentRect.bottom))
-                : Math.min(0, Math.max(dy, topBound - currentRect.top));
+        // Keep vertical arrow movement recoverable even when an element is
+        // already outside its parent's measured height. A parent can shrink
+        // to its in-flow content after a refresh, making the old top/bottom
+        // clamp return zero and trap the element there.
         if (!dx && !dy) return;
-        const next = {
-            left: currentRect.left + dx,
-            right: currentRect.right + dx,
-            top: currentRect.top + dy,
-            bottom: currentRect.bottom + dy,
-        };
-        const overlapArea = (
-            first: Pick<DOMRect, "left" | "right" | "top" | "bottom">,
-            second: Pick<DOMRect, "left" | "right" | "top" | "bottom">,
-        ) =>
-            Math.max(
-                0,
-                Math.min(first.right, second.right) -
-                    Math.max(first.left, second.left),
-            ) *
-            Math.max(
-                0,
-                Math.min(first.bottom, second.bottom) -
-                    Math.max(first.top, second.top),
-            );
-        for (const sibling of [...parent.children]) {
-            if (
-                sibling === rendered ||
-                sibling.hasAttribute("data-editor-overlay")
-            )
-                continue;
-            const other = sibling.getBoundingClientRect();
-            const beforeArea = overlapArea(currentRect, other);
-            const areaAfter = overlapArea(next, other);
-            const swept = {
-                left: Math.min(currentRect.left, next.left),
-                right: Math.max(currentRect.right, next.right),
-                top: Math.min(currentRect.top, next.top),
-                bottom: Math.max(currentRect.bottom, next.bottom),
-            };
-            if (
-                overlapArea(swept, other) &&
-                (!beforeArea || areaAfter >= beforeArea)
-            )
-                return;
-        }
         const oldLeft = target.left;
         const oldTop = target.top;
         movementTargets.set(rendered, {
@@ -2476,9 +2430,25 @@ import { $ } from "../../shared/dom";
         });
         const position =
             computed.position === "static" ? "relative" : computed.position;
+        const nextStackingOrder = [...parent.children]
+            .filter((sibling) => sibling !== rendered)
+            .reduce((highest, sibling) => {
+                const value = Number.parseInt(
+                    frameWindow.getComputedStyle(sibling).zIndex,
+                    10,
+                );
+                return Number.isFinite(value)
+                    ? Math.max(highest, value)
+                    : highest;
+            }, 0);
         rendered.style.transition = "left 70ms ease-out, top 70ms ease-out";
         for (const node of [el, rendered]) {
             node.style.setProperty("position", position, "important");
+            node.style.setProperty(
+                "z-index",
+                String(nextStackingOrder + 1),
+                "important",
+            );
             node.style.setProperty("left", oldLeft + dx + "px", "important");
             node.style.setProperty("top", oldTop + dy + "px", "important");
         }
@@ -2498,6 +2468,10 @@ import { $ } from "../../shared/dom";
     frame.addEventListener("blur", () => finishArrowMovement());
     window.addEventListener("blur", () => finishArrowMovement());
     document.addEventListener("keyup", finishArrowMovement);
+    // Refreshing the iframe after committing an arrow move can leave focus on
+    // the host page even though the selected canvas element remains selected.
+    // Keep movement available from the host document in that state too.
+    document.addEventListener("keydown", moveSelectedWithArrow);
     let suppressCanvasClick = false;
     function beginCanvasDrag(event: PointerEvent) {
         if (
@@ -2526,11 +2500,23 @@ import { $ } from "../../shared/dom";
             )
         )
             return;
+        const isOverlayDragHandle = !!target?.closest(
+            "[data-editor-drag-handle]",
+        );
         let rendered = hit?.closest<HTMLElement>("[data-workspace-element]");
+        if (!rendered && isOverlayDragHandle)
+            rendered = frame.contentDocument?.querySelector<HTMLElement>(
+                `[data-workspace-element="${selected}"]`,
+            );
         // Select the deepest editable element hit by the pointer. Containers
         // remain selectable from their empty area and outline; clicking a
         // child must never redirect selection to its ancestor.
-        if (!rendered || target?.closest("[data-editor-overlay]")) return;
+        if (
+            !rendered ||
+            (target?.closest("[data-editor-overlay]") &&
+                !isOverlayDragHandle)
+        )
+            return;
         const index = Number(rendered.dataset.workspaceElement);
         const element = elements[index];
         if (!element || (voids.has(element.tagName) && element.tagName !== "IMG"))
@@ -2649,10 +2635,13 @@ import { $ } from "../../shared/dom";
                     },
                 );
             }
+            // Give alignment a forgiving magnetic area. Once a candidate is
+            // within reach, the dragged edge settles onto the guide instead
+            // of requiring pixel-perfect placement.
             const nearest = (value: number, options: SnapOption[]) =>
                 options.reduce<SnapOption | null>(
                     (best, candidate) =>
-                        Math.abs(candidate.position - value) <= 8 &&
+                        Math.abs(candidate.position - value) <= 12 &&
                         (best === null ||
                             Math.abs(candidate.position - value) <
                                 Math.abs(best.position - value))
@@ -2981,34 +2970,6 @@ import { $ } from "../../shared/dom";
                             "important",
                         );
                         destinationRendered.append(rendered);
-                        const placed = rendered.getBoundingClientRect();
-                        for (let i = 0; i < elements.length; i++) {
-                            const otherSource = elements[i];
-                            const otherRendered =
-                                doc.querySelector<HTMLElement>(
-                                    `[data-workspace-element="${i}"]`,
-                                );
-                            if (
-                                !otherRendered ||
-                                otherRendered === rendered ||
-                                otherSource === destination ||
-                                otherSource.contains(destination) ||
-                                otherSource.contains(element) ||
-                                element.contains(otherSource)
-                            )
-                                continue;
-                            const other =
-                                otherRendered.getBoundingClientRect();
-                            if (
-                                placed.left < other.right &&
-                                placed.right > other.left &&
-                                placed.top < other.bottom &&
-                                placed.bottom > other.top
-                            ) {
-                                accepted = false;
-                                break;
-                            }
-                        }
                     } finally {
                         originalParent?.insertBefore(rendered, originalNext);
                         if (draggedStyle === null)
@@ -3043,7 +3004,27 @@ import { $ } from "../../shared/dom";
                         }
                         const style = styleFor(element);
                         isolateEditableClass(element);
+                        // A moved item should sit above existing siblings at
+                        // its destination. Users can still change this later
+                        // through the normal z-index property.
+                        const nextStackingOrder = [...destination.children]
+                            .filter((sibling) => sibling !== element)
+                            .reduce((highest, sibling) => {
+                                const value = Number.parseInt(
+                                    frameWindow.getComputedStyle(sibling)
+                                        .zIndex,
+                                    10,
+                                );
+                                return Number.isFinite(value)
+                                    ? Math.max(highest, value)
+                                    : highest;
+                            }, 0);
                         style.setProperty("position", "absolute", "important");
+                        style.setProperty(
+                            "z-index",
+                            String(nextStackingOrder + 1),
+                            "important",
+                        );
                         style.setProperty("left", left + "px", "important");
                         style.setProperty("top", top + "px", "important");
                         style.setProperty("right", "auto", "important");
@@ -3445,18 +3426,19 @@ import { $ } from "../../shared/dom";
             image.draggable = false;
             image.style.setProperty("box-sizing", "border-box", "important");
             image.style.setProperty("max-width", "100%", "important");
-            image.style.setProperty("max-height", "100%", "important");
         });
         clone.querySelectorAll<HTMLMediaElement>("audio, video").forEach((media) => {
             // Browser-native controls live in a shadow tree and consume pointer
             // input before the editor's canvas drag handler can see it. Keep
             // them in the authored model and preview, but remove them from the
             // isolated editing copy so the media surface and resize grips work.
-            if (!preview) media.controls = false;
+            if (!preview) {
+                media.removeAttribute("controls");
+                media.controls = false;
+                media.draggable = false;
+            }
             media.style.setProperty("box-sizing", "border-box", "important");
             media.style.setProperty("max-width", "100%", "important");
-            if (media.tagName === "VIDEO")
-                media.style.setProperty("max-height", "100%", "important");
         });
         clone.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
             try {
@@ -3488,7 +3470,7 @@ import { $ } from "../../shared/dom";
         if (!preview) {
             const style = clone.createElement("style");
             style.textContent =
-                "[data-workspace-element]{outline:1px dashed #bdc6d3;outline-offset:-1px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}body{min-height:90vh} [data-workspace-element]:empty{min-width:24px;min-height:24px}";
+                "[data-workspace-element]{outline:1px dashed #bdc6d3;outline-offset:-1px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}video::-webkit-media-controls-enclosure,audio::-webkit-media-controls-enclosure{display:none!important}body{min-height:90vh} [data-workspace-element]:empty{min-width:24px;min-height:24px}";
             clone.head.append(style);
         }
         frame.srcdoc = "<!doctype html>" + clone.documentElement.outerHTML;
@@ -3524,9 +3506,9 @@ import { $ } from "../../shared/dom";
             );
             outlinedTarget = null;
         }
-        // Keep images within the remaining space of a nested parent. A plain
-        // percentage max-height only considers the parent height and can let
-        // an absolutely positioned image spill past its lower edge.
+        // Images retain a useful minimum size when selected. Do not impose a
+        // parent-derived maximum: after a child is moved beyond its parent,
+        // that maximum can collapse and make vertical resizing impossible.
         for (const image of doc.querySelectorAll<HTMLImageElement>(
             'img[data-workspace-element]',
         )) {
@@ -3539,15 +3521,9 @@ import { $ } from "../../shared/dom";
                 "important",
             );
             if (image.parentElement !== doc.body) {
-                const maxHeight = availableWithinParent(image, "height");
-                image.style.setProperty(
-                    "max-height",
-                    `${maxHeight}px`,
-                    "important",
-                );
                 image.style.setProperty(
                     "min-height",
-                    `${Math.min(96, maxHeight)}px`,
+                    "96px",
                     "important",
                 );
             }
@@ -3585,19 +3561,13 @@ import { $ } from "../../shared/dom";
         // either keyboard movement or a pointer drag. Keep the attached outline.
         if (hideMovementAdornments || pointerMoving) return;
         const rect = target.getBoundingClientRect();
-        const viewport = doc.documentElement;
         const overlay = doc.createElement("div");
         overlay.dataset.editorOverlay = "";
         overlay.style.cssText =
-            "position:fixed;contain:none!important;overflow:visible!important;max-width:none!important;pointer-events:none;z-index:2147483647;border:0;box-sizing:border-box;left:" +
-            rect.left +
-            "px;top:" +
-            rect.top +
-            "px;width:" +
-            rect.width +
-            "px;height:" +
-            rect.height +
-            "px";
+            "position:fixed;inset:0;width:100vw;height:100vh;contain:none!important;overflow:visible!important;max-width:none!important;pointer-events:none;z-index:2147483647;border:0;box-sizing:border-box";
+        const clampControl = (value: number, size: number, max: number) =>
+            Math.max(0, Math.min(value - size / 2, Math.max(0, max - size)));
+        const controlSize = 14;
         const cornerHandle = createResizeHandle(
             doc,
             "↘",
@@ -3605,10 +3575,11 @@ import { $ } from "../../shared/dom";
             "nwse-resize",
         );
         cornerHandle.style.cssText +=
-            ";position:absolute;right:" +
-            (rect.right + 7 > viewport.clientWidth ? "0" : "-7px") +
-            ";bottom:" +
-            (rect.bottom + 7 > viewport.clientHeight ? "0" : "-7px");
+            ";position:absolute;left:" +
+            clampControl(rect.right, controlSize, doc.documentElement.clientWidth) +
+            "px;top:" +
+            clampControl(rect.bottom, controlSize, doc.documentElement.clientHeight) +
+            "px";
         const widthHandle = createResizeHandle(
             doc,
             "→",
@@ -3616,27 +3587,40 @@ import { $ } from "../../shared/dom";
             "ew-resize",
         );
         widthHandle.style.cssText +=
-            ";position:absolute;right:" +
-            (rect.right + 14 > viewport.clientWidth ? "0" : "-14px") +
-            ";top:calc(50% + 2px);transform:translateY(-50%)";
+            ";position:absolute;left:" +
+            clampControl(rect.right, controlSize, doc.documentElement.clientWidth) +
+            "px;top:" +
+            clampControl(rect.top, controlSize, doc.documentElement.clientHeight) +
+            "px";
         const heightHandle = createResizeHandle(
             doc,
             "↓",
             "Resize height only",
             "ns-resize",
         );
+        const visibleBottom = Math.min(
+            rect.bottom,
+            doc.documentElement.clientHeight - controlSize,
+        );
         heightHandle.style.cssText +=
-            ";position:absolute;bottom:" +
-            (rect.bottom + 14 > viewport.clientHeight ? "0" : "-14px") +
-            ";left:calc(50% + 2px);transform:translateX(-50%)";
+            ";position:absolute;left:" +
+            clampControl(rect.left, controlSize, doc.documentElement.clientWidth) +
+            "px;top:" +
+            clampControl(visibleBottom + controlSize / 2, controlSize, doc.documentElement.clientHeight) +
+            "px";
         const badge = doc.createElement("span");
+        badge.dataset.editorDragHandle = "";
+        badge.title = "Drag to move";
         badge.textContent = elementName(elements[selected]);
+        const badgeWidth = badge.textContent.length * 7.2 + 10;
+        const badgeTop = rect.top < 22 ? 2 : rect.top - 20;
         badge.style.cssText =
             "position:absolute;top:" +
-            (rect.top < 22 ? "2px" : "-20px") +
-            ";left:" +
-            (rect.left < 2 ? "2px" : "-2px") +
-            ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px";
+            clampControl(badgeTop + 9, 18, doc.documentElement.clientHeight) +
+            "px;left:" +
+            clampControl(rect.left + badgeWidth / 2, badgeWidth, doc.documentElement.clientWidth) +
+            "px" +
+            ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px;pointer-events:auto;cursor:grab;user-select:none";
         overlay.append(badge, cornerHandle, widthHandle, heightHandle);
         if (["IMG", "AUDIO", "VIDEO"].includes(target.tagName)) {
             const replace = doc.createElement("button");
@@ -3670,15 +3654,27 @@ import { $ } from "../../shared/dom";
                 if (workspace.snapshot().blocked) return;
                 event.preventDefault();
                 event.stopPropagation();
-                handle.setPointerCapture(event.pointerId);
+                const pointerId = event.pointerId;
+                try {
+                    handle.setPointerCapture(pointerId);
+                } catch {
+                    // The document-level listeners below still track the drag
+                    // if the browser refuses pointer capture in the iframe.
+                }
                 const startX = event.clientX,
                     startY = event.clientY,
                     element = elements[selected];
+                // Keep the active grip in the DOM so pointer capture and the
+                // document-level gesture listeners remain reliable, but hide
+                // all resize arrows until this gesture finishes.
+                for (const grip of [cornerHandle, widthHandle, heightHandle])
+                    grip.style.visibility = "hidden";
                 const maxWidth = availableWithinParent(target, "width");
-                const maxHeight =
-                    target.parentElement === doc.body
-                        ? 10000
-                        : availableWithinParent(target, "height");
+                // Height remains editable even if the element has already
+                // been moved outside its parent's current bounds. A bound
+                // calculated from its current position can otherwise reduce
+                // this value to almost zero and trap the element.
+                const maxHeight = Number.POSITIVE_INFINITY;
                 const minWidth = Math.min(
                     element.tagName === "IMG"
                         ? 128
@@ -3702,6 +3698,7 @@ import { $ } from "../../shared/dom";
                 let width = rect.width,
                     height = rect.height;
                 const move = (e: PointerEvent) => {
+                    if (e.pointerId !== pointerId) return;
                     if (axis !== "height")
                         width = Math.max(
                             minWidth,
@@ -3732,23 +3729,29 @@ import { $ } from "../../shared/dom";
                         );
                     target.style.boxSizing = "border-box";
                     target.style.display = "block";
-                    overlay.style.width = width + "px";
-                    overlay.style.height = height + "px";
                 };
-                const finish = () => {
-                    handle.removeEventListener("pointermove", move);
+                const cleanup = () => {
+                    doc.removeEventListener("pointermove", move, true);
+                    doc.removeEventListener("pointerup", finish, true);
+                    doc.removeEventListener("pointercancel", cancel, true);
+                };
+                const finish = (e: PointerEvent) => {
+                    if (e.pointerId !== pointerId) return;
+                    cleanup();
+                    for (const grip of [cornerHandle, widthHandle, heightHandle])
+                        grip.style.visibility = "";
                     mutate(() => setSize(element, width, height));
                 };
-                handle.addEventListener("pointermove", move);
-                handle.addEventListener("pointerup", finish, { once: true });
-                handle.addEventListener(
-                    "pointercancel",
-                    () => {
-                        handle.removeEventListener("pointermove", move);
-                        refresh(true);
-                    },
-                    { once: true },
-                );
+                const cancel = (e: PointerEvent) => {
+                    if (e.pointerId !== pointerId) return;
+                    cleanup();
+                    for (const grip of [cornerHandle, widthHandle, heightHandle])
+                        grip.style.visibility = "";
+                    refresh(true);
+                };
+                doc.addEventListener("pointermove", move, true);
+                doc.addEventListener("pointerup", finish, true);
+                doc.addEventListener("pointercancel", cancel, true);
             });
         startResize(cornerHandle, "both");
         startResize(widthHandle, "width");
@@ -3766,9 +3769,9 @@ import { $ } from "../../shared/dom";
         handle.textContent = symbol;
         handle.setAttribute("aria-label", label);
         handle.style.cssText =
-            "width:14px;height:14px;padding:0;border:1px solid #536b95;border-radius:2px;background:white;color:#304767;font:10px/12px sans-serif;cursor:" +
+            "width:14px;height:14px;padding:0;border:1px solid #536b95;border-radius:3px;background:white;color:#304767;font:9px/12px sans-serif;cursor:" +
             cursor +
-            ";pointer-events:auto;touch-action:none;user-select:none";
+            ";pointer-events:auto!important;touch-action:none!important;user-select:none!important;position:relative;z-index:2147483647";
         return handle;
     }
     // Limit a resized border box to the parent's content box, accounting
@@ -3800,6 +3803,55 @@ import { $ } from "../../shared/dom";
             clientEdge - elementStart - (Number.isFinite(margin) ? margin : 0),
         );
     }
+    // An auto-sized container can be no taller than its current child. Using
+    // that rendered height as a resize limit makes the child feel stuck.
+    function parentHasExplicitSize(el: HTMLElement, axis: "width" | "height") {
+        const parent = el.parentElement;
+        if (!parent || parent === el.ownerDocument.body) return false;
+        const source = elements[Number(parent.dataset.workspaceElement)];
+        if (!source) return true;
+        const style = styleFor(source);
+        const size = style.getPropertyValue(axis).trim().toLowerCase();
+        const maximum = style
+            .getPropertyValue(`max-${axis}`)
+            .trim()
+            .toLowerCase();
+        return (
+            (size !== "" && size !== "auto") ||
+            (maximum !== "" && maximum !== "none")
+        );
+    }
+    function growAutoHeightParent(el: HTMLElement, childHeight: number) {
+        const parent = el.parentElement;
+        if (
+            !parent ||
+            parent === el.ownerDocument.body ||
+            parentHasExplicitSize(el, "height") ||
+            el.ownerDocument.defaultView?.getComputedStyle(el).position !==
+                "absolute"
+        )
+            return;
+        const source = elements[Number(parent.dataset.workspaceElement)];
+        const view = el.ownerDocument.defaultView;
+        if (!source || !view) return;
+        const parentRect = parent.getBoundingClientRect();
+        const childRect = el.getBoundingClientRect();
+        const parentStyle = view.getComputedStyle(parent);
+        const childStyle = view.getComputedStyle(el);
+        const paddingBottom = Number.parseFloat(parentStyle.paddingBottom) || 0;
+        const neededContentHeight = Math.max(
+            parent.clientHeight - paddingBottom,
+            childRect.top -
+                (parentRect.top + parent.clientTop) +
+                childHeight +
+                (Number.parseFloat(childStyle.marginBottom) || 0) -
+                paddingBottom,
+        );
+        const style = styleFor(source);
+        style.setProperty("min-height", `${Math.ceil(neededContentHeight)}px`);
+        source.removeAttribute("style");
+        writeStyle(source, style);
+    }
     // Clamp pixel dimensions to the rendered parent and write linked
     // CSS.
     function setSize(el: HTMLElement, width: number, height: number) {
@@ -3809,11 +3861,6 @@ import { $ } from "../../shared/dom";
         );
         if (rendered) {
             width = Math.min(width, availableWithinParent(rendered, "width"));
-            if (rendered.parentElement !== frame.contentDocument!.body)
-                height = Math.min(
-                    height,
-                    availableWithinParent(rendered, "height"),
-                );
         }
         for (const [name, value] of [
             ["width", width],
@@ -3822,6 +3869,7 @@ import { $ } from "../../shared/dom";
             if (value) style.setProperty(name, value + "px");
             else style.removeProperty(name);
         }
+        if (rendered) growAutoHeightParent(rendered, height);
         style.boxSizing = "border-box";
         if (
             ["A", "SPAN", "B", "STRONG", "EM", "I", "LABEL"].includes(
@@ -3829,6 +3877,7 @@ import { $ } from "../../shared/dom";
             )
         )
             style.display = "inline-block";
+        el.removeAttribute("style");
         writeStyle(el, style);
     }
     // Use the shared guarded HTML/CSS history for keyboard shortcuts.
@@ -4075,6 +4124,16 @@ import { $ } from "../../shared/dom";
     frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         if (!doc) return;
+        // The iframe parser can recreate native controls from serialized media
+        // markup. Remove them after load as well as before serialization so
+        // they cannot cover the editor's resize handles.
+        if (!preview) {
+            doc.querySelectorAll<HTMLMediaElement>("audio, video").forEach((media) => {
+                media.removeAttribute("controls");
+                media.controls = false;
+                media.draggable = false;
+            });
+        }
         doc.addEventListener("dragover", (event) => {
             if (!event.dataTransfer?.types.includes("text/plain")) return;
             event.preventDefault();
@@ -4085,7 +4144,7 @@ import { $ } from "../../shared/dom";
             const tag = value.replace("web-scratch-element:", "");
             if (
                 !value.startsWith("web-scratch-element:") ||
-                !["div", "p", "a", "img"].includes(tag) ||
+                !["div", "p", "a", "img", "audio", "video"].includes(tag) ||
                 preview
             )
                 return;
