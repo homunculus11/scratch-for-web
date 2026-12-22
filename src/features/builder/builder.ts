@@ -1987,7 +1987,12 @@ import { $ } from "../../shared/dom";
     // styles.
     function applyPropertyFields(el: HTMLElement) {
         if (workspace.snapshot().blocked) return false;
-        const attrs = parseExtraAttributes($("extra-attributes").value);
+        const attributesInput = $(
+            "property-fields",
+        ).querySelector<HTMLTextAreaElement>("#extra-attributes");
+        const attrs = attributesInput
+            ? parseExtraAttributes(attributesInput.value)
+            : {};
         if (!attrs)
             $("project-error").textContent =
                 "Use an attribute JSON object with string values; event handlers are edited in Code.";
@@ -1995,6 +2000,9 @@ import { $ } from "../../shared/dom";
         const oldStyle = styleFor(el),
             style = document.createElement("span").style;
         style.cssText = oldStyle.cssText;
+        const extraCSSInput = $(
+            "property-fields",
+        ).querySelector<HTMLTextAreaElement>("#extra-css");
         const knownCSS = new Set([
             "width",
             "height",
@@ -2003,16 +2011,19 @@ import { $ } from "../../shared/dom";
             ...Object.values(styleGroups).join(" ").split(" "),
             ...[...lengthProperties],
         ]);
-        for (const key of [...style])
-            if (!knownCSS.has(key)) style.removeProperty(key);
-        const extraStyle = document.createElement("span").style;
-        extraStyle.cssText = $("extra-css").value;
-        for (const key of [...extraStyle])
-            style.setProperty(
-                key,
-                extraStyle.getPropertyValue(key),
-                extraStyle.getPropertyPriority(key),
-            );
+        if (extraCSSInput)
+            for (const key of [...style])
+                if (!knownCSS.has(key)) style.removeProperty(key);
+        if (extraCSSInput) {
+            const extraStyle = document.createElement("span").style;
+            extraStyle.cssText = extraCSSInput.value;
+            for (const key of [...extraStyle])
+                style.setProperty(
+                    key,
+                    extraStyle.getPropertyValue(key),
+                    extraStyle.getPropertyPriority(key),
+                );
+        }
         for (const input of $(
             "property-fields",
         ).querySelectorAll<PropertyControl>("input, select")) {
@@ -2123,7 +2134,7 @@ import { $ } from "../../shared/dom";
             ...attributeNames,
             ...linkNames,
         ]);
-        if (attrs)
+        if (attrs && attributesInput)
             for (const attr of [...el.attributes])
                 if (!known.has(attr.name) && !/^on/i.test(attr.name))
                     el.removeAttribute(attr.name);
@@ -2149,7 +2160,7 @@ import { $ } from "../../shared/dom";
                 );
             else el.removeAttribute(key);
         }
-        if (attrs)
+        if (attrs && attributesInput)
             for (const [key, value] of Object.entries(attrs))
                 el.setAttribute(key, value);
         el.removeAttribute("style");
@@ -2494,10 +2505,15 @@ import { $ } from "../../shared/dom";
                 event.clientY,
             ) ||
             null;
+        const workspaceButton = hit?.closest<HTMLElement>(
+            "[data-workspace-element]",
+        );
+        const isWorkspaceButton = workspaceButton?.tagName === "BUTTON";
         if (
             hit?.closest(
                 "input, textarea, select, button, [contenteditable='true']",
-            )
+            ) &&
+            !isWorkspaceButton
         )
             return;
         const isOverlayDragHandle = !!target?.closest(
@@ -3332,7 +3348,19 @@ import { $ } from "../../shared/dom";
             style.setProperty("padding", "16px", "important");
         } else if (tag === "p") el.textContent = "Your paragraph";
         else if (tag === "a") el.textContent = "Your link";
-        else if (tag === "img") {
+        else if (tag === "button") {
+            el.textContent = "Button";
+            el.setAttribute("type", "button");
+            style.setProperty("display", "inline-block", "important");
+            style.setProperty("min-height", "36px", "important");
+            style.setProperty("padding", "8px 14px", "important");
+            style.setProperty("border", "1px solid #3158b8", "important");
+            style.setProperty("border-radius", "6px", "important");
+            style.setProperty("background-color", "#3158b8", "important");
+            style.setProperty("color", "#fff", "important");
+            style.setProperty("font", "inherit", "important");
+            style.setProperty("cursor", "pointer", "important");
+        } else if (tag === "img") {
             const placeholder = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e6efff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient></defs><rect width="320" height="220" rx="12" fill="url(#sky)"/><circle cx="242" cy="67" r="25" fill="#f7bf58"/><path d="M0 172 90 80l76 80 44-45 110 92v13H0Z" fill="#9cb5d8"/><path d="m104 94 62 66 44-45 58 49-20 31H72Z" fill="#6f8eb9"/><path d="m0 184 68-55 56 44 54-33 82 60v20H0Z" fill="#c4d2e5"/><rect x="1" y="1" width="318" height="218" rx="11" fill="none" stroke="#8ba2c3" stroke-width="2"/></svg>`;
             el.setAttribute(
                 "src",
@@ -4144,7 +4172,7 @@ import { $ } from "../../shared/dom";
             const tag = value.replace("web-scratch-element:", "");
             if (
                 !value.startsWith("web-scratch-element:") ||
-                !["div", "p", "a", "img", "audio", "video"].includes(tag) ||
+                !["div", "p", "a", "button", "img", "audio", "video"].includes(tag) ||
                 preview
             )
                 return;
