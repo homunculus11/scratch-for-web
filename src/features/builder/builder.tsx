@@ -1,4 +1,6 @@
-import { codeWorkspace } from "../code-editor/editor";
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
+import type { createWorkspace } from "../code-editor/editor";
 import { propertyHelp } from "./property-help";
 import type {
     WorkspaceFile,
@@ -7,8 +9,10 @@ import type {
 } from "../../shared/types";
 import { $ } from "../../shared/dom";
 
-(() => {
-    const workspace = codeWorkspace;
+export function initializeBuilder(
+    workspace: ReturnType<typeof createWorkspace>,
+) {
+    const pageTabsRoot = createRoot($("project-pages"));
     for (const key of ["text", "href"]) {
         const control = $("project-" + key);
         propertyHelp.attach(
@@ -266,145 +270,177 @@ import { $ } from "../../shared/dom";
                 null;
         const pageTabs = $("project-pages");
         const previousScrollLeft = pageTabs.scrollLeft;
-        const focusedControl = pageTabs.querySelector<HTMLElement>(":focus");
-        const focusedPageId = focusedControl?.dataset.fileId;
-        pageTabs.replaceChildren();
-        for (const file of htmlFiles) {
-            const entry = document.createElement("div");
-            entry.className = "project-page-entry";
-            entry.setAttribute("role", "group");
-            entry.setAttribute("aria-label", file.name);
-            entry.dataset.active = String(file.id === fileId);
-            const tab = document.createElement("button");
-            tab.type = "button";
-            tab.className = "project-page-tab";
-            tab.draggable = true;
-            tab.dataset.fileId = file.id;
-            tab.setAttribute("role", "tab");
-            tab.setAttribute("aria-selected", String(file.id === fileId));
-            tab.tabIndex = file.id === fileId ? 0 : -1;
-            tab.textContent = file.name.split("/").pop() || file.name;
-            tab.title = file.name;
-            tab.setAttribute("aria-label", file.name);
-            tab.addEventListener("click", () => {
-                if (fileId === file.id) return;
-                fileId = file.id;
-                selected = -1;
-                pageSelected = false;
-                workspace.select(file.id);
-                refresh(true);
-            });
-            tab.addEventListener("dragstart", (event) => {
-                if (state.blocked) {
-                    event.preventDefault();
-                    return;
-                }
-                draggingPageId = file.id;
-                event.dataTransfer?.setData("text/plain", file.id);
-                if (event.dataTransfer)
-                    event.dataTransfer.effectAllowed = "move";
-                entry.dataset.dragging = "true";
-            });
-            tab.addEventListener("dragend", () => {
-                draggingPageId = null;
-                pageTabs
-                    .querySelectorAll<HTMLElement>(".project-page-entry")
-                    .forEach((item) => {
-                        delete item.dataset.dragging;
-                        delete item.dataset.dropPosition;
-                    });
-            });
-            entry.addEventListener("dragover", (event) => {
-                if (!draggingPageId || draggingPageId === file.id) return;
-                const dragged = workspace
-                    .snapshot()
-                    .files.find((item) => item.id === draggingPageId);
-                if (!dragged) return;
-                event.preventDefault();
-                if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
-                entry.dataset.dropPosition =
-                    event.clientX <
-                    entry.getBoundingClientRect().left +
-                        entry.getBoundingClientRect().width / 2
-                        ? "before"
-                        : "after";
-            });
-            entry.addEventListener("dragleave", (event) => {
-                if (!entry.contains(event.relatedTarget as Node | null))
-                    delete entry.dataset.dropPosition;
-            });
-            entry.addEventListener("drop", (event) => {
-                if (!draggingPageId || draggingPageId === file.id) return;
-                const dragged = workspace
-                    .snapshot()
-                    .files.find((item) => item.id === draggingPageId);
-                if (!dragged) return;
-                event.preventDefault();
-                const position =
-                    entry.dataset.dropPosition ??
-                    (event.clientX <
-                    entry.getBoundingClientRect().left +
-                        entry.getBoundingClientRect().width / 2
-                        ? "before"
-                        : "after");
-                const sourceId = draggingPageId;
-                draggingPageId = null;
-                pageTabs
-                    .querySelectorAll<HTMLElement>(".project-page-entry")
-                    .forEach((item) => {
-                        delete item.dataset.dragging;
-                        delete item.dataset.dropPosition;
-                    });
-                workspace.reorderPage(
-                    sourceId,
-                    file.id,
-                    position === "before",
-                );
-            });
-            tab.addEventListener("keydown", (event) => {
-                if (
-                    event.key === "Delete" &&
-                    !event.repeat &&
-                    !event.ctrlKey &&
-                    !event.metaKey &&
-                    !event.altKey
-                ) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    workspace.deletePages([file.id]);
-                    requestAnimationFrame(() => {
-                        const activeTab = pageTabs.querySelector<HTMLElement>(
-                            '[role="tab"][aria-selected="true"]',
-                        );
-                        (activeTab || $("project-new-page")).focus();
-                    });
-                    return;
-                }
-                const tabs = [
-                    ...pageTabs.querySelectorAll<HTMLButtonElement>(
-                        '[role="tab"]',
-                    ),
-                ];
-                const index = tabs.indexOf(tab);
-                const next =
-                    event.key === "ArrowRight"
-                        ? (index + 1) % tabs.length
-                        : event.key === "ArrowLeft"
-                          ? (index - 1 + tabs.length) % tabs.length
-                          : event.key === "Home"
-                            ? 0
-                            : event.key === "End"
-                              ? tabs.length - 1
-                              : -1;
-                if (next < 0) return;
-                event.preventDefault();
-                tabs[next].focus();
-                tabs[next].click();
-            });
-            entry.append(tab);
-            pageTabs.append(entry);
-            if (file.id === focusedPageId) tab.focus();
-        }
+        flushSync(() =>
+            pageTabsRoot.render(
+                htmlFiles.map((file) => (
+                    <div
+                        key={file.id}
+                        className="project-page-entry"
+                        role="group"
+                        aria-label={file.name}
+                        data-active={file.id === fileId}
+                        onDragOver={(event) => {
+                            const entry = event.currentTarget;
+                            if (!draggingPageId || draggingPageId === file.id)
+                                return;
+                            const dragged = workspace
+                                .snapshot()
+                                .files.find(
+                                    (item) => item.id === draggingPageId,
+                                );
+                            if (!dragged) return;
+                            event.preventDefault();
+                            if (event.dataTransfer)
+                                event.dataTransfer.dropEffect = "move";
+                            entry.dataset.dropPosition =
+                                event.clientX <
+                                entry.getBoundingClientRect().left +
+                                    entry.getBoundingClientRect().width / 2
+                                    ? "before"
+                                    : "after";
+                        }}
+                        onDragLeave={(event) => {
+                            const entry = event.currentTarget;
+                            if (
+                                !entry.contains(
+                                    event.relatedTarget as Node | null,
+                                )
+                            )
+                                delete entry.dataset.dropPosition;
+                        }}
+                        onDrop={(event) => {
+                            const entry = event.currentTarget;
+                            if (!draggingPageId || draggingPageId === file.id)
+                                return;
+                            const dragged = workspace
+                                .snapshot()
+                                .files.find(
+                                    (item) => item.id === draggingPageId,
+                                );
+                            if (!dragged) return;
+                            event.preventDefault();
+                            const position =
+                                entry.dataset.dropPosition ??
+                                (event.clientX <
+                                entry.getBoundingClientRect().left +
+                                    entry.getBoundingClientRect().width / 2
+                                    ? "before"
+                                    : "after");
+                            const sourceId = draggingPageId;
+                            draggingPageId = null;
+                            pageTabs
+                                .querySelectorAll<HTMLElement>(
+                                    ".project-page-entry",
+                                )
+                                .forEach((item) => {
+                                    delete item.dataset.dragging;
+                                    delete item.dataset.dropPosition;
+                                });
+                            workspace.reorderPage(
+                                sourceId,
+                                file.id,
+                                position === "before",
+                            );
+                        }}
+                    >
+                        <button
+                            type="button"
+                            className="project-page-tab"
+                            draggable
+                            data-file-id={file.id}
+                            role="tab"
+                            aria-selected={file.id === fileId}
+                            tabIndex={file.id === fileId ? 0 : -1}
+                            title={file.name}
+                            aria-label={file.name}
+                            onClick={() => {
+                                if (fileId === file.id) return;
+                                fileId = file.id;
+                                selected = -1;
+                                pageSelected = false;
+                                workspace.select(file.id);
+                                refresh(true);
+                            }}
+                            onDragStart={(event) => {
+                                const entry =
+                                    event.currentTarget.parentElement!;
+                                if (state.blocked) {
+                                    event.preventDefault();
+                                    return;
+                                }
+                                draggingPageId = file.id;
+                                event.dataTransfer?.setData(
+                                    "text/plain",
+                                    file.id,
+                                );
+                                if (event.dataTransfer)
+                                    event.dataTransfer.effectAllowed = "move";
+                                entry.dataset.dragging = "true";
+                            }}
+                            onDragEnd={() => {
+                                draggingPageId = null;
+                                pageTabs
+                                    .querySelectorAll<HTMLElement>(
+                                        ".project-page-entry",
+                                    )
+                                    .forEach((item) => {
+                                        delete item.dataset.dragging;
+                                        delete item.dataset.dropPosition;
+                                    });
+                            }}
+                            onKeyDown={(event) => {
+                                if (
+                                    event.key === "Delete" &&
+                                    !event.repeat &&
+                                    !event.ctrlKey &&
+                                    !event.metaKey &&
+                                    !event.altKey
+                                ) {
+                                    event.preventDefault();
+                                    event.stopPropagation();
+                                    workspace.deletePages([file.id]);
+                                    requestAnimationFrame(() => {
+                                        const activeTab =
+                                            pageTabs.querySelector<HTMLElement>(
+                                                '[role="tab"][aria-selected="true"]',
+                                            );
+                                        (
+                                            activeTab || $("project-new-page")
+                                        ).focus();
+                                    });
+                                    return;
+                                }
+                                const tabs = [
+                                    ...pageTabs.querySelectorAll<HTMLButtonElement>(
+                                        '[role="tab"]',
+                                    ),
+                                ];
+                                const index = tabs.indexOf(
+                                    event.currentTarget,
+                                );
+                                const next =
+                                    event.key === "ArrowRight"
+                                        ? (index + 1) % tabs.length
+                                        : event.key === "ArrowLeft"
+                                          ? (index - 1 + tabs.length) %
+                                            tabs.length
+                                          : event.key === "Home"
+                                            ? 0
+                                            : event.key === "End"
+                                              ? tabs.length - 1
+                                              : -1;
+                                if (next < 0) return;
+                                event.preventDefault();
+                                tabs[next].focus();
+                                tabs[next].click();
+                            }}
+                        >
+                            {file.name.split("/").pop() || file.name}
+                        </button>
+                    </div>
+                )),
+            ),
+        );
         pageTabs.scrollLeft = previousScrollLeft;
         updatePageScrollControls(true);
         $("project-new-page").disabled = state.blocked;
@@ -612,7 +648,9 @@ import { $ } from "../../shared/dom";
         writeText(36, "data");
         view.setUint32(40, sampleCount, true);
         wav.fill(128, 44);
-        const binary = Array.from(wav, (byte) => String.fromCharCode(byte)).join("");
+        const binary = Array.from(wav, (byte) =>
+            String.fromCharCode(byte),
+        ).join("");
         return "data:audio/wav;base64," + btoa(binary);
     }
     // Read the first class rule and inline overrides, not the computed
@@ -1773,7 +1811,8 @@ import { $ } from "../../shared/dom";
             const mediaName = el.localName;
             replaceButton.textContent = `Choose ${mediaName} from device`;
             replaceButton.addEventListener("click", () => {
-                if (el.tagName === "IMG") openImagePicker(el as HTMLImageElement);
+                if (el.tagName === "IMG")
+                    openImagePicker(el as HTMLImageElement);
                 else openMediaPicker(el as HTMLMediaElement);
             });
             root.append(replaceButton);
@@ -1987,9 +2026,10 @@ import { $ } from "../../shared/dom";
     // styles.
     function applyPropertyFields(el: HTMLElement) {
         if (workspace.snapshot().blocked) return false;
-        const attributesInput = $(
-            "property-fields",
-        ).querySelector<HTMLTextAreaElement>("#extra-attributes");
+        const attributesInput =
+            $("property-fields").querySelector<HTMLTextAreaElement>(
+                "#extra-attributes",
+            );
         const attrs = attributesInput
             ? parseExtraAttributes(attributesInput.value)
             : {};
@@ -2000,9 +2040,10 @@ import { $ } from "../../shared/dom";
         const oldStyle = styleFor(el),
             style = document.createElement("span").style;
         style.cssText = oldStyle.cssText;
-        const extraCSSInput = $(
-            "property-fields",
-        ).querySelector<HTMLTextAreaElement>("#extra-css");
+        const extraCSSInput =
+            $("property-fields").querySelector<HTMLTextAreaElement>(
+                "#extra-css",
+            );
         const knownCSS = new Set([
             "width",
             "height",
@@ -2529,13 +2570,15 @@ import { $ } from "../../shared/dom";
         // child must never redirect selection to its ancestor.
         if (
             !rendered ||
-            (target?.closest("[data-editor-overlay]") &&
-                !isOverlayDragHandle)
+            (target?.closest("[data-editor-overlay]") && !isOverlayDragHandle)
         )
             return;
         const index = Number(rendered.dataset.workspaceElement);
         const element = elements[index];
-        if (!element || (voids.has(element.tagName) && element.tagName !== "IMG"))
+        if (
+            !element ||
+            (voids.has(element.tagName) && element.tagName !== "IMG")
+        )
             return;
         try {
             rendered.setPointerCapture(event.pointerId);
@@ -3191,7 +3234,11 @@ import { $ } from "../../shared/dom";
                 );
                 node.style.cssText = previousStyle;
                 if (node === copy) {
-                    node.style.setProperty("position", "absolute", "important");
+                    node.style.setProperty(
+                        "position",
+                        "absolute",
+                        "important",
+                    );
                     node.style.setProperty("inset", "auto", "important");
                     for (const property of ["left", "right", "top", "bottom"])
                         node.style.setProperty(property, "auto", "important");
@@ -3199,12 +3246,19 @@ import { $ } from "../../shared/dom";
                     node.style.setProperty("transform", "none", "important");
                     node.style.setProperty("translate", "none", "important");
                     node.style.setProperty("float", "none", "important");
-                    node.style.setProperty("box-sizing", "border-box", "important");
+                    node.style.setProperty(
+                        "box-sizing",
+                        "border-box",
+                        "important",
+                    );
                     if (originalRect && destinationRendered && renderDoc) {
                         const frameWindow = renderDoc.defaultView;
-                        const parentRect = destinationRendered.getBoundingClientRect();
-                        const originX = parentRect.left + destinationRendered.clientLeft;
-                        const originY = parentRect.top + destinationRendered.clientTop;
+                        const parentRect =
+                            destinationRendered.getBoundingClientRect();
+                        const originX =
+                            parentRect.left + destinationRendered.clientLeft;
+                        const originY =
+                            parentRect.top + destinationRendered.clientTop;
                         const isBody = destination === model!.body;
                         const maxWidth = isBody
                             ? renderDoc.documentElement.clientWidth
@@ -3216,7 +3270,10 @@ import { $ } from "../../shared/dom";
                                 child.hasAttribute("data-workspace-element"),
                             )
                             .map((child) => child.getBoundingClientRect());
-                        const candidates: Array<{ left: number; top: number }> = [
+                        const candidates: Array<{
+                            left: number;
+                            top: number;
+                        }> = [
                             {
                                 left: originalRect.right - originX + 12,
                                 top: originalRect.top - originY,
@@ -3241,28 +3298,43 @@ import { $ } from "../../shared/dom";
                             ? Number.POSITIVE_INFINITY
                             : destinationRendered.clientHeight;
                         const placed = candidates
-                            .filter(({ left, top }) =>
-                                left >= 0 &&
-                                top >= 0 &&
-                                left + width <= maxWidth &&
-                                top + height <= maxHeight &&
-                                blockers.every((rect) =>
-                                    originX + left >= rect.right ||
-                                    originX + left + width <= rect.left ||
-                                    originY + top >= rect.bottom ||
-                                    originY + top + height <= rect.top,
-                                ),
+                            .filter(
+                                ({ left, top }) =>
+                                    left >= 0 &&
+                                    top >= 0 &&
+                                    left + width <= maxWidth &&
+                                    top + height <= maxHeight &&
+                                    blockers.every(
+                                        (rect) =>
+                                            originX + left >= rect.right ||
+                                            originX + left + width <=
+                                                rect.left ||
+                                            originY + top >= rect.bottom ||
+                                            originY + top + height <= rect.top,
+                                    ),
                             )
-                            .sort((a, b) =>
-                                Math.abs(a.left - (originalRect.left - originX)) +
-                                    Math.abs(a.top - (originalRect.top - originY)) -
-                                (Math.abs(b.left - (originalRect.left - originX)) +
-                                    Math.abs(b.top - (originalRect.top - originY))),
+                            .sort(
+                                (a, b) =>
+                                    Math.abs(
+                                        a.left - (originalRect.left - originX),
+                                    ) +
+                                    Math.abs(
+                                        a.top - (originalRect.top - originY),
+                                    ) -
+                                    (Math.abs(
+                                        b.left - (originalRect.left - originX),
+                                    ) +
+                                        Math.abs(
+                                            b.top -
+                                                (originalRect.top - originY),
+                                        )),
                             )[0];
-                        const fallbackTop = blockers.reduce(
-                            (bottom, rect) => Math.max(bottom, rect.bottom - originY),
-                            originalRect.bottom - originY,
-                        ) + 12;
+                        const fallbackTop =
+                            blockers.reduce(
+                                (bottom, rect) =>
+                                    Math.max(bottom, rect.bottom - originY),
+                                originalRect.bottom - originY,
+                            ) + 12;
                         node.style.setProperty(
                             "left",
                             `${placed?.left ?? 0}px`,
@@ -3273,14 +3345,26 @@ import { $ } from "../../shared/dom";
                             `${placed?.top ?? fallbackTop}px`,
                             "important",
                         );
-                        node.style.setProperty("width", `${width}px`, "important");
-                        node.style.setProperty("height", `${height}px`, "important");
+                        node.style.setProperty(
+                            "width",
+                            `${width}px`,
+                            "important",
+                        );
+                        node.style.setProperty(
+                            "height",
+                            `${height}px`,
+                            "important",
+                        );
                         if (
                             frameWindow?.getComputedStyle(destinationRendered)
                                 .position === "static"
                         ) {
                             const parentStyle = styleFor(destination);
-                            parentStyle.setProperty("position", "relative", "important");
+                            parentStyle.setProperty(
+                                "position",
+                                "relative",
+                                "important",
+                            );
                             writeStyle(destination, parentStyle);
                         }
                     }
@@ -3367,7 +3451,10 @@ import { $ } from "../../shared/dom";
                 "data:image/svg+xml;charset=utf-8," +
                     encodeURIComponent(placeholder),
             );
-            el.setAttribute("alt", "Image placeholder — replace with your image");
+            el.setAttribute(
+                "alt",
+                "Image placeholder — replace with your image",
+            );
             style.setProperty("display", "block", "important");
             style.setProperty("width", "240px", "important");
             style.setProperty("height", "160px", "important");
@@ -3380,7 +3467,10 @@ import { $ } from "../../shared/dom";
             el.setAttribute("controls", "");
             el.setAttribute("preload", "metadata");
             el.setAttribute("src", silentAudioPlaceholder());
-            el.setAttribute("aria-label", "Audio placeholder — choose an audio file");
+            el.setAttribute(
+                "aria-label",
+                "Audio placeholder — choose an audio file",
+            );
             style.setProperty("display", "block", "important");
             style.setProperty("width", "320px", "important");
             style.setProperty("height", "54px", "important");
@@ -3396,7 +3486,10 @@ import { $ } from "../../shared/dom";
                 "poster",
                 `data:image/svg+xml;charset=utf-8,${encodeURIComponent(poster)}`,
             );
-            el.setAttribute("aria-label", "Video placeholder — choose a video file");
+            el.setAttribute(
+                "aria-label",
+                "Video placeholder — choose a video file",
+            );
             style.setProperty("display", "block", "important");
             style.setProperty("width", "320px", "important");
             style.setProperty("height", "180px", "important");
@@ -3455,19 +3548,25 @@ import { $ } from "../../shared/dom";
             image.style.setProperty("box-sizing", "border-box", "important");
             image.style.setProperty("max-width", "100%", "important");
         });
-        clone.querySelectorAll<HTMLMediaElement>("audio, video").forEach((media) => {
-            // Browser-native controls live in a shadow tree and consume pointer
-            // input before the editor's canvas drag handler can see it. Keep
-            // them in the authored model and preview, but remove them from the
-            // isolated editing copy so the media surface and resize grips work.
-            if (!preview) {
-                media.removeAttribute("controls");
-                media.controls = false;
-                media.draggable = false;
-            }
-            media.style.setProperty("box-sizing", "border-box", "important");
-            media.style.setProperty("max-width", "100%", "important");
-        });
+        clone
+            .querySelectorAll<HTMLMediaElement>("audio, video")
+            .forEach((media) => {
+                // Browser-native controls live in a shadow tree and consume pointer
+                // input before the editor's canvas drag handler can see it. Keep
+                // them in the authored model and preview, but remove them from the
+                // isolated editing copy so the media surface and resize grips work.
+                if (!preview) {
+                    media.removeAttribute("controls");
+                    media.controls = false;
+                    media.draggable = false;
+                }
+                media.style.setProperty(
+                    "box-sizing",
+                    "border-box",
+                    "important",
+                );
+                media.style.setProperty("max-width", "100%", "important");
+            });
         clone.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
             try {
                 const resolved = new URL(
@@ -3538,7 +3637,7 @@ import { $ } from "../../shared/dom";
         // parent-derived maximum: after a child is moved beyond its parent,
         // that maximum can collapse and make vertical resizing impossible.
         for (const image of doc.querySelectorAll<HTMLImageElement>(
-            'img[data-workspace-element]',
+            "img[data-workspace-element]",
         )) {
             const maxWidth = availableWithinParent(image, "width");
             image.style.setProperty("box-sizing", "border-box", "important");
@@ -3549,11 +3648,7 @@ import { $ } from "../../shared/dom";
                 "important",
             );
             if (image.parentElement !== doc.body) {
-                image.style.setProperty(
-                    "min-height",
-                    "96px",
-                    "important",
-                );
+                image.style.setProperty("min-height", "96px", "important");
             }
         }
         if (preview) return;
@@ -3604,9 +3699,17 @@ import { $ } from "../../shared/dom";
         );
         cornerHandle.style.cssText +=
             ";position:absolute;left:" +
-            clampControl(rect.right, controlSize, doc.documentElement.clientWidth) +
+            clampControl(
+                rect.right,
+                controlSize,
+                doc.documentElement.clientWidth,
+            ) +
             "px;top:" +
-            clampControl(rect.bottom, controlSize, doc.documentElement.clientHeight) +
+            clampControl(
+                rect.bottom,
+                controlSize,
+                doc.documentElement.clientHeight,
+            ) +
             "px";
         const widthHandle = createResizeHandle(
             doc,
@@ -3616,9 +3719,17 @@ import { $ } from "../../shared/dom";
         );
         widthHandle.style.cssText +=
             ";position:absolute;left:" +
-            clampControl(rect.right, controlSize, doc.documentElement.clientWidth) +
+            clampControl(
+                rect.right,
+                controlSize,
+                doc.documentElement.clientWidth,
+            ) +
             "px;top:" +
-            clampControl(rect.top, controlSize, doc.documentElement.clientHeight) +
+            clampControl(
+                rect.top,
+                controlSize,
+                doc.documentElement.clientHeight,
+            ) +
             "px";
         const heightHandle = createResizeHandle(
             doc,
@@ -3632,9 +3743,17 @@ import { $ } from "../../shared/dom";
         );
         heightHandle.style.cssText +=
             ";position:absolute;left:" +
-            clampControl(rect.left, controlSize, doc.documentElement.clientWidth) +
+            clampControl(
+                rect.left,
+                controlSize,
+                doc.documentElement.clientWidth,
+            ) +
             "px;top:" +
-            clampControl(visibleBottom + controlSize / 2, controlSize, doc.documentElement.clientHeight) +
+            clampControl(
+                visibleBottom + controlSize / 2,
+                controlSize,
+                doc.documentElement.clientHeight,
+            ) +
             "px";
         const badge = doc.createElement("span");
         badge.dataset.editorDragHandle = "";
@@ -3646,7 +3765,11 @@ import { $ } from "../../shared/dom";
             "position:absolute;top:" +
             clampControl(badgeTop + 9, 18, doc.documentElement.clientHeight) +
             "px;left:" +
-            clampControl(rect.left + badgeWidth / 2, badgeWidth, doc.documentElement.clientWidth) +
+            clampControl(
+                rect.left + badgeWidth / 2,
+                badgeWidth,
+                doc.documentElement.clientWidth,
+            ) +
             "px" +
             ";display:block;width:max-content;min-width:max-content!important;max-width:none!important;box-sizing:content-box!important;overflow:visible!important;overflow-wrap:normal;white-space:nowrap;contain:none!important;background:rgba(83,107,149,.58);color:rgba(255,255,255,.88);font:12px monospace;padding:2px 5px;pointer-events:auto;cursor:grab;user-select:none";
         overlay.append(badge, cornerHandle, widthHandle, heightHandle);
@@ -3656,7 +3779,10 @@ import { $ } from "../../shared/dom";
             replace.innerHTML =
                 '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10h17"/></svg>';
             const mediaName = target.localName;
-            replace.setAttribute("aria-label", `Choose ${mediaName} from device`);
+            replace.setAttribute(
+                "aria-label",
+                `Choose ${mediaName} from device`,
+            );
             replace.title = `Choose ${mediaName} from device`;
             replace.style.cssText =
                 "position:absolute;top:6px;right:6px;width:30px;height:30px;display:grid;place-items:center;pointer-events:auto;border:1px solid rgba(83,107,149,.45);border-radius:7px;background:rgba(255,255,255,.94);color:#304767;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(20,35,60,.18)";
@@ -3766,14 +3892,22 @@ import { $ } from "../../shared/dom";
                 const finish = (e: PointerEvent) => {
                     if (e.pointerId !== pointerId) return;
                     cleanup();
-                    for (const grip of [cornerHandle, widthHandle, heightHandle])
+                    for (const grip of [
+                        cornerHandle,
+                        widthHandle,
+                        heightHandle,
+                    ])
                         grip.style.visibility = "";
                     mutate(() => setSize(element, width, height));
                 };
                 const cancel = (e: PointerEvent) => {
                     if (e.pointerId !== pointerId) return;
                     cleanup();
-                    for (const grip of [cornerHandle, widthHandle, heightHandle])
+                    for (const grip of [
+                        cornerHandle,
+                        widthHandle,
+                        heightHandle,
+                    ])
                         grip.style.visibility = "";
                     refresh(true);
                 };
@@ -3866,7 +4000,8 @@ import { $ } from "../../shared/dom";
         const childRect = el.getBoundingClientRect();
         const parentStyle = view.getComputedStyle(parent);
         const childStyle = view.getComputedStyle(el);
-        const paddingBottom = Number.parseFloat(parentStyle.paddingBottom) || 0;
+        const paddingBottom =
+            Number.parseFloat(parentStyle.paddingBottom) || 0;
         const neededContentHeight = Math.max(
             parent.clientHeight - paddingBottom,
             childRect.top -
@@ -4156,11 +4291,13 @@ import { $ } from "../../shared/dom";
         // markup. Remove them after load as well as before serialization so
         // they cannot cover the editor's resize handles.
         if (!preview) {
-            doc.querySelectorAll<HTMLMediaElement>("audio, video").forEach((media) => {
-                media.removeAttribute("controls");
-                media.controls = false;
-                media.draggable = false;
-            });
+            doc.querySelectorAll<HTMLMediaElement>("audio, video").forEach(
+                (media) => {
+                    media.removeAttribute("controls");
+                    media.controls = false;
+                    media.draggable = false;
+                },
+            );
         }
         doc.addEventListener("dragover", (event) => {
             if (!event.dataTransfer?.types.includes("text/plain")) return;
@@ -4172,7 +4309,9 @@ import { $ } from "../../shared/dom";
             const tag = value.replace("web-scratch-element:", "");
             if (
                 !value.startsWith("web-scratch-element:") ||
-                !["div", "p", "a", "button", "img", "audio", "video"].includes(tag) ||
+                !["div", "p", "a", "button", "img", "audio", "video"].includes(
+                    tag,
+                ) ||
                 preview
             )
                 return;
@@ -4386,7 +4525,10 @@ import { $ } from "../../shared/dom";
             );
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            canvas.height = Math.max(
+                1,
+                Math.round(image.naturalHeight * scale),
+            );
             const context = canvas.getContext("2d");
             if (!context) {
                 message("This image could not be prepared for the page.");
@@ -4449,7 +4591,9 @@ import { $ } from "../../shared/dom";
             return;
         }
         if (file.size > 1_800_000) {
-            message("Choose a media file smaller than 1.8 MB so it can be saved in the project.");
+            message(
+                "Choose a media file smaller than 1.8 MB so it can be saved in the project.",
+            );
             return;
         }
         const requestedPageId = fileId;
@@ -4458,7 +4602,9 @@ import { $ } from "../../shared/dom";
         reader.onload = () => {
             const source = reader.result;
             if (typeof source !== "string" || source.length > 2_500_000) {
-                message("This media file is too large to save in the project.");
+                message(
+                    "This media file is too large to save in the project.",
+                );
                 return;
             }
             if (!requestedPageId || fileId !== requestedPageId) return;
@@ -4778,4 +4924,4 @@ import { $ } from "../../shared/dom";
     });
     refresh();
     refreshPaletteNames();
-})();
+}

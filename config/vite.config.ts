@@ -54,7 +54,7 @@ export default defineConfig({
         },
     },
     server: {
-        host: "127.0.0.1",
+        host: "0.0.0.0",
         port: 5173,
         strictPort: true,
         fs: {
@@ -73,5 +73,5 @@ export default defineConfig({
             ignored: ["**/.agents/**", ...referenceMirror],
         },
     },
-    preview: { host: "127.0.0.1", port: 5173, strictPort: true },
+    preview: { host: "0.0.0.0", port: 5173, strictPort: true },
 });

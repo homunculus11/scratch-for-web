@@ -1,4 +1,8 @@
 /** Shared progressive enhancement for the static documentation library. */
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { OnThisPage } from "./OnThisPage";
+
 const sidebar = document.querySelector<HTMLDetailsElement>(".docs-sidebar");
 const toolsMenu =
     document.querySelector<HTMLDetailsElement>(".docs-tool-rail");
@@ -44,30 +48,18 @@ const main = document.querySelector<HTMLElement>(".docs-main");
 if (main && !main.querySelector(".docs-inline-toc")) {
     const headings = [...main.querySelectorAll<HTMLHeadingElement>("h2")];
     if (headings.length > 1) {
-        const menu = document.createElement("details");
-        menu.className = "docs-on-page";
-        const summary = document.createElement("summary");
-        summary.textContent = "On this page";
-        menu.append(summary);
-        const nav = document.createElement("nav");
-        nav.setAttribute("aria-label", "On this page");
-        const list = document.createElement("ul");
-        headings.forEach((heading, index) => {
+        const sections = headings.map((heading, index) => {
             if (!heading.id) {
                 let id = `section-${index + 1}`;
                 while (document.getElementById(id)) id += "-heading";
                 heading.id = id;
             }
-            const item = document.createElement("li");
-            const link = document.createElement("a");
-            link.href = `#${heading.id}`;
-            link.textContent = heading.textContent;
-            item.append(link);
-            list.append(item);
+            return { id: heading.id, title: heading.textContent ?? "" };
         });
-        nav.append(list);
-        menu.append(nav);
-        headings[0].before(menu);
+        const mount = document.createElement("div");
+        mount.className = "docs-react-mount";
+        headings[0].before(mount);
+        createRoot(mount).render(createElement(OnThisPage, { sections }));
     }
 }
 

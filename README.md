@@ -1,14 +1,9 @@
 # Web project
 
-This project has an initial website shell built with HTML, CSS, and
-strict TypeScript modules. Vite serves development source and builds a
-static website. React is a possible future step; no UI framework has
-been introduced. It contains a navbar, a main workspace with Project and
-Code views, and a footer. Product features and target browsers have not
-been chosen yet.
-
-The first completed step is a local HTML, CSS, JavaScript, and browser
-API documentation library for use during development.
+The workspace, Learn, and Templates use React and TypeScript. Vite
+builds the app and the static documentation library into a multi-page
+website. The Project and Code views share a workspace stored in the
+browser.
 
 ## Run the website
 
@@ -46,13 +41,13 @@ and the Vite build, then uploads only `dist/` to GitHub Pages.
 Repository Settings > Pages > Source must be **GitHub Actions**.
 
 The website URL is <https://homunculus11.github.io/scratch-for-web/>.
-Relative asset paths support this repository prefix and all three HTML
-entries. Source TypeScript, local references, and agent files are not
+Relative asset paths support this repository prefix and direct links to
+individual documentation articles. Source TypeScript, local references, and agent files are not
 deployed. Continue using `pnpm dev` locally; opening source HTML through
 `file://` does not compile TypeScript or provide an HTTP module origin.
 
 The dev server excludes local references, agent files, Git metadata,
-and tooling/configuration paths. Dependency scanning uses only the three declared HTML entries; the reference mirror is not scanned or watched. Production
+and tooling/configuration paths. Vite scans the declared application and documentation pages. The local reference mirror is excluded. Production
 output contains only the application entry and bundled public assets.
 
 Project is the default view with a visual HTML builder. Code contains a
@@ -282,7 +277,7 @@ individually unverified. The ignored upstream mirror remains local-only.
 | [pages/documentation.html](pages/documentation.html) | Documentation overview and entry point. |
 | [pages/documentation/](pages/documentation/) | Element pages plus the reference tables (attributes, categories, input types, obsolete). |
 | [index.html](index.html) | Semantic page structure and the two workspace panels. |
-| [src/app/main.ts](src/app/main.ts) | Application module entry point. |
+| [src/app/main.tsx](src/app/main.tsx) | React workspace entry point. |
 | [src/shared/types.ts](src/shared/types.ts) | Shared workspace, history, and control types. |
 | [src/shared/dom.ts](src/shared/dom.ts) | Typed shell element lookup. |
 | [package.json](package.json) | Development dependencies and commands. |
@@ -295,9 +290,9 @@ individually unverified. The ignored upstream mirror remains local-only.
 | [src/styles/editor.css](src/styles/editor.css) | Code editor, explorer, shared buttons/dialogs, and save feedback. |
 | [src/styles/builder.css](src/styles/builder.css) | Project canvas and properties panel. |
 | [src/styles/property-help.css](src/styles/property-help.css) | Property labels, info icons, and tooltips. |
-| [src/app/tabs.ts](src/app/tabs.ts) | Accessible tab selection and keyboard navigation. |
-| [src/features/builder/builder.ts](src/features/builder/builder.ts) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
-| [src/features/code-editor/editor.ts](src/features/code-editor/editor.ts) | File operations, editing, history, browser persistence, and editor preferences. |
+| [src/app/ViewTabs.tsx](src/app/ViewTabs.tsx) | Accessible tab selection and keyboard navigation. |
+| [src/features/builder/builder.tsx](src/features/builder/builder.tsx) | Shared HTML-file canvas, isolated HTML/CSS preview, element drag/drop, resizing, and properties. |
+| [src/features/code-editor/editor.tsx](src/features/code-editor/editor.tsx) | File operations, editing, history, browser persistence, and editor preferences. |
 | [src/features/builder/property-help.ts](src/features/builder/property-help.ts) | Property explanations, keyword options, and accessible information helpers. |
 | [src/features/code-editor/export.ts](src/features/code-editor/export.ts) | Dependency-free ZIP generation and browser downloads. |
 | [tools/serve.py](tools/serve.py) | Optional restricted preview of the compiled dist/ website. |
@@ -360,22 +355,17 @@ pnpm format
 
 ## Source organization
 
-- src/app/ owns startup and tabs; src/features/ groups builder and Code
-  editor modules. src/shared/ holds common types and DOM helpers.
-  src/styles/ contains CSS. Styles load in
-  shell/editor/builder/property-help order; preserve their cascade.
-- index.html loads src/app/main.ts as one module. It imports tabs.ts and
-  builder.ts; the builder imports the editor and property helpers.
-  editor.ts imports the ZIP exporter. These dependencies replace the
-  old window globals and ordered script tags.
-- editor.ts exports codeWorkspace and owns persistence. The builder
-  uses guarded updates through that API. src/shared/types.ts holds shared data
-  types; src/shared/dom.ts maps fixed shell IDs to their DOM control types.
-  Preserve the web-scratch.editor.v1 storage shape and preview sandbox.
-- Use strict TypeScript without unchecked JavaScript or suppression
-  directives. Keep imports at the top, four-space indentation, and
-  comments for non-obvious behavior. Keep UI and workspace ownership
-  separate as preparation for a potential React migration.
+- src/app/ owns the React application entries, navigation, and workspace
+  layout. src/features/ contains the builder, editor, templates, and
+  documentation features.
+- The workspace mounts its React components before initializing the
+  editor and visual canvas. React renders the file tree, page tabs,
+  and filename form. The editor owns persistence, and the canvas
+  uses its guarded workspace updates when changing user HTML or CSS.
+- The documentation articles remain independently buildable HTML pages.
+  React adds the on-page contents list where there is no article index.
+- Preserve the web-scratch.editor.v1 storage shape, relative links, and
+  preview sandbox. Styles load in shell/editor/builder/property-help order.
 - Store local screenshots and scratch output in
   .agents/codex-01/artifacts/. Generated user page styles still use
   styles/<page>-style.css inside the browser workspace; user-created

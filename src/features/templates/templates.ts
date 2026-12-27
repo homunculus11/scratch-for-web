@@ -1,4 +1,6 @@
-const COFFEE_SHOP_TEMPLATE = `<!doctype html>
+import { workspaceId } from "../../shared/workspace-id";
+
+export const COFFEE_SHOP_TEMPLATE = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -19,64 +21,37 @@ const COFFEE_SHOP_TEMPLATE = `<!doctype html>
 </body>
 </html>`;
 
-const preview = document.querySelector<HTMLIFrameElement>(
-    "#coffee-template-preview",
-);
-if (preview) preview.srcdoc = COFFEE_SHOP_TEMPLATE;
-
-const useButton = document.querySelector<HTMLButtonElement>(
-    "#use-coffee-template",
-);
-const status = document.querySelector<HTMLElement>("#template-status");
-useButton?.addEventListener("click", () => {
-    if (!status) return;
-    useButton.disabled = true;
-    status.textContent = "Adding the coffee shop page to your workspace…";
-    try {
-        const storageKey = "web-scratch.editor.v1";
-        const saved = localStorage.getItem(storageKey);
-        const workspace = saved
-            ? (JSON.parse(saved) as {
-                  files?: Array<{ id: string; name: string; content: string }>;
-                  folders?: string[];
-                  activeId?: string | null;
-                  settings?: Record<string, unknown>;
-              })
-            : {};
-        if (workspace.files && !Array.isArray(workspace.files))
-            throw new Error("The current workspace data is not available.");
-        const files = workspace.files ?? [];
-        const usedNames = new Set(files.map((file) => file.name.toLowerCase()));
-        let name = "coffee-shop.html";
-        let suffix = 2;
-        while (usedNames.has(name.toLowerCase()))
-            name = `coffee-shop-${suffix++}.html`;
-        const id = crypto.randomUUID();
-        workspace.files = [
-            ...files,
-            { id, name, content: COFFEE_SHOP_TEMPLATE },
-        ];
-        workspace.folders = workspace.folders ?? [];
-        workspace.activeId = id;
-        workspace.settings = workspace.settings ?? {
-            fontSize: 14,
-            indentSize: 2,
-            lineNumbers: true,
-            advancedProperties: true,
-            advancedUnits: false,
-            dragAlignment: true,
-            friendlyElementNames: true,
-        };
-        localStorage.setItem(storageKey, JSON.stringify(workspace));
-        window.location.assign("../index.html");
-    } catch (error) {
-        useButton.disabled = false;
-        status.textContent =
-            error instanceof DOMException && error.name === "QuotaExceededError"
-                ? "There is not enough browser storage for this template. Export a backup or remove unused media, then try again."
-                : "The template could not be added. Check that browser storage is available and try again.";
-        console.error("Could not add the coffee shop template", error);
-    }
-});
-
-export {};
+export function addCoffeeTemplate() {
+    const storageKey = "web-scratch.editor.v1";
+    const saved = localStorage.getItem(storageKey);
+    const workspace = saved
+        ? (JSON.parse(saved) as {
+              files?: Array<{ id: string; name: string; content: string }>;
+              folders?: string[];
+              activeId?: string | null;
+              settings?: Record<string, unknown>;
+          })
+        : {};
+    if (workspace.files && !Array.isArray(workspace.files))
+        throw new Error("The current workspace data is not available.");
+    const files = workspace.files ?? [];
+    const usedNames = new Set(files.map((file) => file.name.toLowerCase()));
+    let name = "coffee-shop.html";
+    let suffix = 2;
+    while (usedNames.has(name.toLowerCase()))
+        name = `coffee-shop-${suffix++}.html`;
+    const id = workspaceId();
+    workspace.files = [...files, { id, name, content: COFFEE_SHOP_TEMPLATE }];
+    workspace.folders = workspace.folders ?? [];
+    workspace.activeId = id;
+    workspace.settings = workspace.settings ?? {
+        fontSize: 14,
+        indentSize: 2,
+        lineNumbers: true,
+        advancedProperties: true,
+        advancedUnits: false,
+        dragAlignment: true,
+        friendlyElementNames: true,
+    };
+    localStorage.setItem(storageKey, JSON.stringify(workspace));
+}

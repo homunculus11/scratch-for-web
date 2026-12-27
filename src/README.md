@@ -1,20 +1,18 @@
 # Application source
 
-- app/main.ts is the module entry loaded by root index.html. It imports
-  app/tabs.ts for workspace tabs and features/builder/builder.ts.
-  The navbar uses regular links to HTML documents in root pages/.
-- features/builder/ owns the visual HTML/CSS editor and property help.
-  It imports codeWorkspace from features/code-editor/editor.ts.
+- app/ contains the React entries, navigation, and workspace layout.
+- features/builder/ owns the visual HTML/CSS editor, page tabs, and
+  property help. User pages are edited as HTML and previewed in an iframe.
 - features/code-editor/ owns files, folders, editing, history, browser
-  persistence, and exports. editor.ts imports its sibling export.ts.
-- shared/ contains workspace/history types and typed shell DOM lookup.
+  persistence, and exports. React renders the file tree and filename form.
+- features/templates/ owns the React gallery and template import.
+- features/documentation/ enhances the static documentation articles.
+- shared/ contains workspace types and typed shell DOM lookup.
 - styles/ contains CSS in shell/editor/builder/property-help order.
 
-Keep feature-specific code with its feature. Shared code must not
-import features or application startup. Keep persistence in the Code
-editor and use guarded workspace updates from the builder. Preserve
-v1 saved data and never execute user scripts in the preview.
+Keep feature-specific code with its feature. Preserve v1 saved data,
+use guarded workspace updates from the builder, and keep user scripts
+out of the preview.
 
 Run pnpm dev for development, pnpm typecheck for strict checks, and
 pnpm build for the static dist/ site. Configuration lives in config/.
-Use four-space indentation. React remains a possible future addition.

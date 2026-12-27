@@ -1,3 +1,7 @@
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
+import { FileTree } from "./FileTree";
+import { FilenameForm } from "./FilenameForm";
 import { projectExport } from "./export";
 import type {
     WorkspaceState,
@@ -7,8 +11,9 @@ import type {
     ExplorerEntry,
 } from "../../shared/types";
 import { $ } from "../../shared/dom";
+import { workspaceId as id } from "../../shared/workspace-id";
 
-export const codeWorkspace = (() => {
+export function createWorkspace() {
     const STORAGE_KEY = "web-scratch.editor.v1";
     const input = $("code-input");
     const defaults = {
@@ -27,10 +32,6 @@ export const codeWorkspace = (() => {
         settings: { ...defaults },
     };
     let selectedFolder = "";
-    let folderMode = false;
-    let renamedFolder: string | null = null;
-    let htmlPageOnly = false;
-    let creationParent = "";
     let menuTrigger: HTMLElement | null = null;
     let menuFolder = "";
     let workspaceVersion = 0;
@@ -64,7 +65,6 @@ export const codeWorkspace = (() => {
                 folder.toLowerCase() === path.toLowerCase(),
         );
     let storageBlocked = false;
-    let renameId: string | null = null;
     let deleted: { file: WorkspaceFile; index: number } | null = null;
     let pageDeletionUndoPending = false;
     // Keep page removals in a transient stack shared with Project history.
@@ -79,7 +79,6 @@ export const codeWorkspace = (() => {
     const positions = new Map<string | null | undefined, EditorPosition>();
     const active = () =>
         state.files.find((file) => file.id === state.activeId);
-    const id = () => crypto.randomUUID();
     let pageOrderClock = Date.now();
     const isPage = (file: WorkspaceFile) => /\.html?$/i.test(file.name);
     function nextPageOrder() {
@@ -359,32 +358,6 @@ export const codeWorkspace = (() => {
         return icon;
     }
 
-    // Create a hover/focus rename control with an accessible file or
-    // folder label.
-
-    function renameAction(name: string, action: (event: MouseEvent) => void) {
-        const button = document.createElement("button");
-        button.className = "rename-action";
-        button.textContent = "✎";
-        button.title = "Rename";
-        button.setAttribute("aria-label", `Rename ${name}`);
-        button.addEventListener("click", action);
-        return button;
-    }
-
-    // Create an accessible compact action for an explorer row.
-
-    function rowAction(
-        icon: string,
-        label: string,
-        action: (event: MouseEvent) => void,
-    ) {
-        const button = renameAction(label, action);
-        button.textContent = icon;
-        button.title = label;
-        button.setAttribute("aria-label", label);
-        return button;
-    }
     // Keep relative HTML resource links valid when files or their
     // ancestors move.
     function relocateLinks(replace: (path: string) => string) {
@@ -512,213 +485,107 @@ export const codeWorkspace = (() => {
     }
     // Support pointer-based explorer moves with explicit root and
     // folder targets.
-    function draggableRow(
-        row: HTMLElement,
+    function startDrag(
+        handle: HTMLButtonElement,
         entry: ExplorerEntry,
-        parent: string,
+        event: PointerEvent,
     ) {
-        row.dataset.dropFolder = parent;
-        row.classList.add("draggable-row");
-        const handle = row.querySelector("button")!;
-        handle.style.touchAction = "none";
-        handle.addEventListener("pointerdown", (event) => {
-            if (event.button !== 0 || storageBlocked) return;
-            const x = event.clientX,
-                y = event.clientY;
-            let moving = false,
-                destination: string | null = null;
-            handle.setPointerCapture(event.pointerId);
-            const clear = () =>
-                document
-                    .querySelectorAll(".drop-target")
-                    .forEach((el) => el.classList.remove("drop-target"));
-            const move = (e: PointerEvent) => {
-                if (!moving && Math.hypot(e.clientX - x, e.clientY - y) < 6)
-                    return;
-                moving = true;
-                e.preventDefault();
-                clear();
-                const hit = document.elementFromPoint(e.clientX, e.clientY);
-                const zone =
-                    hit?.closest<HTMLElement>("[data-drop-folder]") ||
-                    hit?.closest<HTMLElement>(".file-pane");
-                destination = zone ? (zone.dataset.dropFolder ?? "") : null;
-                if (zone) zone.classList.add("drop-target");
-            };
-            const cleanup = () => {
-                handle.removeEventListener("pointermove", move);
-                handle.removeEventListener("pointerup", finish);
-                handle.removeEventListener("pointercancel", cancel);
-                clear();
-            };
-            const finish = () => {
-                cleanup();
-                if (moving) {
-                    handle.addEventListener(
-                        "click",
-                        (e) => {
-                            e.preventDefault();
-                            e.stopImmediatePropagation();
-                        },
-                        { once: true, capture: true },
-                    );
-                    if (destination !== null) moveEntry(entry, destination);
-                }
-            };
-            const cancel = () => cleanup();
-            handle.addEventListener("pointermove", move);
-            handle.addEventListener("pointerup", finish);
-            handle.addEventListener("pointercancel", cancel);
-        });
+        if (event.button !== 0 || storageBlocked) return;
+        const x = event.clientX,
+            y = event.clientY;
+        let moving = false,
+            destination: string | null = null;
+        handle.setPointerCapture(event.pointerId);
+        const clear = () =>
+            document
+                .querySelectorAll(".drop-target")
+                .forEach((el) => el.classList.remove("drop-target"));
+        const move = (e: PointerEvent) => {
+            if (!moving && Math.hypot(e.clientX - x, e.clientY - y) < 6)
+                return;
+            moving = true;
+            e.preventDefault();
+            clear();
+            const hit = document.elementFromPoint(e.clientX, e.clientY);
+            const zone =
+                hit?.closest<HTMLElement>("[data-drop-folder]") ||
+                hit?.closest<HTMLElement>(".file-pane");
+            destination = zone ? (zone.dataset.dropFolder ?? "") : null;
+            if (zone) zone.classList.add("drop-target");
+        };
+        const cleanup = () => {
+            handle.removeEventListener("pointermove", move);
+            handle.removeEventListener("pointerup", finish);
+            handle.removeEventListener("pointercancel", cancel);
+            clear();
+        };
+        const finish = () => {
+            cleanup();
+            if (moving) {
+                handle.addEventListener(
+                    "click",
+                    (e) => {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                    },
+                    { once: true, capture: true },
+                );
+                if (destination !== null) moveEntry(entry, destination);
+            }
+        };
+        const cancel = () => cleanup();
+        handle.addEventListener("pointermove", move);
+        handle.addEventListener("pointerup", finish);
+        handle.addEventListener("pointercancel", cancel);
     }
-    // Rebuild the nested explorer from stored paths and expanded folder
-    // state.
+
+    const fileTree = createRoot($("file-list"));
+
     function renderFiles() {
-        const list = $("file-list");
-        list.replaceChildren();
         $("root-folder").setAttribute("aria-pressed", String(!selectedFolder));
         $("files-empty").hidden =
             state.files.length > 0 || state.folders.length > 0;
-        function branch(parent: string, container: HTMLElement) {
-            for (const folder of state.folders
-                .filter((path: string) => parentOf(path) === parent)
-                .sort()) {
-                const li = document.createElement("li");
-                const row = document.createElement("div");
-                row.className = "folder-row";
-                const toggle = document.createElement("button");
-                toggle.className = "folder-toggle";
-                toggle.title = folder;
-                toggle.dataset.folder = folder;
-                toggle.setAttribute("aria-label", `Folder ${folder}`);
-                toggle.setAttribute(
-                    "aria-expanded",
-                    String(expanded.has(folder)),
-                );
-                toggle.setAttribute(
-                    "aria-pressed",
-                    String(selectedFolder === folder),
-                );
-                const chevron = document.createElement("span");
-                chevron.className = "folder-chevron";
-                chevron.textContent = expanded.has(folder) ? "⌄" : "›";
-                chevron.setAttribute("aria-hidden", "true");
-                const label = document.createElement("span");
-                label.className = "folder-name";
-                label.textContent = basename(folder);
-                toggle.append(chevron, folderIcon(), label);
-                toggle.addEventListener("click", () => {
-                    selectedFolder = folder;
-                    expanded.has(folder)
-                        ? expanded.delete(folder)
-                        : expanded.add(folder);
-                    renderFiles();
-                    [
-                        ...list.querySelectorAll<HTMLButtonElement>(
-                            "[data-folder]",
-                        ),
-                    ]
-                        .find((button) => button.dataset.folder === folder)
-                        ?.focus();
-                });
-                const more = document.createElement("button");
-                more.className = "folder-more";
-                more.textContent = "⋯";
-                more.setAttribute(
-                    "aria-label",
-                    `Actions for folder ${folder}`,
-                );
-                more.setAttribute("aria-haspopup", "menu");
-                more.addEventListener("click", () =>
-                    showFolderMenu(folder, more),
-                );
-                row.addEventListener("contextmenu", (event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    showFolderMenu(folder, more, event.clientX, event.clientY);
-                });
-                toggle.addEventListener("keydown", (event) => {
-                    if (
-                        event.key === "ContextMenu" ||
-                        (event.shiftKey && event.key === "F10")
-                    ) {
-                        event.preventDefault();
-                        showFolderMenu(folder, more);
-                    }
-                });
-                row.append(
-                    toggle,
-                    renameAction(`folder ${folder}`, () =>
-                        openFilename(null, true, folder),
-                    ),
-                    rowAction("⌫", `Delete folder ${folder}`, () => {
-                        menuFolder = folder;
-                        $("menu-delete-folder").click();
-                    }),
-                    more,
-                );
-                draggableRow(row, { folder }, folder);
-                li.append(row);
-                if (expanded.has(folder)) {
-                    const children = document.createElement("ul");
-                    children.className = "folder-children";
-                    children.setAttribute(
-                        "aria-label",
-                        `Contents of ${folder}`,
-                    );
-                    children.dataset.parentFolder = folder;
-                    children.dataset.dropFolder = folder;
-                    branch(folder, children);
-                    if (!children.children.length) {
-                        const empty = document.createElement("li");
-                        empty.className = "folder-empty";
-                        empty.textContent = "Empty folder";
-                        children.append(empty);
-                    }
-                    li.append(children);
-                }
-                container.append(li);
-            }
-            for (const item of state.files
-                .filter((file) => parentOf(file.name) === parent)
-                .sort((a, b) => a.name.localeCompare(b.name))) {
-                const li = document.createElement("li");
-                const button = document.createElement("button");
-                button.className = "file-button";
-                button.textContent = basename(item.name);
-                button.title = item.name;
-                button.setAttribute("aria-label", `Open file ${item.name}`);
-                if (item.id === state.activeId)
-                    button.setAttribute("aria-current", "true");
-                button.addEventListener("click", () => {
-                    rememberPosition();
-                    state.activeId = item.id;
-                    ensurePageOrder(item);
-                    selectedFolder = parent;
-                    render();
-                    save();
-                    input.focus();
-                });
-                const row = document.createElement("div");
-                row.className = "file-row";
-                row.append(
-                    button,
-                    renameAction(`file ${item.name}`, () =>
-                        openFilename(item),
-                    ),
-                    rowAction("↓", `Export file ${item.name}`, () =>
-                        exportFile(item),
-                    ),
-                    rowAction("⌫", `Delete file ${item.name}`, () =>
-                        deleteFile(item),
-                    ),
-                );
-                draggableRow(row, { id: item.id }, parent);
-                li.append(row);
-                container.append(li);
-            }
-        }
-        branch("", list);
+        flushSync(() =>
+            fileTree.render(
+                <FileTree
+                    tree={{
+                        files: state.files,
+                        folders: state.folders,
+                        expanded,
+                        activeId: state.activeId,
+                        selectedFolder,
+                        parentOf,
+                        basename,
+                        toggleFolder(folder) {
+                            selectedFolder = folder;
+                            if (expanded.has(folder)) expanded.delete(folder);
+                            else expanded.add(folder);
+                            renderFiles();
+                        },
+                        renameFolder: (folder) =>
+                            openFilename(null, true, folder),
+                        deleteFolder(folder) {
+                            menuFolder = folder;
+                            $("menu-delete-folder").click();
+                        },
+                        folderMenu: showFolderMenu,
+                        openFile(file, parent) {
+                            rememberPosition();
+                            state.activeId = file.id;
+                            ensurePageOrder(file);
+                            selectedFolder = parent;
+                            render();
+                            save();
+                            input.focus();
+                        },
+                        renameFile: (file) => openFilename(file),
+                        exportFile,
+                        deleteFile,
+                        startDrag,
+                    }}
+                />,
+            ),
+        );
     }
 
     // Dismiss folder actions and optionally return focus to their
@@ -932,106 +799,82 @@ export const codeWorkspace = (() => {
         scheduleSave();
     }
 
-    // Prepare the shared create/rename/move dialog with a captured
-    // destination.
+    const filenameForm = createRoot($("filename-dialog"));
+    let filenameSession = 0;
 
     function openFilename(
         file: WorkspaceFile | null = null,
-        isFolder = false,
-        folder: string | null = null,
+        folderMode = false,
+        renamedFolder: string | null = null,
+        pageOnly = false,
     ) {
         if (storageBlocked) return;
-        htmlPageOnly = false;
-        renameId = file?.id ?? null;
-        folderMode = isFolder;
-        renamedFolder = folder;
-        creationParent = selectedFolder;
-        $("filename-title").textContent = isFolder
-            ? folder
+        const dialog = $("filename-dialog");
+        const defaultParent = file
+            ? parentOf(file.name)
+            : renamedFolder
+              ? parentOf(renamedFolder)
+              : selectedFolder;
+        const folders = ["", ...state.folders.slice().sort()].filter(
+            (path) =>
+                !renamedFolder ||
+                (path !== renamedFolder &&
+                    !path.startsWith(renamedFolder + "/")),
+        );
+        const title = folderMode
+            ? renamedFolder
                 ? "Rename folder"
                 : "New folder"
             : file
               ? "Rename or move file"
-              : "New file";
-        $("filename-label").textContent = isFolder
-            ? "Folder name"
-            : "File name";
-        $("filename-input").placeholder = isFolder
-            ? "New folder"
-            : "index.html";
-        $("filename-input").value = basename(file?.name ?? folder ?? "");
-        $("parent-folder").replaceChildren();
-        for (const path of ["", ...state.folders.slice().sort()]) {
-            if (folder && (path === folder || path.startsWith(folder + "/")))
-                continue;
-            const option = document.createElement("option");
-            option.value = path;
-            option.textContent = path || "Project root";
-            $("parent-folder").append(option);
-        }
-        $("parent-folder").value = file
-            ? parentOf(file.name)
-            : folder
-              ? parentOf(folder)
-              : selectedFolder;
-        $("parent-folder").disabled = isFolder && !folder;
-        $("parent-picker").hidden = isFolder && !folder;
-        $("creation-path").hidden = !(isFolder && !folder);
-        $("creation-path").textContent =
-            `Path: /${creationParent}${creationParent ? "/" : ""}`;
-        $("filename-help").hidden = isFolder && !folder;
-        $("filename-input").setAttribute(
-            "aria-describedby",
-            isFolder && !folder
-                ? "creation-path filename-error"
-                : "filename-help filename-error",
+              : pageOnly
+                ? "New HTML page"
+                : "New file";
+        filenameSession++;
+        flushSync(() =>
+            filenameForm.render(
+                <FilenameForm
+                    key={filenameSession}
+                    title={title}
+                    initialName={basename(file?.name ?? renamedFolder ?? "")}
+                    folderMode={folderMode}
+                    fixedParent={folderMode && !renamedFolder}
+                    pageOnly={pageOnly}
+                    folders={folders}
+                    initialParent={defaultParent}
+                    onCancel={() => dialog.close()}
+                    onSave={(leaf, parent) =>
+                        saveFilename(
+                            leaf,
+                            parent,
+                            folderMode,
+                            renamedFolder,
+                            file?.id ?? null,
+                        )
+                    }
+                />,
+            ),
         );
-        $("filename-error").textContent = "";
-        $("filename-dialog").showModal();
-        $("filename-input").focus();
+        dialog.showModal();
         $("filename-input").select();
     }
-
-    $("filename-input").addEventListener("keydown", (event) => {
-        const input = $("filename-input");
-        if (
-            event.key !== "Tab" ||
-            event.shiftKey ||
-            !htmlPageOnly ||
-            input.value.trim() ||
-            input.placeholder !== "index.html"
-        )
-            return;
-        event.preventDefault();
-        input.value = input.placeholder;
-        input.select();
-    });
 
     $("new-file").addEventListener("click", () => openFilename());
     $("create-first-file").addEventListener("click", () => openFilename());
 
-    $("filename-form").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const leaf = $("filename-input").value.trim();
-        if (htmlPageOnly && !/\.html?$/i.test(leaf)) {
-            $("filename-error").textContent =
-                "Use an .html extension for a page.";
-            return;
-        }
-        const parent =
-            folderMode && !renamedFolder
-                ? creationParent
-                : $("parent-folder").value;
+    function saveFilename(
+        leaf: string,
+        parent: string,
+        folderMode: boolean,
+        renamedFolder: string | null,
+        renameId: string | null,
+    ): string | undefined {
         const name = join(parent, leaf);
         if (!validName(name) || leaf.includes("/")) {
-            $("filename-error").textContent =
-                "Enter a name without slashes or special characters.";
-            return;
+            return "Enter a name without slashes or special characters.";
         }
         if (occupied(name, renameId, renamedFolder)) {
-            $("filename-error").textContent =
-                "A file or folder with this name already exists here.";
-            return;
+            return "A file or folder with this name already exists here.";
         }
         rememberPosition();
         if (folderMode) {
@@ -1039,7 +882,7 @@ export const codeWorkspace = (() => {
                 const replace = (path: string) =>
                     path === renamedFolder ||
                     path.startsWith(renamedFolder + "/")
-                        ? name + path.slice(renamedFolder!.length)
+                        ? name + path.slice(renamedFolder.length)
                         : path;
                 if (
                     [
@@ -1047,9 +890,7 @@ export const codeWorkspace = (() => {
                         ...state.files.map((file) => file.name),
                     ].some((path: string) => replace(path).length > 160)
                 ) {
-                    $("filename-error").textContent =
-                        "This would make a contained file path too long.";
-                    return;
+                    return "This would make a contained file path too long.";
                 }
                 relocateLinks(replace);
                 state.folders = state.folders.map(replace);
@@ -1063,7 +904,7 @@ export const codeWorkspace = (() => {
             selectedFolder = name;
         } else if (renameId) {
             const file = state.files.find((file) => file.id === renameId);
-            if (!file) return;
+            if (!file) return "This file is no longer available.";
             const old = file.name;
             relocateLinks((path: string) => (path === old ? name : path));
             file.name = name;
@@ -1071,9 +912,7 @@ export const codeWorkspace = (() => {
         } else {
             const file = { id: id(), name, content: "" };
             if (/\.html?$/i.test(name) && !initializePage(file)) {
-                $("filename-error").textContent =
-                    "The styles path conflicts with an existing file or folder.";
-                return;
+                return "The styles path conflicts with an existing file or folder.";
             }
             ensurePageOrder(file);
             state.files.push(file);
@@ -1086,7 +925,8 @@ export const codeWorkspace = (() => {
         save();
         if (folderMode) $("new-folder").focus();
         else input.focus();
-    });
+        return undefined;
+    }
 
     // Confirm deletion of the captured file, rather than a later
     // selection.
@@ -1702,10 +1542,7 @@ export const codeWorkspace = (() => {
         pageStyleName,
         newPage() {
             selectedFolder = "";
-            openFilename();
-            htmlPageOnly = true;
-            $("filename-input").placeholder = "index.html";
-            $("filename-title").textContent = "New HTML page";
+            openFilename(null, false, null, true);
         },
         updatePage(
             fileId: string,
@@ -1771,4 +1608,4 @@ export const codeWorkspace = (() => {
     };
     render();
     return api;
-})();
+}
